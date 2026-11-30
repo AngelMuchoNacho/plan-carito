@@ -7,7 +7,8 @@
     <title>Plan de Carito — Dieta Blanda y Bienestar</title>
 
     <!-- Meta PWA y Móvil -->
-    <meta name="description" content="Plan de acompañamiento digestivo, comidas suaves, diario de síntomas e hidratación para Carito.">
+    <meta name="description"
+        content="Plan de acompañamiento digestivo, comidas suaves, diario de síntomas e hidratación para Carito.">
     <meta name="theme-color" content="#4f8e78">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -55,7 +56,8 @@
     <!-- Toast Flotante -->
     <div id="toast"
         class="fixed bottom-20 right-4 left-4 sm:left-auto sm:right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none no-print flex justify-center">
-        <div class="bg-slate-900/95 backdrop-blur text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-2.5 text-sm font-medium max-w-sm">
+        <div
+            class="bg-slate-900/95 backdrop-blur text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-2.5 text-sm font-medium max-w-sm">
             <span id="toast-icon">✅</span>
             <span id="toast-msg">Acción completada</span>
         </div>
@@ -78,7 +80,8 @@
     <header class="bg-white/95 backdrop-blur-md border-b border-sage-200 sticky top-0 z-30 no-print shadow-xs">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-2xl bg-sage-100 text-sage-700 flex items-center justify-center text-xl shadow-xs shrink-0">
+                <div
+                    class="w-10 h-10 rounded-2xl bg-sage-100 text-sage-700 flex items-center justify-center text-xl shadow-xs shrink-0">
                     🥣
                 </div>
                 <div>
@@ -91,20 +94,44 @@
                 </div>
             </div>
 
-            <!-- Interruptor Modo Diarrea -->
-            <div class="flex items-center gap-2 bg-amber-50/90 border border-amber-200 px-3 py-1.5 rounded-2xl">
-                <span class="text-sm">🩹</span>
-                <span class="text-xs font-semibold text-amber-900 hidden sm:inline">Modo diarrea</span>
-                <button id="diarrhea-toggle" type="button" role="switch" aria-checked="false"
-                    onclick="PlanComidas.toggleDiarrheaMode()"
-                    class="relative inline-flex h-5 w-9 sm:h-6 sm:w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-amber-200 transition-colors duration-200 ease-in-out focus:outline-none"
-                    title="Activar/desactivar modo astringente sin lácteos">
-                    <span id="diarrhea-knob"
-                        class="pointer-events-none inline-block h-4 w-4 sm:h-5 sm:w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out translate-x-0"></span>
-                </button>
+                    <div class="flex items-center gap-2">
+                        <!-- Botón de Resincronización / Actualización -->
+                        <button onclick="App.resyncApp()" id="resync-app-btn"
+                            title="Buscar actualizaciones y resincronizar app"
+                            class="flex items-center gap-1.5 bg-sage-50 hover:bg-sage-100 border border-sage-200 text-sage-800 px-2.5 py-1.5 rounded-2xl text-xs font-semibold transition active:scale-95 shadow-xs">
+                            <span id="resync-icon" class="inline-block transition-transform duration-500">🔄</span>
+                            <span class="hidden sm:inline">Resincronizar</span>
+                        </button>
+
+                        <!-- Interruptor Modo Diarrea -->
+                        <div
+                            class="flex items-center gap-2 bg-amber-50/90 border border-amber-200 px-3 py-1.5 rounded-2xl">
+                            <span class="text-sm">🩹</span>
+                            <span class="text-xs font-semibold text-amber-900 hidden sm:inline">Modo diarrea</span>
+                            <button id="diarrhea-toggle" type="button" role="switch" aria-checked="false"
+                                onclick="PlanComidas.toggleDiarrheaMode()"
+                                class="relative inline-flex h-5 w-9 sm:h-6 sm:w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-amber-200 transition-colors duration-200 ease-in-out focus:outline-none"
+                                title="Activar/desactivar modo astringente sin lácteos">
+                                <span id="diarrhea-knob"
+                                    class="pointer-events-none inline-block h-4 w-4 sm:h-5 sm:w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out translate-x-0"></span>
+                            </button>
+                        </div>
+                    </div>
             </div>
-        </div>
     </header>
+
+    <!-- Banner flotante cuando hay actualización lista -->
+    <div id="update-available-banner"
+        class="hidden bg-teal-800 text-white px-4 py-2.5 text-xs sm:text-sm font-medium flex items-center justify-between gap-3 shadow-md no-print sticky top-[57px] z-30">
+        <div class="flex items-center gap-2 min-w-0">
+            <span class="text-base animate-bounce">✨</span>
+            <span class="truncate">¡Hay una nueva actualización disponible con cambios recientes!</span>
+        </div>
+        <button onclick="App.resyncApp()"
+            class="shrink-0 bg-white text-teal-900 px-3 py-1 rounded-xl font-bold text-xs hover:bg-teal-50 transition shadow-sm">
+            Actualizar ahora 🔄
+        </button>
+    </div>
 
     <!-- Contenido Principal Dinámico -->
     <main class="max-w-4xl mx-auto w-full px-4 sm:px-6 py-5 flex-1 space-y-5">
@@ -116,7 +143,8 @@
             <div class="text-xs sm:text-sm">
                 <p class="font-bold">Modo Astringente Activado (Día sensible)</p>
                 <p class="text-amber-900 mt-0.5">
-                    Se han pausado temporalmente el queso panela y el yogur. Tu plan muestra opciones suaves (arroz, manzana hervida, pollo y zanahoria). Hidrátate a sorbos con <strong>suero oral</strong>.
+                    Se han pausado temporalmente el queso panela y el yogur. Tu plan muestra opciones suaves (arroz,
+                    manzana hervida, pollo y zanahoria). Hidrátate a sorbos con <strong>suero oral</strong>.
                 </p>
             </div>
         </div>
@@ -188,9 +216,11 @@
                 </div>
 
                 <!-- Resumen de Día -->
-                <div class="bg-gradient-to-r from-sage-600 to-teal-700 text-white rounded-3xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div
+                    class="bg-gradient-to-r from-sage-600 to-teal-700 text-white rounded-3xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
-                        <span class="text-[11px] uppercase tracking-wider font-semibold text-sage-200">Día en pantalla</span>
+                        <span class="text-[11px] uppercase tracking-wider font-semibold text-sage-200">Día en
+                            pantalla</span>
                         <h3 id="selected-day-title" class="text-xl sm:text-2xl font-bold mt-0.5">Lunes</h3>
                     </div>
                     <div class="flex flex-wrap gap-2 text-xs">
@@ -208,7 +238,8 @@
                 <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-xs border border-sage-200/80">
                     <h2 class="text-base sm:text-lg font-bold text-slate-900">Catálogo de Platillos Suaves</h2>
                     <p class="text-xs sm:text-sm text-slate-500 mt-1">
-                        Explora todas las alternativas preparadas con tus ingredientes tolerados. Puedes asignar cualquiera directamente al día en curso.
+                        Explora todas las alternativas preparadas con tus ingredientes tolerados. Puedes asignar
+                        cualquiera directamente al día en curso.
                     </p>
                     <div id="meal-filter-buttons" class="flex flex-wrap gap-2 mt-3.5"></div>
                 </div>
@@ -250,17 +281,21 @@
                     </div>
 
                     <!-- Consejo de conservación para 2 semanas -->
-                    <div id="shopping-2weeks-tip" class="hidden bg-sky-50 border border-sky-200/80 rounded-2xl p-3 text-xs text-sky-900 flex items-start gap-2.5">
+                    <div id="shopping-2weeks-tip"
+                        class="hidden bg-sky-50 border border-sky-200/80 rounded-2xl p-3 text-xs text-sky-900 flex items-start gap-2.5">
                         <span class="text-base">❄️</span>
                         <p class="leading-relaxed">
-                            <strong>Tip de quincena:</strong> Congela la mitad del pollo, pavo y pescado en porciones para la Semana 2. Frutas y verduras delicadas (plátano, calabacita, perejil) llevan etiqueta para reponerlas frescas a mitad de quincena.
+                            <strong>Tip de quincena:</strong> Congela la mitad del pollo, pavo y pescado en porciones
+                            para la Semana 2. Frutas y verduras delicadas (plátano, calabacita, perejil) llevan etiqueta
+                            para reponerlas frescas a mitad de quincena.
                         </p>
                     </div>
 
                     <!-- Presupuesto -->
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div class="bg-sage-50 border border-sage-200/70 rounded-2xl p-3">
-                            <span id="budget-total-label" class="text-[11px] text-slate-500 font-medium block">Despensa completa (1 sem.)</span>
+                            <span id="budget-total-label" class="text-[11px] text-slate-500 font-medium block">Despensa
+                                completa (1 sem.)</span>
                             <span id="budget-total" class="text-lg font-bold text-slate-900">$0 MXN</span>
                         </div>
                         <div class="bg-amber-50 border border-amber-200/70 rounded-2xl p-3">
@@ -280,7 +315,9 @@
                             <span id="shopping-progress-pct">0%</span>
                         </div>
                         <div class="w-full bg-sage-100 rounded-full h-2 overflow-hidden">
-                            <div id="shopping-progress-bar" class="bg-sage-500 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+                            <div id="shopping-progress-bar"
+                                class="bg-sage-500 h-2 rounded-full transition-all duration-300" style="width: 0%">
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -303,7 +340,8 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div class="bg-white rounded-3xl p-5 shadow-xs border border-sage-200/80 space-y-3">
                         <div class="flex items-center gap-2">
-                            <span class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg">✅</span>
+                            <span
+                                class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg">✅</span>
                             <h3 class="text-base font-bold text-slate-900">Reglas de Oro</h3>
                         </div>
                         <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700">
@@ -316,23 +354,29 @@
 
                     <div class="bg-white rounded-3xl p-5 shadow-xs border border-rose-200/80 space-y-3">
                         <div class="flex items-center gap-2">
-                            <span class="w-9 h-9 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center text-lg">🚫</span>
+                            <span
+                                class="w-9 h-9 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center text-lg">🚫</span>
                             <h3 class="text-base font-bold text-slate-900">Pausar Temporalmente</h3>
                         </div>
                         <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700">
-                            <li><strong>• Irritantes:</strong> Chile, salsas, pimienta, ajo/cebolla crudos, café, chocolate.</li>
-                            <li><strong>• Productores de gas:</strong> Frijoles, brócoli, coliflor, repollo, bebidas con gas.</li>
-                            <li><strong>• Grasas y enteros:</strong> Leche entera, crema, embutidos, frituras y pan dulce.</li>
+                            <li><strong>• Irritantes:</strong> Chile, salsas, pimienta, ajo/cebolla crudos, café,
+                                chocolate.</li>
+                            <li><strong>• Productores de gas:</strong> Frijoles, brócoli, coliflor, repollo, bebidas con
+                                gas.</li>
+                            <li><strong>• Grasas y enteros:</strong> Leche entera, crema, embutidos, frituras y pan
+                                dulce.</li>
                         </ul>
                     </div>
                 </div>
 
-                <div class="bg-sage-100/80 border border-sage-200 rounded-3xl p-4 text-xs sm:text-sm text-sage-900 flex items-start gap-3">
+                <div
+                    class="bg-sage-100/80 border border-sage-200 rounded-3xl p-4 text-xs sm:text-sm text-sage-900 flex items-start gap-3">
                     <span class="text-xl">🩺</span>
                     <div>
                         <p class="font-bold">Recordatorio de bienestar</p>
                         <p class="mt-0.5 text-sage-800">
-                            Esta aplicación es una guía de apoyo durante tu recuperación. Si algún alimento te genera molestia, anótalo en el Diario y retíralo unos días.
+                            Esta aplicación es una guía de apoyo durante tu recuperación. Si algún alimento te genera
+                            molestia, anótalo en el Diario y retíralo unos días.
                         </p>
                     </div>
                 </div>
@@ -345,7 +389,8 @@
         <section id="view-diario" class="hidden space-y-5">
             <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-xs border border-sage-200/80">
                 <div class="flex items-center gap-3">
-                    <span class="w-10 h-10 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center text-xl shrink-0">📝</span>
+                    <span
+                        class="w-10 h-10 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center text-xl shrink-0">📝</span>
                     <div>
                         <h2 class="text-base sm:text-lg font-bold text-slate-900">Diario de Síntomas y Tolerancia</h2>
                         <p class="text-xs text-slate-500">Diseñado para llenarse en segundos con un par de toques.</p>
@@ -360,7 +405,8 @@
                         <span class="text-lg">☀️</span>
                         <h3 class="text-sm sm:text-base font-bold text-slate-900">¿Cómo despertaste hoy?</h3>
                     </div>
-                    <span class="text-[11px] font-semibold text-amber-800 bg-amber-50 px-2.5 py-1 rounded-xl">Check-in Mañana</span>
+                    <span class="text-[11px] font-semibold text-amber-800 bg-amber-50 px-2.5 py-1 rounded-xl">Check-in
+                        Mañana</span>
                 </div>
 
                 <!-- Escala 1 al 5 -->
@@ -374,7 +420,8 @@
 
                 <!-- Síntomas -->
                 <div class="space-y-1.5">
-                    <span class="text-xs font-semibold text-slate-700 block">Síntomas al despertar (puedes elegir varios):</span>
+                    <span class="text-xs font-semibold text-slate-700 block">Síntomas al despertar (puedes elegir
+                        varios):</span>
                     <div id="morning-symptoms-chips" class="flex flex-wrap gap-1.5"></div>
                 </div>
 
@@ -397,7 +444,8 @@
                         <span class="text-lg">🍽️</span>
                         <h3 class="text-sm sm:text-base font-bold text-slate-900">¿Cómo te cayó la comida?</h3>
                     </div>
-                    <span class="text-[11px] font-semibold text-teal-800 bg-teal-50 px-2.5 py-1 rounded-xl">Por Comida</span>
+                    <span class="text-[11px] font-semibold text-teal-800 bg-teal-50 px-2.5 py-1 rounded-xl">Por
+                        Comida</span>
                 </div>
 
                 <!-- Momento -->
@@ -442,7 +490,8 @@
                     <span class="text-lg">💬</span>
                     <h3 class="text-sm sm:text-base font-bold text-slate-900">Nota Libre o Medicamentos</h3>
                 </div>
-                <textarea id="free-note-input" rows="2" placeholder="Escribe notas del día, medicamentos tomados o cómo te has sentido..."
+                <textarea id="free-note-input" rows="2"
+                    placeholder="Escribe notas del día, medicamentos tomados o cómo te has sentido..."
                     class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:ring-2 focus:ring-sage-500 focus:outline-none"></textarea>
                 <button onclick="Diario.saveFreeNote()"
                     class="py-2 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs transition">
@@ -452,13 +501,17 @@
 
             <!-- BLOQUE 4: HISTORIAL Y EXPORTACIÓN CLÍNICA -->
             <div class="space-y-3.5">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white rounded-3xl p-4 sm:p-5 shadow-xs border border-sage-200/80">
+                <div
+                    class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white rounded-3xl p-4 sm:p-5 shadow-xs border border-sage-200/80">
                     <div>
                         <div class="flex items-center gap-2">
                             <h3 class="text-base font-bold text-slate-900">Historial Registrado</h3>
-                            <span id="diary-history-count" class="text-xs bg-sage-100 text-sage-800 font-semibold px-2.5 py-0.5 rounded-full">0 registros</span>
+                            <span id="diary-history-count"
+                                class="text-xs bg-sage-100 text-sage-800 font-semibold px-2.5 py-0.5 rounded-full">0
+                                registros</span>
                         </div>
-                        <p class="text-xs text-slate-500 mt-0.5">Toda la información se guarda solo en tu dispositivo.</p>
+                        <p class="text-xs text-slate-500 mt-0.5">Toda la información se guarda solo en tu dispositivo.
+                        </p>
                     </div>
 
                     <div class="flex flex-wrap gap-2">
@@ -485,7 +538,8 @@
             <div class="bg-white rounded-3xl p-5 shadow-xs border border-sage-200/80 space-y-4">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div class="flex items-center gap-3">
-                        <span class="w-10 h-10 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center text-xl shrink-0">💧</span>
+                        <span
+                            class="w-10 h-10 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center text-xl shrink-0">💧</span>
                         <div>
                             <h2 class="text-base sm:text-lg font-bold text-slate-900">Control de Hidratación</h2>
                             <p class="text-xs text-slate-500">Esencial para proteger tu mucosa y prevenir espasmos.</p>
@@ -505,12 +559,14 @@
                 </div>
 
                 <!-- Barra de Progreso y Mensaje -->
-                <div class="bg-gradient-to-r from-sky-500 to-teal-600 text-white rounded-2xl p-4 sm:p-5 shadow-sm space-y-3">
+                <div
+                    class="bg-gradient-to-r from-sky-500 to-teal-600 text-white rounded-2xl p-4 sm:p-5 shadow-sm space-y-3">
                     <div class="flex justify-between items-end">
                         <div>
                             <span class="text-xs font-medium text-sky-100">Progreso del día</span>
                             <div class="text-2xl sm:text-3xl font-extrabold mt-0.5">
-                                <span id="hydro-total-glasses">0</span> / <span id="hydro-goal-glasses">8</span> <span class="text-sm font-semibold text-sky-100">vasos</span>
+                                <span id="hydro-total-glasses">0</span> / <span id="hydro-goal-glasses">8</span> <span
+                                    class="text-sm font-semibold text-sky-100">vasos</span>
                             </div>
                         </div>
                         <div class="text-right">
@@ -519,9 +575,11 @@
                         </div>
                     </div>
                     <div class="w-full bg-white/25 rounded-full h-2.5 overflow-hidden">
-                        <div id="hydro-progress-bar" class="bg-white h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+                        <div id="hydro-progress-bar" class="bg-white h-2.5 rounded-full transition-all duration-300"
+                            style="width: 0%"></div>
                     </div>
-                    <p id="hydro-motivation-msg" class="text-xs text-sky-50 bg-white/10 rounded-xl p-2.5 leading-relaxed">
+                    <p id="hydro-motivation-msg"
+                        class="text-xs text-sky-50 bg-white/10 rounded-xl p-2.5 leading-relaxed">
                         Empieza tu día con pequeños sorbos tibios para despertar tu digestión con calma.
                     </p>
                 </div>
@@ -530,9 +588,11 @@
             <!-- Contadores Independientes -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
                 <!-- Agua Natural -->
-                <div class="bg-white rounded-3xl p-5 shadow-xs border border-sky-200/80 flex flex-col justify-between space-y-4">
+                <div
+                    class="bg-white rounded-3xl p-5 shadow-xs border border-sky-200/80 flex flex-col justify-between space-y-4">
                     <div class="flex items-center gap-3">
-                        <span class="w-10 h-10 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center text-xl shrink-0">💧</span>
+                        <span
+                            class="w-10 h-10 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center text-xl shrink-0">💧</span>
                         <div>
                             <h4 class="text-sm font-bold text-slate-900">Agua Natural</h4>
                             <span class="text-[11px] text-slate-400">Vaso de 250 ml (tibia)</span>
@@ -548,9 +608,11 @@
                 </div>
 
                 <!-- Té de Manzanilla -->
-                <div class="bg-white rounded-3xl p-5 shadow-xs border border-amber-200/80 flex flex-col justify-between space-y-4">
+                <div
+                    class="bg-white rounded-3xl p-5 shadow-xs border border-amber-200/80 flex flex-col justify-between space-y-4">
                     <div class="flex items-center gap-3">
-                        <span class="w-10 h-10 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center text-xl shrink-0">🍵</span>
+                        <span
+                            class="w-10 h-10 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center text-xl shrink-0">🍵</span>
                         <div>
                             <h4 class="text-sm font-bold text-slate-900">Té de Manzanilla</h4>
                             <span class="text-[11px] text-slate-400">Taza tibia desinflamatoria</span>
@@ -566,9 +628,11 @@
                 </div>
 
                 <!-- Suero Oral -->
-                <div class="bg-white rounded-3xl p-5 shadow-xs border border-emerald-200/80 flex flex-col justify-between space-y-4">
+                <div
+                    class="bg-white rounded-3xl p-5 shadow-xs border border-emerald-200/80 flex flex-col justify-between space-y-4">
                     <div class="flex items-center gap-3">
-                        <span class="w-10 h-10 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-xl shrink-0">🩹</span>
+                        <span
+                            class="w-10 h-10 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-xl shrink-0">🩹</span>
                         <div>
                             <h4 class="text-sm font-bold text-slate-900">Suero Oral</h4>
                             <span class="text-[11px] text-slate-400">Electrolitos a sorbos</span>
@@ -585,12 +649,15 @@
             </div>
 
             <!-- Consejo de hidratación -->
-            <div class="bg-white rounded-3xl p-5 shadow-xs border border-sage-200/80 text-xs sm:text-sm text-slate-700 space-y-1.5">
+            <div
+                class="bg-white rounded-3xl p-5 shadow-xs border border-sage-200/80 text-xs sm:text-sm text-slate-700 space-y-1.5">
                 <p class="font-bold text-slate-900 flex items-center gap-2">
                     <span>💡</span> Regla de oro para la hidratación en colitis:
                 </p>
                 <p>
-                    Toma líquidos <strong>entre comidas</strong> (30 minutos antes o 1 hora después) en lugar de beber vasos grandes mientras comes. Esto evita diluir los jugos digestivos y reduce la sensación de pesadez.
+                    Toma líquidos <strong>entre comidas</strong> (30 minutos antes o 1 hora después) en lugar de beber
+                    vasos grandes mientras comes. Esto evita diluir los jugos digestivos y reduce la sensación de
+                    pesadez.
                 </p>
             </div>
         </section>
@@ -602,10 +669,12 @@
             <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-xs border border-sage-200/80 space-y-3">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div class="flex items-center gap-3">
-                        <span class="w-10 h-10 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-xl shrink-0">⏰</span>
+                        <span
+                            class="w-10 h-10 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-xl shrink-0">⏰</span>
                         <div>
                             <h2 class="text-base sm:text-lg font-bold text-slate-900">Horarios y Recordatorios</h2>
-                            <p class="text-xs text-slate-500">Mantener un reloj regular entrena a tu colon para desinflamar.</p>
+                            <p class="text-xs text-slate-500">Mantener un reloj regular entrena a tu colon para
+                                desinflamar.</p>
                         </div>
                     </div>
                     <button onclick="Horarios.resetDefaults()"
@@ -625,12 +694,14 @@
                     <div>
                         <h3 class="text-base font-bold">Sincronizar con tu Calendario (Android / iOS)</h3>
                         <p class="text-xs text-indigo-100 mt-1 leading-relaxed">
-                            Descarga un archivo <strong>.ics</strong> que creará alarmas (10 minutos antes) en Google Calendar, Samsung Calendar o Apple Calendar. Solo se incluirán las comidas marcadas arriba.
+                            Descarga un archivo <strong>.ics</strong> que creará alarmas (10 minutos antes) en Google
+                            Calendar, Samsung Calendar o Apple Calendar. Solo se incluirán las comidas marcadas arriba.
                         </p>
                     </div>
                 </div>
 
-                <div class="bg-white/10 backdrop-blur-xs rounded-2xl p-3 border border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                <div
+                    class="bg-white/10 backdrop-blur-xs rounded-2xl p-3 border border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                     <span class="text-xs font-semibold text-white">Duración de los recordatorios:</span>
                     <select id="export-days-select"
                         class="bg-white text-indigo-950 font-bold text-xs rounded-xl px-3 py-1.5 focus:outline-none cursor-pointer">
@@ -653,13 +724,19 @@
                     <h4>¿Se saturó tu calendario? Cómo limpiarlo en 30 segundos</h4>
                 </div>
                 <p class="text-xs text-amber-800 leading-relaxed">
-                    Al ser eventos repetitivos, <strong>no necesitas borrar día por día</strong>. Solo debes borrar 5 eventos en tu aplicación de Calendario (Samsung Calendar o Google Calendar):
+                    Al ser eventos repetitivos, <strong>no necesitas borrar día por día</strong>. Solo debes borrar 5
+                    eventos en tu aplicación de Calendario (Samsung Calendar o Google Calendar):
                 </p>
-                <ol class="list-decimal list-inside text-xs text-amber-900 font-medium space-y-1.5 bg-white/70 rounded-2xl p-3.5 border border-amber-200/60">
-                    <li>Abre tu aplicación de <strong>Calendario</strong> en el celular y toca cualquier evento de <strong>"Desayuno (Dieta Blanda)"</strong>.</li>
+                <ol
+                    class="list-decimal list-inside text-xs text-amber-900 font-medium space-y-1.5 bg-white/70 rounded-2xl p-3.5 border border-amber-200/60">
+                    <li>Abre tu aplicación de <strong>Calendario</strong> en el celular y toca cualquier evento de
+                        <strong>"Desayuno (Dieta Blanda)"</strong>.</li>
                     <li>Toca el botón <strong>Eliminar</strong> (icono de papelera).</li>
-                    <li>Cuando pregunte, selecciona <strong>"Todos los eventos de la serie"</strong> (o <em>"Este y todos los eventos futuros"</em>). ¡Se borrarán todos los desayunos de todos los meses de inmediato!</li>
-                    <li>Repite ese mismo paso para los otros 4: <strong>Colación Matutina, Comida, Colación Vespertina y Cena</strong>.</li>
+                    <li>Cuando pregunte, selecciona <strong>"Todos los eventos de la serie"</strong> (o <em>"Este y
+                            todos los eventos futuros"</em>). ¡Se borrarán todos los desayunos de todos los meses de
+                        inmediato!</li>
+                    <li>Repite ese mismo paso para los otros 4: <strong>Colación Matutina, Comida, Colación Vespertina y
+                            Cena</strong>.</li>
                 </ol>
                 <p class="text-[11px] text-amber-700">
                     💡 En solo 5 toques tu calendario volverá a quedar 100% limpio y despejado.
@@ -678,7 +755,8 @@
                         </span>
                         <ol class="list-decimal list-inside space-y-1 text-slate-600">
                             <li>Abre esta página en el navegador <strong>Safari</strong>.</li>
-                            <li>Toca el botón <strong>Compartir</strong> (el ícono del cuadrado con la flecha hacia arriba).</li>
+                            <li>Toca el botón <strong>Compartir</strong> (el ícono del cuadrado con la flecha hacia
+                                arriba).</li>
                             <li>Desliza hacia abajo y elige <strong>"Agregar a pantalla de inicio"</strong>.</li>
                             <li>Listo: se abrirá como app a pantalla completa sin barras.</li>
                         </ol>
@@ -691,11 +769,39 @@
                         <ol class="list-decimal list-inside space-y-1 text-slate-600">
                             <li>Abre esta página en el navegador <strong>Chrome</strong>.</li>
                             <li>Toca los <strong>tres puntos</strong> en la esquina superior derecha.</li>
-                            <li>Toca en <strong>"Instalar aplicación"</strong> o <strong>"Agregar a la pantalla principal"</strong>.</li>
+                            <li>Toca en <strong>"Instalar aplicación"</strong> o <strong>"Agregar a la pantalla
+                                    principal"</strong>.</li>
                             <li>Acepta y tendrás el ícono directo en tus aplicaciones.</li>
                         </ol>
                     </div>
                 </div>
+            </div>
+
+            <!-- Centro de Actualizaciones y Resincronización -->
+            <div class="bg-white rounded-3xl p-5 shadow-xs border border-sage-200/80 space-y-3">
+                <div class="flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <span
+                            class="w-10 h-10 rounded-2xl bg-teal-100 text-teal-800 flex items-center justify-center text-xl shrink-0">
+                            🔄
+                        </span>
+                        <div>
+                            <h3 class="text-sm sm:text-base font-bold text-slate-900">Resincronizar y Buscar
+                                Actualizaciones</h3>
+                            <p class="text-xs text-slate-500">¿Subiste cambios a GitHub o notas que la app no se
+                                actualizó?</p>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                    Este botón vacía la memoria caché de archivos antiguos y descarga la versión más reciente publicada
+                    en GitHub Pages. <strong>Tus registros del diario, agua y horarios se conservan intactos.</strong>
+                </p>
+                <button onclick="App.resyncApp()"
+                    class="w-full py-3 px-4 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs sm:text-sm shadow-xs transition flex items-center justify-center gap-2">
+                    <span id="resync-icon-settings" class="inline-block">🔄</span>
+                    <span>Forzar Resincronización y Actualizar App</span>
+                </button>
             </div>
         </section>
 

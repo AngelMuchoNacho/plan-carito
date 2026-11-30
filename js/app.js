@@ -46,10 +46,63 @@ const App = {
             navigator.serviceWorker.register('./sw.js')
                 .then(reg => {
                     console.log('[PWA] Service Worker registrado con éxito:', reg.scope);
+
+                    // Escuchar si hay una nueva versión instalándose
+                    reg.onupdatefound = () => {
+                        const installingWorker = reg.installing;
+                        if (!installingWorker) return;
+                        installingWorker.onstatechange = () => {
+                            if (installingWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                                // Nueva versión lista en segundo plano
+                                const banner = document.getElementById('update-available-banner');
+                                if (banner) banner.classList.remove('hidden');
+                            }
+                        };
+                    };
                 })
                 .catch(err => {
                     console.log('[PWA] Service Worker no se pudo registrar:', err);
                 });
+        }
+    },
+
+    /**
+     * Resincroniza la aplicación con GitHub Pages:
+     * Limpia la caché local del Service Worker y recarga la versión más reciente
+     * conservando intactos los datos de salud del usuario en localStorage.
+     */
+    async resyncApp() {
+        const icon = document.getElementById('resync-icon');
+        const icon2 = document.getElementById('resync-icon-settings');
+        if (icon) icon.classList.add('animate-spin');
+        if (icon2) icon2.classList.add('animate-spin');
+
+        this.showToast('Resincronizando con la última versión...', '🔄');
+
+        try {
+            // 1. Vaciar cachés del navegador (HTML, JS, CSS)
+            if ('caches' in window) {
+                const keys = await caches.keys();
+                await Promise.all(keys.map(k => caches.delete(k)));
+            }
+
+            // 2. Desregistrar el Service Worker actual para que instale el nuevo inmediatamente
+            if ('serviceWorker' in navigator) {
+                const regs = await navigator.serviceWorker.getRegistrations();
+                for (const reg of regs) {
+                    await reg.unregister();
+                }
+            }
+
+            // 3. Forzar recarga con parámetro único para evitar caché HTTP del servidor/proxy
+            setTimeout(() => {
+                const url = new URL(window.location.href);
+                url.searchParams.set('_v', Date.now());
+                window.location.href = url.toString();
+            }, 600);
+        } catch (err) {
+            console.warn('[Resync] Error durante la limpieza de caché:', err);
+            window.location.reload();
         }
     },
 
