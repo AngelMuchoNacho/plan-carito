@@ -560,69 +560,142 @@ const PlanComidas = {
             category: 'Proteínas Suaves',
             icon: '🍗',
             items: [
-                { name: 'Pechuga de pollo sin piel ni hueso', qty1: '1 kg', price1: 170, qty2: '2 kg', price2: 340, freshNote: '❄️ Congela la mitad para Semana 2' },
-                { name: 'Carne molida magra de pavo o pollo (albóndigas)', qty1: '400 g', price1: 75, qty2: '800 g', price2: 150, freshNote: '❄️ Congela la mitad para Semana 2' },
-                { name: 'Filetes de pescado blanco (basa o tilapia)', qty1: '500 g', price1: 65, qty2: '1 kg', price2: 130, freshNote: '❄️ Mantener congelado' },
-                { name: 'Huevo blanco', qty1: '12 piezas', price1: 36, qty2: '24 piezas', price2: 72 },
-                { name: 'Pechuga de pavo natural baja en sodio', qty1: '250 g', price1: 65, qty2: '500 g', price2: 130, freshNote: '🛒 Mejor comprar en 2 tandas' },
-                { name: 'Atún en agua (latas 140 g)', qty1: '3 latas', price1: 69, qty2: '6 latas', price2: 138 }
+                { id: 'pollo', shortName: 'Pechuga de pollo', name: 'Pechuga de pollo sin piel ni hueso', qty1: '1 kg', price1: 170, qty2: '2 kg', price2: 340, freshNote: '❄️ Congela la mitad para Semana 2' },
+                { id: 'carne_pavo', shortName: 'Carne molida de pavo', name: 'Carne molida magra de pavo o pollo (albóndigas)', qty1: '400 g', price1: 75, qty2: '800 g', price2: 150, freshNote: '❄️ Congela la mitad para Semana 2' },
+                { id: 'pescado', shortName: 'Pescado blanco', name: 'Filetes de pescado blanco (basa o tilapia)', qty1: '500 g', price1: 65, qty2: '1 kg', price2: 130, freshNote: '❄️ Mantener congelado' },
+                { id: 'huevo', shortName: 'Huevo blanco', name: 'Huevo blanco', qty1: '12 piezas', price1: 36, qty2: '24 piezas', price2: 72 },
+                { id: 'jamon_pavo', shortName: 'Pechuga de pavo', name: 'Pechuga de pavo natural baja en sodio', qty1: '250 g', price1: 65, qty2: '500 g', price2: 130, freshNote: '🛒 Mejor comprar en 2 tandas' },
+                { id: 'atun', shortName: 'Atún en agua', name: 'Atún en agua (latas 140 g)', qty1: '3 latas', price1: 69, qty2: '6 latas', price2: 138 }
             ]
         },
         {
             category: 'Tus Frutas y Verduras',
             icon: '🥕',
             items: [
-                { name: 'Flor de calabaza limpia', qty1: '1 manojo fresco', price1: 22, qty2: '2 manojos', price2: 44, freshNote: '🛒 Comprar fresca por semana' },
-                { name: 'Camote amarillo o naranja (papillas y purés)', qty1: '750 g', price1: 36, qty2: '1.5 kg', price2: 72 },
-                { name: 'Manzanas (golden o gala)', qty1: '1 kg', price1: 48, qty2: '2 kg', price2: 96 },
-                { name: 'Peras maduras', qty1: '500 g (3-4 pzas)', price1: 32, qty2: '1 kg', price2: 64, freshNote: '🛒 Elige mitad firmes para Semana 2' },
-                { name: 'Plátano tabasco', qty1: '750 g', price1: 24, qty2: '1.5 kg', price2: 48, freshNote: '🛒 Reponer fresco a mitad de quincena' },
-                { name: 'Papas blancas', qty1: '1 kg', price1: 45, qty2: '2 kg', price2: 90 },
-                { name: 'Zanahorias', qty1: '1 kg', price1: 20, qty2: '1.5 kg', price2: 30 },
-                { name: 'Calabacitas tiernas', qty1: '1 kg', price1: 38, qty2: '1.5 kg', price2: 57, freshNote: '🛒 Reponer fresco a mitad de quincena' },
-                { name: 'Chayotes tiernos', qty1: '750 g (2-3 pzas)', price1: 26, qty2: '1.5 kg', price2: 52 },
-                { name: 'Perejil fresco (para caldo y pescado)', qty1: '1 manojo', price1: 12, qty2: '2 manojos', price2: 24, freshNote: '🛒 Reponer fresco en Semana 2' }
+                { id: 'flor_calabaza', shortName: 'Flor de calabaza', name: 'Flor de calabaza limpia', qty1: '1 manojo fresco', price1: 22, qty2: '2 manojos', price2: 44, freshNote: '🛒 Comprar fresca por semana' },
+                { id: 'camote', shortName: 'Camote', name: 'Camote amarillo o naranja (papillas y purés)', qty1: '750 g', price1: 36, qty2: '1.5 kg', price2: 72 },
+                { id: 'manzana', shortName: 'Manzana', name: 'Manzanas (golden o gala)', qty1: '1 kg', price1: 48, qty2: '2 kg', price2: 96 },
+                { id: 'pera', shortName: 'Pera', name: 'Peras maduras', qty1: '500 g (3-4 pzas)', price1: 32, qty2: '1 kg', price2: 64, freshNote: '🛒 Elige mitad firmes para Semana 2' },
+                { id: 'platano', shortName: 'Plátano', name: 'Plátano tabasco', qty1: '750 g', price1: 24, qty2: '1.5 kg', price2: 48, freshNote: '🛒 Reponer fresco a mitad de quincena' },
+                { id: 'papa', shortName: 'Papa blanca', name: 'Papas blancas', qty1: '1 kg', price1: 45, qty2: '2 kg', price2: 90 },
+                { id: 'zanahoria', shortName: 'Zanahoria', name: 'Zanahorias', qty1: '1 kg', price1: 20, qty2: '1.5 kg', price2: 30 },
+                { id: 'calabacita', shortName: 'Calabacita', name: 'Calabacitas tiernas', qty1: '1 kg', price1: 38, qty2: '1.5 kg', price2: 57, freshNote: '🛒 Reponer fresco a mitad de quincena' },
+                { id: 'chayote', shortName: 'Chayote', name: 'Chayotes tiernos', qty1: '750 g (2-3 pzas)', price1: 26, qty2: '1.5 kg', price2: 52 },
+                { id: 'perejil', shortName: 'Perejil fresco', name: 'Perejil fresco (para caldo y pescado)', qty1: '1 manojo', price1: 12, qty2: '2 manojos', price2: 24, freshNote: '🛒 Reponer fresco en Semana 2' }
             ]
         },
         {
             category: 'Cereales y Carbohidratos',
             icon: '🍚',
             items: [
-                { name: 'Tortillas de maíz (para quesadillas al comal)', qty1: '750 g', price1: 20, qty2: '1.5 kg', price2: 40, freshNote: '❄️ Puedes refrigerar o congelar' },
-                { name: 'Pan blanco de caja (para tostar y sándwiches)', qty1: '1 paq. 620 g', price1: 49, qty2: '2 paq. 620 g', price2: 98 },
-                { name: 'Galletas de avena sencillas (sin nueces ni chocolate)', qty1: '1 paq. 220 g', price1: 34, qty2: '2 paq.', price2: 68 },
-                { name: 'Avena en hojuelas o molida (papillas)', qty1: '500 g', price1: 26, qty2: '500 g (rinde 2 sem.)', price2: 26 },
-                { name: 'Arroz blanco', qty1: '1 kg', price1: 32, qty2: '1.5 kg', price2: 48 },
-                { name: 'Pasta blanca (fideo, letras/estrellitas y espagueti)', qty1: '2 paq. 200 g', price1: 24, qty2: '4 paq. 200 g', price2: 48 },
-                { name: 'Fécula de maíz (maicena natural)', qty1: '1 caja 160 g', price1: 22, qty2: '1 caja (rinde 2 sem.)', price2: 22 },
-                { name: 'Galletas saladas sencillas (sin mantequilla)', qty1: '240 g', price1: 35, qty2: '480 g', price2: 70 },
-                { name: 'Galletas tipo María', qty1: '3 rollos', price1: 38, qty2: '5 rollos', price2: 63 }
+                { id: 'tortilla', shortName: 'Tortillas de maíz', name: 'Tortillas de maíz (para quesadillas al comal)', qty1: '750 g', price1: 20, qty2: '1.5 kg', price2: 40, freshNote: '❄️ Puedes refrigerar o congelar' },
+                { id: 'pan_blanco', shortName: 'Pan blanco', name: 'Pan blanco de caja (para tostar y sándwiches)', qty1: '1 paq. 620 g', price1: 49, qty2: '2 paq. 620 g', price2: 98 },
+                { id: 'galletas_avena', shortName: 'Galletas de avena', name: 'Galletas de avena sencillas (sin nueces ni chocolate)', qty1: '1 paq. 220 g', price1: 34, qty2: '2 paq.', price2: 68 },
+                { id: 'avena', shortName: 'Avena', name: 'Avena en hojuelas o molida (papillas)', qty1: '500 g', price1: 26, qty2: '500 g (rinde 2 sem.)', price2: 26 },
+                { id: 'arroz', shortName: 'Arroz blanco', name: 'Arroz blanco', qty1: '1 kg', price1: 32, qty2: '1.5 kg', price2: 48 },
+                { id: 'pasta', shortName: 'Pasta blanca', name: 'Pasta blanca (fideo, letras/estrellitas y espagueti)', qty1: '2 paq. 200 g', price1: 24, qty2: '4 paq. 200 g', price2: 48 },
+                { id: 'maicena', shortName: 'Maicena', name: 'Fécula de maíz (maicena natural)', qty1: '1 caja 160 g', price1: 22, qty2: '1 caja (rinde 2 sem.)', price2: 22 },
+                { id: 'galletas_saladas', shortName: 'Galletas saladas', name: 'Galletas saladas sencillas (sin mantequilla)', qty1: '240 g', price1: 35, qty2: '480 g', price2: 70 },
+                { id: 'galletas_maria', shortName: 'Galletas María', name: 'Galletas tipo María', qty1: '3 rollos', price1: 38, qty2: '5 rollos', price2: 63 }
             ]
         },
         {
             category: 'Lácteos Ligeros (Opcional)',
             icon: '🥛',
             items: [
-                { name: 'Queso panela deslactosado o bajo en grasa (quesadillas)', qty1: '500 g', price1: 98, qty2: '1 kg', price2: 196, freshNote: '🛒 Mejor comprar 1 por semana' },
-                { name: 'Requesón o queso cottage deslactosado', qty1: '250 g', price1: 52, qty2: '500 g', price2: 104, freshNote: '🛒 Mejor comprar 1 por semana' },
-                { name: 'Yogur natural deslactosado sin azúcar', qty1: '900 g', price1: 58, qty2: '1.8 kg (2 botes)', price2: 116 }
+                { id: 'panela', shortName: 'Queso panela', name: 'Queso panela deslactosado o bajo en grasa (quesadillas)', qty1: '500 g', price1: 98, qty2: '1 kg', price2: 196, freshNote: '🛒 Mejor comprar 1 por semana' },
+                { id: 'requeson', shortName: 'Requesón / cottage', name: 'Requesón o queso cottage deslactosado', qty1: '250 g', price1: 52, qty2: '500 g', price2: 104, freshNote: '🛒 Mejor comprar 1 por semana' },
+                { id: 'yogur', shortName: 'Yogur deslactosado', name: 'Yogur natural deslactosado sin azúcar', qty1: '900 g', price1: 58, qty2: '1.8 kg (2 botes)', price2: 116 }
             ]
         },
         {
             category: 'Líquidos, Aderezos y Extras',
             icon: '🍵',
             items: [
-                { name: 'Mayonesa ligera o con aceite de oliva (toque suave)', qty1: '1 frasco 250 g', price1: 38, qty2: '1 frasco (rinde 2 sem.)', price2: 38 },
-                { name: 'Té de manzanilla', qty1: '25 sobres', price1: 26, qty2: '25 sobres (rinde 2 sem.)', price2: 26 },
-                { name: 'Té de hierbabuena', qty1: '25 sobres', price1: 26, qty2: '25 sobres (rinde 2 sem.)', price2: 26 },
-                { name: 'Té de tila o toronjil (relajante digestivo)', qty1: '25 sobres', price1: 32, qty2: '25 sobres (rinde 2 sem.)', price2: 32 },
-                { name: 'Canela en raja (compotas, atole y camote)', qty1: '1 bolsita', price1: 18, qty2: '1 bolsita (rinde 2 sem.)', price2: 18 },
-                { name: 'Suero oral / electrolitos (días con diarrea)', qty1: '2 botellas', price1: 56, qty2: '4 botellas', price2: 112 },
-                { name: 'Gelatina de agua (manzana o uva)', qty1: '2 sobres', price1: 30, qty2: '4 sobres', price2: 60 },
-                { name: 'Aceite de oliva (uso mínimo, rinde semanas)', qty1: '250 ml', price1: 95, qty2: '250 ml (rinde semanas)', price2: 95 }
+                { id: 'mayonesa', shortName: 'Mayonesa ligera', name: 'Mayonesa ligera o con aceite de oliva (toque suave)', qty1: '1 frasco 250 g', price1: 38, qty2: '1 frasco (rinde 2 sem.)', price2: 38 },
+                { id: 'te_manzanilla', shortName: 'Té de manzanilla', name: 'Té de manzanilla', qty1: '25 sobres', price1: 26, qty2: '25 sobres (rinde 2 sem.)', price2: 26 },
+                { id: 'te_hierbabuena', shortName: 'Té de hierbabuena', name: 'Té de hierbabuena', qty1: '25 sobres', price1: 26, qty2: '25 sobres (rinde 2 sem.)', price2: 26 },
+                { id: 'te_tila', shortName: 'Té de tila', name: 'Té de tila o toronjil (relajante digestivo)', qty1: '25 sobres', price1: 32, qty2: '25 sobres (rinde 2 sem.)', price2: 32 },
+                { id: 'canela', shortName: 'Canela en raja', name: 'Canela en raja (compotas, atole y camote)', qty1: '1 bolsita', price1: 18, qty2: '1 bolsita (rinde 2 sem.)', price2: 18 },
+                { id: 'suero', shortName: 'Suero oral', name: 'Suero oral / electrolitos (días con diarrea)', qty1: '2 botellas', price1: 56, qty2: '4 botellas', price2: 112 },
+                { id: 'gelatina', shortName: 'Gelatina de agua', name: 'Gelatina de agua (manzana o uva)', qty1: '2 sobres', price1: 30, qty2: '4 sobres', price2: 60 },
+                { id: 'aceite_oliva', shortName: 'Aceite de oliva', name: 'Aceite de oliva (uso mínimo, rinde semanas)', qty1: '250 ml', price1: 95, qty2: '250 ml (rinde semanas)', price2: 95 }
             ]
         }
     ],
+
+    // Ingredientes clave de cada platillo (vinculados por id a SHOPPING_LIST para el cálculo de Alacena)
+    MEAL_INGREDIENTS: {
+        // Desayunos
+        d1: ['huevo', 'pan_blanco', 'manzana'],
+        d2: ['panela', 'calabacita', 'pan_blanco'],
+        d3: ['yogur', 'manzana', 'galletas_maria'],
+        d4: ['huevo', 'jamon_pavo', 'pan_blanco'],
+        d5: ['avena', 'platano'],
+        d6: ['huevo', 'chayote', 'jamon_pavo', 'pan_blanco'],
+        d7: ['pan_blanco', 'requeson', 'pera'],
+        d8: ['tortilla', 'pollo', 'calabacita'],
+        d9: ['tortilla', 'panela', 'flor_calabaza'],
+        d10: ['pan_blanco', 'huevo', 'pera'],
+        d11: ['avena', 'platano', 'pan_blanco'],
+        d12: ['pan_blanco', 'panela', 'flor_calabaza'],
+        // Colación matutina
+        c1_1: ['manzana'],
+        c1_2: ['gelatina', 'galletas_maria'],
+        c1_3: ['pan_blanco', 'panela'],
+        c1_4: ['zanahoria'],
+        c1_5: ['platano', 'galletas_maria'],
+        c1_6: ['pera'],
+        c1_7: ['maicena'],
+        c1_8: ['chayote'],
+        c1_9: ['galletas_avena', 'te_manzanilla'],
+        c1_10: ['camote', 'manzana'],
+        c1_11: ['tortilla', 'panela'],
+        c1_12: ['pan_blanco', 'platano'],
+        // Comidas
+        m1: ['pollo', 'arroz', 'zanahoria', 'calabacita'],
+        m2: ['pescado', 'papa', 'zanahoria'],
+        m3: ['pollo', 'pasta', 'calabacita'],
+        m4: ['arroz', 'pollo', 'zanahoria', 'calabacita'],
+        m5: ['pescado', 'pasta', 'zanahoria'],
+        m6: ['carne_pavo', 'arroz', 'zanahoria', 'chayote'],
+        m7: ['pollo', 'camote', 'calabacita'],
+        m8: ['arroz', 'atun', 'zanahoria'],
+        m9: ['tortilla', 'pollo', 'papa', 'chayote'],
+        m10: ['pescado', 'papa', 'calabacita'],
+        m11: ['atun', 'papa', 'zanahoria', 'mayonesa', 'pan_blanco'],
+        m12: ['tortilla', 'pollo', 'flor_calabaza', 'panela'],
+        m13: ['pescado', 'camote', 'calabacita'],
+        m14: ['pasta', 'pollo', 'flor_calabaza', 'chayote'],
+        m15: ['tortilla', 'atun', 'flor_calabaza', 'arroz'],
+        // Colación vespertina
+        c2_1: ['galletas_saladas', 'te_manzanilla'],
+        c2_2: ['manzana'],
+        c2_3: ['yogur', 'galletas_maria'],
+        c2_4: ['papa'],
+        c2_5: ['camote'],
+        c2_6: ['jamon_pavo', 'galletas_saladas'],
+        c2_7: ['pan_blanco', 'platano'],
+        c2_8: ['gelatina', 'pera'],
+        c2_9: ['galletas_avena', 'pera'],
+        c2_10: ['camote', 'pan_blanco'],
+        c2_11: ['tortilla', 'flor_calabaza'],
+        c2_12: ['pan_blanco', 'panela'],
+        // Cenas
+        n1: ['pan_blanco', 'panela', 'jamon_pavo'],
+        n2: ['arroz', 'pollo', 'zanahoria'],
+        n3: ['papa', 'huevo', 'calabacita'],
+        n4: ['zanahoria', 'papa', 'pan_blanco'],
+        n5: ['calabacita', 'chayote', 'pan_blanco'],
+        n6: ['pasta', 'huevo', 'zanahoria'],
+        n7: ['pescado', 'arroz'],
+        n8: ['atun', 'pan_blanco', 'papa'],
+        n9: ['tortilla', 'panela', 'flor_calabaza'],
+        n10: ['pan_blanco', 'atun', 'mayonesa'],
+        n11: ['papa', 'zanahoria', 'pollo', 'pan_blanco'],
+        n12: ['camote', 'huevo', 'calabacita'],
+        n13: ['tortilla', 'panela', 'jamon_pavo', 'flor_calabaza']
+    },
 
     UTENSILS_DATA: [
         {
@@ -734,10 +807,15 @@ const PlanComidas = {
     selectedWeek: 0, // 0 = Semana 1, 1 = Semana 2
     selectedDayIndex: 0,
     selectedCatalogFilter: 'all',
+    catalogOnlyPantry: false,
     diarrheaMode: false,
+    pantryMode: false,
+    pantrySearch: '',
     shoppingWeeks: 1, // 1 = Súper 1 semana, 2 = Súper 2 semanas
     weeklyPlan: [],
     checkedShoppingItems: {},
+    pantryItems: {},
+    _ingredientIndexCache: null,
 
     init() {
         this.selectedDayIndex = this.getTodayDayIndex();
@@ -746,6 +824,7 @@ const PlanComidas = {
         this.renderDaySelector();
         this.renderDailyMeals();
         this.updateDiarrheaUI();
+        this.updatePantryModeUI();
     },
 
     getTodayDayIndex() {
@@ -765,6 +844,8 @@ const PlanComidas = {
             this.weeklyPlan = JSON.parse(JSON.stringify(this.DEFAULT_TWO_WEEK_PLAN));
         }
         this.checkedShoppingItems = Storage.get('dieta_blanda_shopping_v3', {});
+        this.pantryItems = Storage.get('dieta_blanda_pantry_v1', {});
+        this.pantryMode = Storage.get('dieta_blanda_pantry_mode_v1', false);
         this.diarrheaMode = Storage.get('dieta_blanda_diarrhea_v1', false);
         this.shoppingWeeks = Storage.get('dieta_blanda_shopping_weeks_v1', 1);
     },
@@ -772,13 +853,15 @@ const PlanComidas = {
     saveState() {
         Storage.set('dieta_blanda_plan_v3', this.weeklyPlan);
         Storage.set('dieta_blanda_shopping_v3', this.checkedShoppingItems);
+        Storage.set('dieta_blanda_pantry_v1', this.pantryItems);
+        Storage.set('dieta_blanda_pantry_mode_v1', this.pantryMode);
         Storage.set('dieta_blanda_diarrhea_v1', this.diarrheaMode);
         Storage.set('dieta_blanda_shopping_weeks_v1', this.shoppingWeeks);
     },
 
     switchSubTab(subTabName) {
         this.currentSubTab = subTabName;
-        const subTabs = ['semanal', 'opciones', 'compras', 'utensilios', 'guia'];
+        const subTabs = ['semanal', 'opciones', 'alacena', 'compras', 'utensilios', 'guia'];
 
         subTabs.forEach(st => {
             const el = document.getElementById(`plan-view-${st}`);
@@ -795,6 +878,7 @@ const PlanComidas = {
         });
 
         if (subTabName === 'opciones') this.renderOptionsCatalog();
+        if (subTabName === 'alacena') this.renderPantry();
         if (subTabName === 'compras') this.renderShoppingList();
         if (subTabName === 'utensilios') this.renderUtensils();
     },
@@ -805,6 +889,7 @@ const PlanComidas = {
         this.saveState();
         this.renderDailyMeals();
         if (this.currentSubTab === 'opciones') this.renderOptionsCatalog();
+        if (this.currentSubTab === 'alacena') this.renderPantry();
 
         App.showToast(
             this.diarrheaMode ? 'Modo día con diarrea activado (sin lácteos)' : 'Modo estándar restaurado',
@@ -881,7 +966,23 @@ const PlanComidas = {
 
     rotateMeal(slotKey) {
         const planIdx = this.getActivePlanIndex();
-        const options = this.MEAL_OPTIONS[slotKey].filter(opt => !this.diarrheaMode || !opt.hasDairy);
+        const baseOptions = this.MEAL_OPTIONS[slotKey].filter(opt => !this.diarrheaMode || !opt.hasDairy);
+        let options = baseOptions;
+
+        if (this.pantryMode && this.getPantryCount() > 0) {
+            const readyOptions = baseOptions.filter(opt => this.getMealPantryStatus(opt.id).isReady);
+            if (readyOptions.length > 0) {
+                options = readyOptions;
+            } else {
+                // Ordenar por menos ingredientes faltantes
+                options = [...baseOptions].sort((a, b) => {
+                    const sa = this.getMealPantryStatus(a.id);
+                    const sb = this.getMealPantryStatus(b.id);
+                    return sa.missingIds.length - sb.missingIds.length || sb.coverage - sa.coverage;
+                });
+            }
+        }
+
         const currentId = this.weeklyPlan[planIdx][slotKey];
         const currentIdx = options.findIndex(o => o.id === currentId);
         const nextOption = options[(currentIdx + 1) % options.length];
@@ -894,14 +995,33 @@ const PlanComidas = {
 
     randomizeCurrentDay() {
         const planIdx = this.getActivePlanIndex();
+        const usePantry = this.pantryMode && this.getPantryCount() > 0;
+
         this.MEAL_SLOTS.forEach(slot => {
-            const pool = this.MEAL_OPTIONS[slot.key].filter(opt => !this.diarrheaMode || !opt.hasDairy);
+            const basePool = this.MEAL_OPTIONS[slot.key].filter(opt => !this.diarrheaMode || !opt.hasDairy);
+            let pool = basePool;
+
+            if (usePantry) {
+                const readyPool = basePool.filter(opt => this.getMealPantryStatus(opt.id).isReady);
+                if (readyPool.length > 0) {
+                    pool = readyPool;
+                } else {
+                    const minMissing = Math.min(...basePool.map(opt => this.getMealPantryStatus(opt.id).missingIds.length));
+                    pool = basePool.filter(opt => this.getMealPantryStatus(opt.id).missingIds.length === minMissing);
+                }
+            }
+
             const randomOpt = pool[Math.floor(Math.random() * pool.length)];
             this.weeklyPlan[planIdx][slot.key] = randomOpt.id;
         });
         this.saveState();
         this.renderDailyMeals();
-        App.showToast(`Menú combinado para ${this.DAYS[this.selectedDayIndex]} (Sem. ${this.selectedWeek + 1})`, '🎲');
+        App.showToast(
+            usePantry
+                ? `Menú combinado con tu alacena para ${this.DAYS[this.selectedDayIndex]}`
+                : `Menú combinado para ${this.DAYS[this.selectedDayIndex]} (Sem. ${this.selectedWeek + 1})`,
+            usePantry ? '🗄️' : '🎲'
+        );
     },
 
     renderDailyMeals() {
@@ -915,6 +1035,7 @@ const PlanComidas = {
 
         const planIdx = this.getActivePlanIndex();
         const dayPlan = this.weeklyPlan[planIdx] || this.DEFAULT_TWO_WEEK_PLAN[0];
+        const hasPantryItems = this.getPantryCount() > 0;
 
         container.innerHTML = this.MEAL_SLOTS.map((slot, index) => {
             let meal = this.MEAL_OPTIONS[slot.key].find(m => m.id === dayPlan[slot.key]) || this.MEAL_OPTIONS[slot.key][0];
@@ -931,12 +1052,28 @@ const PlanComidas = {
                 }
             }
 
-            const totalOpts = this.MEAL_OPTIONS[slot.key].filter(o => !this.diarrheaMode || !o.hasDairy).length;
+            const baseOpts = this.MEAL_OPTIONS[slot.key].filter(o => !this.diarrheaMode || !o.hasDairy);
+            let totalOpts = baseOpts.length;
+            if (this.pantryMode && hasPantryItems) {
+                const readyCount = baseOpts.filter(o => this.getMealPantryStatus(o.id).isReady).length;
+                if (readyCount > 0) totalOpts = readyCount;
+            }
+
             const safeTitle = meal.title.replace(/'/g, "\\'");
             const detail = (window.RECETAS_DETALLE && window.RECETAS_DETALLE[meal.id]) || null;
+            const pantryStatus = hasPantryItems ? this.getMealPantryStatus(meal.id) : null;
+            let pantryBadgeHtml = '';
+            if (pantryStatus) {
+                if (pantryStatus.isReady) {
+                    pantryBadgeHtml = `<span class="inline-flex items-center gap-1 text-[11px] font-semibold bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full">✅ Tienes todo</span>`;
+                } else {
+                    const missingPreview = pantryStatus.missingNames.slice(0, 2).join(', ') + (pantryStatus.missingNames.length > 2 ? ` +${pantryStatus.missingNames.length - 2}` : '');
+                    pantryBadgeHtml = `<span class="inline-flex items-center gap-1 text-[11px] font-medium bg-amber-50 text-amber-800 border border-amber-200/80 px-2.5 py-0.5 rounded-full">🗄️ Falta: ${missingPreview}</span>`;
+                }
+            }
 
             return `
-                <article class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-sage-200/80 hover:border-sage-300 transition print-break">
+                <article class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border ${pantryStatus && pantryStatus.isReady && this.pantryMode ? 'border-emerald-300/90' : 'border-sage-200/80'} hover:border-sage-300 transition print-break">
                     <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                         <div class="flex items-start gap-3 sm:gap-3.5">
                             <button type="button" onclick="PlanComidas.openRecipeModal('${slot.key}', '${meal.id}')"
@@ -953,6 +1090,7 @@ const PlanComidas = {
                                     ${detail ? `<span class="text-[11px] font-medium bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">⏱️ ${detail.prepTime}</span>` : ''}
                                     ${meal.hasDairy ? '<span class="text-[11px] font-medium bg-blue-50 text-blue-700 px-2 py-0.5 rounded-full">🥛 Con Panela / Lácteo</span>' : ''}
                                     ${swappedNotice}
+                                    ${pantryBadgeHtml}
                                 </div>
                                 <h4 onclick="PlanComidas.openRecipeModal('${slot.key}', '${meal.id}')"
                                     class="text-base sm:text-lg font-bold text-slate-900 hover:text-sage-700 pt-0.5 cursor-pointer transition">
@@ -996,11 +1134,23 @@ const PlanComidas = {
         const filterContainer = document.getElementById('meal-filter-buttons');
         if (!filterContainer) return;
 
+        const hasPantryItems = this.getPantryCount() > 0;
+        const stats = this.getPantrySummaryStats();
         const totalRecipes = Object.values(this.MEAL_OPTIONS).reduce((acc, arr) => acc + arr.length, 0);
         const filters = [
             { key: 'all', label: `Todas (${totalRecipes})` },
             ...this.MEAL_SLOTS.map(s => ({ key: s.key, label: `${s.icon} ${s.label} (${this.MEAL_OPTIONS[s.key].length})` }))
         ];
+
+        const pantryFilterChip = `
+            <button onclick="PlanComidas.toggleCatalogPantryFilter()"
+                class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 ${this.catalogOnlyPantry
+                ? 'bg-emerald-600 text-white shadow-sm'
+                : 'bg-emerald-50 text-emerald-800 hover:bg-emerald-100 border border-emerald-200/80'
+            }">
+                <span>🗄️</span> Con mi alacena (${stats.readyCount})
+            </button>
+        `;
 
         filterContainer.innerHTML = filters.map(f => {
             const active = this.selectedCatalogFilter === f.key;
@@ -1013,7 +1163,7 @@ const PlanComidas = {
                     ${f.label}
                 </button>
             `;
-        }).join('');
+        }).join('') + pantryFilterChip;
 
         const catalog = document.getElementById('options-catalog-container');
         if (!catalog) return;
@@ -1023,66 +1173,120 @@ const PlanComidas = {
             : this.MEAL_SLOTS.filter(s => s.key === this.selectedCatalogFilter);
 
         const planIdx = this.getActivePlanIndex();
-        const dayLabel = `${this.DAYS[this.selectedDayIndex]} (Sem. ${this.selectedWeek + 1})`;
 
-        let html = '';
+        let cards = [];
         slotsToShow.forEach(slot => {
             this.MEAL_OPTIONS[slot.key].forEach(opt => {
-                const isPaused = this.diarrheaMode && opt.hasDairy;
-                const isAssigned = (this.weeklyPlan[planIdx] || {})[slot.key] === opt.id;
-                const detail = (window.RECETAS_DETALLE && window.RECETAS_DETALLE[opt.id]) || null;
-
-                html += `
-                    <div class="bg-white rounded-3xl p-5 shadow-sm border ${isPaused ? 'border-amber-200 opacity-70' : 'border-sage-200/80'} flex flex-col justify-between gap-4">
-                        <div class="space-y-2">
-                            <div class="flex flex-wrap items-center justify-between gap-2">
-                                <div class="flex items-center gap-1.5">
-                                    <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${slot.badgeColor}">
-                                        ${slot.icon} ${slot.label}
-                                    </span>
-                                    ${detail ? `<span class="text-[11px] font-medium bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">⏱️ ${detail.prepTime}</span>` : ''}
-                                </div>
-                                ${opt.hasDairy
-                        ? `<span class="text-[11px] font-medium px-2 py-0.5 rounded-full ${isPaused ? 'bg-amber-100 text-amber-800' : 'bg-blue-50 text-blue-700'}">
-                                        ${isPaused ? '⏸️ Pausado hoy (diarrea)' : '🥛 Con Panela / Lácteo'}
-                                       </span>`
-                        : '<span class="text-[11px] font-medium bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full">🌿 Apto siempre</span>'
-                    }
-                            </div>
-                            <h3 onclick="PlanComidas.openRecipeModal('${slot.key}', '${opt.id}')"
-                                class="text-base font-bold text-slate-900 hover:text-sage-700 cursor-pointer transition">${opt.title}</h3>
-                            <p class="text-sm text-slate-600 leading-relaxed">${opt.desc}</p>
-                            <div class="flex flex-wrap items-center gap-1 pt-0.5">
-                                <span class="text-[11px] font-semibold text-slate-500">🍳</span>
-                                ${(opt.utensils || []).map(u => `<span class="text-[11px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded-lg">${u}</span>`).join('')}
-                            </div>
-                            <p class="text-xs text-sage-700">💡 ${opt.tip}</p>
-                        </div>
-
-                        <div class="flex gap-2">
-                            <button onclick="PlanComidas.openRecipeModal('${slot.key}', '${opt.id}')"
-                                class="flex-1 py-2.5 px-3 rounded-xl text-xs font-bold bg-sage-50 hover:bg-sage-100 text-sage-800 border border-sage-200 transition">
-                                📖 Ver receta
-                            </button>
-                            <button onclick="PlanComidas.assignOptionToDay('${slot.key}', '${opt.id}')"
-                                ${isPaused ? 'disabled' : ''}
-                                class="flex-1 py-2.5 px-3 rounded-xl text-xs font-semibold transition ${isPaused
-                        ? 'bg-slate-100 text-slate-400 cursor-not-allowed'
-                        : isAssigned
-                            ? 'bg-sage-100 text-sage-800 border border-sage-300'
-                            : 'bg-sage-600 hover:bg-sage-700 text-white shadow-sm'
-                    }">
-                                ${isAssigned
-                        ? `✓ En ${this.DAYS[this.selectedDayIndex].slice(0, 3)}.`
-                        : `Poner en ${this.DAYS[this.selectedDayIndex].slice(0, 3)}.`}
-                            </button>
-                        </div>
-                    </div>
-                `;
+                const pantryStatus = hasPantryItems ? this.getMealPantryStatus(opt.id) : null;
+                if (this.catalogOnlyPantry && (!pantryStatus || !pantryStatus.isReady)) {
+                    return;
+                }
+                cards.push({ slot, opt, pantryStatus });
             });
         });
 
+        // Si hay ingredientes en alacena y no está filtrado solo a listos, ordenar primero los que puedes preparar
+        if (hasPantryItems && !this.catalogOnlyPantry) {
+            cards.sort((a, b) => a.pantryStatus.missingIds.length - b.pantryStatus.missingIds.length);
+        }
+
+        if (cards.length === 0) {
+            catalog.innerHTML = `
+                <div class="md:col-span-2 bg-white rounded-3xl p-8 text-center border border-sage-200/80 space-y-3">
+                    <span class="text-3xl block">🗄️</span>
+                    <p class="text-sm font-bold text-slate-800">
+                        ${hasPantryItems ? 'No hay platillos 100% completos en esta categoría con tu alacena actual' : 'Aún no has marcado ingredientes en tu Alacena'}
+                    </p>
+                    <p class="text-xs text-slate-500">
+                        Marca los ingredientes que tienes en casa para descubrir al instante qué puedes cocinar.
+                    </p>
+                    <div class="flex flex-wrap justify-center gap-2 pt-1">
+                        <button onclick="PlanComidas.switchSubTab('alacena')"
+                            class="px-4 py-2 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-xs font-bold shadow-xs transition">
+                            🗄️ Ir a Mi Alacena
+                        </button>
+                        <button onclick="PlanComidas.toggleCatalogPantryFilter()"
+                            class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+                            Ver todos los platillos
+                        </button>
+                    </div>
+                </div>
+            `;
+            return;
+        }
+
+        let html = '';
+        cards.forEach(({ slot, opt, pantryStatus }) => {
+            const isPaused = this.diarrheaMode && opt.hasDairy;
+            const isAssigned = (this.weeklyPlan[planIdx] || {})[slot.key] === opt.id;
+            const detail = (window.RECETAS_DETALLE && window.RECETAS_DETALLE[opt.id]) || null;
+
+            let pantryBadge = '';
+            if (pantryStatus) {
+                if (pantryStatus.isReady) {
+                    pantryBadge = `<span class="text-[11px] font-semibold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">✅ Tienes todo</span>`;
+                } else {
+                    const missingPreview = pantryStatus.missingNames.slice(0, 2).join(', ') + (pantryStatus.missingNames.length > 2 ? ` +${pantryStatus.missingNames.length - 2}` : '');
+                    pantryBadge = `<span class="text-[11px] font-medium bg-amber-50 text-amber-800 border border-amber-200/70 px-2 py-0.5 rounded-full">🗄️ Falta: ${missingPreview}</span>`;
+                }
+            }
+
+            html += `
+                <div class="bg-white rounded-3xl p-5 shadow-sm border ${isPaused ? 'border-amber-200 opacity-70' : pantryStatus && pantryStatus.isReady ? 'border-emerald-300/80' : 'border-sage-200/80'} flex flex-col justify-between gap-4">
+                    <div class="space-y-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${slot.badgeColor}">
+                                    ${slot.icon} ${slot.label}
+                                </span>
+                                ${detail ? `<span class="text-[11px] font-medium bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">⏱️ ${detail.prepTime}</span>` : ''}
+                                ${pantryBadge}
+                            </div>
+                            ${opt.hasDairy
+                    ? `<span class="text-[11px] font-medium px-2 py-0.5 rounded-full ${isPaused ? 'bg-amber-100 text-amber-800' : 'bg-blue-50 text-blue-700'}">
+                                    ${isPaused ? '⏸️ Pausado hoy (diarrea)' : '🥛 Con Panela / Lácteo'}
+                                   </span>`
+                    : '<span class="text-[11px] font-medium bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full">🌿 Apto siempre</span>'
+                }
+                        </div>
+                        <h3 onclick="PlanComidas.openRecipeModal('${slot.key}', '${opt.id}')"
+                            class="text-base font-bold text-slate-900 hover:text-sage-700 cursor-pointer transition">${opt.title}</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">${opt.desc}</p>
+                        <div class="flex flex-wrap items-center gap-1 pt-0.5">
+                            <span class="text-[11px] font-semibold text-slate-500">🍳</span>
+                            ${(opt.utensils || []).map(u => `<span class="text-[11px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded-lg">${u}</span>`).join('')}
+                        </div>
+                        <p class="text-xs text-sage-700">💡 ${opt.tip}</p>
+                    </div>
+
+                    <div class="flex gap-2">
+                        <button onclick="PlanComidas.openRecipeModal('${slot.key}', '${opt.id}')"
+                            class="flex-1 py-2.5 px-3 rounded-xl text-xs font-bold bg-sage-50 hover:bg-sage-100 text-sage-800 border border-sage-200 transition">
+                            📖 Ver receta
+                        </button>
+                        <button onclick="PlanComidas.assignOptionToDay('${slot.key}', '${opt.id}')"
+                            ${isPaused ? 'disabled' : ''}
+                            class="flex-1 py-2.5 px-3 rounded-xl text-xs font-semibold transition ${isPaused
+                    ? 'bg-slate-100 text-slate-400 cursor-not-allowed'
+                    : isAssigned
+                        ? 'bg-sage-100 text-sage-800 border border-sage-300'
+                        : 'bg-sage-600 hover:bg-sage-700 text-white shadow-sm'
+                }">
+                            ${isAssigned
+                    ? `✓ En ${this.DAYS[this.selectedDayIndex].slice(0, 3)}.`
+                    : `Poner en ${this.DAYS[this.selectedDayIndex].slice(0, 3)}.`}
+                        </button>
+                    </div>
+                </div>
+            `;
+        });
+
         catalog.innerHTML = html;
+    },
+
+    toggleCatalogPantryFilter() {
+        this.catalogOnlyPantry = !this.catalogOnlyPantry;
+        this.renderOptionsCatalog();
     },
 
     setCatalogFilter(filterKey) {
@@ -1097,6 +1301,427 @@ const PlanComidas = {
         this.renderDailyMeals();
         this.renderOptionsCatalog();
         App.showToast(`Agregado al ${this.DAYS[this.selectedDayIndex]} (Sem. ${this.selectedWeek + 1})`, '🍽️');
+    },
+
+    // =========================================================================
+    // MI ALACENA Y AJUSTE INTELIGENTE DE PLATILLOS
+    // =========================================================================
+
+    getIngredientIndex() {
+        if (!this._ingredientIndexCache) {
+            const map = {};
+            this.SHOPPING_LIST.forEach((group, gIdx) => {
+                group.items.forEach((item, iIdx) => {
+                    map[item.id] = {
+                        ...item,
+                        category: group.category,
+                        categoryIcon: group.icon,
+                        shoppingKey: `${gIdx}-${iIdx}`
+                    };
+                });
+            });
+            this._ingredientIndexCache = map;
+        }
+        return this._ingredientIndexCache;
+    },
+
+    getIngredientMeta(id) {
+        return this.getIngredientIndex()[id] || null;
+    },
+
+    getTotalIngredientCount() {
+        return Object.keys(this.getIngredientIndex()).length;
+    },
+
+    getPantryCount() {
+        return Object.values(this.pantryItems).filter(Boolean).length;
+    },
+
+    getMealPantryStatus(mealId) {
+        const reqIds = this.MEAL_INGREDIENTS[mealId] || [];
+        const missingIds = reqIds.filter(id => !this.pantryItems[id]);
+        const missingNames = missingIds.map(id => {
+            const meta = this.getIngredientMeta(id);
+            return meta ? meta.shortName : id;
+        });
+        const total = reqIds.length;
+        const available = total - missingIds.length;
+        const coverage = total > 0 ? available / total : 1;
+
+        return {
+            total,
+            available,
+            missingIds,
+            missingNames,
+            isReady: missingIds.length === 0,
+            isAlmostReady: missingIds.length === 1,
+            coverage
+        };
+    },
+
+    getPantrySummaryStats() {
+        let readyCount = 0;
+        let almostCount = 0;
+        let totalMeals = 0;
+
+        this.MEAL_SLOTS.forEach(slot => {
+            this.MEAL_OPTIONS[slot.key].forEach(opt => {
+                if (this.diarrheaMode && opt.hasDairy) return;
+                totalMeals++;
+                const status = this.getMealPantryStatus(opt.id);
+                if (status.isReady) readyCount++;
+                else if (status.isAlmostReady) almostCount++;
+            });
+        });
+
+        return {
+            pantryCount: this.getPantryCount(),
+            totalIngredients: this.getTotalIngredientCount(),
+            readyCount,
+            almostCount,
+            totalMeals
+        };
+    },
+
+    getBestPantryOption(slotKey, excludeIds = []) {
+        const pool = this.MEAL_OPTIONS[slotKey].filter(opt => !this.diarrheaMode || !opt.hasDairy);
+        if (pool.length === 0) return this.MEAL_OPTIONS[slotKey][0];
+
+        const scored = pool.map(opt => ({
+            opt,
+            status: this.getMealPantryStatus(opt.id),
+            isExcluded: excludeIds.includes(opt.id)
+        }));
+
+        scored.sort((a, b) => {
+            // 1. Priorizar menos ingredientes faltantes
+            if (a.status.missingIds.length !== b.status.missingIds.length) {
+                return a.status.missingIds.length - b.status.missingIds.length;
+            }
+            // 2. Priorizar mayor porcentaje de cobertura
+            if (b.status.coverage !== a.status.coverage) {
+                return b.status.coverage - a.status.coverage;
+            }
+            // 3. Evitar repetir platillos recientes cuando empatan
+            if (a.isExcluded !== b.isExcluded) {
+                return a.isExcluded ? 1 : -1;
+            }
+            return 0;
+        });
+
+        // Entre los empatados en el primer nivel, elegir de forma variada
+        const best = scored[0];
+        const topTier = scored.filter(s =>
+            s.status.missingIds.length === best.status.missingIds.length &&
+            s.status.coverage === best.status.coverage &&
+            s.isExcluded === best.isExcluded
+        );
+
+        return topTier[Math.floor(Math.random() * topTier.length)].opt;
+    },
+
+    togglePantryMode() {
+        if (!this.pantryMode && this.getPantryCount() === 0) {
+            App.showToast('Primero marca qué tienes en Mi Alacena', '🗄️');
+            this.switchSubTab('alacena');
+            return;
+        }
+        this.pantryMode = !this.pantryMode;
+        this.saveState();
+        this.updatePantryModeUI();
+        this.renderDailyMeals();
+        if (this.currentSubTab === 'alacena') this.renderPantry();
+        App.showToast(
+            this.pantryMode ? 'Modo Alacena activo: rotaciones priorizan tus ingredientes' : 'Modo Alacena desactivado',
+            this.pantryMode ? '🗄️' : '🌿'
+        );
+    },
+
+    updatePantryModeUI() {
+        const btn = document.getElementById('pantry-mode-toggle');
+        const knob = document.getElementById('pantry-mode-knob');
+        const banner = document.getElementById('pantry-mode-banner');
+        const countEl = document.getElementById('pantry-banner-count');
+        const readyEl = document.getElementById('pantry-banner-ready');
+
+        const stats = this.getPantrySummaryStats();
+        if (countEl) countEl.textContent = String(stats.pantryCount);
+        if (readyEl) readyEl.textContent = String(stats.readyCount);
+
+        if (btn && knob) {
+            btn.setAttribute('aria-checked', String(this.pantryMode));
+            if (this.pantryMode) {
+                btn.classList.remove('bg-emerald-200');
+                btn.classList.add('bg-emerald-600');
+                knob.classList.remove('translate-x-0');
+                knob.classList.add('translate-x-4');
+            } else {
+                btn.classList.add('bg-emerald-200');
+                btn.classList.remove('bg-emerald-600');
+                knob.classList.add('translate-x-0');
+                knob.classList.remove('translate-x-4');
+            }
+        }
+
+        if (banner) {
+            banner.classList.toggle('hidden', !this.pantryMode);
+        }
+    },
+
+    togglePantryItem(itemId) {
+        this.pantryItems[itemId] = !this.pantryItems[itemId];
+        if (!this.pantryItems[itemId]) delete this.pantryItems[itemId];
+        this.saveState();
+        this.updatePantryModeUI();
+        if (this.currentSubTab === 'alacena') this.renderPantry();
+        this.renderDailyMeals();
+    },
+
+    setPantrySearch(query) {
+        this.pantrySearch = (query || '').trim().toLowerCase();
+        this.renderPantry();
+    },
+
+    selectAllPantry() {
+        Object.keys(this.getIngredientIndex()).forEach(id => {
+            this.pantryItems[id] = true;
+        });
+        this.saveState();
+        this.updatePantryModeUI();
+        this.renderPantry();
+        this.renderDailyMeals();
+        App.showToast('Todos los ingredientes marcados en tu alacena', '✅');
+    },
+
+    clearPantry() {
+        this.pantryItems = {};
+        this.pantryMode = false;
+        this.saveState();
+        this.updatePantryModeUI();
+        this.renderPantry();
+        this.renderDailyMeals();
+        App.showToast('Alacena vaciada', '↺');
+    },
+
+    importFromShoppingList() {
+        let added = 0;
+        this.SHOPPING_LIST.forEach((group, gIdx) => {
+            group.items.forEach((item, iIdx) => {
+                const key = `${gIdx}-${iIdx}`;
+                if (this.checkedShoppingItems[key] && !this.pantryItems[item.id]) {
+                    this.pantryItems[item.id] = true;
+                    added++;
+                }
+            });
+        });
+
+        if (added === 0) {
+            App.showToast('No hay artículos nuevos marcados en la Lista del Súper', 'ℹ️');
+            return;
+        }
+
+        this.saveState();
+        this.updatePantryModeUI();
+        this.renderPantry();
+        this.renderDailyMeals();
+        App.showToast(`Se agregaron ${added} ingrediente(s) desde la Lista del Súper`, '📥');
+    },
+
+    syncCheckedShoppingToPantry() {
+        let added = 0;
+        let totalChecked = 0;
+        this.SHOPPING_LIST.forEach((group, gIdx) => {
+            group.items.forEach((item, iIdx) => {
+                const key = `${gIdx}-${iIdx}`;
+                if (this.checkedShoppingItems[key]) {
+                    totalChecked++;
+                    if (!this.pantryItems[item.id]) {
+                        this.pantryItems[item.id] = true;
+                        added++;
+                    }
+                }
+            });
+        });
+
+        if (totalChecked === 0) {
+            App.showToast('Marca primero lo que ya compraste en la lista', '🛒');
+            return;
+        }
+
+        this.saveState();
+        this.updatePantryModeUI();
+        this.renderShoppingList();
+        this.renderDailyMeals();
+        App.showToast(
+            added > 0
+                ? `${added} ingrediente(s) guardados en Mi Alacena`
+                : 'Todos los marcados ya estaban en tu Alacena',
+            '🗄️'
+        );
+    },
+
+    adjustCurrentDayToPantry(goToWeekly = false) {
+        if (this.getPantryCount() === 0) {
+            App.showToast('Primero marca los ingredientes que tienes en Mi Alacena', '🗄️');
+            this.switchSubTab('alacena');
+            return;
+        }
+
+        const planIdx = this.getActivePlanIndex();
+        let readyMeals = 0;
+
+        this.MEAL_SLOTS.forEach(slot => {
+            const currentId = this.weeklyPlan[planIdx][slot.key];
+            const best = this.getBestPantryOption(slot.key, [currentId]);
+            this.weeklyPlan[planIdx][slot.key] = best.id;
+            if (this.getMealPantryStatus(best.id).isReady) readyMeals++;
+        });
+
+        this.pantryMode = true;
+        this.saveState();
+        this.updatePantryModeUI();
+        this.renderDailyMeals();
+        if (goToWeekly) this.switchSubTab('semanal');
+
+        App.showToast(
+            `${this.DAYS[this.selectedDayIndex]} ajustado: ${readyMeals} de 5 comidas 100% con tu alacena`,
+            readyMeals === 5 ? '✨' : '🗄️'
+        );
+    },
+
+    adjustWeekToPantry(goToWeekly = false) {
+        if (this.getPantryCount() === 0) {
+            App.showToast('Primero marca los ingredientes que tienes en Mi Alacena', '🗄️');
+            this.switchSubTab('alacena');
+            return;
+        }
+
+        const startIdx = this.selectedWeek * 7;
+        const recentBySlot = { desayuno: [], colacion1: [], comida: [], colacion2: [], cena: [] };
+        let readyTotal = 0;
+
+        for (let d = 0; d < 7; d++) {
+            const planIdx = startIdx + d;
+            this.MEAL_SLOTS.forEach(slot => {
+                const exclude = recentBySlot[slot.key].slice(-2);
+                const best = this.getBestPantryOption(slot.key, exclude);
+                this.weeklyPlan[planIdx][slot.key] = best.id;
+                recentBySlot[slot.key].push(best.id);
+                if (this.getMealPantryStatus(best.id).isReady) readyTotal++;
+            });
+        }
+
+        this.pantryMode = true;
+        this.saveState();
+        this.updatePantryModeUI();
+        this.renderDailyMeals();
+        if (goToWeekly) this.switchSubTab('semanal');
+
+        App.showToast(
+            `Semana ${this.selectedWeek + 1} ajustada: ${readyTotal} de 35 platillos 100% con tu alacena`,
+            '✨'
+        );
+    },
+
+    renderPantry() {
+        const stats = this.getPantrySummaryStats();
+
+        const countEl = document.getElementById('pantry-stat-items');
+        const readyEl = document.getElementById('pantry-stat-ready');
+        const almostEl = document.getElementById('pantry-stat-almost');
+        const progressBar = document.getElementById('pantry-progress-bar');
+        const progressPct = document.getElementById('pantry-progress-pct');
+
+        const pct = stats.totalIngredients > 0
+            ? Math.round((stats.pantryCount / stats.totalIngredients) * 100)
+            : 0;
+
+        if (countEl) countEl.textContent = `${stats.pantryCount} / ${stats.totalIngredients}`;
+        if (readyEl) readyEl.textContent = `${stats.readyCount} de ${stats.totalMeals}`;
+        if (almostEl) almostEl.textContent = `${stats.almostCount} recetas`;
+        if (progressBar) progressBar.style.width = `${pct}%`;
+        if (progressPct) progressPct.textContent = `${pct}%`;
+
+        this.updatePantryModeUI();
+
+        const container = document.getElementById('pantry-categories-container');
+        if (!container) return;
+
+        const query = this.pantrySearch;
+        let renderedGroups = 0;
+
+        const html = this.SHOPPING_LIST.map(group => {
+            const filteredItems = query
+                ? group.items.filter(item =>
+                    item.name.toLowerCase().includes(query) ||
+                    item.shortName.toLowerCase().includes(query) ||
+                    group.category.toLowerCase().includes(query)
+                )
+                : group.items;
+
+            if (filteredItems.length === 0) return '';
+            renderedGroups++;
+
+            const groupHaveCount = group.items.filter(item => Boolean(this.pantryItems[item.id])).length;
+
+            const itemsHtml = filteredItems.map(item => {
+                const inPantry = Boolean(this.pantryItems[item.id]);
+                return `
+                    <label class="flex items-center justify-between gap-3 p-2.5 rounded-xl border transition cursor-pointer select-none ${inPantry
+                        ? 'bg-emerald-50/80 border-emerald-200/90'
+                        : 'bg-white border-transparent hover:bg-sage-50'
+                    }">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <input type="checkbox" ${inPantry ? 'checked' : ''}
+                                onchange="PlanComidas.togglePantryItem('${item.id}')"
+                                class="w-5 h-5 shrink-0 rounded-lg border-sage-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer accent-emerald-600">
+                            <div class="min-w-0">
+                                <span class="text-sm block leading-snug ${inPantry ? 'text-emerald-950 font-semibold' : 'text-slate-700 font-medium'}">
+                                    ${item.shortName}
+                                </span>
+                                <span class="text-[11px] text-slate-400 block truncate">
+                                    ${item.name}
+                                </span>
+                            </div>
+                        </div>
+                        <span class="text-[11px] font-semibold shrink-0 px-2 py-0.5 rounded-lg ${inPantry
+                            ? 'bg-emerald-100 text-emerald-800'
+                            : 'bg-slate-100 text-slate-400'
+                        }">
+                            ${inPantry ? '✓ En casa' : 'Sin stock'}
+                        </span>
+                    </label>
+                `;
+            }).join('');
+
+            return `
+                <div class="bg-white rounded-3xl p-5 shadow-sm border border-sage-200/80">
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                            <span>${group.icon}</span> ${group.category}
+                        </h3>
+                        <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full ${groupHaveCount > 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-500'}">
+                            ${groupHaveCount} / ${group.items.length}
+                        </span>
+                    </div>
+                    <div class="space-y-1.5">
+                        ${itemsHtml}
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        if (renderedGroups === 0) {
+            container.innerHTML = `
+                <div class="md:col-span-2 bg-white rounded-3xl p-8 text-center border border-sage-200/80 space-y-2">
+                    <span class="text-2xl block">🔍</span>
+                    <p class="text-sm font-bold text-slate-800">No se encontró "${this.pantrySearch}"</p>
+                    <p class="text-xs text-slate-500">Prueba buscando otro ingrediente de tu dieta blanda.</p>
+                </div>
+            `;
+        } else {
+            container.innerHTML = html;
+        }
     },
 
     // =========================================================================
@@ -1150,6 +1775,7 @@ const PlanComidas = {
             const itemsHtml = group.items.map((item, iIdx) => {
                 const key = `${gIdx}-${iIdx}`;
                 const isChecked = Boolean(this.checkedShoppingItems[key]);
+                const inPantry = Boolean(this.pantryItems[item.id]);
                 const unit = isTwoWeeks ? item.qty2 : item.qty1;
                 const price = isTwoWeeks ? item.price2 : item.price1;
 
@@ -1174,6 +1800,9 @@ const PlanComidas = {
                                 </span>
                                 <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
                                     <span class="text-[11px] font-semibold text-slate-500">${unit}</span>
+                                    ${inPantry
+                        ? '<span class="text-[10px] bg-emerald-50 text-emerald-700 font-semibold px-1.5 py-0.5 rounded-md border border-emerald-200/80">🗄️ En alacena</span>'
+                        : ''}
                                     ${isTwoWeeks && item.freshNote && !isChecked
                         ? `<span class="text-[10px] bg-sky-50 text-sky-700 px-1.5 py-0.5 rounded-md border border-sky-100">${item.freshNote}</span>`
                         : ''}
@@ -1338,6 +1967,18 @@ const PlanComidas = {
             `).join('')
             : `<li class="text-xs sm:text-sm text-slate-600">${meal.desc}</li>`;
 
+        const hasPantryItems = this.getPantryCount() > 0;
+        const pantryStatus = hasPantryItems ? this.getMealPantryStatus(meal.id) : null;
+        const pantryModalBanner = pantryStatus
+            ? (pantryStatus.isReady
+                ? `<div class="bg-emerald-50 border border-emerald-200/80 rounded-2xl px-3.5 py-2.5 text-xs text-emerald-900 font-medium flex items-center gap-2">
+                    <span>✅</span> <span>Tienes todos los ingredientes clave en tu Alacena para preparar este platillo.</span>
+                   </div>`
+                : `<div class="bg-amber-50 border border-amber-200/80 rounded-2xl px-3.5 py-2.5 text-xs text-amber-900 flex items-start gap-2">
+                    <span>🗄️</span> <span><strong>Según tu Alacena te falta:</strong> ${pantryStatus.missingNames.join(', ')}.</span>
+                   </div>`)
+            : '';
+
         bodyEl.innerHTML = `
             <div class="space-y-2">
                 <div class="flex flex-wrap items-center gap-2">
@@ -1350,6 +1991,8 @@ const PlanComidas = {
                 <h3 class="text-lg sm:text-xl font-bold text-slate-900 leading-snug">${meal.title}</h3>
                 <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">${meal.desc}</p>
             </div>
+
+            ${pantryModalBanner}
 
             <div class="bg-sage-50/80 border border-sage-200/70 rounded-2xl p-4 space-y-2">
                 <h4 class="text-xs sm:text-sm font-bold text-sage-900 flex items-center gap-1.5">
