@@ -1,6 +1,8 @@
 /**
  * Plan de Carito — Módulo de Plan de Comidas (plan-comidas.js)
- * Contiene el menú rotativo de 2 semanas (14 días, 42 recetas suaves), catálogo, lista del súper (1 o 2 semanas) y utensilios.
+ * Contiene el menú rotativo de 2 semanas (14 días, 64 recetas suaves adaptadas a los gustos de Carito:
+ * quesadillas, panela, flor de calabaza, atún, toque de mayonesa, camote, papillas, pan tostado y galletas de avena),
+ * catálogo filtrable, lista del súper (1 o 2 semanas) y utensilios.
  */
 
 const PlanComidas = {
@@ -13,7 +15,7 @@ const PlanComidas = {
         { key: 'cena', label: 'Cena', time: '9:00 – 9:30 PM', icon: '🌙', badgeColor: 'bg-indigo-100 text-indigo-800' }
     ],
 
-    // Catálogo ampliado: 42 recetas de dieta blanda para colitis
+    // Catálogo ampliado con los gustos y texturas favoritas de Carito
     MEAL_OPTIONS: {
         desayuno: [
             {
@@ -82,6 +84,40 @@ const PlanComidas = {
                 tip: 'Si extrañas los desayunos salados, la tortilla de maíz tibia se tolera muy bien.',
                 utensils: ['Tostador o comal', 'Vaporera o colador', 'Olla mediana'],
                 hasDairy: false
+            },
+            {
+                id: 'd9',
+                title: 'Quesadillas al comal de panela con flor de calabaza',
+                desc: '2 tortillas de maíz tibias con rebanadas de queso panela suave y flor de calabaza limpia cocida al vapor (sin grasa ni aceite) + té de manzanilla.',
+                tip: 'La flor de calabaza es súper tierna, digestiva y aporta sabor tradicional mexicano.',
+                utensils: ['Tostador o comal', 'Vaporera o colador', 'Tabla de picar y cuchillo'],
+                hasDairy: true,
+                fallbackId: 'd8'
+            },
+            {
+                id: 'd10',
+                title: 'Pan francés suave con canela y papilla de pera',
+                desc: '1 rebanada de pan blanco remojada en huevo batido con canela, cocida en sartén antiadherente sin grasa, acompañada de papilla tibia de pera cocida.',
+                tip: 'El huevo cocido en el pan aporta proteína en una textura ultra esponjosa.',
+                utensils: ['Sartén antiadherente', 'Olla pequeña', 'Pelador', 'Machacador o tenedor'],
+                hasDairy: false
+            },
+            {
+                id: 'd11',
+                title: 'Papilla reconfortante de avena con plátano y pan tostado',
+                desc: 'Papilla suave y calientita de avena molida hervida en agua con canela y plátano maduro machacado, con 1 rebanada de pan blanco tostado crujiente.',
+                tip: 'Textura aterciopelada de papilla que descansa el estómago por completo.',
+                utensils: ['Olla pequeña', 'Tostador o comal', 'Machacador o tenedor'],
+                hasDairy: false
+            },
+            {
+                id: 'd12',
+                title: 'Sándwich tibio de queso panela asado y flor de calabaza',
+                desc: '2 rebanadas de pan blanco tostado con láminas de queso panela pasadas por el comal y flores de calabaza al vapor + té de hierbabuena.',
+                tip: 'Sándwich calientito y crujiente sin embutidos ni grasa añadida.',
+                utensils: ['Tostador o comal', 'Vaporera o colador'],
+                hasDairy: true,
+                fallbackId: 'd4'
             }
         ],
         colacion1: [
@@ -148,6 +184,39 @@ const PlanComidas = {
                 desc: '1 taza de chayote pelado sin corazón, cocido hasta quedar muy tierno, con pizca mínima de sal y hojitas de perejil fresco.',
                 tip: 'Altísimo contenido de agua suave, refrescante y cero irritante.',
                 utensils: ['Olla pequeña', 'Pelador', 'Tabla de picar y cuchillo'],
+                hasDairy: false
+            },
+            {
+                id: 'c1_9',
+                title: 'Galletas de avena con té de manzanilla',
+                desc: '3 galletas suaves de avena sencillas (sin nueces ni chispas de chocolate) acompañadas de una taza tibia de té de manzanilla.',
+                tip: 'La avena es rica en betaglucanos, fibra soluble que desinflama y calma el colon.',
+                utensils: ['Pocillo o tetera'],
+                hasDairy: false
+            },
+            {
+                id: 'c1_10',
+                title: 'Papilla dulce de camote y manzana al vapor',
+                desc: 'Camote pelado y manzana cocidos al vapor y licuados/machacados finamente con canela hasta lograr una papilla sedosa.',
+                tip: 'Sabor dulce natural y textura de papilla infantil que no requiere esfuerzo digestivo.',
+                utensils: ['Olla pequeña', 'Pelador', 'Machacador o tenedor'],
+                hasDairy: false
+            },
+            {
+                id: 'c1_11',
+                title: 'Quesadilla suavecita de maíz con queso panela',
+                desc: '1 tortilla de maíz calientita doblada con 2 láminas de queso panela que se ablanda al calor del comal + agua tibia.',
+                tip: 'Colación salada súper reconfortante y de rápida absorción.',
+                utensils: ['Tostador o comal'],
+                hasDairy: true,
+                fallbackId: 'c1_9'
+            },
+            {
+                id: 'c1_12',
+                title: 'Pan tostado con papilla de plátano y canela',
+                desc: '1 rebanada de pan blanco bien tostado untada con papilla suave de plátano maduro machacado con unas gotas de agua tibia.',
+                tip: 'El contraste crujiente del pan y la cremosidad del plátano quita cualquier antojo.',
+                utensils: ['Tostador o comal', 'Machacador o tenedor'],
                 hasDairy: false
             }
         ],
@@ -231,6 +300,47 @@ const PlanComidas = {
                 tip: 'Se cocina en sus propios jugos sin una sola gota de aceite y queda súper aromático.',
                 utensils: ['Sartén antiadherente', 'Papel aluminio', 'Pelador', 'Tabla de picar y cuchillo'],
                 hasDairy: false
+            },
+            {
+                id: 'm11',
+                title: 'Ensalada suave de atún cremoso con papa y pan tostado',
+                desc: '1 lata de atún en agua bien escurrido, mezclado con papa y zanahoria cocidas en cubitos suaves y 1 cucharadita de mayonesa ligera (para dar cremosidad suave sin irritar), servido con pan blanco tostado.',
+                tip: '1 cucharadita de mayonesa ligera añade sabor y textura cremosa sin recargar el colon de grasas pesadas.',
+                utensils: ['Olla mediana', 'Pelador', 'Colador', 'Tostador o comal'],
+                hasDairy: false
+            },
+            {
+                id: 'm12',
+                title: 'Quesadillas al comal con pollo, flor de calabaza y panela',
+                desc: '2 tortillas de maíz al comal con pechuga de pollo deshebrada, flores de calabaza limpias al vapor y queso panela derretido suave + vasito de caldo desgrasado.',
+                tip: 'Plato completo y delicioso que combina quesadilla, verdura tierna y proteína magra.',
+                utensils: ['Tostador o comal', 'Vaporera o colador', 'Olla mediana'],
+                hasDairy: true,
+                fallbackId: 'm9'
+            },
+            {
+                id: 'm13',
+                title: 'Filete de pescado sobre papilla dulce de camote',
+                desc: 'Filete de tilapia o basa al vapor, servido sobre una cama de papilla suave de camote machacado con un toque de caldo y calabacitas al vapor.',
+                tip: 'La textura sedosa de la papilla de camote contrasta de maravilla con el pescado tierno.',
+                utensils: ['Vaporera o papel aluminio', 'Olla mediana', 'Machacador de papas'],
+                hasDairy: false
+            },
+            {
+                id: 'm14',
+                title: 'Sopa caldosa de fideo con flor de calabaza y pollo',
+                desc: 'Sopa de fideo blanco en caldo de pollo ligero desgrasado con abundantes flores de calabaza picadas, tiritas de pechuga hervida y cubos de chayote.',
+                tip: 'La flor de calabaza se deshace en el caldo dándole un color apetitoso y sabor casero.',
+                utensils: ['Olla mediana con tapa', 'Pelador', 'Colador / espumadera'],
+                hasDairy: false
+            },
+            {
+                id: 'm15',
+                title: 'Quesadillas al comal de atún suave y flor de calabaza',
+                desc: '2 tortillas de maíz tibias rellenas de atún en agua bien escurrido y flor de calabaza salteada con 2 gotas de aceite de oliva en sartén seco + arroz blanco.',
+                tip: 'Variante de quesadilla sin lácteos (apta incluso en días sensibles de diarrea).',
+                utensils: ['Tostador o comal', 'Sartén antiadherente', 'Colador'],
+                hasDairy: false
             }
         ],
         colacion2: [
@@ -298,6 +408,39 @@ const PlanComidas = {
                 tip: 'Postre ligero, fresco y de muy fácil digestión.',
                 utensils: ['Olla pequeña', 'Pelador', 'Recipientes con tapa'],
                 hasDairy: false
+            },
+            {
+                id: 'c2_9',
+                title: 'Galletas de avena con papilla tibia de pera',
+                desc: '3 galletitas suaves de avena acompañadas de papilla tibia de pera pelada machacada con tenedor y canela.',
+                tip: 'Combinación reconfortante para la media tarde, saciante y antiinflamatoria.',
+                utensils: ['Olla pequeña', 'Pelador', 'Machacador o tenedor'],
+                hasDairy: false
+            },
+            {
+                id: 'c2_10',
+                title: 'Papilla tibia de camote con canela y pan tostado',
+                desc: 'Papilla caliente de camote machacado muy fino con un chorrito de agua tibia y canela, acompañada de 1 pan blanco tostado.',
+                tip: 'El camote calma la motilidad intestinal con dulzura natural.',
+                utensils: ['Olla pequeña', 'Tostador o comal', 'Machacador de papas'],
+                hasDairy: false
+            },
+            {
+                id: 'c2_11',
+                title: 'Quesadilla suavecita de maíz con flor de calabaza',
+                desc: '1 tortilla de maíz calientita doblada con flor de calabaza al vapor y pizca de sal (sin grasa).',
+                tip: 'Colación ligera y tradicional que sienta ligera antes de la cena.',
+                utensils: ['Tostador o comal', 'Vaporera o colador'],
+                hasDairy: false
+            },
+            {
+                id: 'c2_12',
+                title: 'Tostadita de pan blanco con queso panela y té',
+                desc: '1 rebanada de pan blanco tostado con rebanadas de queso panela tierno y una taza de té de hierbabuena.',
+                tip: 'Proteína suave que neutraliza jugos gástricos si sientes el estómago vacío.',
+                utensils: ['Tostador o comal', 'Pocillo o tetera'],
+                hasDairy: true,
+                fallbackId: 'c2_9'
             }
         ],
         cena: [
@@ -365,6 +508,48 @@ const PlanComidas = {
                 tip: 'Sin necesidad de prender mucho la estufa; muy práctica cuando llegas cansada.',
                 utensils: ['Tostador o comal', 'Olla pequeña', 'Machacador de papas'],
                 hasDairy: false
+            },
+            {
+                id: 'n9',
+                title: 'Quesadillas al comal con flor de calabaza y queso panela',
+                desc: '2 tortillas de maíz al comal con queso panela derretido y flores de calabaza limpias al vapor (sin aceite) + taza de té de tila.',
+                tip: 'Cena reconfortante, tradicional y cero pesada para conciliar el sueño.',
+                utensils: ['Tostador o comal', 'Vaporera o colador'],
+                hasDairy: true,
+                fallbackId: 'n2'
+            },
+            {
+                id: 'n10',
+                title: 'Sándwich tibio de atún con toque de mayonesa y pan tostado',
+                desc: '2 rebanadas de pan blanco tostado crujiente con atún en agua bien escurrido y 1 cdita de mayonesa ligera + té de manzanilla tibio.',
+                tip: 'La mayonesa ligera da humedad y suavidad al sándwich sin irritar el colon.',
+                utensils: ['Tostador o comal', 'Pocillo para té'],
+                hasDairy: false
+            },
+            {
+                id: 'n11',
+                title: 'Papilla aterciopelada de papa, zanahoria y pollo con crutones',
+                desc: 'Papilla/sopa crema de papa y zanahoria cocidas y licuadas con pechuga deshebrada, servida con cuadritos de pan tostado crujiente.',
+                tip: 'Consistencia de papilla cálida que requiere cero esfuerzo de masticación ni digestión.',
+                utensils: ['Olla mediana', 'Licuadora', 'Tostador o comal'],
+                hasDairy: false
+            },
+            {
+                id: 'n12',
+                title: 'Papilla dulce de camote con huevo cocido y calabacita',
+                desc: 'Papilla tibia de camote machacado con un toque de canela, acompañada de 1 huevo cocido tibio y calabacita al vapor.',
+                tip: 'Cena completa que combina dulce natural con proteína fácil de digerir.',
+                utensils: ['Olla pequeña', 'Vaporera o colador', 'Machacador de papas'],
+                hasDairy: false
+            },
+            {
+                id: 'n13',
+                title: 'Sincronizada suave de panela, pavo y flor de calabaza',
+                desc: '2 tortillas de maíz al comal con queso panela, 1 rebanada de pechuga de pavo y flor de calabaza al vapor + té tibio de hierbabuena.',
+                tip: 'Textura suavecita y fundida que llena sin causar cólicos ni distensión.',
+                utensils: ['Tostador o comal', 'Vaporera o colador'],
+                hasDairy: true,
+                fallbackId: 'n10'
             }
         ]
     },
@@ -380,18 +565,19 @@ const PlanComidas = {
                 { name: 'Filetes de pescado blanco (basa o tilapia)', qty1: '500 g', price1: 65, qty2: '1 kg', price2: 130, freshNote: '❄️ Mantener congelado' },
                 { name: 'Huevo blanco', qty1: '12 piezas', price1: 36, qty2: '24 piezas', price2: 72 },
                 { name: 'Pechuga de pavo natural baja en sodio', qty1: '250 g', price1: 65, qty2: '500 g', price2: 130, freshNote: '🛒 Mejor comprar en 2 tandas' },
-                { name: 'Atún en agua (latas 140 g)', qty1: '2 latas', price1: 46, qty2: '4 latas', price2: 92 }
+                { name: 'Atún en agua (latas 140 g)', qty1: '3 latas', price1: 69, qty2: '6 latas', price2: 138 }
             ]
         },
         {
             category: 'Tus Frutas y Verduras',
             icon: '🥕',
             items: [
+                { name: 'Flor de calabaza limpia', qty1: '1 manojo fresco', price1: 22, qty2: '2 manojos', price2: 44, freshNote: '🛒 Comprar fresca por semana' },
+                { name: 'Camote amarillo o naranja (papillas y purés)', qty1: '750 g', price1: 36, qty2: '1.5 kg', price2: 72 },
                 { name: 'Manzanas (golden o gala)', qty1: '1 kg', price1: 48, qty2: '2 kg', price2: 96 },
                 { name: 'Peras maduras', qty1: '500 g (3-4 pzas)', price1: 32, qty2: '1 kg', price2: 64, freshNote: '🛒 Elige mitad firmes para Semana 2' },
                 { name: 'Plátano tabasco', qty1: '750 g', price1: 24, qty2: '1.5 kg', price2: 48, freshNote: '🛒 Reponer fresco a mitad de quincena' },
                 { name: 'Papas blancas', qty1: '1 kg', price1: 45, qty2: '2 kg', price2: 90 },
-                { name: 'Camote amarillo o naranja', qty1: '500 g', price1: 28, qty2: '1 kg', price2: 56 },
                 { name: 'Zanahorias', qty1: '1 kg', price1: 20, qty2: '1.5 kg', price2: 30 },
                 { name: 'Calabacitas tiernas', qty1: '1 kg', price1: 38, qty2: '1.5 kg', price2: 57, freshNote: '🛒 Reponer fresco a mitad de quincena' },
                 { name: 'Chayotes tiernos', qty1: '750 g (2-3 pzas)', price1: 26, qty2: '1.5 kg', price2: 52 },
@@ -402,12 +588,13 @@ const PlanComidas = {
             category: 'Cereales y Carbohidratos',
             icon: '🍚',
             items: [
+                { name: 'Tortillas de maíz (para quesadillas al comal)', qty1: '750 g', price1: 20, qty2: '1.5 kg', price2: 40, freshNote: '❄️ Puedes refrigerar o congelar' },
+                { name: 'Pan blanco de caja (para tostar y sándwiches)', qty1: '1 paq. 620 g', price1: 49, qty2: '2 paq. 620 g', price2: 98 },
+                { name: 'Galletas de avena sencillas (sin nueces ni chocolate)', qty1: '1 paq. 220 g', price1: 34, qty2: '2 paq.', price2: 68 },
+                { name: 'Avena en hojuelas o molida (papillas)', qty1: '500 g', price1: 26, qty2: '500 g (rinde 2 sem.)', price2: 26 },
                 { name: 'Arroz blanco', qty1: '1 kg', price1: 32, qty2: '1.5 kg', price2: 48 },
                 { name: 'Pasta blanca (fideo, letras/estrellitas y espagueti)', qty1: '2 paq. 200 g', price1: 24, qty2: '4 paq. 200 g', price2: 48 },
-                { name: 'Avena en hojuelas o molida', qty1: '500 g', price1: 26, qty2: '500 g (rinde 2 sem.)', price2: 26 },
                 { name: 'Fécula de maíz (maicena natural)', qty1: '1 caja 160 g', price1: 22, qty2: '1 caja (rinde 2 sem.)', price2: 22 },
-                { name: 'Pan blanco de caja (para tostar)', qty1: '1 paq. 620 g', price1: 49, qty2: '2 paq. 620 g', price2: 98 },
-                { name: 'Tortillas de maíz', qty1: '500 g', price1: 14, qty2: '1 kg', price2: 28, freshNote: '❄️ Puedes refrigerar o congelar' },
                 { name: 'Galletas saladas sencillas (sin mantequilla)', qty1: '240 g', price1: 35, qty2: '480 g', price2: 70 },
                 { name: 'Galletas tipo María', qty1: '3 rollos', price1: 38, qty2: '5 rollos', price2: 63 }
             ]
@@ -416,19 +603,20 @@ const PlanComidas = {
             category: 'Lácteos Ligeros (Opcional)',
             icon: '🥛',
             items: [
-                { name: 'Queso panela deslactosado o reducido en grasa', qty1: '400 g', price1: 88, qty2: '800 g', price2: 176, freshNote: '🛒 Mejor comprar 1 por semana' },
+                { name: 'Queso panela deslactosado o bajo en grasa (quesadillas)', qty1: '500 g', price1: 98, qty2: '1 kg', price2: 196, freshNote: '🛒 Mejor comprar 1 por semana' },
                 { name: 'Requesón o queso cottage deslactosado', qty1: '250 g', price1: 52, qty2: '500 g', price2: 104, freshNote: '🛒 Mejor comprar 1 por semana' },
                 { name: 'Yogur natural deslactosado sin azúcar', qty1: '900 g', price1: 58, qty2: '1.8 kg (2 botes)', price2: 116 }
             ]
         },
         {
-            category: 'Líquidos y Extras',
+            category: 'Líquidos, Aderezos y Extras',
             icon: '🍵',
             items: [
+                { name: 'Mayonesa ligera o con aceite de oliva (toque suave)', qty1: '1 frasco 250 g', price1: 38, qty2: '1 frasco (rinde 2 sem.)', price2: 38 },
                 { name: 'Té de manzanilla', qty1: '25 sobres', price1: 26, qty2: '25 sobres (rinde 2 sem.)', price2: 26 },
                 { name: 'Té de hierbabuena', qty1: '25 sobres', price1: 26, qty2: '25 sobres (rinde 2 sem.)', price2: 26 },
                 { name: 'Té de tila o toronjil (relajante digestivo)', qty1: '25 sobres', price1: 32, qty2: '25 sobres (rinde 2 sem.)', price2: 32 },
-                { name: 'Canela en raja (compotas, atole y avena)', qty1: '1 bolsita', price1: 18, qty2: '1 bolsita (rinde 2 sem.)', price2: 18 },
+                { name: 'Canela en raja (compotas, atole y camote)', qty1: '1 bolsita', price1: 18, qty2: '1 bolsita (rinde 2 sem.)', price2: 18 },
                 { name: 'Suero oral / electrolitos (días con diarrea)', qty1: '2 botellas', price1: 56, qty2: '4 botellas', price2: 112 },
                 { name: 'Gelatina de agua (manzana o uva)', qty1: '2 sobres', price1: 30, qty2: '4 sobres', price2: 60 },
                 { name: 'Aceite de oliva (uso mínimo, rinde semanas)', qty1: '250 ml', price1: 95, qty2: '250 ml (rinde semanas)', price2: 95 }
@@ -441,7 +629,7 @@ const PlanComidas = {
             name: 'Sartén antiadherente',
             icon: '🍳',
             priceRange: '$220 – $450 MXN',
-            usedIn: 'Huevos revueltos, omelette de claras, queso panela asado, pechuga y pescado a la plancha.',
+            usedIn: 'Huevos revueltos, omelette de claras, queso panela asado, pan francés y pescado a la plancha.',
             whyHelps: 'Permite cocinar sin aceite o con apenas 2 gotas, evitando grasas quemadas que irritan el colon.',
             alternative: 'Comal de teflón o usar papel encerado/aluminio sobre un sartén común.'
         },
@@ -449,7 +637,7 @@ const PlanComidas = {
             name: 'Olla mediana y olla pequeña con tapa',
             icon: '🍲',
             priceRange: '$250 – $550 MXN',
-            usedIn: 'Caldo de pollo, albóndigas en caldillo, arroz blanco, avena, atole de maicena, sopas y compotas.',
+            usedIn: 'Caldo de pollo, albóndigas en caldillo, arroz blanco, avena, papillas, atole de maicena, sopas y compotas.',
             whyHelps: 'La cocción hervida ablanda las fibras vegetales y hace que los alimentos sean mucho más fáciles de digerir.',
             alternative: 'Con una sola olla mediana con tapa puedes preparar casi todo en tandas.'
         },
@@ -457,7 +645,7 @@ const PlanComidas = {
             name: 'Vaporera (o cesta plegable)',
             icon: '♨️',
             priceRange: '$120 – $280 MXN',
-            usedIn: 'Pescado al vapor, peras, calabacitas, chayotes, zanahorias y verduras suaves.',
+            usedIn: 'Flor de calabaza, pescado al vapor, peras, calabacitas, chayotes, zanahorias y verduras suaves.',
             whyHelps: 'Cocina sin grasa y conserva mejor el sabor y nutrientes sin dejar los alimentos aguados.',
             alternative: 'Coloca un colador metálico sobre una olla con 2 dedos de agua hirviendo y tápalo.'
         },
@@ -473,7 +661,7 @@ const PlanComidas = {
             name: 'Colador metálico y espumadera',
             icon: '🥣',
             priceRange: '$60 – $140 MXN',
-            usedIn: 'Desgrasar el caldo de pollo, escurrir atún en agua, pasta blanca y enjuagar el arroz.',
+            usedIn: 'Desgrasar caldo, escurrir latas de atún en agua, pasta blanca y lavar flor de calabaza.',
             whyHelps: 'Quitar la capa de grasa del caldo de pollo evita cólicos y pesadez estomacal.',
             alternative: 'Dejar enfriar un poco el caldo y retirar la grasa superficial con una cuchara grande o servilleta.'
         },
@@ -481,23 +669,23 @@ const PlanComidas = {
             name: 'Machacador de papas',
             icon: '🥔',
             priceRange: '$70 – $150 MXN',
-            usedIn: 'Puré de papa, puré de camote, compota de manzana, plátano machacado y puré de zanahoria.',
-            whyHelps: 'Logra texturas suaves que reducen el esfuerzo digestivo cuando hay inflamación o dolor.',
+            usedIn: 'Papilla de camote dulce, puré de papa, compota de manzana, plátano machacado y papillas sedosas.',
+            whyHelps: 'Logra texturas de papilla suave que reducen el esfuerzo digestivo cuando hay inflamación o dolor.',
             alternative: 'Un tenedor resistente presionando mientras la verdura o fruta sigue caliente.'
         },
         {
             name: 'Licuadora',
             icon: '🌪️',
             priceRange: '$550 – $1,200 MXN',
-            usedIn: 'Crema ligera de zanahoria y papa, crema de calabacita y chayote sin lácteos.',
-            whyHelps: 'Tritura completamente los vegetales para cenas aterciopeladas que no generan gases.',
+            usedIn: 'Papillas y cremas aterciopeladas de zanahoria, papa, calabacita y chayote sin lácteos.',
+            whyHelps: 'Tritura completamente los vegetales para cenas suaves que no generan gases.',
             alternative: 'Licuadora de inmersión (de mano) o machacar muy bien y pasar por un colador.'
         },
         {
             name: 'Tostador de pan o comal',
             icon: '🍞',
             priceRange: '$280 – $500 MXN (tostador) / $120 MXN (comal)',
-            usedIn: 'Pan blanco tostado, tortillas de maíz tibias, sándwich de panela y crutones caseros.',
+            usedIn: 'Quesadillas al comal, pan blanco tostado, tortillas de maíz tibias, sincronizadas y crutones caseros.',
             whyHelps: 'Tostar el pan descompone parcialmente los almidones y elimina humedad, evitando inflamación.',
             alternative: 'Tostar el pan a fuego muy bajo directamente en un sartén seco.'
         },
@@ -513,7 +701,7 @@ const PlanComidas = {
             name: 'Tabla de picar y cuchillo de cocina',
             icon: '🪵',
             priceRange: '$120 – $260 MXN',
-            usedIn: 'Cortar pollo en cubitos, dessemillar calabacita y chayote, y trocear verduras y queso panela.',
+            usedIn: 'Limpiar flor de calabaza, picar camote, dessemillar calabacita y trocear pechuga y queso panela.',
             whyHelps: 'Cortar en trozos pequeños ayuda a cocinar parejo y a masticar mejor cada bocado.',
             alternative: 'Usa una tabla distinta para carnes crudas y verduras.'
         }
@@ -521,24 +709,24 @@ const PlanComidas = {
 
     DAYS: ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'],
 
-    // Plan rotativo de 14 días (Semana 1: índices 0-6, Semana 2: índices 7-13)
+    // Plan rotativo de 14 días con las preferencias favoritas integradas
     DEFAULT_TWO_WEEK_PLAN: [
         // Semana 1
-        { desayuno: 'd1', colacion1: 'c1_1', comida: 'm1', colacion2: 'c2_1', cena: 'n1' },
-        { desayuno: 'd5', colacion1: 'c1_2', comida: 'm2', colacion2: 'c2_5', cena: 'n5' },
-        { desayuno: 'd2', colacion1: 'c1_5', comida: 'm6', colacion2: 'c2_2', cena: 'n2' },
-        { desayuno: 'd6', colacion1: 'c1_6', comida: 'm7', colacion2: 'c2_6', cena: 'n6' },
-        { desayuno: 'd3', colacion1: 'c1_4', comida: 'm3', colacion2: 'c2_4', cena: 'n3' },
-        { desayuno: 'd8', colacion1: 'c1_7', comida: 'm8', colacion2: 'c2_7', cena: 'n4' },
-        { desayuno: 'd4', colacion1: 'c1_8', comida: 'm10', colacion2: 'c2_3', cena: 'n7' },
+        { desayuno: 'd9', colacion1: 'c1_9', comida: 'm11', colacion2: 'c2_9', cena: 'n9' },
+        { desayuno: 'd1', colacion1: 'c1_10', comida: 'm2', colacion2: 'c2_10', cena: 'n5' },
+        { desayuno: 'd10', colacion1: 'c1_5', comida: 'm12', colacion2: 'c2_2', cena: 'n10' },
+        { desayuno: 'd5', colacion1: 'c1_6', comida: 'm13', colacion2: 'c2_6', cena: 'n6' },
+        { desayuno: 'd2', colacion1: 'c1_4', comida: 'm3', colacion2: 'c2_9', cena: 'n11' },
+        { desayuno: 'd11', colacion1: 'c1_7', comida: 'm14', colacion2: 'c2_11', cena: 'n4' },
+        { desayuno: 'd8', colacion1: 'c1_8', comida: 'm10', colacion2: 'c2_3', cena: 'n13' },
         // Semana 2
-        { desayuno: 'd7', colacion1: 'c1_1', comida: 'm4', colacion2: 'c2_8', cena: 'n8' },
-        { desayuno: 'd1', colacion1: 'c1_5', comida: 'm9', colacion2: 'c2_1', cena: 'n5' },
-        { desayuno: 'd5', colacion1: 'c1_3', comida: 'm5', colacion2: 'c2_5', cena: 'n2' },
-        { desayuno: 'd6', colacion1: 'c1_6', comida: 'm6', colacion2: 'c2_2', cena: 'n6' },
-        { desayuno: 'd2', colacion1: 'c1_2', comida: 'm7', colacion2: 'c2_6', cena: 'n3' },
-        { desayuno: 'd8', colacion1: 'c1_4', comida: 'm1', colacion2: 'c2_7', cena: 'n1' },
-        { desayuno: 'd4', colacion1: 'c1_7', comida: 'm10', colacion2: 'c2_4', cena: 'n4' }
+        { desayuno: 'd7', colacion1: 'c1_9', comida: 'm4', colacion2: 'c2_8', cena: 'n8' },
+        { desayuno: 'd9', colacion1: 'c1_5', comida: 'm11', colacion2: 'c2_1', cena: 'n9' },
+        { desayuno: 'd5', colacion1: 'c1_10', comida: 'm5', colacion2: 'c2_5', cena: 'n2' },
+        { desayuno: 'd10', colacion1: 'c1_6', comida: 'm6', colacion2: 'c2_10', cena: 'n12' },
+        { desayuno: 'd12', colacion1: 'c1_11', comida: 'm7', colacion2: 'c2_9', cena: 'n3' },
+        { desayuno: 'd8', colacion1: 'c1_4', comida: 'm15', colacion2: 'c2_7', cena: 'n1' },
+        { desayuno: 'd11', colacion1: 'c1_9', comida: 'm12', colacion2: 'c2_4', cena: 'n11' }
     ],
 
     // Estado interno
@@ -561,7 +749,6 @@ const PlanComidas = {
     },
 
     getTodayDayIndex() {
-        // En JS, 0 es Domingo, 1 Lunes... convertimos para que 0 sea Lunes y 6 Domingo
         const day = new Date().getDay();
         return day === 0 ? 6 : day - 1;
     },
@@ -571,20 +758,20 @@ const PlanComidas = {
     },
 
     loadState() {
-        const savedPlan = Storage.get('dieta_blanda_plan_v2', null);
+        const savedPlan = Storage.get('dieta_blanda_plan_v3', null);
         if (savedPlan && Array.isArray(savedPlan) && savedPlan.length === 14) {
             this.weeklyPlan = savedPlan;
         } else {
             this.weeklyPlan = JSON.parse(JSON.stringify(this.DEFAULT_TWO_WEEK_PLAN));
         }
-        this.checkedShoppingItems = Storage.get('dieta_blanda_shopping_v2', {});
+        this.checkedShoppingItems = Storage.get('dieta_blanda_shopping_v3', {});
         this.diarrheaMode = Storage.get('dieta_blanda_diarrhea_v1', false);
         this.shoppingWeeks = Storage.get('dieta_blanda_shopping_weeks_v1', 1);
     },
 
     saveState() {
-        Storage.set('dieta_blanda_plan_v2', this.weeklyPlan);
-        Storage.set('dieta_blanda_shopping_v2', this.checkedShoppingItems);
+        Storage.set('dieta_blanda_plan_v3', this.weeklyPlan);
+        Storage.set('dieta_blanda_shopping_v3', this.checkedShoppingItems);
         Storage.set('dieta_blanda_diarrhea_v1', this.diarrheaMode);
         Storage.set('dieta_blanda_shopping_weeks_v1', this.shoppingWeeks);
     },
@@ -760,7 +947,7 @@ const PlanComidas = {
                                         ${index + 1}. ${slot.label}
                                     </span>
                                     <span class="text-xs text-slate-400 font-medium">⏰ ${slot.time}</span>
-                                    ${meal.hasDairy ? '<span class="text-[11px] font-medium bg-blue-50 text-blue-700 px-2 py-0.5 rounded-full">🥛 Lácteo ligero</span>' : ''}
+                                    ${meal.hasDairy ? '<span class="text-[11px] font-medium bg-blue-50 text-blue-700 px-2 py-0.5 rounded-full">🥛 Con Panela / Lácteo</span>' : ''}
                                     ${swappedNotice}
                                 </div>
                                 <h4 class="text-base sm:text-lg font-bold text-slate-900 pt-0.5">
@@ -844,7 +1031,7 @@ const PlanComidas = {
                                 </span>
                                 ${opt.hasDairy
                         ? `<span class="text-[11px] font-medium px-2 py-0.5 rounded-full ${isPaused ? 'bg-amber-100 text-amber-800' : 'bg-blue-50 text-blue-700'}">
-                                        ${isPaused ? '⏸️ Pausado hoy (diarrea)' : '🥛 Lácteo ligero'}
+                                        ${isPaused ? '⏸️ Pausado hoy (diarrea)' : '🥛 Con Panela / Lácteo'}
                                        </span>`
                         : '<span class="text-[11px] font-medium bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full">🌿 Apto siempre</span>'
                     }
