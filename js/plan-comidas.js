@@ -933,24 +933,29 @@ const PlanComidas = {
 
             const totalOpts = this.MEAL_OPTIONS[slot.key].filter(o => !this.diarrheaMode || !o.hasDairy).length;
             const safeTitle = meal.title.replace(/'/g, "\\'");
+            const detail = (window.RECETAS_DETALLE && window.RECETAS_DETALLE[meal.id]) || null;
 
             return `
                 <article class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-sage-200/80 hover:border-sage-300 transition print-break">
                     <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                         <div class="flex items-start gap-3 sm:gap-3.5">
-                            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-sage-50 border border-sage-200/70 flex items-center justify-center text-xl sm:text-2xl shrink-0">
+                            <button type="button" onclick="PlanComidas.openRecipeModal('${slot.key}', '${meal.id}')"
+                                class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-sage-50 hover:bg-sage-100 border border-sage-200/70 flex items-center justify-center text-xl sm:text-2xl shrink-0 transition cursor-pointer"
+                                title="Ver receta paso a paso">
                                 ${slot.icon}
-                            </div>
+                            </button>
                             <div class="space-y-1">
                                 <div class="flex flex-wrap items-center gap-2">
                                     <span class="text-xs font-bold uppercase tracking-wide px-2.5 py-0.5 rounded-full ${slot.badgeColor}">
                                         ${index + 1}. ${slot.label}
                                     </span>
                                     <span class="text-xs text-slate-400 font-medium">⏰ ${slot.time}</span>
+                                    ${detail ? `<span class="text-[11px] font-medium bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">⏱️ ${detail.prepTime}</span>` : ''}
                                     ${meal.hasDairy ? '<span class="text-[11px] font-medium bg-blue-50 text-blue-700 px-2 py-0.5 rounded-full">🥛 Con Panela / Lácteo</span>' : ''}
                                     ${swappedNotice}
                                 </div>
-                                <h4 class="text-base sm:text-lg font-bold text-slate-900 pt-0.5">
+                                <h4 onclick="PlanComidas.openRecipeModal('${slot.key}', '${meal.id}')"
+                                    class="text-base sm:text-lg font-bold text-slate-900 hover:text-sage-700 pt-0.5 cursor-pointer transition">
                                     ${meal.title}
                                 </h4>
                                 <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -966,13 +971,17 @@ const PlanComidas = {
                             </div>
                         </div>
 
-                        <div class="flex sm:flex-col items-center gap-2 mt-2 sm:mt-0 shrink-0">
+                        <div class="grid grid-cols-3 sm:flex sm:flex-col items-stretch gap-2 mt-2 sm:mt-0 shrink-0">
+                            <button onclick="PlanComidas.openRecipeModal('${slot.key}', '${meal.id}')"
+                                class="no-print px-3.5 py-2.5 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-xs font-bold shadow-xs transition flex items-center justify-center gap-1.5">
+                                <span>📖</span> Ver receta
+                            </button>
                             <button onclick="PlanComidas.rotateMeal('${slot.key}')"
-                                class="no-print flex-1 sm:flex-initial px-3.5 py-2.5 rounded-xl bg-sage-50 hover:bg-sage-100 text-sage-800 border border-sage-200 text-xs font-semibold transition flex items-center justify-center gap-1.5">
+                                class="no-print px-3.5 py-2.5 rounded-xl bg-sage-50 hover:bg-sage-100 text-sage-800 border border-sage-200 text-xs font-semibold transition flex items-center justify-center gap-1.5">
                                 <span>🔄</span> Rotar (${totalOpts})
                             </button>
                             <button onclick="Diario.registrarComidaDirecta('${slot.label}', '${safeTitle}')"
-                                class="no-print flex-1 sm:flex-initial px-3.5 py-2.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-xs font-semibold transition flex items-center justify-center gap-1.5"
+                                class="no-print px-3.5 py-2.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-xs font-semibold transition flex items-center justify-center gap-1.5"
                                 title="Registrar cómo te cayó esta comida en el Diario">
                                 <span>✍️</span> En Diario
                             </button>
@@ -1021,14 +1030,18 @@ const PlanComidas = {
             this.MEAL_OPTIONS[slot.key].forEach(opt => {
                 const isPaused = this.diarrheaMode && opt.hasDairy;
                 const isAssigned = (this.weeklyPlan[planIdx] || {})[slot.key] === opt.id;
+                const detail = (window.RECETAS_DETALLE && window.RECETAS_DETALLE[opt.id]) || null;
 
                 html += `
                     <div class="bg-white rounded-3xl p-5 shadow-sm border ${isPaused ? 'border-amber-200 opacity-70' : 'border-sage-200/80'} flex flex-col justify-between gap-4">
                         <div class="space-y-2">
                             <div class="flex flex-wrap items-center justify-between gap-2">
-                                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${slot.badgeColor}">
-                                    ${slot.icon} ${slot.label}
-                                </span>
+                                <div class="flex items-center gap-1.5">
+                                    <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${slot.badgeColor}">
+                                        ${slot.icon} ${slot.label}
+                                    </span>
+                                    ${detail ? `<span class="text-[11px] font-medium bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">⏱️ ${detail.prepTime}</span>` : ''}
+                                </div>
                                 ${opt.hasDairy
                         ? `<span class="text-[11px] font-medium px-2 py-0.5 rounded-full ${isPaused ? 'bg-amber-100 text-amber-800' : 'bg-blue-50 text-blue-700'}">
                                         ${isPaused ? '⏸️ Pausado hoy (diarrea)' : '🥛 Con Panela / Lácteo'}
@@ -1036,7 +1049,8 @@ const PlanComidas = {
                         : '<span class="text-[11px] font-medium bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full">🌿 Apto siempre</span>'
                     }
                             </div>
-                            <h3 class="text-base font-bold text-slate-900">${opt.title}</h3>
+                            <h3 onclick="PlanComidas.openRecipeModal('${slot.key}', '${opt.id}')"
+                                class="text-base font-bold text-slate-900 hover:text-sage-700 cursor-pointer transition">${opt.title}</h3>
                             <p class="text-sm text-slate-600 leading-relaxed">${opt.desc}</p>
                             <div class="flex flex-wrap items-center gap-1 pt-0.5">
                                 <span class="text-[11px] font-semibold text-slate-500">🍳</span>
@@ -1045,18 +1059,24 @@ const PlanComidas = {
                             <p class="text-xs text-sage-700">💡 ${opt.tip}</p>
                         </div>
 
-                        <button onclick="PlanComidas.assignOptionToDay('${slot.key}', '${opt.id}')"
-                            ${isPaused ? 'disabled' : ''}
-                            class="w-full py-2.5 px-4 rounded-xl text-xs font-semibold transition ${isPaused
+                        <div class="flex gap-2">
+                            <button onclick="PlanComidas.openRecipeModal('${slot.key}', '${opt.id}')"
+                                class="flex-1 py-2.5 px-3 rounded-xl text-xs font-bold bg-sage-50 hover:bg-sage-100 text-sage-800 border border-sage-200 transition">
+                                📖 Ver receta
+                            </button>
+                            <button onclick="PlanComidas.assignOptionToDay('${slot.key}', '${opt.id}')"
+                                ${isPaused ? 'disabled' : ''}
+                                class="flex-1 py-2.5 px-3 rounded-xl text-xs font-semibold transition ${isPaused
                         ? 'bg-slate-100 text-slate-400 cursor-not-allowed'
                         : isAssigned
                             ? 'bg-sage-100 text-sage-800 border border-sage-300'
                             : 'bg-sage-600 hover:bg-sage-700 text-white shadow-sm'
                     }">
-                            ${isAssigned
-                        ? `✓ Elegido para ${dayLabel}`
-                        : `Poner en ${dayLabel}`}
-                        </button>
+                                ${isAssigned
+                        ? `✓ En ${this.DAYS[this.selectedDayIndex].slice(0, 3)}.`
+                        : `Poner en ${this.DAYS[this.selectedDayIndex].slice(0, 3)}.`}
+                            </button>
+                        </div>
                     </div>
                 `;
             });
@@ -1275,7 +1295,122 @@ const PlanComidas = {
                 </p>
             </article>
         `).join('');
+    },
+
+    // =========================================================================
+    // MODAL INTERACTIVO DE RECETA PASO A PASO
+    // =========================================================================
+
+    openRecipeModal(slotKey, mealId) {
+        const slot = this.MEAL_SLOTS.find(s => s.key === slotKey);
+        const meal = (this.MEAL_OPTIONS[slotKey] || []).find(m => m.id === mealId);
+        if (!slot || !meal) return;
+
+        const detail = (window.RECETAS_DETALLE && window.RECETAS_DETALLE[mealId]) || null;
+        const modal = document.getElementById('recipe-modal');
+        const iconEl = document.getElementById('recipe-modal-icon');
+        const slotEl = document.getElementById('recipe-modal-slot');
+        const bodyEl = document.getElementById('recipe-modal-body');
+        const footerEl = document.getElementById('recipe-modal-footer');
+        if (!modal || !bodyEl || !footerEl) return;
+
+        if (iconEl) iconEl.textContent = slot.icon;
+        if (slotEl) slotEl.textContent = `${slot.label} · ${slot.time}`;
+
+        const ingredientsHtml = detail && detail.ingredients
+            ? detail.ingredients.map((ing, i) => `
+                <label class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 cursor-pointer select-none py-1">
+                    <input type="checkbox" id="recipe-ing-${i}"
+                        class="mt-0.5 w-4 h-4 rounded border-sage-300 text-sage-600 focus:ring-sage-500 accent-sage-600 shrink-0">
+                    <span>${ing}</span>
+                </label>
+            `).join('')
+            : `<p class="text-xs sm:text-sm text-slate-600">${meal.desc}</p>`;
+
+        const stepsHtml = detail && detail.steps
+            ? detail.steps.map((step, i) => `
+                <li class="flex items-start gap-3">
+                    <span class="w-6 h-6 rounded-full bg-sage-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                        ${i + 1}
+                    </span>
+                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${step}</p>
+                </li>
+            `).join('')
+            : `<li class="text-xs sm:text-sm text-slate-600">${meal.desc}</li>`;
+
+        bodyEl.innerHTML = `
+            <div class="space-y-2">
+                <div class="flex flex-wrap items-center gap-2">
+                    ${detail ? `<span class="text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200/70 px-2.5 py-0.5 rounded-full">⏱️ ${detail.prepTime}</span>` : ''}
+                    ${detail ? `<span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded-full">⭐ ${detail.difficulty}</span>` : ''}
+                    ${meal.hasDairy
+                        ? '<span class="text-xs font-semibold bg-blue-50 text-blue-700 px-2.5 py-0.5 rounded-full">🥛 Con Panela / Lácteo</span>'
+                        : '<span class="text-xs font-semibold bg-emerald-50 text-emerald-700 px-2.5 py-0.5 rounded-full">🌿 Sin lácteos · Apto siempre</span>'}
+                </div>
+                <h3 class="text-lg sm:text-xl font-bold text-slate-900 leading-snug">${meal.title}</h3>
+                <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">${meal.desc}</p>
+            </div>
+
+            <div class="bg-sage-50/80 border border-sage-200/70 rounded-2xl p-4 space-y-2">
+                <h4 class="text-xs sm:text-sm font-bold text-sage-900 flex items-center gap-1.5">
+                    <span>🛒</span> Ingredientes <span class="text-[11px] font-normal text-sage-600">(puedes ir marcando)</span>
+                </h4>
+                <div class="divide-y divide-sage-100/80">
+                    ${ingredientsHtml}
+                </div>
+            </div>
+
+            <div class="space-y-3">
+                <h4 class="text-xs sm:text-sm font-bold text-slate-900 flex items-center gap-1.5">
+                    <span>👩‍🍳</span> Procedimiento paso a paso
+                </h4>
+                <ol class="space-y-3">
+                    ${stepsHtml}
+                </ol>
+            </div>
+
+            <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 space-y-2">
+                <h4 class="text-xs sm:text-sm font-bold text-slate-800 flex items-center gap-1.5">
+                    <span>🍳</span> Utensilios que vas a usar
+                </h4>
+                <div class="flex flex-wrap gap-1.5">
+                    ${(meal.utensils || []).map(u => `<span class="text-xs bg-white border border-slate-200 text-slate-700 px-2.5 py-1 rounded-xl font-medium">${u}</span>`).join('')}
+                </div>
+            </div>
+
+            <div class="bg-emerald-50 border border-emerald-200/70 rounded-2xl p-3.5 text-xs sm:text-sm text-emerald-900">
+                💡 <strong>Consejo digestivo:</strong> ${meal.tip}
+            </div>
+        `;
+
+        const safeTitle = meal.title.replace(/'/g, "\\'");
+        footerEl.innerHTML = `
+            <button type="button" onclick="PlanComidas.closeRecipeModal(); Diario.registrarComidaDirecta('${slot.label}', '${safeTitle}')"
+                class="px-3.5 py-2.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-xs font-bold transition flex items-center gap-1.5">
+                <span>✍️</span> Registrar en Diario
+            </button>
+            <button type="button" onclick="PlanComidas.closeRecipeModal()"
+                class="px-5 py-2.5 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-xs font-bold shadow-xs transition">
+                Listo, cerrar
+            </button>
+        `;
+
+        bodyEl.scrollTop = 0;
+        modal.classList.remove('hidden');
+        document.body.classList.add('overflow-hidden');
+    },
+
+    closeRecipeModal() {
+        const modal = document.getElementById('recipe-modal');
+        if (modal) modal.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
     }
 };
+
+window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && window.PlanComidas) {
+        PlanComidas.closeRecipeModal();
+    }
+});
 
 window.PlanComidas = PlanComidas;
