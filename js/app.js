@@ -13,6 +13,7 @@ const App = {
 
         // Inicializar submódulos
         if (window.PlanComidas) PlanComidas.init();
+        if (window.RegistroCompras) RegistroCompras.init();
         if (window.Diario) Diario.init();
         if (window.Hidratacion) Hidratacion.init();
         if (window.Horarios) Horarios.init();

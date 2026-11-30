@@ -859,27 +859,80 @@ const PlanComidas = {
         Storage.set('dieta_blanda_shopping_weeks_v1', this.shoppingWeeks);
     },
 
+    SUBTAB_META: {
+        semanal: { icon: '📅', label: 'Rotación Semanal', desc: 'Menú de 14 días' },
+        opciones: { icon: '🍽️', label: 'Catálogo', desc: '64 recetas suaves' },
+        alacena: { icon: '🗄️', label: 'Mi Alacena', desc: 'Lo que tienes en casa' },
+        compras: { icon: '🛒', label: 'Lista del Súper', desc: 'Presupuesto y faltantes' },
+        registro: { icon: '🧾', label: 'Registro de Compras', desc: 'Gastos reales y caducidad' },
+        utensilios: { icon: '🍳', label: 'Utensilios', desc: 'Cocina suave' },
+        guia: { icon: '📋', label: 'Consejos', desc: 'Reglas digestivas' }
+    },
+
+    togglePlanMenu(forceState) {
+        const panel = document.getElementById('plan-menu-panel');
+        const trigger = document.getElementById('plan-menu-trigger');
+        const chevron = document.getElementById('plan-menu-chevron');
+        if (!panel || !trigger) return;
+
+        const isHidden = panel.classList.contains('hidden');
+        const shouldOpen = typeof forceState === 'boolean' ? forceState : isHidden;
+
+        panel.classList.toggle('hidden', !shouldOpen);
+        trigger.setAttribute('aria-expanded', String(shouldOpen));
+        if (chevron) {
+            chevron.classList.toggle('rotate-180', shouldOpen);
+        }
+    },
+
+    closePlanMenu() {
+        this.togglePlanMenu(false);
+    },
+
     switchSubTab(subTabName) {
         this.currentSubTab = subTabName;
-        const subTabs = ['semanal', 'opciones', 'alacena', 'compras', 'utensilios', 'guia'];
+        const subTabs = ['semanal', 'opciones', 'alacena', 'compras', 'registro', 'utensilios', 'guia'];
+
+        const meta = this.SUBTAB_META[subTabName] || this.SUBTAB_META.semanal;
+        const iconEl = document.getElementById('plan-menu-current-icon');
+        const labelEl = document.getElementById('plan-menu-current-label');
+        const descEl = document.getElementById('plan-menu-current-desc');
+        if (iconEl) iconEl.textContent = meta.icon;
+        if (labelEl) labelEl.textContent = meta.label;
+        if (descEl) descEl.textContent = `· ${meta.desc}`;
 
         subTabs.forEach(st => {
             const el = document.getElementById(`plan-view-${st}`);
             const btn = document.getElementById(`plan-subtab-${st}`);
-            if (el && btn) {
+            const check = document.getElementById(`plan-subtab-check-${st}`);
+            const desc = btn ? btn.querySelector('.plan-subtab-desc') : null;
+            const iconBox = btn ? btn.querySelector('span') : null;
+
+            if (el) {
+                el.classList.toggle('hidden', st !== subTabName);
+            }
+            if (btn) {
                 if (st === subTabName) {
-                    el.classList.remove('hidden');
-                    btn.className = 'plan-subtab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-sage-600 text-white shadow-sm';
+                    btn.className = 'plan-subtab-btn w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-2xl text-left transition bg-sage-600 text-white shadow-xs';
+                    if (desc) desc.className = 'plan-subtab-desc text-[11px] text-sage-100 block truncate';
+                    if (iconBox) iconBox.className = 'w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center text-lg shrink-0';
                 } else {
-                    el.classList.add('hidden');
-                    btn.className = 'plan-subtab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all bg-sage-100/70 text-sage-800 hover:bg-sage-200/70';
+                    btn.className = 'plan-subtab-btn w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-2xl text-left transition hover:bg-sage-50 text-slate-800';
+                    if (desc) desc.className = 'plan-subtab-desc text-[11px] text-slate-500 block truncate';
+                    if (iconBox) iconBox.className = 'w-9 h-9 rounded-xl bg-sage-100/80 flex items-center justify-center text-lg shrink-0';
                 }
             }
+            if (check) {
+                check.classList.toggle('hidden', st !== subTabName);
+            }
         });
+
+        this.closePlanMenu();
 
         if (subTabName === 'opciones') this.renderOptionsCatalog();
         if (subTabName === 'alacena') this.renderPantry();
         if (subTabName === 'compras') this.renderShoppingList();
+        if (subTabName === 'registro' && window.RegistroCompras) RegistroCompras.render();
         if (subTabName === 'utensilios') this.renderUtensils();
     },
 
@@ -1448,6 +1501,12 @@ const PlanComidas = {
         if (countEl) countEl.textContent = String(stats.pantryCount);
         if (readyEl) readyEl.textContent = String(stats.readyCount);
 
+        const menuBadge = document.getElementById('plan-menu-alacena-badge');
+        if (menuBadge) {
+            menuBadge.textContent = `${stats.pantryCount} en casa`;
+            menuBadge.classList.toggle('hidden', stats.pantryCount === 0);
+        }
+
         if (btn && knob) {
             btn.setAttribute('aria-checked', String(this.pantryMode));
             if (this.pantryMode) {
@@ -1666,12 +1725,28 @@ const PlanComidas = {
 
             const itemsHtml = filteredItems.map(item => {
                 const inPantry = Boolean(this.pantryItems[item.id]);
+                const purchaseInfo = window.RegistroCompras ? RegistroCompras.getActiveInfoForItem(item.id) : null;
+
+                let purchaseBadgeHtml = '';
+                if (purchaseInfo) {
+                    const { entry, expiry } = purchaseInfo;
+                    if (expiry.status === 'expired') {
+                        purchaseBadgeHtml = `<span class="text-[10px] font-bold bg-rose-100 text-rose-800 px-1.5 py-0.5 rounded-md">🔴 ${expiry.label}</span>`;
+                    } else if (expiry.status === 'soon') {
+                        purchaseBadgeHtml = `<span class="text-[10px] font-bold bg-amber-100 text-amber-900 px-1.5 py-0.5 rounded-md">🟠 ${expiry.label}</span>`;
+                    } else if (expiry.status === 'ok') {
+                        purchaseBadgeHtml = `<span class="text-[10px] font-medium bg-teal-50 text-teal-800 px-1.5 py-0.5 rounded-md">📅 Cad. ${RegistroCompras.formatMiniDate(entry.expiryDate)}</span>`;
+                    } else if (entry.quantity) {
+                        purchaseBadgeHtml = `<span class="text-[10px] font-medium bg-sage-100 text-sage-800 px-1.5 py-0.5 rounded-md">📦 ${entry.quantity}</span>`;
+                    }
+                }
+
                 return `
-                    <label class="flex items-center justify-between gap-3 p-2.5 rounded-xl border transition cursor-pointer select-none ${inPantry
+                    <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border transition ${inPantry
                         ? 'bg-emerald-50/80 border-emerald-200/90'
                         : 'bg-white border-transparent hover:bg-sage-50'
                     }">
-                        <div class="flex items-center gap-3 min-w-0">
+                        <label class="flex items-center gap-3 min-w-0 flex-1 cursor-pointer select-none">
                             <input type="checkbox" ${inPantry ? 'checked' : ''}
                                 onchange="PlanComidas.togglePantryItem('${item.id}')"
                                 class="w-5 h-5 shrink-0 rounded-lg border-sage-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer accent-emerald-600">
@@ -1679,18 +1754,28 @@ const PlanComidas = {
                                 <span class="text-sm block leading-snug ${inPantry ? 'text-emerald-950 font-semibold' : 'text-slate-700 font-medium'}">
                                     ${item.shortName}
                                 </span>
-                                <span class="text-[11px] text-slate-400 block truncate">
-                                    ${item.name}
-                                </span>
+                                <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
+                                    <span class="text-[11px] text-slate-400 truncate max-w-[180px]">
+                                        ${item.name}
+                                    </span>
+                                    ${purchaseBadgeHtml}
+                                </div>
                             </div>
+                        </label>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" onclick="RegistroCompras.openWithIngredient('${item.id}')"
+                                title="Registrar compra, costo y caducidad de ${item.shortName}"
+                                class="px-2 py-1 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200/70 text-[11px] font-semibold transition">
+                                🧾
+                            </button>
+                            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-lg ${inPantry
+                                ? 'bg-emerald-100 text-emerald-800'
+                                : 'bg-slate-100 text-slate-400'
+                            }">
+                                ${inPantry ? '✓ En casa' : 'Sin stock'}
+                            </span>
                         </div>
-                        <span class="text-[11px] font-semibold shrink-0 px-2 py-0.5 rounded-lg ${inPantry
-                            ? 'bg-emerald-100 text-emerald-800'
-                            : 'bg-slate-100 text-slate-400'
-                        }">
-                            ${inPantry ? '✓ En casa' : 'Sin stock'}
-                        </span>
-                    </label>
+                    </div>
                 `;
             }).join('');
 
@@ -2053,6 +2138,14 @@ const PlanComidas = {
 window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && window.PlanComidas) {
         PlanComidas.closeRecipeModal();
+        PlanComidas.closePlanMenu();
+    }
+});
+
+document.addEventListener('click', (e) => {
+    const dropdown = document.getElementById('plan-menu-dropdown');
+    if (dropdown && !dropdown.contains(e.target) && window.PlanComidas) {
+        PlanComidas.closePlanMenu();
     }
 });
 

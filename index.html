@@ -153,33 +153,139 @@
         <!-- PESTAÑA 1: PLAN DE COMIDAS (Rotación, Opciones, Súper, Utensilios)   -->
         <!-- =================================================================== -->
         <section id="view-plan" class="space-y-5">
-            <!-- Subnavegación de Plan -->
-            <nav class="flex gap-2 overflow-x-auto no-scrollbar pb-1" aria-label="Subsecciones del Plan">
-                <button onclick="PlanComidas.switchSubTab('semanal')" id="plan-subtab-semanal"
-                    class="plan-subtab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-sage-600 text-white shadow-sm">
-                    📅 Rotación Semanal
+            <!-- Subnavegación de Plan (Menú Desplegable) -->
+            <div id="plan-menu-dropdown" class="relative no-print" aria-label="Subsecciones del Plan">
+                <button type="button" id="plan-menu-trigger" onclick="PlanComidas.togglePlanMenu()"
+                    aria-haspopup="listbox" aria-expanded="false"
+                    class="w-full bg-white hover:bg-sage-50/70 border border-sage-200/90 rounded-2xl px-4 py-3 shadow-xs flex items-center justify-between gap-3 transition active:scale-[0.99]">
+                    <div class="flex items-center gap-3 min-w-0 text-left">
+                        <span id="plan-menu-current-icon"
+                            class="w-10 h-10 rounded-xl bg-sage-600 text-white flex items-center justify-center text-lg shrink-0 shadow-xs">
+                            📅
+                        </span>
+                        <div class="min-w-0">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-sage-600 block">
+                                Sección del plan
+                            </span>
+                            <div class="flex items-center gap-2">
+                                <span id="plan-menu-current-label"
+                                    class="text-sm sm:text-base font-bold text-slate-900 truncate">
+                                    Rotación Semanal
+                                </span>
+                                <span id="plan-menu-current-desc"
+                                    class="text-xs text-slate-500 hidden sm:inline truncate">
+                                    · Menú de 14 días
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-xs font-semibold text-sage-700 bg-sage-100/80 px-2.5 py-1 rounded-xl">
+                            Menú
+                        </span>
+                        <svg id="plan-menu-chevron" class="w-4 h-4 text-sage-700 transition-transform duration-200"
+                            fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </div>
                 </button>
-                <button onclick="PlanComidas.switchSubTab('opciones')" id="plan-subtab-opciones"
-                    class="plan-subtab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all bg-sage-100/70 text-sage-800 hover:bg-sage-200/70">
-                    🍽️ Catálogo
-                </button>
-                <button onclick="PlanComidas.switchSubTab('alacena')" id="plan-subtab-alacena"
-                    class="plan-subtab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all bg-sage-100/70 text-sage-800 hover:bg-sage-200/70">
-                    🗄️ Mi Alacena
-                </button>
-                <button onclick="PlanComidas.switchSubTab('compras')" id="plan-subtab-compras"
-                    class="plan-subtab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all bg-sage-100/70 text-sage-800 hover:bg-sage-200/70">
-                    🛒 Lista del Súper
-                </button>
-                <button onclick="PlanComidas.switchSubTab('utensilios')" id="plan-subtab-utensilios"
-                    class="plan-subtab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all bg-sage-100/70 text-sage-800 hover:bg-sage-200/70">
-                    🍳 Utensilios
-                </button>
-                <button onclick="PlanComidas.switchSubTab('guia')" id="plan-subtab-guia"
-                    class="plan-subtab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all bg-sage-100/70 text-sage-800 hover:bg-sage-200/70">
-                    📋 Consejos
-                </button>
-            </nav>
+
+                <!-- Panel Desplegable -->
+                <div id="plan-menu-panel" role="listbox"
+                    class="hidden absolute left-0 right-0 mt-2 bg-white rounded-3xl shadow-xl border border-sage-200/90 p-2 z-30 space-y-1">
+                    <button type="button" onclick="PlanComidas.switchSubTab('semanal')" id="plan-subtab-semanal"
+                        class="plan-subtab-btn w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-2xl text-left transition bg-sage-600 text-white shadow-xs">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center text-lg shrink-0">📅</span>
+                            <div class="min-w-0">
+                                <span class="text-sm font-bold block leading-tight">Rotación Semanal</span>
+                                <span class="plan-subtab-desc text-[11px] text-sage-100 block truncate">Menú de 14 días y ajuste diario</span>
+                            </div>
+                        </div>
+                        <span id="plan-subtab-check-semanal" class="text-sm font-bold shrink-0">✓</span>
+                    </button>
+
+                    <button type="button" onclick="PlanComidas.switchSubTab('opciones')" id="plan-subtab-opciones"
+                        class="plan-subtab-btn w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-2xl text-left transition hover:bg-sage-50 text-slate-800">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="w-9 h-9 rounded-xl bg-sage-100/80 flex items-center justify-center text-lg shrink-0">🍽️</span>
+                            <div class="min-w-0">
+                                <span class="text-sm font-semibold block leading-tight">Catálogo</span>
+                                <span class="plan-subtab-desc text-[11px] text-slate-500 block truncate">Las 64 recetas suaves filtrables</span>
+                            </div>
+                        </div>
+                        <span id="plan-subtab-check-opciones" class="hidden text-sm font-bold shrink-0">✓</span>
+                    </button>
+
+                    <button type="button" onclick="PlanComidas.switchSubTab('alacena')" id="plan-subtab-alacena"
+                        class="plan-subtab-btn w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-2xl text-left transition hover:bg-sage-50 text-slate-800">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="w-9 h-9 rounded-xl bg-emerald-100/80 flex items-center justify-center text-lg shrink-0">🗄️</span>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-sm font-semibold leading-tight">Mi Alacena</span>
+                                    <span id="plan-menu-alacena-badge"
+                                        class="hidden text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">0</span>
+                                </div>
+                                <span class="plan-subtab-desc text-[11px] text-slate-500 block truncate">Registra lo que tienes y ajusta platillos</span>
+                            </div>
+                        </div>
+                        <span id="plan-subtab-check-alacena" class="hidden text-sm font-bold shrink-0">✓</span>
+                    </button>
+
+                    <button type="button" onclick="PlanComidas.switchSubTab('compras')" id="plan-subtab-compras"
+                        class="plan-subtab-btn w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-2xl text-left transition hover:bg-sage-50 text-slate-800">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="w-9 h-9 rounded-xl bg-amber-100/80 flex items-center justify-center text-lg shrink-0">🛒</span>
+                            <div class="min-w-0">
+                                <span class="text-sm font-semibold block leading-tight">Lista del Súper</span>
+                                <span class="plan-subtab-desc text-[11px] text-slate-500 block truncate">Cantidades y presupuesto (1 o 2 semanas)</span>
+                            </div>
+                        </div>
+                        <span id="plan-subtab-check-compras" class="hidden text-sm font-bold shrink-0">✓</span>
+                    </button>
+
+                    <button type="button" onclick="PlanComidas.switchSubTab('registro')" id="plan-subtab-registro"
+                        class="plan-subtab-btn w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-2xl text-left transition hover:bg-sage-50 text-slate-800">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="w-9 h-9 rounded-xl bg-teal-100/80 flex items-center justify-center text-lg shrink-0">🧾</span>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-sm font-semibold leading-tight">Registro de Compras</span>
+                                    <span id="plan-menu-registro-badge"
+                                        class="hidden text-[10px] font-bold bg-teal-100 text-teal-800 px-2 py-0.5 rounded-full">0</span>
+                                </div>
+                                <span class="plan-subtab-desc text-[11px] text-slate-500 block truncate">Cantidades, gastos reales y caducidad</span>
+                            </div>
+                        </div>
+                        <span id="plan-subtab-check-registro" class="hidden text-sm font-bold shrink-0">✓</span>
+                    </button>
+
+                    <button type="button" onclick="PlanComidas.switchSubTab('utensilios')" id="plan-subtab-utensilios"
+                        class="plan-subtab-btn w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-2xl text-left transition hover:bg-sage-50 text-slate-800">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="w-9 h-9 rounded-xl bg-sky-100/80 flex items-center justify-center text-lg shrink-0">🍳</span>
+                            <div class="min-w-0">
+                                <span class="text-sm font-semibold block leading-tight">Utensilios</span>
+                                <span class="plan-subtab-desc text-[11px] text-slate-500 block truncate">Herramientas recomendadas para cocina suave</span>
+                            </div>
+                        </div>
+                        <span id="plan-subtab-check-utensilios" class="hidden text-sm font-bold shrink-0">✓</span>
+                    </button>
+
+                    <button type="button" onclick="PlanComidas.switchSubTab('guia')" id="plan-subtab-guia"
+                        class="plan-subtab-btn w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-2xl text-left transition hover:bg-sage-50 text-slate-800">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="w-9 h-9 rounded-xl bg-indigo-100/80 flex items-center justify-center text-lg shrink-0">📋</span>
+                            <div class="min-w-0">
+                                <span class="text-sm font-semibold block leading-tight">Consejos</span>
+                                <span class="plan-subtab-desc text-[11px] text-slate-500 block truncate">Reglas de oro y alimentos a pausar</span>
+                            </div>
+                        </div>
+                        <span id="plan-subtab-check-guia" class="hidden text-sm font-bold shrink-0">✓</span>
+                    </button>
+                </div>
+            </div>
 
             <!-- SUBVISTA 1.1: ROTACIÓN SEMANAL (2 SEMANAS / 14 DÍAS) -->
             <div id="plan-view-semanal" class="space-y-4">
@@ -386,6 +492,11 @@
                                 title="Guardar los artículos marcados en tu sección de Alacena">
                                 <span>🗄️</span> Pasar a Alacena
                             </button>
+                            <button onclick="PlanComidas.switchSubTab('registro'); RegistroCompras.importCheckedFromShoppingList()"
+                                class="px-3.5 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-xs font-semibold transition flex items-center gap-1.5"
+                                title="Registrar los artículos marcados en Registro de Compras con fecha de hoy">
+                                <span>🧾</span> Registrar gasto
+                            </button>
                             <button onclick="PlanComidas.copyShoppingList()"
                                 class="px-3.5 py-2 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-xs font-semibold transition flex items-center gap-1.5 shadow-xs">
                                 <span>📋</span> Copiar faltantes
@@ -451,6 +562,211 @@
                     </div>
                 </div>
                 <div id="shopping-categories-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            </div>
+
+            <!-- SUBVISTA 1.3B: REGISTRO DE COMPRAS, GASTOS Y CADUCIDAD -->
+            <div id="plan-view-registro" class="hidden space-y-4">
+                <!-- Resumen y estadísticas -->
+                <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-xs border border-sage-200/80 space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <h2 class="text-base sm:text-lg font-bold text-slate-900">Registro de Compras y Caducidad</h2>
+                            <p class="text-xs text-slate-500">
+                                Anota cuánto compraste de cada producto, su costo real, la fecha de compra y su caducidad si aplica.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 no-print">
+                            <button type="button" onclick="RegistroCompras.importCheckedFromShoppingList()"
+                                class="px-3 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200/80 text-xs font-semibold transition flex items-center gap-1.5"
+                                title="Registrar automáticamente los artículos ya marcados en la Lista del Súper">
+                                <span>📥</span> Traer del Súper
+                            </button>
+                            <button type="button" onclick="RegistroCompras.copySummary()"
+                                class="px-3 py-2 rounded-xl bg-sage-100 hover:bg-sage-200 text-sage-800 text-xs font-semibold transition flex items-center gap-1">
+                                <span>📋</span> Copiar
+                            </button>
+                            <button type="button" onclick="RegistroCompras.exportCsv()"
+                                class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition flex items-center gap-1">
+                                <span>📊</span> CSV
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Selector de periodo -->
+                    <div class="bg-sage-50 p-1 rounded-2xl border border-sage-200/70 flex gap-1 no-print">
+                        <button type="button" id="purchase-period-btn-month" onclick="RegistroCompras.setPeriodFilter('month')"
+                            class="flex-1 py-2 px-2.5 rounded-xl text-xs font-bold transition bg-sage-600 text-white shadow-xs">
+                            🗓️ Este mes
+                        </button>
+                        <button type="button" id="purchase-period-btn-14days" onclick="RegistroCompras.setPeriodFilter('14days')"
+                            class="flex-1 py-2 px-2.5 rounded-xl text-xs font-semibold transition text-sage-800 hover:bg-sage-100">
+                            📆 Últimos 14 días
+                        </button>
+                        <button type="button" id="purchase-period-btn-all" onclick="RegistroCompras.setPeriodFilter('all')"
+                            class="flex-1 py-2 px-2.5 rounded-xl text-xs font-semibold transition text-sage-800 hover:bg-sage-100">
+                            📚 Todo
+                        </button>
+                    </div>
+
+                    <!-- Indicadores -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div class="bg-teal-50 border border-teal-200/70 rounded-2xl p-3">
+                            <span id="purchase-stat-spent-label" class="text-[11px] text-teal-800 font-medium block">Gastado este mes</span>
+                            <span id="purchase-stat-spent" class="text-lg font-bold text-teal-950">$0 MXN</span>
+                        </div>
+                        <div class="bg-sage-50 border border-sage-200/70 rounded-2xl p-3">
+                            <span class="text-[11px] text-sage-800 font-medium block">Compras registradas</span>
+                            <span id="purchase-stat-count" class="text-lg font-bold text-sage-950">0 registros</span>
+                        </div>
+                        <div class="bg-emerald-50 border border-emerald-200/70 rounded-2xl p-3">
+                            <span class="text-[11px] text-emerald-800 font-medium block">Estado de caducidad</span>
+                            <span id="purchase-stat-expiry" class="text-base sm:text-lg font-bold text-emerald-900">Todo fresco ✅</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Banner de alertas de caducidad (se muestra automáticamente si hay productos por vencer o caducados) -->
+                <div id="purchase-expiry-alerts" class="hidden"></div>
+
+                <!-- Formulario de registro de compra -->
+                <div id="purchase-form-card" class="bg-white rounded-3xl p-4 sm:p-5 shadow-xs border border-sage-200/80 space-y-4 no-print">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="w-8 h-8 rounded-xl bg-teal-100 text-teal-800 flex items-center justify-center text-base">🧾</span>
+                            <h3 id="purchase-form-title" class="text-sm sm:text-base font-bold text-slate-900">Registrar nueva compra</h3>
+                        </div>
+                        <button type="button" id="purchase-cancel-edit-btn" onclick="RegistroCompras.resetForm(true)"
+                            class="hidden px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+                            ✕ Cancelar edición
+                        </button>
+                    </div>
+
+                    <form id="purchase-form" onsubmit="RegistroCompras.handleSubmit(event)" class="space-y-3.5">
+                        <!-- Producto -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="space-y-1">
+                                <label for="purchase-item-select" class="text-xs font-semibold text-slate-700 block">
+                                    Alimento o producto *
+                                </label>
+                                <select id="purchase-item-select" required
+                                    onchange="RegistroCompras.onProductSelectChange(this.value)"
+                                    class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-slate-800 focus:ring-2 focus:ring-teal-500 focus:outline-none">
+                                    <option value="">Selecciona un alimento del plan...</option>
+                                </select>
+                            </div>
+
+                            <div id="purchase-custom-name-wrapper" class="hidden space-y-1">
+                                <label for="purchase-custom-name" class="text-xs font-semibold text-slate-700 block">
+                                    Nombre del producto *
+                                </label>
+                                <input type="text" id="purchase-custom-name" placeholder="Ej. Agua embotellada, pan integral..."
+                                    class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:ring-2 focus:ring-teal-500 focus:outline-none">
+                            </div>
+
+                            <!-- Cantidad y Costo -->
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <div class="space-y-1">
+                                    <label for="purchase-qty" class="text-xs font-semibold text-slate-700 block">
+                                        Cantidad comprada *
+                                    </label>
+                                    <input type="text" id="purchase-qty" required placeholder="Ej. 1 kg, 2 paq."
+                                        class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:ring-2 focus:ring-teal-500 focus:outline-none">
+                                </div>
+                                <div class="space-y-1">
+                                    <label for="purchase-cost" class="text-xs font-semibold text-slate-700 block">
+                                        Costo ($ MXN) *
+                                    </label>
+                                    <input type="number" id="purchase-cost" required min="0" step="0.50" placeholder="0.00"
+                                        class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:ring-2 focus:ring-teal-500 focus:outline-none">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Fechas -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="space-y-1">
+                                <label for="purchase-date" class="text-xs font-semibold text-slate-700 block">
+                                    📅 Fecha de compra *
+                                </label>
+                                <input type="date" id="purchase-date" required
+                                    class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-slate-800 focus:ring-2 focus:ring-teal-500 focus:outline-none">
+                            </div>
+
+                            <div class="space-y-1">
+                                <div class="flex items-center justify-between gap-2">
+                                    <label for="purchase-expiry" class="text-xs font-semibold text-slate-700 block">
+                                        ⏳ Fecha de caducidad <span class="font-normal text-slate-400">(opcional)</span>
+                                    </label>
+                                </div>
+                                <input type="date" id="purchase-expiry"
+                                    class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-slate-800 focus:ring-2 focus:ring-teal-500 focus:outline-none">
+                                <div class="flex flex-wrap gap-1 pt-1">
+                                    <button type="button" onclick="RegistroCompras.setExpiryOffset(3)"
+                                        class="px-2 py-0.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200/70 text-[11px] font-semibold transition">+3 días</button>
+                                    <button type="button" onclick="RegistroCompras.setExpiryOffset(7)"
+                                        class="px-2 py-0.5 rounded-lg bg-sage-50 hover:bg-sage-100 text-sage-800 border border-sage-200/70 text-[11px] font-semibold transition">+7 días</button>
+                                    <button type="button" onclick="RegistroCompras.setExpiryOffset(15)"
+                                        class="px-2 py-0.5 rounded-lg bg-sage-50 hover:bg-sage-100 text-sage-800 border border-sage-200/70 text-[11px] font-semibold transition">+15 días</button>
+                                    <button type="button" onclick="RegistroCompras.setExpiryOffset(30)"
+                                        class="px-2 py-0.5 rounded-lg bg-sage-50 hover:bg-sage-100 text-sage-800 border border-sage-200/70 text-[11px] font-semibold transition">+1 mes</button>
+                                    <button type="button" onclick="RegistroCompras.setExpiryOffset(null)"
+                                        class="px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-[11px] font-semibold transition">Sin caducidad</button>
+                                </div>
+                                <p id="purchase-expiry-hint" class="text-[11px] text-slate-400 pt-0.5">
+                                    Opcional: útil para carnes, lácteos, frutas, verduras o pan.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Nota opcional y sincronización con Alacena -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
+                            <div class="space-y-1">
+                                <label for="purchase-note" class="text-xs font-semibold text-slate-700 block">
+                                    Nota o tienda <span class="font-normal text-slate-400">(opcional)</span>
+                                </label>
+                                <input type="text" id="purchase-note" placeholder="Ej. Mercado, Walmart, congelado en porciones..."
+                                    class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:ring-2 focus:ring-teal-500 focus:outline-none">
+                            </div>
+
+                            <label id="purchase-add-pantry-wrap"
+                                class="hidden flex items-center gap-2.5 bg-emerald-50/80 border border-emerald-200/80 rounded-2xl px-3.5 py-2.5 cursor-pointer select-none sm:mt-4">
+                                <input type="checkbox" id="purchase-add-pantry" checked
+                                    class="w-4 h-4 rounded border-emerald-300 text-emerald-600 focus:ring-emerald-500 accent-emerald-600">
+                                <span class="text-xs font-semibold text-emerald-900">
+                                    🗄️ Marcar también como disponible en Mi Alacena
+                                </span>
+                            </label>
+                        </div>
+
+                        <div class="pt-1 flex justify-end">
+                            <button type="submit" id="purchase-submit-btn"
+                                class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-bold shadow-xs transition flex items-center justify-center gap-1.5">
+                                <span>💾</span> Guardar compra
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Filtros, búsqueda y listado de compras -->
+                <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-xs border border-sage-200/80 space-y-3 no-print">
+                    <div class="flex flex-col sm:flex-row gap-2.5">
+                        <div class="relative flex-1">
+                            <input type="text" id="purchase-search-input"
+                                oninput="RegistroCompras.setSearchQuery(this.value)"
+                                placeholder="🔍 Buscar compra (ej. pollo, panela, Walmart...)"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:ring-2 focus:ring-teal-500 focus:outline-none">
+                        </div>
+                        <select id="purchase-sort-select" onchange="RegistroCompras.setSortBy(this.value)"
+                            class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 focus:ring-2 focus:ring-teal-500 focus:outline-none">
+                            <option value="date_desc">Ordenar: Más recientes</option>
+                            <option value="expiry_asc">Ordenar: Próximos a caducar</option>
+                            <option value="cost_desc">Ordenar: Mayor costo</option>
+                        </select>
+                    </div>
+                    <div id="purchase-filter-chips" class="flex flex-wrap gap-1.5"></div>
+                </div>
+
+                <div id="purchase-entries-container" class="space-y-3"></div>
             </div>
 
             <!-- SUBVISTA 1.4: GUÍA DE UTENSILIOS -->
@@ -996,6 +1312,7 @@
     <script src="./js/storage.js"></script>
     <script src="./js/recetas.js"></script>
     <script src="./js/plan-comidas.js"></script>
+    <script src="./js/registro-compras.js"></script>
     <script src="./js/diario.js"></script>
     <script src="./js/hidratacion.js"></script>
     <script src="./js/horarios.js"></script>
