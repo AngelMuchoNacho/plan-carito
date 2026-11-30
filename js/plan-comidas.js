@@ -1,6 +1,6 @@
 /**
  * Plan de Carito — Módulo de Plan de Comidas (plan-comidas.js)
- * Contiene el menú rotativo de 5 comidas, catálogo, lista del súper y utensilios.
+ * Contiene el menú rotativo de 2 semanas (14 días, 42 recetas suaves), catálogo, lista del súper (1 o 2 semanas) y utensilios.
  */
 
 const PlanComidas = {
@@ -13,7 +13,7 @@ const PlanComidas = {
         { key: 'cena', label: 'Cena', time: '9:00 – 9:30 PM', icon: '🌙', badgeColor: 'bg-indigo-100 text-indigo-800' }
     ],
 
-    // Opciones detalladas para cada comida
+    // Catálogo ampliado: 42 recetas de dieta blanda para colitis
     MEAL_OPTIONS: {
         desayuno: [
             {
@@ -40,7 +40,7 @@ const PlanComidas = {
                 tip: 'Ideal para días sin diarrea; aporta probióticos suaves.',
                 utensils: ['Olla pequeña', 'Pelador', 'Machacador o tenedor'],
                 hasDairy: true,
-                fallbackId: 'd1'
+                fallbackId: 'd5'
             },
             {
                 id: 'd4',
@@ -49,13 +49,46 @@ const PlanComidas = {
                 tip: 'Proteína magra de muy fácil digestión y cero grasa.',
                 utensils: ['Olla pequeña', 'Tostador o comal', 'Pocillo para té'],
                 hasDairy: false
+            },
+            {
+                id: 'd5',
+                title: 'Avena tibia en agua con plátano y canela',
+                desc: '½ taza de avena bien cocida en agua con una rajita de canela, ½ plátano maduro machacado y té de manzanilla.',
+                tip: 'La fibra soluble de la avena bien cocida forma una capa protectora en el intestino.',
+                utensils: ['Olla pequeña', 'Machacador o tenedor', 'Pocillo para té'],
+                hasDairy: false
+            },
+            {
+                id: 'd6',
+                title: 'Omelette suave de claras con chayote y pavo',
+                desc: '3 claras (o 1 huevo + 2 claras) cuajadas en sartén antiadherente con cubitos de chayote cocido y 1 rebanada de pechuga de pavo + 1 pan tostado.',
+                tip: 'El chayote es de las verduras más suaves y prácticamente no produce gases.',
+                utensils: ['Sartén antiadherente', 'Olla pequeña', 'Pelador', 'Tostador o comal'],
+                hasDairy: false
+            },
+            {
+                id: 'd7',
+                title: 'Pan tostado con requesón y pera al vapor',
+                desc: '2 rebanadas de pan blanco tostado untadas con requesón o cottage deslactosado, ½ pera pelada cocida al vapor y té de tila.',
+                tip: 'Desayuno suave con toque dulce natural y proteína ligera.',
+                utensils: ['Tostador o comal', 'Vaporera o colador', 'Pelador'],
+                hasDairy: true,
+                fallbackId: 'd6'
+            },
+            {
+                id: 'd8',
+                title: 'Taquitos suaves de maíz con pollo y calabacita',
+                desc: '2 tortillas de maíz tibias al comal rellenas de pollo deshebrado jugoso y tiritas de calabacita al vapor (sin grasa) + té de hierbabuena.',
+                tip: 'Si extrañas los desayunos salados, la tortilla de maíz tibia se tolera muy bien.',
+                utensils: ['Tostador o comal', 'Vaporera o colador', 'Olla mediana'],
+                hasDairy: false
             }
         ],
         colacion1: [
             {
                 id: 'c1_1',
                 title: 'Compota casera de manzana tibia',
-                desc: '1 manzana pelada y hervida en un poco de agua hasta quedar suave (machacada con tenedor o en gajos blandos).',
+                desc: '1 manzana pelada y hervida en un poco de agua con canela hasta quedar suave (machacada con tenedor o en gajos blandos).',
                 tip: 'La pectina de la manzana cocida desinflama y protege el intestino.',
                 utensils: ['Olla pequeña', 'Pelador', 'Machacador o tenedor'],
                 hasDairy: false
@@ -73,7 +106,7 @@ const PlanComidas = {
                 title: 'Pan tostado con queso panela',
                 desc: '1 rebanada de pan blanco tostado con 2 láminas delgadas de queso panela fresco y agua natural tibia.',
                 tip: 'Merienda ligera que evita la acidez por estómago vacío.',
-                utensils: ['Tostador o comal', 'Cuchillo y tabla'],
+                utensils: ['Tostador o comal', 'Tabla de picar y cuchillo'],
                 hasDairy: true,
                 fallbackId: 'c1_1'
             },
@@ -82,7 +115,39 @@ const PlanComidas = {
                 title: 'Bastones de zanahoria bien cocida',
                 desc: '1 taza de zanahoria pelada cocida al vapor (muy suave) con una pizca mínima de sal y té de hierbabuena.',
                 tip: 'La zanahoria cocida es excelente reguladora intestinal.',
-                utensils: ['Vaporera o colador', 'Pelador', 'Cuchillo y tabla'],
+                utensils: ['Vaporera o colador', 'Pelador', 'Tabla de picar y cuchillo'],
+                hasDairy: false
+            },
+            {
+                id: 'c1_5',
+                title: 'Plátano maduro machacado con galletas María',
+                desc: '½ plátano tabasco maduro (amarillo, sin partes verdes) machacado con tenedor y 3 galletas María troceadas.',
+                tip: 'Aporta potasio suave y energía rápida; ideal incluso en días sensibles.',
+                utensils: ['Machacador o tenedor', 'Bowl y cuchara'],
+                hasDairy: false
+            },
+            {
+                id: 'c1_6',
+                title: 'Pera pelada al vapor con toque de canela',
+                desc: '1 pera madura sin cáscara ni centro, cocida 8 minutos en un poco de agua con una rajita de canela hasta ablandar.',
+                tip: 'Varía el sabor frente a la manzana manteniendo una digestión muy amable.',
+                utensils: ['Olla pequeña', 'Pelador'],
+                hasDairy: false
+            },
+            {
+                id: 'c1_7',
+                title: 'Atole ligero de maicena en agua',
+                desc: '1 taza tibia preparada con 1 cucharada de fécula de maíz (maicena) disuelta en agua y hervida con canela (sin leche).',
+                tip: 'Bebida reconfortante que calma retortijones y brinda saciedad sin inflamar.',
+                utensils: ['Olla pequeña', 'Cuchara de madera o batidor'],
+                hasDairy: false
+            },
+            {
+                id: 'c1_8',
+                title: 'Cubitos de chayote tibio con perejil',
+                desc: '1 taza de chayote pelado sin corazón, cocido hasta quedar muy tierno, con pizca mínima de sal y hojitas de perejil fresco.',
+                tip: 'Altísimo contenido de agua suave, refrescante y cero irritante.',
+                utensils: ['Olla pequeña', 'Pelador', 'Tabla de picar y cuchillo'],
                 hasDairy: false
             }
         ],
@@ -92,7 +157,7 @@ const PlanComidas = {
                 title: 'Caldo reconfortante de pollo y arroz blanco',
                 desc: 'Caldo de pollo desgrasado (solo con sal y una ramita de perejil, sin cebolla ni ajo) con pechuga deshebrada, arroz blanco, zanahoria y calabacita bien cocidas.',
                 tip: 'El platillo estrella para desinflamar y reponer líquidos.',
-                utensils: ['Olla mediana con tapa', 'Colador / espumadera', 'Pelador', 'Cuchillo y tabla'],
+                utensils: ['Olla mediana con tapa', 'Colador / espumadera', 'Pelador', 'Tabla de picar y cuchillo'],
                 hasDairy: false
             },
             {
@@ -108,7 +173,7 @@ const PlanComidas = {
                 title: 'Pechuga a la plancha con sopa de fideo',
                 desc: 'Pechuga de pollo en tiras a la plancha, sopa caldosa de fideo blanco en caldo ligero (sin jitomate ni condimentos) y calabacita cocida sin semillas.',
                 tip: 'Evita dorar demasiado el fideo; cuécelo directo en el caldo.',
-                utensils: ['Sartén antiadherente', 'Olla mediana', 'Pelador', 'Cuchillo y tabla'],
+                utensils: ['Sartén antiadherente', 'Olla mediana', 'Pelador', 'Tabla de picar y cuchillo'],
                 hasDairy: false
             },
             {
@@ -116,7 +181,7 @@ const PlanComidas = {
                 title: 'Arroz suave con cubitos de pollo y verduras',
                 desc: 'Arroz blanco bien cocido mezclado con pechuga hervida en cubitos, zanahoria y calabacita al vapor, terminado con ½ cdita de aceite de oliva en crudo.',
                 tip: 'Saciante, astringente y muy amable con el colon.',
-                utensils: ['Olla con tapa', 'Vaporera o colador', 'Pelador', 'Cuchillo y tabla'],
+                utensils: ['Olla mediana con tapa', 'Vaporera o colador', 'Pelador', 'Tabla de picar y cuchillo'],
                 hasDairy: false
             },
             {
@@ -125,6 +190,46 @@ const PlanComidas = {
                 desc: 'Filete de pescado blanco a la plancha, pasta blanca sencilla (espagueti o codito) con unas gotas de aceite de oliva y puré suave de zanahoria.',
                 tip: 'Asegúrate de que la pasta quede bien cocida, no "al dente".',
                 utensils: ['Sartén antiadherente', 'Olla mediana', 'Colador', 'Machacador de papas'],
+                hasDairy: false
+            },
+            {
+                id: 'm6',
+                title: 'Albóndigas suaves de pavo en caldillo claro',
+                desc: 'Bolitas de carne molida magra de pavo (o pollo) mezcladas con arroz cocido, cocidas en caldo claro con cubitos de zanahoria, chayote y ramita de perejil (sin jitomate).',
+                tip: 'Comida casera con textura distinta que se deshace suave en el estómago.',
+                utensils: ['Olla mediana con tapa', 'Pelador', 'Tabla de picar y cuchillo'],
+                hasDairy: false
+            },
+            {
+                id: 'm7',
+                title: 'Pechuga jugosa con puré suave de camote',
+                desc: 'Medallón de pechuga de pollo a la plancha sin grasa, acompañado de puré de camote hervido (machacado con agua tibia) y calabacita pelada al vapor.',
+                tip: 'El camote aporta un sabor dulce riquísimo y es excelente fuente de energía suave.',
+                utensils: ['Sartén antiadherente', 'Olla mediana', 'Machacador de papas', 'Pelador'],
+                hasDairy: false
+            },
+            {
+                id: 'm8',
+                title: 'Arroz caldoso con atún en agua y zanahoria',
+                desc: 'Arroz blanco caldosito bien cocido, mezclado con ½ lata de atún en agua bien escurrido, zanahoria en cuadritos y ½ cdita de aceite de oliva.',
+                tip: 'Solución rápida de 15 minutos, muy rica en proteína y cero grasa pesada.',
+                utensils: ['Olla mediana con tapa', 'Colador', 'Pelador'],
+                hasDairy: false
+            },
+            {
+                id: 'm9',
+                title: 'Tacos suaves de pollo deshebrado con papa y chayote',
+                desc: '2 tortillas de maíz tibias rellenas de pechuga deshebrada húmeda con un poco de caldo, acompañadas de cubitos de papa y chayote al vapor.',
+                tip: 'Rompe la monotonía de los caldos manteniendo exactamente los mismos ingredientes seguros.',
+                utensils: ['Olla mediana', 'Vaporera o colador', 'Tostador o comal', 'Pelador'],
+                hasDairy: false
+            },
+            {
+                id: 'm10',
+                title: 'Pescado empapelado con calabacita, papa y perejil',
+                desc: 'Filete de tilapia o basa envuelto en papel aluminio con rebanadas delgadas de papa, calabacita sin semillas, pizca de sal y perejil, cocido en sartén tapado.',
+                tip: 'Se cocina en sus propios jugos sin una sola gota de aceite y queda súper aromático.',
+                utensils: ['Sartén antiadherente', 'Papel aluminio', 'Pelador', 'Tabla de picar y cuchillo'],
                 hasDairy: false
             }
         ],
@@ -140,7 +245,7 @@ const PlanComidas = {
             {
                 id: 'c2_2',
                 title: 'Manzana asada suave',
-                desc: '1 manzana pelada y sin corazón, cocida al horno o microondas (3 min con un chorrito de agua) hasta que quede tierna.',
+                desc: '1 manzana pelada y sin corazón, cocida al horno o microondas (3 min con un chorrito de agua y canela) hasta que quede tierna.',
                 tip: 'Alternativa dulce natural que no inflama.',
                 utensils: ['Refractario apto microondas/horno', 'Pelador'],
                 hasDairy: false
@@ -161,6 +266,38 @@ const PlanComidas = {
                 tip: 'Excelente si sientes vacío en el estómago o molestia gástrica.',
                 utensils: ['Olla pequeña', 'Pelador', 'Machacador de papas'],
                 hasDairy: false
+            },
+            {
+                id: 'c2_5',
+                title: 'Puré tibio de camote con canela',
+                desc: '½ taza de camote pelado hervido y machacado con un poco de agua tibia y una pizquita de canela.',
+                tip: 'Merienda naturalmente dulce y reconfortante para la tarde.',
+                utensils: ['Olla pequeña', 'Pelador', 'Machacador de papas'],
+                hasDairy: false
+            },
+            {
+                id: 'c2_6',
+                title: 'Rollitos suaves de pechuga de pavo',
+                desc: '2 rebanadas de pechuga de pavo natural enrolladas, acompañadas de 4 galletas saladas sencillas y té de tila tibio.',
+                tip: 'Opción salada con proteína ligera que evita llegar con demasiada hambre a la cena.',
+                utensils: ['Pocillo o tetera'],
+                hasDairy: false
+            },
+            {
+                id: 'c2_7',
+                title: 'Pan tostado con plátano machacado',
+                desc: '1 rebanada de pan blanco bien tostado untado con ½ plátano maduro hecho puré suave.',
+                tip: 'Textura crujiente y dulce que ayuda a controlar antojos sin irritar.',
+                utensils: ['Tostador o comal', 'Machacador o tenedor'],
+                hasDairy: false
+            },
+            {
+                id: 'c2_8',
+                title: 'Gelatina de agua con pera cocida',
+                desc: '1 porción de gelatina de agua (manzana o uva) servida con ½ pera pelada y cocida en cubitos suaves.',
+                tip: 'Postre ligero, fresco y de muy fácil digestión.',
+                utensils: ['Olla pequeña', 'Pelador', 'Recipientes con tapa'],
+                hasDairy: false
             }
         ],
         cena: [
@@ -178,7 +315,7 @@ const PlanComidas = {
                 title: 'Sopa caldosa de arroz con pollo y zanahoria',
                 desc: 'Porción ligera de arroz blanco caldoso con pollo deshebrado y cubitos de zanahoria bien cocida.',
                 tip: 'Muy reconfortante si tuviste inflamación durante el día.',
-                utensils: ['Olla mediana con tapa', 'Pelador', 'Cuchillo y tabla'],
+                utensils: ['Olla mediana con tapa', 'Pelador', 'Tabla de picar y cuchillo'],
                 hasDairy: false
             },
             {
@@ -196,60 +333,105 @@ const PlanComidas = {
                 tip: 'Textura aterciopelada muy fácil de digerir por la noche.',
                 utensils: ['Olla mediana', 'Licuadora', 'Pelador', 'Tostador o comal'],
                 hasDairy: false
+            },
+            {
+                id: 'n5',
+                title: 'Crema aterciopelada de calabacita y chayote',
+                desc: 'Calabacita pelada sin semillas y chayote hervidos y licuados con caldo de pollo desgrasado (sin crema ni leche) + crutones de pan tostado.',
+                tip: 'Cena verde ultra ligera que te ayuda a amanecer desinflamada.',
+                utensils: ['Olla mediana', 'Licuadora', 'Pelador', 'Tostador o comal'],
+                hasDairy: false
+            },
+            {
+                id: 'n6',
+                title: 'Sopa de letras o estrellitas con huevo en hilo',
+                desc: 'Sopa caldosa de pasta pequeña en caldo ligero (sin jitomate), donde se deja caer 1 huevo batido al final para que cuaje suave + zanahoria cocida.',
+                tip: 'Receta clásica de apapacho nocturno, muy nutritiva y lista en 12 minutos.',
+                utensils: ['Olla mediana con tapa', 'Pelador'],
+                hasDairy: false
+            },
+            {
+                id: 'n7',
+                title: 'Pescado blanco desmenuzado con arroz caldoso',
+                desc: 'Porción pequeña de filete de tilapia o basa al vapor desmenuzado sobre arroz blanco caldoso con ½ cdita de aceite de oliva y té de tila.',
+                tip: 'Proteína de digestión ultrarrápida para evitar pesadez nocturna.',
+                utensils: ['Vaporera o colador', 'Olla pequeña'],
+                hasDairy: false
+            },
+            {
+                id: 'n8',
+                title: 'Tostaditas de atún suave con puré de papa',
+                desc: '½ lata de atún en agua bien escurrido servido sobre 2 rebanadas de pan blanco tostado, acompañado de puré ligero de papa y té de manzanilla.',
+                tip: 'Sin necesidad de prender mucho la estufa; muy práctica cuando llegas cansada.',
+                utensils: ['Tostador o comal', 'Olla pequeña', 'Machacador de papas'],
+                hasDairy: false
             }
         ]
     },
 
+    // Lista de compras inteligente con cantidades y precios realistas para 1 o 2 semanas (MXN)
     SHOPPING_LIST: [
         {
             category: 'Proteínas Suaves',
             icon: '🍗',
             items: [
-                { name: 'Pechuga de pollo sin piel ni hueso', unit: '1 kg', price: 170 },
-                { name: 'Filetes de pescado blanco (basa o tilapia)', unit: '500 g', price: 60 },
-                { name: 'Huevo blanco', unit: '12 piezas', price: 34 },
-                { name: 'Pechuga de pavo natural baja en sodio', unit: '250 g', price: 65 }
+                { name: 'Pechuga de pollo sin piel ni hueso', qty1: '1 kg', price1: 170, qty2: '2 kg', price2: 340, freshNote: '❄️ Congela la mitad para Semana 2' },
+                { name: 'Carne molida magra de pavo o pollo (albóndigas)', qty1: '400 g', price1: 75, qty2: '800 g', price2: 150, freshNote: '❄️ Congela la mitad para Semana 2' },
+                { name: 'Filetes de pescado blanco (basa o tilapia)', qty1: '500 g', price1: 65, qty2: '1 kg', price2: 130, freshNote: '❄️ Mantener congelado' },
+                { name: 'Huevo blanco', qty1: '12 piezas', price1: 36, qty2: '24 piezas', price2: 72 },
+                { name: 'Pechuga de pavo natural baja en sodio', qty1: '250 g', price1: 65, qty2: '500 g', price2: 130, freshNote: '🛒 Mejor comprar en 2 tandas' },
+                { name: 'Atún en agua (latas 140 g)', qty1: '2 latas', price1: 46, qty2: '4 latas', price2: 92 }
             ]
         },
         {
             category: 'Tus Frutas y Verduras',
             icon: '🥕',
             items: [
-                { name: 'Manzanas (golden o gala)', unit: '1 kg', price: 45 },
-                { name: 'Papas blancas', unit: '1 kg', price: 47 },
-                { name: 'Zanahorias', unit: '1 kg', price: 18 },
-                { name: 'Calabacitas tiernas', unit: '1 kg', price: 39 },
-                { name: 'Perejil fresco (para sabor en caldo)', unit: '1 manojo', price: 12 }
+                { name: 'Manzanas (golden o gala)', qty1: '1 kg', price1: 48, qty2: '2 kg', price2: 96 },
+                { name: 'Peras maduras', qty1: '500 g (3-4 pzas)', price1: 32, qty2: '1 kg', price2: 64, freshNote: '🛒 Elige mitad firmes para Semana 2' },
+                { name: 'Plátano tabasco', qty1: '750 g', price1: 24, qty2: '1.5 kg', price2: 48, freshNote: '🛒 Reponer fresco a mitad de quincena' },
+                { name: 'Papas blancas', qty1: '1 kg', price1: 45, qty2: '2 kg', price2: 90 },
+                { name: 'Camote amarillo o naranja', qty1: '500 g', price1: 28, qty2: '1 kg', price2: 56 },
+                { name: 'Zanahorias', qty1: '1 kg', price1: 20, qty2: '1.5 kg', price2: 30 },
+                { name: 'Calabacitas tiernas', qty1: '1 kg', price1: 38, qty2: '1.5 kg', price2: 57, freshNote: '🛒 Reponer fresco a mitad de quincena' },
+                { name: 'Chayotes tiernos', qty1: '750 g (2-3 pzas)', price1: 26, qty2: '1.5 kg', price2: 52 },
+                { name: 'Perejil fresco (para caldo y pescado)', qty1: '1 manojo', price1: 12, qty2: '2 manojos', price2: 24, freshNote: '🛒 Reponer fresco en Semana 2' }
             ]
         },
         {
             category: 'Cereales y Carbohidratos',
             icon: '🍚',
             items: [
-                { name: 'Arroz blanco', unit: '1 kg', price: 32 },
-                { name: 'Pasta blanca (fideo y espagueti/codito)', unit: '2 paq. 200 g', price: 24 },
-                { name: 'Pan blanco de caja (para tostar)', unit: '620 g', price: 49 },
-                { name: 'Galletas saladas sencillas (sin mantequilla)', unit: '240 g', price: 35 },
-                { name: 'Galletas tipo María', unit: '3 rollos', price: 38 }
+                { name: 'Arroz blanco', qty1: '1 kg', price1: 32, qty2: '1.5 kg', price2: 48 },
+                { name: 'Pasta blanca (fideo, letras/estrellitas y espagueti)', qty1: '2 paq. 200 g', price1: 24, qty2: '4 paq. 200 g', price2: 48 },
+                { name: 'Avena en hojuelas o molida', qty1: '500 g', price1: 26, qty2: '500 g (rinde 2 sem.)', price2: 26 },
+                { name: 'Fécula de maíz (maicena natural)', qty1: '1 caja 160 g', price1: 22, qty2: '1 caja (rinde 2 sem.)', price2: 22 },
+                { name: 'Pan blanco de caja (para tostar)', qty1: '1 paq. 620 g', price1: 49, qty2: '2 paq. 620 g', price2: 98 },
+                { name: 'Tortillas de maíz', qty1: '500 g', price1: 14, qty2: '1 kg', price2: 28, freshNote: '❄️ Puedes refrigerar o congelar' },
+                { name: 'Galletas saladas sencillas (sin mantequilla)', qty1: '240 g', price1: 35, qty2: '480 g', price2: 70 },
+                { name: 'Galletas tipo María', qty1: '3 rollos', price1: 38, qty2: '5 rollos', price2: 63 }
             ]
         },
         {
-            category: 'Lácteos Ligeros',
+            category: 'Lácteos Ligeros (Opcional)',
             icon: '🥛',
             items: [
-                { name: 'Queso panela deslactosado o reducido en grasa', unit: '400 g', price: 88 },
-                { name: 'Yogur natural deslactosado sin azúcar', unit: '900 g', price: 57 }
+                { name: 'Queso panela deslactosado o reducido en grasa', qty1: '400 g', price1: 88, qty2: '800 g', price2: 176, freshNote: '🛒 Mejor comprar 1 por semana' },
+                { name: 'Requesón o queso cottage deslactosado', qty1: '250 g', price1: 52, qty2: '500 g', price2: 104, freshNote: '🛒 Mejor comprar 1 por semana' },
+                { name: 'Yogur natural deslactosado sin azúcar', qty1: '900 g', price1: 58, qty2: '1.8 kg (2 botes)', price2: 116 }
             ]
         },
         {
             category: 'Líquidos y Extras',
             icon: '🍵',
             items: [
-                { name: 'Té de manzanilla', unit: '25 sobres', price: 26 },
-                { name: 'Té de hierbabuena', unit: '25 sobres', price: 26 },
-                { name: 'Suero oral / electrolitos (días con diarrea)', unit: '2 botellas', price: 56 },
-                { name: 'Gelatina de agua (manzana o uva)', unit: '2 sobres', price: 30 },
-                { name: 'Aceite de oliva (uso mínimo, rinde semanas)', unit: '250 ml', price: 95 }
+                { name: 'Té de manzanilla', qty1: '25 sobres', price1: 26, qty2: '25 sobres (rinde 2 sem.)', price2: 26 },
+                { name: 'Té de hierbabuena', qty1: '25 sobres', price1: 26, qty2: '25 sobres (rinde 2 sem.)', price2: 26 },
+                { name: 'Té de tila o toronjil (relajante digestivo)', qty1: '25 sobres', price1: 32, qty2: '25 sobres (rinde 2 sem.)', price2: 32 },
+                { name: 'Canela en raja (compotas, atole y avena)', qty1: '1 bolsita', price1: 18, qty2: '1 bolsita (rinde 2 sem.)', price2: 18 },
+                { name: 'Suero oral / electrolitos (días con diarrea)', qty1: '2 botellas', price1: 56, qty2: '4 botellas', price2: 112 },
+                { name: 'Gelatina de agua (manzana o uva)', qty1: '2 sobres', price1: 30, qty2: '4 sobres', price2: 60 },
+                { name: 'Aceite de oliva (uso mínimo, rinde semanas)', qty1: '250 ml', price1: 95, qty2: '250 ml (rinde semanas)', price2: 95 }
             ]
         }
     ],
@@ -259,7 +441,7 @@ const PlanComidas = {
             name: 'Sartén antiadherente',
             icon: '🍳',
             priceRange: '$220 – $450 MXN',
-            usedIn: 'Huevos revueltos, queso panela asado, pechuga y pescado a la plancha.',
+            usedIn: 'Huevos revueltos, omelette de claras, queso panela asado, pechuga y pescado a la plancha.',
             whyHelps: 'Permite cocinar sin aceite o con apenas 2 gotas, evitando grasas quemadas que irritan el colon.',
             alternative: 'Comal de teflón o usar papel encerado/aluminio sobre un sartén común.'
         },
@@ -267,7 +449,7 @@ const PlanComidas = {
             name: 'Olla mediana y olla pequeña con tapa',
             icon: '🍲',
             priceRange: '$250 – $550 MXN',
-            usedIn: 'Caldo de pollo, arroz blanco, sopa de fideo, huevo cocido, papas, compota de manzana y gelatina.',
+            usedIn: 'Caldo de pollo, albóndigas en caldillo, arroz blanco, avena, atole de maicena, sopas y compotas.',
             whyHelps: 'La cocción hervida ablanda las fibras vegetales y hace que los alimentos sean mucho más fáciles de digerir.',
             alternative: 'Con una sola olla mediana con tapa puedes preparar casi todo en tandas.'
         },
@@ -275,7 +457,7 @@ const PlanComidas = {
             name: 'Vaporera (o cesta plegable)',
             icon: '♨️',
             priceRange: '$120 – $280 MXN',
-            usedIn: 'Pescado al vapor, calabacitas, zanahorias y verduras suaves.',
+            usedIn: 'Pescado al vapor, peras, calabacitas, chayotes, zanahorias y verduras suaves.',
             whyHelps: 'Cocina sin grasa y conserva mejor el sabor y nutrientes sin dejar los alimentos aguados.',
             alternative: 'Coloca un colador metálico sobre una olla con 2 dedos de agua hirviendo y tápalo.'
         },
@@ -283,7 +465,7 @@ const PlanComidas = {
             name: 'Pelador de verduras',
             icon: '🔪',
             priceRange: '$35 – $90 MXN',
-            usedIn: 'Manzanas, papas, zanahorias y calabacitas en casi todas las comidas.',
+            usedIn: 'Manzanas, peras, papas, camotes, chayotes, zanahorias y calabacitas en casi todas las comidas.',
             whyHelps: 'Retira rápido la cáscara (fibra insoluble) que suele raspar, generar gases o empeorar la diarrea.',
             alternative: 'Cuchillo pequeño bien afilado (mondador).'
         },
@@ -291,7 +473,7 @@ const PlanComidas = {
             name: 'Colador metálico y espumadera',
             icon: '🥣',
             priceRange: '$60 – $140 MXN',
-            usedIn: 'Desgrasar el caldo de pollo, escurrir pasta blanca y enjuagar el arroz.',
+            usedIn: 'Desgrasar el caldo de pollo, escurrir atún en agua, pasta blanca y enjuagar el arroz.',
             whyHelps: 'Quitar la capa de grasa del caldo de pollo evita cólicos y pesadez estomacal.',
             alternative: 'Dejar enfriar un poco el caldo y retirar la grasa superficial con una cuchara grande o servilleta.'
         },
@@ -299,7 +481,7 @@ const PlanComidas = {
             name: 'Machacador de papas',
             icon: '🥔',
             priceRange: '$70 – $150 MXN',
-            usedIn: 'Puré de papa con agua de cocción, compota de manzana y puré de zanahoria.',
+            usedIn: 'Puré de papa, puré de camote, compota de manzana, plátano machacado y puré de zanahoria.',
             whyHelps: 'Logra texturas suaves que reducen el esfuerzo digestivo cuando hay inflamación o dolor.',
             alternative: 'Un tenedor resistente presionando mientras la verdura o fruta sigue caliente.'
         },
@@ -307,7 +489,7 @@ const PlanComidas = {
             name: 'Licuadora',
             icon: '🌪️',
             priceRange: '$550 – $1,200 MXN',
-            usedIn: 'Crema ligera de zanahoria y papa sin lácteos, o purés extra finos.',
+            usedIn: 'Crema ligera de zanahoria y papa, crema de calabacita y chayote sin lácteos.',
             whyHelps: 'Tritura completamente los vegetales para cenas aterciopeladas que no generan gases.',
             alternative: 'Licuadora de inmersión (de mano) o machacar muy bien y pasar por un colador.'
         },
@@ -315,7 +497,7 @@ const PlanComidas = {
             name: 'Tostador de pan o comal',
             icon: '🍞',
             priceRange: '$280 – $500 MXN (tostador) / $120 MXN (comal)',
-            usedIn: 'Pan blanco tostado para desayunos, colaciones, sándwich de panela y crutones caseros.',
+            usedIn: 'Pan blanco tostado, tortillas de maíz tibias, sándwich de panela y crutones caseros.',
             whyHelps: 'Tostar el pan descompone parcialmente los almidones y elimina humedad, evitando inflamación.',
             alternative: 'Tostar el pan a fuego muy bajo directamente en un sartén seco.'
         },
@@ -323,7 +505,7 @@ const PlanComidas = {
             name: 'Refractario apto para microondas/horno y papel aluminio',
             icon: '🥡',
             priceRange: '$90 – $200 MXN',
-            usedIn: 'Manzana asada suave (colación vespertina), pescado empapelado y guardar gelatina o sobrantes.',
+            usedIn: 'Manzana asada suave, pescado empapelado con verduras y guardar porciones para la semana.',
             whyHelps: 'Permite preparar colaciones calientes en 3 minutos y conservar porciones higiénicas para el día siguiente.',
             alternative: 'Cocer la manzana tapada en olla pequeña con 3 cucharadas de agua.'
         },
@@ -331,7 +513,7 @@ const PlanComidas = {
             name: 'Tabla de picar y cuchillo de cocina',
             icon: '🪵',
             priceRange: '$120 – $260 MXN',
-            usedIn: 'Cortar pollo en cubitos, dessemillar calabacita y trocear verduras y queso panela.',
+            usedIn: 'Cortar pollo en cubitos, dessemillar calabacita y chayote, y trocear verduras y queso panela.',
             whyHelps: 'Cortar en trozos pequeños ayuda a cocinar parejo y a masticar mejor cada bocado.',
             alternative: 'Usa una tabla distinta para carnes crudas y verduras.'
         }
@@ -339,27 +521,40 @@ const PlanComidas = {
 
     DAYS: ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'],
 
-    DEFAULT_WEEKLY_PLAN: [
+    // Plan rotativo de 14 días (Semana 1: índices 0-6, Semana 2: índices 7-13)
+    DEFAULT_TWO_WEEK_PLAN: [
+        // Semana 1
         { desayuno: 'd1', colacion1: 'c1_1', comida: 'm1', colacion2: 'c2_1', cena: 'n1' },
-        { desayuno: 'd2', colacion1: 'c1_2', comida: 'm2', colacion2: 'c2_2', cena: 'n2' },
+        { desayuno: 'd5', colacion1: 'c1_2', comida: 'm2', colacion2: 'c2_5', cena: 'n5' },
+        { desayuno: 'd2', colacion1: 'c1_5', comida: 'm6', colacion2: 'c2_2', cena: 'n2' },
+        { desayuno: 'd6', colacion1: 'c1_6', comida: 'm7', colacion2: 'c2_6', cena: 'n6' },
         { desayuno: 'd3', colacion1: 'c1_4', comida: 'm3', colacion2: 'c2_4', cena: 'n3' },
-        { desayuno: 'd4', colacion1: 'c1_3', comida: 'm4', colacion2: 'c2_1', cena: 'n4' },
-        { desayuno: 'd1', colacion1: 'c1_2', comida: 'm5', colacion2: 'c2_3', cena: 'n2' },
-        { desayuno: 'd2', colacion1: 'c1_1', comida: 'm1', colacion2: 'c2_2', cena: 'n3' },
-        { desayuno: 'd3', colacion1: 'c1_4', comida: 'm2', colacion2: 'c2_4', cena: 'n1' }
+        { desayuno: 'd8', colacion1: 'c1_7', comida: 'm8', colacion2: 'c2_7', cena: 'n4' },
+        { desayuno: 'd4', colacion1: 'c1_8', comida: 'm10', colacion2: 'c2_3', cena: 'n7' },
+        // Semana 2
+        { desayuno: 'd7', colacion1: 'c1_1', comida: 'm4', colacion2: 'c2_8', cena: 'n8' },
+        { desayuno: 'd1', colacion1: 'c1_5', comida: 'm9', colacion2: 'c2_1', cena: 'n5' },
+        { desayuno: 'd5', colacion1: 'c1_3', comida: 'm5', colacion2: 'c2_5', cena: 'n2' },
+        { desayuno: 'd6', colacion1: 'c1_6', comida: 'm6', colacion2: 'c2_2', cena: 'n6' },
+        { desayuno: 'd2', colacion1: 'c1_2', comida: 'm7', colacion2: 'c2_6', cena: 'n3' },
+        { desayuno: 'd8', colacion1: 'c1_4', comida: 'm1', colacion2: 'c2_7', cena: 'n1' },
+        { desayuno: 'd4', colacion1: 'c1_7', comida: 'm10', colacion2: 'c2_4', cena: 'n4' }
     ],
 
     // Estado interno
     currentSubTab: 'semanal',
+    selectedWeek: 0, // 0 = Semana 1, 1 = Semana 2
     selectedDayIndex: 0,
     selectedCatalogFilter: 'all',
     diarrheaMode: false,
+    shoppingWeeks: 1, // 1 = Súper 1 semana, 2 = Súper 2 semanas
     weeklyPlan: [],
     checkedShoppingItems: {},
 
     init() {
         this.selectedDayIndex = this.getTodayDayIndex();
         this.loadState();
+        this.renderWeekSelector();
         this.renderDaySelector();
         this.renderDailyMeals();
         this.updateDiarrheaUI();
@@ -371,16 +566,27 @@ const PlanComidas = {
         return day === 0 ? 6 : day - 1;
     },
 
+    getActivePlanIndex() {
+        return (this.selectedWeek * 7) + this.selectedDayIndex;
+    },
+
     loadState() {
-        this.weeklyPlan = Storage.get('dieta_blanda_plan_v1', this.DEFAULT_WEEKLY_PLAN);
-        this.checkedShoppingItems = Storage.get('dieta_blanda_shopping_v1', {});
+        const savedPlan = Storage.get('dieta_blanda_plan_v2', null);
+        if (savedPlan && Array.isArray(savedPlan) && savedPlan.length === 14) {
+            this.weeklyPlan = savedPlan;
+        } else {
+            this.weeklyPlan = JSON.parse(JSON.stringify(this.DEFAULT_TWO_WEEK_PLAN));
+        }
+        this.checkedShoppingItems = Storage.get('dieta_blanda_shopping_v2', {});
         this.diarrheaMode = Storage.get('dieta_blanda_diarrhea_v1', false);
+        this.shoppingWeeks = Storage.get('dieta_blanda_shopping_weeks_v1', 1);
     },
 
     saveState() {
-        Storage.set('dieta_blanda_plan_v1', this.weeklyPlan);
-        Storage.set('dieta_blanda_shopping_v1', this.checkedShoppingItems);
+        Storage.set('dieta_blanda_plan_v2', this.weeklyPlan);
+        Storage.set('dieta_blanda_shopping_v2', this.checkedShoppingItems);
         Storage.set('dieta_blanda_diarrhea_v1', this.diarrheaMode);
+        Storage.set('dieta_blanda_shopping_weeks_v1', this.shoppingWeeks);
     },
 
     switchSubTab(subTabName) {
@@ -442,6 +648,25 @@ const PlanComidas = {
         }
     },
 
+    selectWeek(weekIdx) {
+        this.selectedWeek = weekIdx === 1 ? 1 : 0;
+        this.renderWeekSelector();
+        this.renderDailyMeals();
+        if (this.currentSubTab === 'opciones') this.renderOptionsCatalog();
+    },
+
+    renderWeekSelector() {
+        const w1Btn = document.getElementById('week-btn-0');
+        const w2Btn = document.getElementById('week-btn-1');
+        if (!w1Btn || !w2Btn) return;
+
+        const activeCls = 'flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition bg-sage-600 text-white shadow-xs';
+        const inactiveCls = 'flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold transition text-sage-800 hover:bg-sage-100';
+
+        w1Btn.className = this.selectedWeek === 0 ? activeCls : inactiveCls;
+        w2Btn.className = this.selectedWeek === 1 ? activeCls : inactiveCls;
+    },
+
     renderDaySelector() {
         const container = document.getElementById('day-selector');
         if (!container) return;
@@ -468,36 +693,41 @@ const PlanComidas = {
     },
 
     rotateMeal(slotKey) {
+        const planIdx = this.getActivePlanIndex();
         const options = this.MEAL_OPTIONS[slotKey].filter(opt => !this.diarrheaMode || !opt.hasDairy);
-        const currentId = this.weeklyPlan[this.selectedDayIndex][slotKey];
+        const currentId = this.weeklyPlan[planIdx][slotKey];
         const currentIdx = options.findIndex(o => o.id === currentId);
         const nextOption = options[(currentIdx + 1) % options.length];
 
-        this.weeklyPlan[this.selectedDayIndex][slotKey] = nextOption.id;
+        this.weeklyPlan[planIdx][slotKey] = nextOption.id;
         this.saveState();
         this.renderDailyMeals();
         App.showToast(`Plato rotado: ${nextOption.title}`, '🔄');
     },
 
     randomizeCurrentDay() {
+        const planIdx = this.getActivePlanIndex();
         this.MEAL_SLOTS.forEach(slot => {
             const pool = this.MEAL_OPTIONS[slot.key].filter(opt => !this.diarrheaMode || !opt.hasDairy);
             const randomOpt = pool[Math.floor(Math.random() * pool.length)];
-            this.weeklyPlan[this.selectedDayIndex][slot.key] = randomOpt.id;
+            this.weeklyPlan[planIdx][slot.key] = randomOpt.id;
         });
         this.saveState();
         this.renderDailyMeals();
-        App.showToast(`Menú combinado para el ${this.DAYS[this.selectedDayIndex]}`, '🎲');
+        App.showToast(`Menú combinado para ${this.DAYS[this.selectedDayIndex]} (Sem. ${this.selectedWeek + 1})`, '🎲');
     },
 
     renderDailyMeals() {
         const titleEl = document.getElementById('selected-day-title');
-        if (titleEl) titleEl.textContent = this.DAYS[this.selectedDayIndex];
+        if (titleEl) {
+            titleEl.textContent = `${this.DAYS[this.selectedDayIndex]} · Semana ${this.selectedWeek + 1}`;
+        }
 
         const container = document.getElementById('daily-meals-container');
         if (!container) return;
 
-        const dayPlan = this.weeklyPlan[this.selectedDayIndex] || this.DEFAULT_WEEKLY_PLAN[0];
+        const planIdx = this.getActivePlanIndex();
+        const dayPlan = this.weeklyPlan[planIdx] || this.DEFAULT_TWO_WEEK_PLAN[0];
 
         container.innerHTML = this.MEAL_SLOTS.map((slot, index) => {
             let meal = this.MEAL_OPTIONS[slot.key].find(m => m.id === dayPlan[slot.key]) || this.MEAL_OPTIONS[slot.key][0];
@@ -515,6 +745,7 @@ const PlanComidas = {
             }
 
             const totalOpts = this.MEAL_OPTIONS[slot.key].filter(o => !this.diarrheaMode || !o.hasDairy).length;
+            const safeTitle = meal.title.replace(/'/g, "\\'");
 
             return `
                 <article class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-sage-200/80 hover:border-sage-300 transition print-break">
@@ -553,7 +784,7 @@ const PlanComidas = {
                                 class="no-print flex-1 sm:flex-initial px-3.5 py-2.5 rounded-xl bg-sage-50 hover:bg-sage-100 text-sage-800 border border-sage-200 text-xs font-semibold transition flex items-center justify-center gap-1.5">
                                 <span>🔄</span> Rotar (${totalOpts})
                             </button>
-                            <button onclick="Diario.registrarComidaDirecta('${slot.label}', '${meal.title}')"
+                            <button onclick="Diario.registrarComidaDirecta('${slot.label}', '${safeTitle}')"
                                 class="no-print flex-1 sm:flex-initial px-3.5 py-2.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-xs font-semibold transition flex items-center justify-center gap-1.5"
                                 title="Registrar cómo te cayó esta comida en el Diario">
                                 <span>✍️</span> En Diario
@@ -569,7 +800,11 @@ const PlanComidas = {
         const filterContainer = document.getElementById('meal-filter-buttons');
         if (!filterContainer) return;
 
-        const filters = [{ key: 'all', label: 'Todas las comidas' }, ...this.MEAL_SLOTS.map(s => ({ key: s.key, label: `${s.icon} ${s.label}` }))];
+        const totalRecipes = Object.values(this.MEAL_OPTIONS).reduce((acc, arr) => acc + arr.length, 0);
+        const filters = [
+            { key: 'all', label: `Todas (${totalRecipes})` },
+            ...this.MEAL_SLOTS.map(s => ({ key: s.key, label: `${s.icon} ${s.label} (${this.MEAL_OPTIONS[s.key].length})` }))
+        ];
 
         filterContainer.innerHTML = filters.map(f => {
             const active = this.selectedCatalogFilter === f.key;
@@ -591,11 +826,14 @@ const PlanComidas = {
             ? this.MEAL_SLOTS
             : this.MEAL_SLOTS.filter(s => s.key === this.selectedCatalogFilter);
 
+        const planIdx = this.getActivePlanIndex();
+        const dayLabel = `${this.DAYS[this.selectedDayIndex]} (Sem. ${this.selectedWeek + 1})`;
+
         let html = '';
         slotsToShow.forEach(slot => {
             this.MEAL_OPTIONS[slot.key].forEach(opt => {
                 const isPaused = this.diarrheaMode && opt.hasDairy;
-                const isAssigned = (this.weeklyPlan[this.selectedDayIndex] || {})[slot.key] === opt.id;
+                const isAssigned = (this.weeklyPlan[planIdx] || {})[slot.key] === opt.id;
 
                 html += `
                     <div class="bg-white rounded-3xl p-5 shadow-sm border ${isPaused ? 'border-amber-200 opacity-70' : 'border-sage-200/80'} flex flex-col justify-between gap-4">
@@ -629,8 +867,8 @@ const PlanComidas = {
                             : 'bg-sage-600 hover:bg-sage-700 text-white shadow-sm'
                     }">
                             ${isAssigned
-                        ? `✓ Elegido para el ${this.DAYS[this.selectedDayIndex]}`
-                        : `Poner en el menú del ${this.DAYS[this.selectedDayIndex]}`}
+                        ? `✓ Elegido para ${dayLabel}`
+                        : `Poner en ${dayLabel}`}
                         </button>
                     </div>
                 `;
@@ -646,17 +884,55 @@ const PlanComidas = {
     },
 
     assignOptionToDay(slotKey, optionId) {
-        this.weeklyPlan[this.selectedDayIndex][slotKey] = optionId;
+        const planIdx = this.getActivePlanIndex();
+        this.weeklyPlan[planIdx][slotKey] = optionId;
         this.saveState();
         this.renderDailyMeals();
         this.renderOptionsCatalog();
-        App.showToast(`Agregado al menú del ${this.DAYS[this.selectedDayIndex]}`, '🍽️');
+        App.showToast(`Agregado al ${this.DAYS[this.selectedDayIndex]} (Sem. ${this.selectedWeek + 1})`, '🍽️');
+    },
+
+    // =========================================================================
+    // LISTA DEL SÚPER (1 SEMANA O 2 SEMANAS A ELECCIÓN)
+    // =========================================================================
+
+    setShoppingWeeks(weeks) {
+        this.shoppingWeeks = weeks === 2 ? 2 : 1;
+        this.saveState();
+        this.renderShoppingList();
+        App.showToast(
+            this.shoppingWeeks === 2 ? 'Lista ajustada para 2 semanas (14 días)' : 'Lista ajustada para 1 semana (7 días)',
+            '🛒'
+        );
+    },
+
+    updateShoppingWeeksUI() {
+        const btn1 = document.getElementById('shopping-weeks-btn-1');
+        const btn2 = document.getElementById('shopping-weeks-btn-2');
+        const tipBanner = document.getElementById('shopping-2weeks-tip');
+        const budgetLabel = document.getElementById('budget-total-label');
+
+        const activeCls = 'flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition bg-sage-600 text-white shadow-sm';
+        const inactiveCls = 'flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition text-sage-800 hover:bg-sage-100';
+
+        if (btn1 && btn2) {
+            btn1.className = this.shoppingWeeks === 1 ? activeCls : inactiveCls;
+            btn2.className = this.shoppingWeeks === 2 ? activeCls : inactiveCls;
+        }
+        if (tipBanner) {
+            tipBanner.classList.toggle('hidden', this.shoppingWeeks !== 2);
+        }
+        if (budgetLabel) {
+            budgetLabel.textContent = this.shoppingWeeks === 2 ? 'Despensa completa (2 sem.)' : 'Despensa completa (1 sem.)';
+        }
     },
 
     renderShoppingList() {
+        this.updateShoppingWeeksUI();
         const container = document.getElementById('shopping-categories-container');
         if (!container) return;
 
+        const isTwoWeeks = this.shoppingWeeks === 2;
         let total = 0;
         let completed = 0;
         let totalCost = 0;
@@ -667,30 +943,38 @@ const PlanComidas = {
             const itemsHtml = group.items.map((item, iIdx) => {
                 const key = `${gIdx}-${iIdx}`;
                 const isChecked = Boolean(this.checkedShoppingItems[key]);
+                const unit = isTwoWeeks ? item.qty2 : item.qty1;
+                const price = isTwoWeeks ? item.price2 : item.price1;
+
                 total++;
-                totalCost += item.price;
-                categorySubtotal += item.price;
+                totalCost += price;
+                categorySubtotal += price;
                 if (isChecked) {
                     completed++;
                 } else {
-                    remainingCost += item.price;
+                    remainingCost += price;
                 }
 
                 return `
                     <label class="flex items-center justify-between gap-3 p-2.5 rounded-xl hover:bg-sage-50 cursor-pointer transition select-none">
-                        <div class="flex items-center gap-3 min-w-0">
+                        <div class="flex items-start gap-3 min-w-0">
                             <input type="checkbox" ${isChecked ? 'checked' : ''}
                                 onchange="PlanComidas.toggleShoppingItem('${key}')"
-                                class="w-5 h-5 shrink-0 rounded-lg border-sage-300 text-sage-600 focus:ring-sage-500 cursor-pointer accent-sage-600">
+                                class="w-5 h-5 mt-0.5 shrink-0 rounded-lg border-sage-300 text-sage-600 focus:ring-sage-500 cursor-pointer accent-sage-600">
                             <div class="min-w-0">
-                                <span class="text-sm block truncate ${isChecked ? 'line-through text-slate-400' : 'text-slate-700 font-medium'}">
+                                <span class="text-sm block ${isChecked ? 'line-through text-slate-400' : 'text-slate-700 font-medium'}">
                                     ${item.name}
                                 </span>
-                                <span class="text-[11px] text-slate-400">${item.unit}</span>
+                                <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
+                                    <span class="text-[11px] font-semibold text-slate-500">${unit}</span>
+                                    ${isTwoWeeks && item.freshNote && !isChecked
+                        ? `<span class="text-[10px] bg-sky-50 text-sky-700 px-1.5 py-0.5 rounded-md border border-sky-100">${item.freshNote}</span>`
+                        : ''}
+                                </div>
                             </div>
                         </div>
                         <span class="text-xs font-semibold shrink-0 px-2.5 py-1 rounded-lg ${isChecked ? 'bg-slate-100 text-slate-400 line-through' : 'bg-sage-100/80 text-sage-800'}">
-                            ~$${item.price}
+                            ~$${price}
                         </span>
                     </label>
                 `;
@@ -702,7 +986,7 @@ const PlanComidas = {
                         <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
                             <span>${group.icon}</span> ${group.category}
                         </h3>
-                        <span class="text-xs font-semibold text-slate-500">~$${categorySubtotal} MXN</span>
+                        <span class="text-xs font-semibold text-slate-500">~$${categorySubtotal.toLocaleString('es-MX')} MXN</span>
                     </div>
                     <div class="space-y-1">
                         ${itemsHtml}
@@ -743,6 +1027,8 @@ const PlanComidas = {
     },
 
     copyShoppingList() {
+        const isTwoWeeks = this.shoppingWeeks === 2;
+        const periodLabel = isTwoWeeks ? '2 Semanas (14 días)' : '1 Semana (7 días)';
         const missing = [];
         let missingTotal = 0;
 
@@ -750,8 +1036,11 @@ const PlanComidas = {
             const groupMissing = group.items.filter((_, iIdx) => !this.checkedShoppingItems[`${gIdx}-${iIdx}`]);
             if (groupMissing.length > 0) {
                 const lines = groupMissing.map(item => {
-                    missingTotal += item.price;
-                    return `- ${item.name} (${item.unit}) — ~$${item.price} MXN`;
+                    const unit = isTwoWeeks ? item.qty2 : item.qty1;
+                    const price = isTwoWeeks ? item.price2 : item.price1;
+                    missingTotal += price;
+                    const note = isTwoWeeks && item.freshNote ? ` [${item.freshNote}]` : '';
+                    return `- ${item.name} (${unit}) — ~$${price} MXN${note}`;
                 });
                 missing.push(`${group.icon} ${group.category}:\n${lines.join('\n')}`);
             }
@@ -762,10 +1051,10 @@ const PlanComidas = {
             return;
         }
 
-        const textToCopy = `🛒 Lista del Súper (Plan de Carito — Dieta Blanda)\nEstimado por comprar: ~$${missingTotal} MXN\n\n${missing.join('\n\n')}`;
+        const textToCopy = `🛒 Lista del Súper — ${periodLabel} (Plan de Carito)\nEstimado por comprar: ~$${missingTotal.toLocaleString('es-MX')} MXN\n\n${missing.join('\n\n')}`;
 
         Storage.copyToClipboard(textToCopy)
-            .then(() => App.showToast('Artículos faltantes copiados al portapapeles', '📋'))
+            .then(() => App.showToast(`Lista de ${periodLabel} copiada`, '📋'))
             .catch(() => App.showToast('No se pudo copiar automáticamente', '⚠️'));
     },
 

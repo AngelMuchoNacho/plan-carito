@@ -149,14 +149,14 @@
                 </button>
             </nav>
 
-            <!-- SUBVISTA 1.1: ROTACIÓN SEMANAL -->
+            <!-- SUBVISTA 1.1: ROTACIÓN SEMANAL (2 SEMANAS / 14 DÍAS) -->
             <div id="plan-view-semanal" class="space-y-4">
                 <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-xs border border-sage-200/80 space-y-4">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div>
-                            <h2 class="text-base sm:text-lg font-bold text-slate-900">Menú de 7 Días</h2>
+                            <h2 class="text-base sm:text-lg font-bold text-slate-900">Menú de 14 Días (2 Semanas)</h2>
                             <p class="text-xs text-slate-500">
-                                5 comidas al día. Puedes rotar cualquier plato si deseas otra opción.
+                                42 recetas suaves sin monotonía. Puedes rotar cualquier plato si prefieres otra opción.
                             </p>
                         </div>
                         <div class="flex items-center gap-2 no-print">
@@ -170,6 +170,19 @@
                             </button>
                         </div>
                     </div>
+
+                    <!-- Selector Semana 1 / Semana 2 -->
+                    <div class="bg-sage-50 p-1 rounded-2xl border border-sage-200/70 flex gap-1 no-print">
+                        <button id="week-btn-0" onclick="PlanComidas.selectWeek(0)"
+                            class="flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition bg-sage-600 text-white shadow-xs">
+                            📅 Semana 1 (Días 1–7)
+                        </button>
+                        <button id="week-btn-1" onclick="PlanComidas.selectWeek(1)"
+                            class="flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold transition text-sage-800 hover:bg-sage-100">
+                            📅 Semana 2 (Días 8–14)
+                        </button>
+                    </div>
+
                     <!-- Selector de días -->
                     <div id="day-selector" class="grid grid-cols-4 sm:grid-cols-7 gap-2 no-print"></div>
                 </div>
@@ -207,9 +220,9 @@
                 <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-xs border border-sage-200/80 space-y-4">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div>
-                            <h2 class="text-base sm:text-lg font-bold text-slate-900">Despensa y Lista de Compras</h2>
+                            <h2 class="text-base sm:text-lg font-bold text-slate-900">Despensa y Lista del Súper</h2>
                             <p class="text-xs text-slate-500">
-                                Precios de referencia en México (MXN). Marca lo que ya tienes en casa.
+                                Elige si harás el súper para 1 o 2 semanas. Los básicos que rinden más no se duplican.
                             </p>
                         </div>
                         <div class="flex flex-wrap gap-2">
@@ -224,10 +237,30 @@
                         </div>
                     </div>
 
+                    <!-- Selector Súper 1 Semana vs 2 Semanas -->
+                    <div class="bg-sage-50 p-1.5 rounded-2xl border border-sage-200/80 flex gap-1.5">
+                        <button id="shopping-weeks-btn-1" onclick="PlanComidas.setShoppingWeeks(1)"
+                            class="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition bg-sage-600 text-white shadow-sm">
+                            🛒 Súper de 1 Semana (7 días)
+                        </button>
+                        <button id="shopping-weeks-btn-2" onclick="PlanComidas.setShoppingWeeks(2)"
+                            class="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition text-sage-800 hover:bg-sage-100">
+                            🛒 Súper de 2 Semanas (14 días)
+                        </button>
+                    </div>
+
+                    <!-- Consejo de conservación para 2 semanas -->
+                    <div id="shopping-2weeks-tip" class="hidden bg-sky-50 border border-sky-200/80 rounded-2xl p-3 text-xs text-sky-900 flex items-start gap-2.5">
+                        <span class="text-base">❄️</span>
+                        <p class="leading-relaxed">
+                            <strong>Tip de quincena:</strong> Congela la mitad del pollo, pavo y pescado en porciones para la Semana 2. Frutas y verduras delicadas (plátano, calabacita, perejil) llevan etiqueta para reponerlas frescas a mitad de quincena.
+                        </p>
+                    </div>
+
                     <!-- Presupuesto -->
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div class="bg-sage-50 border border-sage-200/70 rounded-2xl p-3">
-                            <span class="text-[11px] text-slate-500 font-medium block">Despensa completa</span>
+                            <span id="budget-total-label" class="text-[11px] text-slate-500 font-medium block">Despensa completa (1 sem.)</span>
                             <span id="budget-total" class="text-lg font-bold text-slate-900">$0 MXN</span>
                         </div>
                         <div class="bg-amber-50 border border-amber-200/70 rounded-2xl p-3">
