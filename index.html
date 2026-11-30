@@ -586,20 +586,51 @@
             <div id="schedule-list-container" class="space-y-3"></div>
 
             <!-- Generador de Archivo .ICS para Calendarios -->
-            <div class="bg-gradient-to-r from-indigo-700 to-teal-800 text-white rounded-3xl p-5 shadow-sm space-y-3">
+            <div class="bg-gradient-to-r from-indigo-700 to-teal-800 text-white rounded-3xl p-5 shadow-sm space-y-4">
                 <div class="flex items-start gap-3">
                     <span class="text-2xl mt-0.5">📅</span>
                     <div>
                         <h3 class="text-base font-bold">Sincronizar con tu Calendario (Android / iOS)</h3>
                         <p class="text-xs text-indigo-100 mt-1 leading-relaxed">
-                            Descarga un archivo <strong>.ics</strong> que creará alarmas diarias (10 minutos antes de cada comida) en Google Calendar, Apple Calendar o Samsung Calendar.
+                            Descarga un archivo <strong>.ics</strong> que creará alarmas (10 minutos antes) en Google Calendar, Samsung Calendar o Apple Calendar. Solo se incluirán las comidas marcadas arriba.
                         </p>
                     </div>
                 </div>
+
+                <div class="bg-white/10 backdrop-blur-xs rounded-2xl p-3 border border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                    <span class="text-xs font-semibold text-white">Duración de los recordatorios:</span>
+                    <select id="export-days-select"
+                        class="bg-white text-indigo-950 font-bold text-xs rounded-xl px-3 py-1.5 focus:outline-none cursor-pointer">
+                        <option value="7">7 días (1 semana)</option>
+                        <option value="14" selected>14 días (2 semanas sugeridas)</option>
+                        <option value="30">30 días (1 mes)</option>
+                    </select>
+                </div>
+
                 <button onclick="Horarios.downloadIcsCalendar()"
                     class="w-full py-3 px-4 rounded-xl bg-white text-indigo-950 font-bold text-xs sm:text-sm hover:bg-indigo-50 shadow-xs transition flex items-center justify-center gap-2">
-                    <span>📲</span> Descargar Recordatorios (.ics para Calendario)
+                    <span>📲</span> Descargar Recordatorios Acotados (.ics)
                 </button>
+            </div>
+
+            <!-- Caja de Ayuda: Limpieza Rápida de Calendario Sincronizado -->
+            <div class="bg-amber-50 rounded-3xl p-5 border border-amber-200/80 space-y-3">
+                <div class="flex items-center gap-2.5 text-amber-900 font-bold text-sm sm:text-base">
+                    <span class="text-xl">🧹</span>
+                    <h4>¿Se saturó tu calendario? Cómo limpiarlo en 30 segundos</h4>
+                </div>
+                <p class="text-xs text-amber-800 leading-relaxed">
+                    Al ser eventos repetitivos, <strong>no necesitas borrar día por día</strong>. Solo debes borrar 5 eventos en tu aplicación de Calendario (Samsung Calendar o Google Calendar):
+                </p>
+                <ol class="list-decimal list-inside text-xs text-amber-900 font-medium space-y-1.5 bg-white/70 rounded-2xl p-3.5 border border-amber-200/60">
+                    <li>Abre tu aplicación de <strong>Calendario</strong> en el celular y toca cualquier evento de <strong>"Desayuno (Dieta Blanda)"</strong>.</li>
+                    <li>Toca el botón <strong>Eliminar</strong> (icono de papelera).</li>
+                    <li>Cuando pregunte, selecciona <strong>"Todos los eventos de la serie"</strong> (o <em>"Este y todos los eventos futuros"</em>). ¡Se borrarán todos los desayunos de todos los meses de inmediato!</li>
+                    <li>Repite ese mismo paso para los otros 4: <strong>Colación Matutina, Comida, Colación Vespertina y Cena</strong>.</li>
+                </ol>
+                <p class="text-[11px] text-amber-700">
+                    💡 En solo 5 toques tu calendario volverá a quedar 100% limpio y despejado.
+                </p>
             </div>
 
             <!-- Tutorial PWA: Cómo guardar como App -->

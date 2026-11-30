@@ -1,20 +1,21 @@
 /**
  * Plan de Carito — Módulo de Horarios, Recordatorios y Calendario (horarios.js)
- * Permite personalizar los horarios de comidas y descargar un archivo .ics recurrente con alarmas.
+ * Permite personalizar los horarios de comidas y descargar recordatorios controlados sin saturar el calendario.
  */
 
 const Horarios = {
     STORAGE_KEY: 'dieta_blanda_horarios_v1',
 
     DEFAULT_SCHEDULE: [
-        { id: 'h_desayuno', label: 'Desayuno', icon: '🌅', time: '09:30', durationMin: 30, note: 'Huevos revueltos, pan tostado y manzana cocida' },
-        { id: 'h_colacion1', label: 'Colación Matutina', icon: '🍎', time: '12:30', durationMin: 20, note: 'Compota de manzana o gelatina + té tibio' },
-        { id: 'h_comida', label: 'Comida', icon: '🍲', time: '15:00', durationMin: 45, note: 'Caldo con pollo deshebrado o pescado al vapor' },
-        { id: 'h_colacion2', label: 'Colación Vespertina', icon: '🍵', time: '18:00', durationMin: 20, note: 'Galletas María/saladas con té de manzanilla' },
-        { id: 'h_cena', label: 'Cena Ligera', icon: '🌙', time: '21:00', durationMin: 30, note: 'Sopa de arroz caldosa o puré con huevo cocido' }
+        { id: 'h_desayuno', label: 'Desayuno', icon: '🌅', time: '09:30', durationMin: 30, note: 'Huevos revueltos, pan tostado y manzana cocida', enabled: true },
+        { id: 'h_colacion1', label: 'Colación Matutina', icon: '🍎', time: '12:30', durationMin: 20, note: 'Compota de manzana o gelatina + té tibio', enabled: true },
+        { id: 'h_comida', label: 'Comida', icon: '🍲', time: '15:00', durationMin: 45, note: 'Caldo con pollo deshebrado o pescado al vapor', enabled: true },
+        { id: 'h_colacion2', label: 'Colación Vespertina', icon: '🍵', time: '18:00', durationMin: 20, note: 'Galletas María/saladas con té de manzanilla', enabled: true },
+        { id: 'h_cena', label: 'Cena Ligera', icon: '🌙', time: '21:00', durationMin: 30, note: 'Sopa de arroz caldosa o puré con huevo cocido', enabled: true }
     ],
 
     schedule: [],
+    exportDays: 14, // Límite por defecto para evitar saturación infinita
 
     init() {
         this.loadSchedule();
@@ -22,7 +23,16 @@ const Horarios = {
     },
 
     loadSchedule() {
-        this.schedule = Storage.get(this.STORAGE_KEY, JSON.parse(JSON.stringify(this.DEFAULT_SCHEDULE)));
+        const saved = Storage.get(this.STORAGE_KEY, null);
+        if (saved && Array.isArray(saved)) {
+            // Asegurar que todos los items conserven propiedades necesarias
+            this.schedule = saved.map(item => ({
+                enabled: item.enabled !== false,
+                ...item
+            }));
+        } else {
+            this.schedule = JSON.parse(JSON.stringify(this.DEFAULT_SCHEDULE));
+        }
     },
 
     saveSchedule() {
@@ -46,6 +56,18 @@ const Horarios = {
         }
     },
 
+    toggleMeal(id, isChecked) {
+        const item = this.schedule.find(s => s.id === id);
+        if (item) {
+            item.enabled = isChecked;
+            this.saveSchedule();
+        }
+    },
+
+    setExportDays(days) {
+        this.exportDays = parseInt(days, 10) || 14;
+    },
+
     renderScheduleList() {
         const container = document.getElementById('schedule-list-container');
         if (!container) return;
@@ -53,6 +75,10 @@ const Horarios = {
         container.innerHTML = this.schedule.map(item => `
             <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-sage-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div class="flex items-center gap-3.5">
+                    <input type="checkbox" id="check-${item.id}" ${item.enabled ? 'checked' : ''}
+                        onchange="Horarios.toggleMeal('${item.id}', this.checked)"
+                        title="Incluir en recordatorios"
+                        class="w-5 h-5 rounded-md text-teal-600 focus:ring-teal-500 border-slate-300 cursor-pointer">
                     <div class="w-11 h-11 rounded-2xl bg-sage-50 border border-sage-200/70 flex items-center justify-center text-2xl shrink-0">
                         ${item.icon}
                     </div>
@@ -73,9 +99,19 @@ const Horarios = {
     },
 
     /**
-     * Genera dinámicamente un archivo .ics estándar RFC 5545 con repetición diaria y alarmas
+     * Genera dinámicamente un archivo .ics estándar RFC 5545 acotado en días
+     * y con UIDs deterministas para evitar duplicados infinitos en el calendario.
      */
     downloadIcsCalendar() {
+        const activeItems = this.schedule.filter(s => s.enabled !== false);
+        if (activeItems.length === 0) {
+            App.showToast('Selecciona al menos una comida (marca la casilla)', '⚠️');
+            return;
+        }
+
+        const daysSelect = document.getElementById('export-days-select');
+        const count = daysSelect ? (parseInt(daysSelect.value, 10) || 14) : this.exportDays;
+
         const now = new Date();
         const pad = (n) => String(n).padStart(2, '0');
 
@@ -88,14 +124,14 @@ const Horarios = {
         let ics = [
             'BEGIN:VCALENDAR',
             'VERSION:2.0',
-            'PRODID:-//Plan de Carito//Dieta Blanda 5 Comidas//ES',
+            'PRODID:-//Plan de Carito//Dieta Blanda//ES',
             'CALSCALE:GREGORIAN',
             'METHOD:PUBLISH',
             'X-WR-CALNAME:Plan de Comidas de Carito',
             'X-WR-TIMEZONE:America/Mexico_City'
         ];
 
-        this.schedule.forEach((item, idx) => {
+        activeItems.forEach((item) => {
             const [hours, minutes] = item.time.split(':');
             const startHour = pad(parseInt(hours, 10));
             const startMin = pad(parseInt(minutes, 10));
@@ -107,7 +143,9 @@ const Horarios = {
 
             const dtStart = `${year}${month}${day}T${startHour}${startMin}00`;
             const dtEnd = `${year}${month}${day}T${endHour}${endMin}00`;
-            const uid = `carito_${item.id}_${Date.now()}@plancarito.app`;
+
+            // UID fijo y determinista para sobreescribir si se reimporta
+            const uid = `carito_${item.id}_plan@plancarito.app`;
 
             ics.push(
                 'BEGIN:VEVENT',
@@ -115,7 +153,7 @@ const Horarios = {
                 `DTSTAMP:${dtStamp}`,
                 `DTSTART:${dtStart}`,
                 `DTEND:${dtEnd}`,
-                `RRULE:FREQ=DAILY`,
+                `RRULE:FREQ=DAILY;COUNT=${count}`,
                 `SUMMARY:${item.icon} ${item.label} (Dieta Blanda)`,
                 `DESCRIPTION:Hora de tu ${item.label}. Recuerda comer tranquila, porciones pequeñas y masticar lento.\\nSugerencia: ${item.note}`,
                 'STATUS:CONFIRMED',
@@ -132,16 +170,55 @@ const Horarios = {
         ics.push('END:VCALENDAR');
 
         const icsString = ics.join('\r\n');
-        const blob = new Blob([icsString], { type: 'text/calendar;charset=utf-8' });
+        this._triggerDownload(icsString, `recordatorios_comidas_${count}dias.ics`);
+
+        App.showToast(`Recordatorios para ${count} días descargados`, '📅');
+    },
+
+    /**
+     * Genera un archivo .ics con METHOD:CANCEL para cancelar eventos sincronizados con UIDs estándar
+     */
+    downloadCancelIcs() {
+        const now = new Date();
+        const pad = (n) => String(n).padStart(2, '0');
+        const dtStamp = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}T${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}Z`;
+
+        let ics = [
+            'BEGIN:VCALENDAR',
+            'VERSION:2.0',
+            'PRODID:-//Plan de Carito//Dieta Blanda//ES',
+            'CALSCALE:GREGORIAN',
+            'METHOD:CANCEL',
+            'X-WR-CALNAME:Plan de Comidas de Carito'
+        ];
+
+        this.DEFAULT_SCHEDULE.forEach((item) => {
+            ics.push(
+                'BEGIN:VEVENT',
+                `UID:carito_${item.id}_plan@plancarito.app`,
+                `DTSTAMP:${dtStamp}`,
+                'STATUS:CANCELLED',
+                `SUMMARY:${item.icon} ${item.label} (Dieta Blanda)`,
+                'END:VEVENT'
+            );
+        });
+
+        ics.push('END:VCALENDAR');
+
+        this._triggerDownload(ics.join('\r\n'), 'cancelar_recordatorios_carito.ics');
+        App.showToast('Archivo de cancelación descargado', '🧹');
+    },
+
+    _triggerDownload(content, filename) {
+        const blob = new Blob([content], { type: 'text/calendar;charset=utf-8' });
         const url = URL.createObjectURL(blob);
         const link = document.createElement('a');
         link.href = url;
-        link.download = 'horarios_comidas_carito.ics';
+        link.download = filename;
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
-
-        App.showToast('Archivo .ics descargado para tu calendario', '📅');
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 };
 
