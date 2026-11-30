@@ -913,12 +913,12 @@ const PlanComidas = {
             }
             if (btn) {
                 if (st === subTabName) {
-                    btn.className = 'plan-subtab-btn w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-2xl text-left transition bg-sage-600 text-white shadow-xs';
-                    if (desc) desc.className = 'plan-subtab-desc text-[11px] text-sage-100 block truncate';
+                    btn.className = 'plan-subtab-btn w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-2xl text-left transition bg-sage-600 text-white shadow-sm';
+                    if (desc) desc.className = 'plan-subtab-desc text-xs text-sage-100 block truncate';
                     if (iconBox) iconBox.className = 'w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center text-lg shrink-0';
                 } else {
                     btn.className = 'plan-subtab-btn w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-2xl text-left transition hover:bg-sage-50 text-slate-800';
-                    if (desc) desc.className = 'plan-subtab-desc text-[11px] text-slate-500 block truncate';
+                    if (desc) desc.className = 'plan-subtab-desc text-xs text-slate-500 block truncate';
                     if (iconBox) iconBox.className = 'w-9 h-9 rounded-xl bg-sage-100/80 flex items-center justify-center text-lg shrink-0';
                 }
             }
@@ -985,7 +985,7 @@ const PlanComidas = {
         const w2Btn = document.getElementById('week-btn-1');
         if (!w1Btn || !w2Btn) return;
 
-        const activeCls = 'flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition bg-sage-600 text-white shadow-xs';
+        const activeCls = 'flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition bg-sage-600 text-white shadow-sm';
         const inactiveCls = 'flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold transition text-sage-800 hover:bg-sage-100';
 
         w1Btn.className = this.selectedWeek === 0 ? activeCls : inactiveCls;
@@ -1098,7 +1098,7 @@ const PlanComidas = {
                 const fallback = this.MEAL_OPTIONS[slot.key].find(m => m.id === meal.fallbackId);
                 if (fallback) {
                     swappedNotice = `
-                        <span class="inline-flex items-center gap-1 text-[11px] font-medium bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full">
+                        <span class="inline-flex items-center gap-1 text-xs font-medium bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full">
                             🩹 Adaptado sin lácteos
                         </span>`;
                     meal = fallback;
@@ -1118,10 +1118,10 @@ const PlanComidas = {
             let pantryBadgeHtml = '';
             if (pantryStatus) {
                 if (pantryStatus.isReady) {
-                    pantryBadgeHtml = `<span class="inline-flex items-center gap-1 text-[11px] font-semibold bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full">✅ Tienes todo</span>`;
+                    pantryBadgeHtml = `<span class="inline-flex items-center gap-1 text-xs font-semibold bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full">✅ Tienes todo</span>`;
                 } else {
                     const missingPreview = pantryStatus.missingNames.slice(0, 2).join(', ') + (pantryStatus.missingNames.length > 2 ? ` +${pantryStatus.missingNames.length - 2}` : '');
-                    pantryBadgeHtml = `<span class="inline-flex items-center gap-1 text-[11px] font-medium bg-amber-50 text-amber-800 border border-amber-200/80 px-2.5 py-0.5 rounded-full">🗄️ Falta: ${missingPreview}</span>`;
+                    pantryBadgeHtml = `<span class="inline-flex items-center gap-1 text-xs font-medium bg-amber-50 text-amber-800 border border-amber-200/80 px-2.5 py-0.5 rounded-full">🗄️ Falta: ${missingPreview}</span>`;
                 }
             }
 
@@ -1139,9 +1139,9 @@ const PlanComidas = {
                                     <span class="text-xs font-bold uppercase tracking-wide px-2.5 py-0.5 rounded-full ${slot.badgeColor}">
                                         ${index + 1}. ${slot.label}
                                     </span>
-                                    <span class="text-xs text-slate-400 font-medium">⏰ ${slot.time}</span>
-                                    ${detail ? `<span class="text-[11px] font-medium bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">⏱️ ${detail.prepTime}</span>` : ''}
-                                    ${meal.hasDairy ? '<span class="text-[11px] font-medium bg-blue-50 text-blue-700 px-2 py-0.5 rounded-full">🥛 Con Panela / Lácteo</span>' : ''}
+                                    <span class="text-xs text-slate-500 font-medium">⏰ ${slot.time}</span>
+                                    ${detail ? `<span class="text-xs font-medium bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">⏱️ ${detail.prepTime}</span>` : ''}
+                                    ${meal.hasDairy ? '<span class="text-xs font-medium bg-blue-50 text-blue-700 px-2 py-0.5 rounded-full">🥛 Con Panela / Lácteo</span>' : ''}
                                     ${swappedNotice}
                                     ${pantryBadgeHtml}
                                 </div>
@@ -1153,8 +1153,8 @@ const PlanComidas = {
                                     ${meal.desc}
                                 </p>
                                 <div class="flex flex-wrap items-center gap-1.5 pt-1">
-                                    <span class="text-[11px] font-semibold text-slate-500">🍳 Utensilios:</span>
-                                    ${(meal.utensils || []).map(u => `<span class="text-[11px] bg-slate-100 text-slate-700 px-2 py-0.5 rounded-lg">${u}</span>`).join('')}
+                                    <span class="text-xs font-semibold text-slate-500">🍳 Utensilios:</span>
+                                    ${(meal.utensils || []).map(u => `<span class="text-xs bg-slate-100 text-slate-700 px-2 py-0.5 rounded-lg">${u}</span>`).join('')}
                                 </div>
                                 <p class="text-xs text-sage-700 bg-sage-50 inline-block px-3 py-1.5 rounded-xl mt-2">
                                     💡 <strong>Tip:</strong> ${meal.tip}
@@ -1164,7 +1164,7 @@ const PlanComidas = {
 
                         <div class="grid grid-cols-3 sm:flex sm:flex-col items-stretch gap-2 mt-2 sm:mt-0 shrink-0">
                             <button onclick="PlanComidas.openRecipeModal('${slot.key}', '${meal.id}')"
-                                class="no-print px-3.5 py-2.5 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-xs font-bold shadow-xs transition flex items-center justify-center gap-1.5">
+                                class="no-print px-3.5 py-2.5 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-xs font-bold shadow-sm transition flex items-center justify-center gap-1.5">
                                 <span>📖</span> Ver receta
                             </button>
                             <button onclick="PlanComidas.rotateMeal('${slot.key}')"
@@ -1255,7 +1255,7 @@ const PlanComidas = {
                     </p>
                     <div class="flex flex-wrap justify-center gap-2 pt-1">
                         <button onclick="PlanComidas.switchSubTab('alacena')"
-                            class="px-4 py-2 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-xs font-bold shadow-xs transition">
+                            class="px-4 py-2 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-xs font-bold shadow-sm transition">
                             🗄️ Ir a Mi Alacena
                         </button>
                         <button onclick="PlanComidas.toggleCatalogPantryFilter()"
@@ -1277,10 +1277,10 @@ const PlanComidas = {
             let pantryBadge = '';
             if (pantryStatus) {
                 if (pantryStatus.isReady) {
-                    pantryBadge = `<span class="text-[11px] font-semibold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">✅ Tienes todo</span>`;
+                    pantryBadge = `<span class="text-xs font-semibold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">✅ Tienes todo</span>`;
                 } else {
                     const missingPreview = pantryStatus.missingNames.slice(0, 2).join(', ') + (pantryStatus.missingNames.length > 2 ? ` +${pantryStatus.missingNames.length - 2}` : '');
-                    pantryBadge = `<span class="text-[11px] font-medium bg-amber-50 text-amber-800 border border-amber-200/70 px-2 py-0.5 rounded-full">🗄️ Falta: ${missingPreview}</span>`;
+                    pantryBadge = `<span class="text-xs font-medium bg-amber-50 text-amber-800 border border-amber-200/70 px-2 py-0.5 rounded-full">🗄️ Falta: ${missingPreview}</span>`;
                 }
             }
 
@@ -1292,22 +1292,22 @@ const PlanComidas = {
                                 <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${slot.badgeColor}">
                                     ${slot.icon} ${slot.label}
                                 </span>
-                                ${detail ? `<span class="text-[11px] font-medium bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">⏱️ ${detail.prepTime}</span>` : ''}
+                                ${detail ? `<span class="text-xs font-medium bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">⏱️ ${detail.prepTime}</span>` : ''}
                                 ${pantryBadge}
                             </div>
                             ${opt.hasDairy
-                    ? `<span class="text-[11px] font-medium px-2 py-0.5 rounded-full ${isPaused ? 'bg-amber-100 text-amber-800' : 'bg-blue-50 text-blue-700'}">
+                    ? `<span class="text-xs font-medium px-2 py-0.5 rounded-full ${isPaused ? 'bg-amber-100 text-amber-800' : 'bg-blue-50 text-blue-700'}">
                                     ${isPaused ? '⏸️ Pausado hoy (diarrea)' : '🥛 Con Panela / Lácteo'}
                                    </span>`
-                    : '<span class="text-[11px] font-medium bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full">🌿 Apto siempre</span>'
+                    : '<span class="text-xs font-medium bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full">🌿 Apto siempre</span>'
                 }
                         </div>
                         <h3 onclick="PlanComidas.openRecipeModal('${slot.key}', '${opt.id}')"
                             class="text-base font-bold text-slate-900 hover:text-sage-700 cursor-pointer transition">${opt.title}</h3>
                         <p class="text-sm text-slate-600 leading-relaxed">${opt.desc}</p>
                         <div class="flex flex-wrap items-center gap-1 pt-0.5">
-                            <span class="text-[11px] font-semibold text-slate-500">🍳</span>
-                            ${(opt.utensils || []).map(u => `<span class="text-[11px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded-lg">${u}</span>`).join('')}
+                            <span class="text-xs font-semibold text-slate-500">🍳</span>
+                            ${(opt.utensils || []).map(u => `<span class="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded-lg">${u}</span>`).join('')}
                         </div>
                         <p class="text-xs text-sage-700">💡 ${opt.tip}</p>
                     </div>
@@ -1320,7 +1320,7 @@ const PlanComidas = {
                         <button onclick="PlanComidas.assignOptionToDay('${slot.key}', '${opt.id}')"
                             ${isPaused ? 'disabled' : ''}
                             class="flex-1 py-2.5 px-3 rounded-xl text-xs font-semibold transition ${isPaused
-                    ? 'bg-slate-100 text-slate-400 cursor-not-allowed'
+                    ? 'bg-slate-100 text-slate-500 cursor-not-allowed'
                     : isAssigned
                         ? 'bg-sage-100 text-sage-800 border border-sage-300'
                         : 'bg-sage-600 hover:bg-sage-700 text-white shadow-sm'
@@ -1513,12 +1513,12 @@ const PlanComidas = {
                 btn.classList.remove('bg-emerald-200');
                 btn.classList.add('bg-emerald-600');
                 knob.classList.remove('translate-x-0');
-                knob.classList.add('translate-x-4');
+                knob.classList.add('translate-x-5');
             } else {
                 btn.classList.add('bg-emerald-200');
                 btn.classList.remove('bg-emerald-600');
                 knob.classList.add('translate-x-0');
-                knob.classList.remove('translate-x-4');
+                knob.classList.remove('translate-x-5');
             }
         }
 
@@ -1731,13 +1731,13 @@ const PlanComidas = {
                 if (purchaseInfo) {
                     const { entry, expiry } = purchaseInfo;
                     if (expiry.status === 'expired') {
-                        purchaseBadgeHtml = `<span class="text-[10px] font-bold bg-rose-100 text-rose-800 px-1.5 py-0.5 rounded-md">🔴 ${expiry.label}</span>`;
+                        purchaseBadgeHtml = `<span class="text-xs font-bold bg-rose-100 text-rose-800 px-1.5 py-0.5 rounded-md">🔴 ${expiry.label}</span>`;
                     } else if (expiry.status === 'soon') {
-                        purchaseBadgeHtml = `<span class="text-[10px] font-bold bg-amber-100 text-amber-900 px-1.5 py-0.5 rounded-md">🟠 ${expiry.label}</span>`;
+                        purchaseBadgeHtml = `<span class="text-xs font-bold bg-amber-100 text-amber-900 px-1.5 py-0.5 rounded-md">🟠 ${expiry.label}</span>`;
                     } else if (expiry.status === 'ok') {
-                        purchaseBadgeHtml = `<span class="text-[10px] font-medium bg-teal-50 text-teal-800 px-1.5 py-0.5 rounded-md">📅 Cad. ${RegistroCompras.formatMiniDate(entry.expiryDate)}</span>`;
+                        purchaseBadgeHtml = `<span class="text-xs font-medium bg-teal-50 text-teal-800 px-1.5 py-0.5 rounded-md">📅 Cad. ${RegistroCompras.formatMiniDate(entry.expiryDate)}</span>`;
                     } else if (entry.quantity) {
-                        purchaseBadgeHtml = `<span class="text-[10px] font-medium bg-sage-100 text-sage-800 px-1.5 py-0.5 rounded-md">📦 ${entry.quantity}</span>`;
+                        purchaseBadgeHtml = `<span class="text-xs font-medium bg-sage-100 text-sage-800 px-1.5 py-0.5 rounded-md">📦 ${entry.quantity}</span>`;
                     }
                 }
 
@@ -1755,7 +1755,7 @@ const PlanComidas = {
                                     ${item.shortName}
                                 </span>
                                 <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
-                                    <span class="text-[11px] text-slate-400 truncate max-w-[180px]">
+                                    <span class="text-xs text-slate-500 truncate max-w-[180px]">
                                         ${item.name}
                                     </span>
                                     ${purchaseBadgeHtml}
@@ -1765,12 +1765,12 @@ const PlanComidas = {
                         <div class="flex items-center gap-1.5 shrink-0">
                             <button type="button" onclick="RegistroCompras.openWithIngredient('${item.id}')"
                                 title="Registrar compra, costo y caducidad de ${item.shortName}"
-                                class="px-2 py-1 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200/70 text-[11px] font-semibold transition">
+                                class="px-2 py-1 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200/70 text-xs font-semibold transition">
                                 🧾
                             </button>
-                            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-lg ${inPantry
+                            <span class="text-xs font-semibold px-2 py-0.5 rounded-lg ${inPantry
                                 ? 'bg-emerald-100 text-emerald-800'
-                                : 'bg-slate-100 text-slate-400'
+                                : 'bg-slate-100 text-slate-500'
                             }">
                                 ${inPantry ? '✓ En casa' : 'Sin stock'}
                             </span>
@@ -1880,21 +1880,21 @@ const PlanComidas = {
                                 onchange="PlanComidas.toggleShoppingItem('${key}')"
                                 class="w-5 h-5 mt-0.5 shrink-0 rounded-lg border-sage-300 text-sage-600 focus:ring-sage-500 cursor-pointer accent-sage-600">
                             <div class="min-w-0">
-                                <span class="text-sm block ${isChecked ? 'line-through text-slate-400' : 'text-slate-700 font-medium'}">
+                                <span class="text-sm block ${isChecked ? 'line-through text-slate-500' : 'text-slate-700 font-medium'}">
                                     ${item.name}
                                 </span>
                                 <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
-                                    <span class="text-[11px] font-semibold text-slate-500">${unit}</span>
+                                    <span class="text-xs font-semibold text-slate-500">${unit}</span>
                                     ${inPantry
-                        ? '<span class="text-[10px] bg-emerald-50 text-emerald-700 font-semibold px-1.5 py-0.5 rounded-md border border-emerald-200/80">🗄️ En alacena</span>'
+                        ? '<span class="text-xs bg-emerald-50 text-emerald-700 font-semibold px-1.5 py-0.5 rounded-md border border-emerald-200/80">🗄️ En alacena</span>'
                         : ''}
                                     ${isTwoWeeks && item.freshNote && !isChecked
-                        ? `<span class="text-[10px] bg-sky-50 text-sky-700 px-1.5 py-0.5 rounded-md border border-sky-100">${item.freshNote}</span>`
+                        ? `<span class="text-xs bg-sky-50 text-sky-700 px-1.5 py-0.5 rounded-md border border-sky-100">${item.freshNote}</span>`
                         : ''}
                                 </div>
                             </div>
                         </div>
-                        <span class="text-xs font-semibold shrink-0 px-2.5 py-1 rounded-lg ${isChecked ? 'bg-slate-100 text-slate-400 line-through' : 'bg-sage-100/80 text-sage-800'}">
+                        <span class="text-xs font-semibold shrink-0 px-2.5 py-1 rounded-lg ${isChecked ? 'bg-slate-100 text-slate-500 line-through' : 'bg-sage-100/80 text-sage-800'}">
                             ~$${price}
                         </span>
                     </label>
@@ -1993,7 +1993,7 @@ const PlanComidas = {
                             </span>
                             <h3 class="text-base font-bold text-slate-900 leading-snug">${u.name}</h3>
                         </div>
-                        <span class="text-[11px] font-semibold bg-sage-100 text-sage-800 px-2.5 py-1 rounded-xl shrink-0">
+                        <span class="text-xs font-semibold bg-sage-100 text-sage-800 px-2.5 py-1 rounded-xl shrink-0">
                             ${u.priceRange}
                         </span>
                     </div>
@@ -2081,7 +2081,7 @@ const PlanComidas = {
 
             <div class="bg-sage-50/80 border border-sage-200/70 rounded-2xl p-4 space-y-2">
                 <h4 class="text-xs sm:text-sm font-bold text-sage-900 flex items-center gap-1.5">
-                    <span>🛒</span> Ingredientes <span class="text-[11px] font-normal text-sage-600">(puedes ir marcando)</span>
+                    <span>🛒</span> Ingredientes <span class="text-xs font-normal text-sage-600">(puedes ir marcando)</span>
                 </h4>
                 <div class="divide-y divide-sage-100/80">
                     ${ingredientsHtml}
@@ -2118,7 +2118,7 @@ const PlanComidas = {
                 <span>✍️</span> Registrar en Diario
             </button>
             <button type="button" onclick="PlanComidas.closeRecipeModal()"
-                class="px-5 py-2.5 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-xs font-bold shadow-xs transition">
+                class="px-5 py-2.5 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-xs font-bold shadow-sm transition">
                 Listo, cerrar
             </button>
         `;

@@ -76,7 +76,7 @@ const Diario = {
         const labels = ['1 (Excelente)', '2 (Leve molestia)', '3 (Regular)', '4 (Molesto)', '5 (Fuerte dolor)'];
         scoreContainer.innerHTML = [1, 2, 3, 4, 5].map(val => `
             <button type="button" onclick="Diario.setMorningScore(${val})"
-                class="flex-1 py-2 sm:py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all ${this.morningForm.score === val
+                class="flex-1 min-h-[44px] py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all ${this.morningForm.score === val
                 ? 'bg-sage-600 text-white shadow-md scale-105'
                 : 'bg-sage-50 text-slate-700 hover:bg-sage-100 border border-sage-200/70'}">
                 ${val}
@@ -91,7 +91,7 @@ const Diario = {
             const isSelected = this.morningForm.symptoms.includes(s);
             return `
                 <button type="button" onclick="Diario.toggleMorningSymptom('${s}')"
-                    class="px-3 py-1.5 rounded-full text-xs font-medium transition-all ${isSelected
+                    class="px-3.5 py-2 min-h-[38px] rounded-full text-xs font-medium transition-all ${isSelected
                     ? 'bg-emerald-600 text-white shadow-sm'
                     : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
                     ${s}
@@ -183,7 +183,7 @@ const Diario = {
             const isSelected = this.mealForm.slot === m;
             return `
                 <button type="button" onclick="Diario.setMealSlot('${m}')"
-                    class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${isSelected
+                    class="px-3.5 py-2 min-h-[38px] rounded-full text-xs font-semibold transition-all ${isSelected
                     ? 'bg-teal-700 text-white shadow-sm'
                     : 'bg-teal-50 text-teal-800 hover:bg-teal-100'}">
                     ${m}
@@ -195,7 +195,7 @@ const Diario = {
         const labels = ['1 (Excelente, cero pesadez)', '2 (Muy bien)', '3 (Ligera inflamación)', '4 (Pesado / cayó regular)', '5 (Me cayó mal / inflamó)'];
         scoreContainer.innerHTML = [1, 2, 3, 4, 5].map(val => `
             <button type="button" onclick="Diario.setMealScore(${val})"
-                class="flex-1 py-2 sm:py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all ${this.mealForm.score === val
+                class="flex-1 min-h-[44px] py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all ${this.mealForm.score === val
                 ? 'bg-teal-700 text-white shadow-md scale-105'
                 : 'bg-teal-50 text-slate-700 hover:bg-teal-100 border border-teal-200/70'}">
                 ${val}
@@ -210,7 +210,7 @@ const Diario = {
             const isSelected = this.mealForm.symptoms.includes(s);
             return `
                 <button type="button" onclick="Diario.toggleMealSymptom('${s}')"
-                    class="px-3 py-1.5 rounded-full text-xs font-medium transition-all ${isSelected
+                    class="px-3.5 py-2 min-h-[38px] rounded-full text-xs font-medium transition-all ${isSelected
                     ? 'bg-teal-700 text-white shadow-sm'
                     : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
                     ${s}
@@ -341,7 +341,7 @@ const Diario = {
                 <div class="text-center py-10 px-4 bg-slate-50/60 rounded-3xl border border-dashed border-slate-200">
                     <span class="text-3xl block mb-2">🌿</span>
                     <p class="text-sm font-semibold text-slate-700">Tu diario está esperando tu primer registro</p>
-                    <p class="text-xs text-slate-400 mt-1 max-w-sm mx-auto">
+                    <p class="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
                         Registra cómo despertaste o cómo te cayó una comida con los botones de arriba. Se guardará de forma privada aquí.
                     </p>
                 </div>
@@ -357,20 +357,21 @@ const Diario = {
                     <div class="bg-white rounded-2xl p-4 shadow-sm border border-amber-200/80 flex items-start justify-between gap-3">
                         <div class="space-y-1.5 flex-1 min-w-0">
                             <div class="flex flex-wrap items-center gap-2">
-                                <span class="bg-amber-100 text-amber-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                                <span class="bg-amber-100 text-amber-800 text-xs font-bold px-2.5 py-0.5 rounded-full">
                                     ☀️ Despertar: Nivel ${entry.score}/5
                                 </span>
-                                <span class="text-[11px] text-slate-400">${timeStr}</span>
+                                <span class="text-xs text-slate-500">${timeStr}</span>
                             </div>
                             <p class="text-xs text-slate-600">
                                 <strong>Sueño:</strong> ${entry.sleep}
                             </p>
                             <div class="flex flex-wrap gap-1 pt-0.5">
-                                ${entry.symptoms.map(s => `<span class="text-[11px] bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md">${s}</span>`).join('')}
+                                ${entry.symptoms.map(s => `<span class="text-xs bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md">${s}</span>`).join('')}
                             </div>
                         </div>
-                        <button onclick="Diario.deleteEntry('${entry.id}')"
-                            class="text-slate-400 hover:text-rose-500 text-sm p-1 transition" title="Eliminar registro">
+                        <button type="button" onclick="Diario.deleteEntry('${entry.id}')"
+                            aria-label="Eliminar registro"
+                            class="w-10 h-10 rounded-xl flex items-center justify-center text-slate-500 hover:text-rose-600 hover:bg-rose-50 text-sm transition shrink-0" title="Eliminar registro">
                             🗑️
                         </button>
                     </div>
@@ -380,18 +381,19 @@ const Diario = {
                     <div class="bg-white rounded-2xl p-4 shadow-sm border border-teal-200/80 flex items-start justify-between gap-3">
                         <div class="space-y-1.5 flex-1 min-w-0">
                             <div class="flex flex-wrap items-center gap-2">
-                                <span class="bg-teal-100 text-teal-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                                <span class="bg-teal-100 text-teal-800 text-xs font-bold px-2.5 py-0.5 rounded-full">
                                     🍽️ ${entry.slot}: Tolerancia ${entry.score}/5
                                 </span>
-                                <span class="text-[11px] text-slate-400">${timeStr}</span>
+                                <span class="text-xs text-slate-500">${timeStr}</span>
                             </div>
                             ${entry.foodDetail ? `<p class="text-xs text-slate-800 font-semibold">${entry.foodDetail}</p>` : ''}
                             <div class="flex flex-wrap gap-1 pt-0.5">
-                                ${entry.symptoms.map(s => `<span class="text-[11px] bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md">${s}</span>`).join('')}
+                                ${entry.symptoms.map(s => `<span class="text-xs bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md">${s}</span>`).join('')}
                             </div>
                         </div>
-                        <button onclick="Diario.deleteEntry('${entry.id}')"
-                            class="text-slate-400 hover:text-rose-500 text-sm p-1 transition" title="Eliminar registro">
+                        <button type="button" onclick="Diario.deleteEntry('${entry.id}')"
+                            aria-label="Eliminar registro"
+                            class="w-10 h-10 rounded-xl flex items-center justify-center text-slate-500 hover:text-rose-600 hover:bg-rose-50 text-sm transition shrink-0" title="Eliminar registro">
                             🗑️
                         </button>
                     </div>
@@ -401,15 +403,16 @@ const Diario = {
                     <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex items-start justify-between gap-3">
                         <div class="space-y-1 flex-1 min-w-0">
                             <div class="flex items-center gap-2">
-                                <span class="bg-slate-100 text-slate-700 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                                <span class="bg-slate-100 text-slate-700 text-xs font-bold px-2.5 py-0.5 rounded-full">
                                     📝 Nota Libre
                                 </span>
-                                <span class="text-[11px] text-slate-400">${timeStr}</span>
+                                <span class="text-xs text-slate-500">${timeStr}</span>
                             </div>
                             <p class="text-xs sm:text-sm text-slate-700 leading-relaxed pt-1 whitespace-pre-wrap">${entry.content}</p>
                         </div>
-                        <button onclick="Diario.deleteEntry('${entry.id}')"
-                            class="text-slate-400 hover:text-rose-500 text-sm p-1 transition" title="Eliminar registro">
+                        <button type="button" onclick="Diario.deleteEntry('${entry.id}')"
+                            aria-label="Eliminar registro"
+                            class="w-10 h-10 rounded-xl flex items-center justify-center text-slate-500 hover:text-rose-600 hover:bg-rose-50 text-sm transition shrink-0" title="Eliminar registro">
                             🗑️
                         </button>
                     </div>

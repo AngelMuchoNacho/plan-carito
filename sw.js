@@ -1,5 +1,5 @@
 // Service Worker básico para Plan de Carito (PWA)
-const CACHE_NAME = 'plan-carito-v7';
+const CACHE_NAME = 'plan-carito-v8';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -55,6 +55,14 @@ self.addEventListener('fetch', (event) => {
         return cachedResponse;
       }
       return fetch(event.request).then((networkResponse) => {
+        // Cachear dinámicamente recursos estáticos externos (Tailwind CDN, Google Fonts) para modo offline
+        if (networkResponse && (networkResponse.status === 200 || networkResponse.type === 'opaque')) {
+          const url = event.request.url;
+          if (url.includes('cdn.tailwindcss.com') || url.includes('fonts.googleapis.com') || url.includes('fonts.gstatic.com')) {
+            const responseClone = networkResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, responseClone));
+          }
+        }
         return networkResponse;
       }).catch(() => {
         // Si no hay red y solicita HTML, devolver index.html de la caché

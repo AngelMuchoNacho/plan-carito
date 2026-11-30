@@ -1,6 +1,19 @@
 /* ==========================================================================
-   Plan de Carito — Estilos Mobile-First y Personalizados (styles.css)
+   Plan de Carito — Sistema de Estilos Mobile-First y Accesibilidad (styles.css)
    ========================================================================== */
+
+:root {
+    --nav-h: 4.5rem;
+    --radius-card: 1.5rem;      /* rounded-3xl: tarjetas y modales */
+    --radius-panel: 1rem;       /* rounded-2xl: contenedores internos */
+    --radius-control: 0.75rem;  /* rounded-xl: botones e inputs */
+    --radius-pill: 9999px;      /* rounded-full: badges y chips */
+    --color-sage-50: #f4f8f6;
+    --color-sage-200: #c7dfd4;
+    --color-sage-500: #4f8e78;
+    --color-sage-600: #3c7260;
+    --focus-ring: #4f8e78;
+}
 
 /* Suavidad en transiciones y desplazamiento */
 html {
@@ -9,7 +22,38 @@ html {
 }
 
 body {
-    padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(var(--nav-h) + 0.75rem + env(safe-area-inset-bottom, 0px));
+    overflow-x: hidden;
+}
+
+/* Posición dinámica del toast sobre la barra de navegación inferior */
+.app-toast {
+    bottom: calc(var(--nav-h) + 0.75rem + env(safe-area-inset-bottom, 0px));
+}
+
+/* Evitar zoom automático de iOS Safari al enfocar inputs en móvil */
+@media (max-width: 639px) {
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    input[type="time"],
+    select,
+    textarea {
+        font-size: 16px;
+    }
+}
+
+/* Foco visible consistente para navegación con teclado */
+:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+}
+
+button:focus:not(:focus-visible),
+select:focus:not(:focus-visible),
+input:focus:not(:focus-visible),
+textarea:focus:not(:focus-visible) {
+    outline: none;
 }
 
 /* Ocultar barras de desplazamiento manteniendo funcionalidad */
@@ -28,8 +72,80 @@ body {
 }
 
 /* Transición suave para microinteracciones */
-button, input, textarea {
-    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+button,
+input,
+select,
+textarea {
+    transition: background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+                border-color 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+                color 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+                transform 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+                box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Componentes base reutilizables */
+.card {
+    background-color: #ffffff;
+    border-radius: var(--radius-card);
+    border: 1px solid rgba(199, 223, 212, 0.8);
+    box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    min-height: 44px;
+    padding: 0.625rem 0.875rem;
+    border-radius: var(--radius-control);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background-color: var(--color-sage-600);
+    color: #ffffff;
+    box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.08);
+}
+
+.btn-primary:hover {
+    background-color: #325b4e;
+}
+
+.btn-secondary {
+    background-color: var(--color-sage-50);
+    color: #2a4a40;
+    border: 1px solid var(--color-sage-200);
+}
+
+.btn-secondary:hover {
+    background-color: #e3efe9;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    border-radius: var(--radius-pill);
+    padding: 0.125rem 0.625rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+/* Respeto a la preferencia del sistema para reducir movimiento */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }
 
 /* Estilos de impresión limpia */

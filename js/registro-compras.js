@@ -175,12 +175,12 @@ const RegistroCompras = {
         if (alerts.total > 0) {
             badge.textContent = alerts.expired > 0 ? `${alerts.total} alerta(s)` : `${alerts.soon} por caducar`;
             badge.className = alerts.expired > 0
-                ? 'text-[10px] font-bold bg-rose-100 text-rose-800 px-2 py-0.5 rounded-full'
-                : 'text-[10px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full';
+                ? 'text-xs font-bold bg-rose-100 text-rose-800 px-2 py-0.5 rounded-full'
+                : 'text-xs font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full';
             badge.classList.remove('hidden');
         } else if (this.entries.length > 0) {
             badge.textContent = `${this.entries.length}`;
-            badge.className = 'text-[10px] font-bold bg-teal-100 text-teal-800 px-2 py-0.5 rounded-full';
+            badge.className = 'text-xs font-bold bg-teal-100 text-teal-800 px-2 py-0.5 rounded-full';
             badge.classList.remove('hidden');
         } else {
             badge.classList.add('hidden');
@@ -657,7 +657,7 @@ const RegistroCompras = {
             const btn = document.getElementById(`purchase-period-btn-${p}`);
             if (!btn) return;
             if (p === this.periodFilter) {
-                btn.className = 'flex-1 py-2 px-2.5 rounded-xl text-xs font-bold transition bg-sage-600 text-white shadow-xs';
+                btn.className = 'flex-1 py-2 px-2.5 rounded-xl text-xs font-bold transition bg-sage-600 text-white shadow-sm';
             } else {
                 btn.className = 'flex-1 py-2 px-2.5 rounded-xl text-xs font-semibold transition text-sage-800 hover:bg-sage-100';
             }
@@ -680,7 +680,7 @@ const RegistroCompras = {
         }
 
         const hasExpired = alertItems.some(i => i.expiry.status === 'expired');
-        banner.className = `rounded-3xl p-4 border shadow-xs space-y-2.5 ${hasExpired
+        banner.className = `rounded-3xl p-4 border shadow-sm space-y-2.5 ${hasExpired
             ? 'bg-rose-50/90 border-rose-200 text-rose-950'
             : 'bg-amber-50/90 border-amber-200 text-amber-950'
         }`;
@@ -693,13 +693,13 @@ const RegistroCompras = {
                         <span class="text-base shrink-0">${entry.icon || '🍽️'}</span>
                         <div class="min-w-0">
                             <span class="text-xs sm:text-sm font-bold text-slate-900 block truncate">${this.escapeHtml(entry.name)} (${this.escapeHtml(entry.quantity)})</span>
-                            <span class="text-[11px] font-semibold ${isExp ? 'text-rose-700' : 'text-amber-800'}">
+                            <span class="text-xs font-semibold ${isExp ? 'text-rose-700' : 'text-amber-800'}">
                                 ${isExp ? '🔴' : '🟠'} ${expiry.label} · Cad. ${this.formatMiniDate(entry.expiryDate)}
                             </span>
                         </div>
                     </div>
                     <button type="button" onclick="RegistroCompras.toggleConsumed('${entry.id}')"
-                        class="shrink-0 px-2.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold transition">
+                        class="shrink-0 px-3 py-2 min-h-[38px] rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
                         ✓ Consumido
                     </button>
                 </div>
@@ -713,7 +713,7 @@ const RegistroCompras = {
                     <h3 class="text-xs sm:text-sm font-bold">
                         ${hasExpired ? 'Revisa estos alimentos (hay caducados o por vencer)' : 'Alimentos próximos a caducar (≤ 3 días)'}
                     </h3>
-                    <p class="text-[11px] opacity-80">Úsalos primero en tus platillos o márcalos como consumidos.</p>
+                    <p class="text-xs opacity-80">Úsalos primero en tus platillos o márcalos como consumidos.</p>
                 </div>
             </div>
             <div class="space-y-1.5">
@@ -740,8 +740,8 @@ const RegistroCompras = {
             const active = this.filterMode === c.key;
             return `
                 <button type="button" onclick="RegistroCompras.setFilterMode('${c.key}')"
-                    class="px-3 py-1.5 rounded-xl text-xs font-semibold transition ${active
-                    ? 'bg-sage-600 text-white shadow-xs'
+                    class="px-3.5 py-2 min-h-[38px] rounded-xl text-xs font-semibold transition ${active
+                    ? 'bg-sage-600 text-white shadow-sm'
                     : 'bg-sage-50 text-sage-800 hover:bg-sage-100 border border-sage-200/70'
                 }">
                     ${c.label}
@@ -820,13 +820,13 @@ const RegistroCompras = {
             let expiryBadgeHtml = '';
             if (entry.expiryDate) {
                 if (entry.consumed) {
-                    expiryBadgeHtml = `<span class="text-[11px] font-medium bg-slate-100 text-slate-500 px-2 py-0.5 rounded-full">✓ Consumido (cad. ${this.formatMiniDate(entry.expiryDate)})</span>`;
+                    expiryBadgeHtml = `<span class="text-xs font-medium bg-slate-100 text-slate-500 px-2 py-0.5 rounded-full">✓ Consumido (cad. ${this.formatMiniDate(entry.expiryDate)})</span>`;
                 } else if (expiry.status === 'expired') {
-                    expiryBadgeHtml = `<span class="text-[11px] font-bold bg-rose-100 text-rose-800 border border-rose-200 px-2.5 py-0.5 rounded-full">🔴 ${expiry.label}</span>`;
+                    expiryBadgeHtml = `<span class="text-xs font-bold bg-rose-100 text-rose-800 border border-rose-200 px-2.5 py-0.5 rounded-full">🔴 ${expiry.label}</span>`;
                 } else if (expiry.status === 'soon') {
-                    expiryBadgeHtml = `<span class="text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-200 px-2.5 py-0.5 rounded-full">🟠 ${expiry.label}</span>`;
+                    expiryBadgeHtml = `<span class="text-xs font-bold bg-amber-100 text-amber-900 border border-amber-200 px-2.5 py-0.5 rounded-full">🟠 ${expiry.label}</span>`;
                 } else {
-                    expiryBadgeHtml = `<span class="text-[11px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200/80 px-2.5 py-0.5 rounded-full">📅 ${expiry.label}</span>`;
+                    expiryBadgeHtml = `<span class="text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200/80 px-2.5 py-0.5 rounded-full">📅 ${expiry.label}</span>`;
                 }
             }
 
@@ -835,9 +835,9 @@ const RegistroCompras = {
                 const estPrice = PlanComidas.shoppingWeeks === 2 ? meta.price2 : meta.price1;
                 const diff = Math.round((Number(entry.cost) - estPrice) * 100) / 100;
                 if (diff < 0) {
-                    priceDiffBadge = `<span class="text-[10px] font-semibold bg-emerald-50 text-emerald-700 px-1.5 py-0.5 rounded-md">-$${Math.abs(diff)} vs est.</span>`;
+                    priceDiffBadge = `<span class="text-xs font-semibold bg-emerald-50 text-emerald-700 px-1.5 py-0.5 rounded-md">-$${Math.abs(diff)} vs est.</span>`;
                 } else if (diff > 0) {
-                    priceDiffBadge = `<span class="text-[10px] font-semibold bg-amber-50 text-amber-800 px-1.5 py-0.5 rounded-md">+$${diff} vs est.</span>`;
+                    priceDiffBadge = `<span class="text-xs font-semibold bg-amber-50 text-amber-800 px-1.5 py-0.5 rounded-md">+$${diff} vs est.</span>`;
                 }
             }
 
@@ -850,7 +850,7 @@ const RegistroCompras = {
                         : 'border-sage-200/80';
 
             return `
-                <article class="bg-white rounded-3xl p-4 shadow-xs border ${borderCls} transition space-y-2.5">
+                <article class="bg-white rounded-3xl p-4 shadow-sm border ${borderCls} transition space-y-2.5">
                     <div class="flex items-start justify-between gap-3">
                         <div class="flex items-start gap-3 min-w-0">
                             <span class="w-10 h-10 rounded-2xl bg-sage-50 border border-sage-200/70 flex items-center justify-center text-xl shrink-0">
@@ -861,11 +861,11 @@ const RegistroCompras = {
                                     <h4 class="text-sm sm:text-base font-bold ${entry.consumed ? 'line-through text-slate-500' : 'text-slate-900'} leading-snug">
                                         ${this.escapeHtml(entry.name)}
                                     </h4>
-                                    <span class="text-[11px] font-semibold bg-sage-100/80 text-sage-800 px-2 py-0.5 rounded-lg">
+                                    <span class="text-xs font-semibold bg-sage-100/80 text-sage-800 px-2 py-0.5 rounded-lg">
                                         📦 ${this.escapeHtml(entry.quantity)}
                                     </span>
                                 </div>
-                                <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-500">
+                                <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500">
                                     <span>🗓️ Comprado: <strong class="text-slate-700">${this.formatShortDate(entry.purchaseDate)}</strong></span>
                                     ${entry.category ? `<span>· ${this.escapeHtml(entry.category)}</span>` : ''}
                                 </div>
@@ -876,7 +876,7 @@ const RegistroCompras = {
                         <div class="text-right shrink-0 space-y-1">
                             <span class="text-sm sm:text-base font-bold text-slate-900 block">
                                 $${Number(entry.cost).toLocaleString('es-MX', { minimumFractionDigits: 0, maximumFractionDigits: 2 })}
-                                <span class="text-[10px] font-semibold text-slate-400">MXN</span>
+                                <span class="text-xs font-semibold text-slate-500">MXN</span>
                             </span>
                             ${priceDiffBadge}
                         </div>
@@ -884,23 +884,25 @@ const RegistroCompras = {
 
                     <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
                         <div class="flex flex-wrap items-center gap-1.5">
-                            ${expiryBadgeHtml || '<span class="text-[11px] text-slate-400">Sin fecha de caducidad</span>'}
+                            ${expiryBadgeHtml || '<span class="text-xs text-slate-500">Sin fecha de caducidad</span>'}
                         </div>
                         <div class="flex items-center gap-1.5">
                             <button type="button" onclick="RegistroCompras.toggleConsumed('${entry.id}')"
-                                class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold transition ${entry.consumed
+                                class="px-3 py-2 min-h-[38px] rounded-xl text-xs font-semibold transition ${entry.consumed
                     ? 'bg-slate-100 hover:bg-slate-200 text-slate-700'
                     : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200/80'
                 }">
                                 ${entry.consumed ? '↩️ Reactivar' : '✓ Consumido'}
                             </button>
                             <button type="button" onclick="RegistroCompras.editEntry('${entry.id}')"
-                                class="px-2.5 py-1.5 rounded-xl bg-sage-50 hover:bg-sage-100 text-sage-800 border border-sage-200/80 text-[11px] font-semibold transition"
+                                aria-label="Editar registro de compra"
+                                class="px-3 py-2 min-h-[38px] rounded-xl bg-sage-50 hover:bg-sage-100 text-sage-800 border border-sage-200/80 text-xs font-semibold transition"
                                 title="Editar registro">
                                 ✏️ Editar
                             </button>
                             <button type="button" onclick="RegistroCompras.deleteEntry('${entry.id}')"
-                                class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200/70 text-[11px] font-semibold transition"
+                                aria-label="Eliminar registro de compra"
+                                class="px-3 py-2 min-h-[38px] rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200/70 text-xs font-semibold transition"
                                 title="Eliminar registro">
                                 🗑️
                             </button>

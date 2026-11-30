@@ -89,10 +89,11 @@ const Horarios = {
                 </div>
 
                 <div class="flex items-center gap-2 self-end sm:self-center">
-                    <label class="text-xs font-semibold text-slate-500">Hora:</label>
-                    <input type="time" value="${item.time}"
+                    <label for="time-${item.id}" class="text-xs font-semibold text-slate-600">Hora:</label>
+                    <input type="time" id="time-${item.id}" value="${item.time}"
+                        aria-label="Horario de ${item.label}"
                         onchange="Horarios.updateTime('${item.id}', this.value)"
-                        class="bg-sage-50 border border-sage-200 rounded-xl px-3 py-1.5 text-sm font-bold text-slate-800 focus:ring-2 focus:ring-sage-500 cursor-pointer">
+                        class="bg-sage-50 border border-sage-200 rounded-xl px-3 py-2 min-h-[44px] text-sm font-bold text-slate-800 focus-visible:ring-2 focus-visible:ring-sage-500 cursor-pointer">
                 </div>
             </div>
         `).join('');

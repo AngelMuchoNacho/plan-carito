@@ -122,21 +122,34 @@ const App = {
 
             if (t === tabName) {
                 if (view) view.classList.remove('hidden');
-                if (btn) btn.classList.add('text-sage-700', 'font-bold');
-                if (btn) btn.classList.remove('text-slate-400');
+                if (btn) {
+                    btn.classList.add('bg-sage-100/80', 'text-sage-800', 'font-bold');
+                    btn.classList.remove('text-slate-500', 'hover:text-slate-700', 'hover:bg-slate-50');
+                    btn.setAttribute('aria-current', 'page');
+                }
                 if (icon) icon.classList.add('scale-110');
-                if (label) label.classList.add('font-bold', 'text-sage-800');
+                if (label) {
+                    label.classList.add('font-bold', 'text-sage-800');
+                    label.classList.remove('font-medium');
+                }
             } else {
                 if (view) view.classList.add('hidden');
-                if (btn) btn.classList.remove('text-sage-700', 'font-bold');
-                if (btn) btn.classList.add('text-slate-400');
+                if (btn) {
+                    btn.classList.remove('bg-sage-100/80', 'text-sage-800', 'font-bold');
+                    btn.classList.add('text-slate-500', 'hover:text-slate-700', 'hover:bg-slate-50');
+                    btn.removeAttribute('aria-current');
+                }
                 if (icon) icon.classList.remove('scale-110');
-                if (label) label.classList.remove('font-bold', 'text-sage-800');
+                if (label) {
+                    label.classList.remove('font-bold', 'text-sage-800');
+                    label.classList.add('font-medium');
+                }
             }
         });
 
-        // Desplazar suavemente arriba al cambiar de pestaña
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        // Desplazar suavemente arriba al cambiar de pestaña (respetando prefers-reduced-motion)
+        const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
 
         // Si cambia al diario, refrescar historial
         if (tabName === 'diario' && window.Diario) {
