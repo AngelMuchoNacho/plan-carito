@@ -1,0 +1,49 @@
+/* ==========================================================================
+   Plan de Carito — Estilos Mobile-First y Personalizados (styles.css)
+   ========================================================================== */
+
+/* Suavidad en transiciones y desplazamiento */
+html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+}
+
+/* Ocultar barras de desplazamiento manteniendo funcionalidad */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* Ajustes de soporte para safe-area en iPhone / Notch */
+.safe-bottom {
+    padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
+}
+
+/* Transición suave para microinteracciones */
+button, input, textarea {
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Estilos de impresión limpia */
+@media print {
+    .no-print {
+        display: none !important;
+    }
+
+    body {
+        background: white !important;
+        padding-bottom: 0 !important;
+    }
+
+    .print-break {
+        page-break-inside: avoid;
+    }
+}

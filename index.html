@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Plan de Carito — Dieta Blanda y Bienestar</title>
+
+    <!-- Meta PWA y Móvil -->
+    <meta name="description" content="Plan de acompañamiento digestivo, comidas suaves, diario de síntomas e hidratación para Carito.">
+    <meta name="theme-color" content="#4f8e78">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Plan Carito">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="apple-touch-icon" href="./assets/icon-192.png">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        sage: {
+                            50: '#f4f8f6',
+                            100: '#e3efe9',
+                            200: '#c7dfd4',
+                            300: '#9ec7b6',
+                            400: '#70aa94',
+                            500: '#4f8e78',
+                            600: '#3c7260',
+                            700: '#325b4e',
+                            800: '#2a4a40',
+                            900: '#243e36',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+
+<body class="bg-sage-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Toast Flotante -->
+    <div id="toast"
+        class="fixed bottom-20 right-4 left-4 sm:left-auto sm:right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none no-print flex justify-center">
+        <div class="bg-slate-900/95 backdrop-blur text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-2.5 text-sm font-medium max-w-sm">
+            <span id="toast-icon">✅</span>
+            <span id="toast-msg">Acción completada</span>
+        </div>
+    </div>
+
+    <!-- Banner detector de Google Sites / iFrame -->
+    <div id="iframe-notice-banner"
+        class="hidden bg-emerald-700 text-white px-4 py-2.5 text-xs sm:text-sm font-medium flex items-center justify-between gap-3 shadow-md no-print sticky top-0 z-40">
+        <div class="flex items-center gap-2 min-w-0">
+            <span class="text-base">📲</span>
+            <span class="truncate">Estás viendo el plan en Google Sites. Ábrelo directo para guardar como App.</span>
+        </div>
+        <button onclick="App.openStandalone()"
+            class="shrink-0 bg-white text-emerald-900 px-3 py-1.5 rounded-xl font-bold text-xs hover:bg-emerald-50 transition shadow-sm">
+            Pantalla completa ↗
+        </button>
+    </div>
+
+    <!-- Encabezado Principal -->
+    <header class="bg-white/95 backdrop-blur-md border-b border-sage-200 sticky top-0 z-30 no-print shadow-xs">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-2xl bg-sage-100 text-sage-700 flex items-center justify-center text-xl shadow-xs shrink-0">
+                    🥣
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">
+                        Plan de Carito
+                    </h1>
+                    <p class="text-[11px] sm:text-xs text-slate-500">
+                        Dieta blanda • 5 comidas • Cuidado digestivo
+                    </p>
+                </div>
+            </div>
+
+            <!-- Interruptor Modo Diarrea -->
+            <div class="flex items-center gap-2 bg-amber-50/90 border border-amber-200 px-3 py-1.5 rounded-2xl">
+                <span class="text-sm">🩹</span>
+                <span class="text-xs font-semibold text-amber-900 hidden sm:inline">Modo diarrea</span>
+                <button id="diarrhea-toggle" type="button" role="switch" aria-checked="false"
+                    onclick="PlanComidas.toggleDiarrheaMode()"
+                    class="relative inline-flex h-5 w-9 sm:h-6 sm:w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-amber-200 transition-colors duration-200 ease-in-out focus:outline-none"
+                    title="Activar/desactivar modo astringente sin lácteos">
+                    <span id="diarrhea-knob"
+                        class="pointer-events-none inline-block h-4 w-4 sm:h-5 sm:w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out translate-x-0"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenido Principal Dinámico -->
+    <main class="max-w-4xl mx-auto w-full px-4 sm:px-6 py-5 flex-1 space-y-5">
+
+        <!-- Banner de Modo Diarrea Activado -->
+        <div id="diarrhea-banner"
+            class="hidden bg-amber-100/90 border border-amber-300 text-amber-950 rounded-3xl p-4 flex items-start gap-3 shadow-xs">
+            <span class="text-xl mt-0.5">💧</span>
+            <div class="text-xs sm:text-sm">
+                <p class="font-bold">Modo Astringente Activado (Día sensible)</p>
+                <p class="text-amber-900 mt-0.5">
+                    Se han pausado temporalmente el queso panela y el yogur. Tu plan muestra opciones suaves (arroz, manzana hervida, pollo y zanahoria). Hidrátate a sorbos con <strong>suero oral</strong>.
+                </p>
+            </div>
+        </div>
+
+        <!-- =================================================================== -->
+        <!-- PESTAÑA 1: PLAN DE COMIDAS (Rotación, Opciones, Súper, Utensilios)   -->
+        <!-- =================================================================== -->
+        <section id="view-plan" class="space-y-5">
+            <!-- Subnavegación de Plan -->
+            <nav class="flex gap-2 overflow-x-auto no-scrollbar pb-1" aria-label="Subsecciones del Plan">
+                <button onclick="PlanComidas.switchSubTab('semanal')" id="plan-subtab-semanal"
+                    class="plan-subtab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-sage-600 text-white shadow-sm">
+                    📅 Rotación Semanal
+                </button>
+                <button onclick="PlanComidas.switchSubTab('opciones')" id="plan-subtab-opciones"
+                    class="plan-subtab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all bg-sage-100/70 text-sage-800 hover:bg-sage-200/70">
+                    🍽️ Catálogo
+                </button>
+                <button onclick="PlanComidas.switchSubTab('compras')" id="plan-subtab-compras"
+                    class="plan-subtab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all bg-sage-100/70 text-sage-800 hover:bg-sage-200/70">
+                    🛒 Lista del Súper
+                </button>
+                <button onclick="PlanComidas.switchSubTab('utensilios')" id="plan-subtab-utensilios"
+                    class="plan-subtab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all bg-sage-100/70 text-sage-800 hover:bg-sage-200/70">
+                    🍳 Utensilios
+                </button>
+                <button onclick="PlanComidas.switchSubTab('guia')" id="plan-subtab-guia"
+                    class="plan-subtab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-all bg-sage-100/70 text-sage-800 hover:bg-sage-200/70">
+                    📋 Consejos
+                </button>
+            </nav>
+
+            <!-- SUBVISTA 1.1: ROTACIÓN SEMANAL -->
+            <div id="plan-view-semanal" class="space-y-4">
+                <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-xs border border-sage-200/80 space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <h2 class="text-base sm:text-lg font-bold text-slate-900">Menú de 7 Días</h2>
+                            <p class="text-xs text-slate-500">
+                                5 comidas al día. Puedes rotar cualquier plato si deseas otra opción.
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-2 no-print">
+                            <button onclick="PlanComidas.randomizeCurrentDay()"
+                                class="px-3 py-2 rounded-xl bg-sage-100 hover:bg-sage-200 text-sage-800 text-xs font-semibold transition flex items-center gap-1.5">
+                                <span>🎲</span> Combinar
+                            </button>
+                            <button onclick="window.print()"
+                                class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition flex items-center gap-1.5">
+                                <span>🖨️</span> Imprimir
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Selector de días -->
+                    <div id="day-selector" class="grid grid-cols-4 sm:grid-cols-7 gap-2 no-print"></div>
+                </div>
+
+                <!-- Resumen de Día -->
+                <div class="bg-gradient-to-r from-sage-600 to-teal-700 text-white rounded-3xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <span class="text-[11px] uppercase tracking-wider font-semibold text-sage-200">Día en pantalla</span>
+                        <h3 id="selected-day-title" class="text-xl sm:text-2xl font-bold mt-0.5">Lunes</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2 text-xs">
+                        <span class="bg-white/15 backdrop-blur-sm px-3 py-1.5 rounded-xl">⏱️ 5 tomas cada 3–4 hrs</span>
+                        <span class="bg-white/15 backdrop-blur-sm px-3 py-1.5 rounded-xl">💧 2L líquidos tibios</span>
+                    </div>
+                </div>
+
+                <!-- 5 Comidas -->
+                <div id="daily-meals-container" class="space-y-3.5"></div>
+            </div>
+
+            <!-- SUBVISTA 1.2: CATÁLOGO DE OPCIONES -->
+            <div id="plan-view-opciones" class="hidden space-y-4">
+                <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-xs border border-sage-200/80">
+                    <h2 class="text-base sm:text-lg font-bold text-slate-900">Catálogo de Platillos Suaves</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                        Explora todas las alternativas preparadas con tus ingredientes tolerados. Puedes asignar cualquiera directamente al día en curso.
+                    </p>
+                    <div id="meal-filter-buttons" class="flex flex-wrap gap-2 mt-3.5"></div>
+                </div>
+                <div id="options-catalog-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            </div>
+
+            <!-- SUBVISTA 1.3: LISTA DEL SÚPER Y PRESUPUESTO -->
+            <div id="plan-view-compras" class="hidden space-y-4">
+                <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-xs border border-sage-200/80 space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <h2 class="text-base sm:text-lg font-bold text-slate-900">Despensa y Lista de Compras</h2>
+                            <p class="text-xs text-slate-500">
+                                Precios de referencia en México (MXN). Marca lo que ya tienes en casa.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="PlanComidas.copyShoppingList()"
+                                class="px-3.5 py-2 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-xs font-semibold transition flex items-center gap-1.5 shadow-xs">
+                                <span>📋</span> Copiar faltantes
+                            </button>
+                            <button onclick="PlanComidas.resetShoppingList()"
+                                class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+                                ↺ Reiniciar
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Presupuesto -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div class="bg-sage-50 border border-sage-200/70 rounded-2xl p-3">
+                            <span class="text-[11px] text-slate-500 font-medium block">Despensa completa</span>
+                            <span id="budget-total" class="text-lg font-bold text-slate-900">$0 MXN</span>
+                        </div>
+                        <div class="bg-amber-50 border border-amber-200/70 rounded-2xl p-3">
+                            <span class="text-[11px] text-amber-800 font-medium block">Falta comprar</span>
+                            <span id="budget-remaining" class="text-lg font-bold text-amber-900">$0 MXN</span>
+                        </div>
+                        <div class="bg-emerald-50 border border-emerald-200/70 rounded-2xl p-3">
+                            <span class="text-[11px] text-emerald-800 font-medium block">Ya en casa</span>
+                            <span id="budget-saved" class="text-lg font-bold text-emerald-900">$0 MXN</span>
+                        </div>
+                    </div>
+
+                    <!-- Progreso -->
+                    <div>
+                        <div class="flex justify-between text-xs font-medium text-slate-600 mb-1">
+                            <span id="shopping-progress-text">0 de 0 listos</span>
+                            <span id="shopping-progress-pct">0%</span>
+                        </div>
+                        <div class="w-full bg-sage-100 rounded-full h-2 overflow-hidden">
+                            <div id="shopping-progress-bar" class="bg-sage-500 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div id="shopping-categories-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            </div>
+
+            <!-- SUBVISTA 1.4: GUÍA DE UTENSILIOS -->
+            <div id="plan-view-utensilios" class="hidden space-y-4">
+                <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-xs border border-sage-200/80">
+                    <h2 class="text-base sm:text-lg font-bold text-slate-900">Utensilios Recomendados</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                        Cocinar suave ablanda las fibras de los alimentos y previene espasmos intestinales.
+                    </p>
+                </div>
+                <div id="utensils-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            </div>
+
+            <!-- SUBVISTA 1.5: REGLAS Y CONSEJOS -->
+            <div id="plan-view-guia" class="hidden space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-white rounded-3xl p-5 shadow-xs border border-sage-200/80 space-y-3">
+                        <div class="flex items-center gap-2">
+                            <span class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg">✅</span>
+                            <h3 class="text-base font-bold text-slate-900">Reglas de Oro</h3>
+                        </div>
+                        <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700">
+                            <li><strong>• Sin cáscara:</strong> Pela manzana, papas, zanahorias y calabacitas.</li>
+                            <li><strong>• Cocción suave:</strong> Hervido, vapor o plancha en sartén antiadherente.</li>
+                            <li><strong>• Temperatura tibia:</strong> Evita alimentos muy fríos o hirviendo.</li>
+                            <li><strong>• Masticar despacio:</strong> Reduce drásticamente gases y cólicos.</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white rounded-3xl p-5 shadow-xs border border-rose-200/80 space-y-3">
+                        <div class="flex items-center gap-2">
+                            <span class="w-9 h-9 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center text-lg">🚫</span>
+                            <h3 class="text-base font-bold text-slate-900">Pausar Temporalmente</h3>
+                        </div>
+                        <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700">
+                            <li><strong>• Irritantes:</strong> Chile, salsas, pimienta, ajo/cebolla crudos, café, chocolate.</li>
+                            <li><strong>• Productores de gas:</strong> Frijoles, brócoli, coliflor, repollo, bebidas con gas.</li>
+                            <li><strong>• Grasas y enteros:</strong> Leche entera, crema, embutidos, frituras y pan dulce.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bg-sage-100/80 border border-sage-200 rounded-3xl p-4 text-xs sm:text-sm text-sage-900 flex items-start gap-3">
+                    <span class="text-xl">🩺</span>
+                    <div>
+                        <p class="font-bold">Recordatorio de bienestar</p>
+                        <p class="mt-0.5 text-sage-800">
+                            Esta aplicación es una guía de apoyo durante tu recuperación. Si algún alimento te genera molestia, anótalo en el Diario y retíralo unos días.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- PESTAÑA 2: DIARIO DE SÍNTOMAS Y REPORTE MÉDICO                      -->
+        <!-- =================================================================== -->
+        <section id="view-diario" class="hidden space-y-5">
+            <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-xs border border-sage-200/80">
+                <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center text-xl shrink-0">📝</span>
+                    <div>
+                        <h2 class="text-base sm:text-lg font-bold text-slate-900">Diario de Síntomas y Tolerancia</h2>
+                        <p class="text-xs text-slate-500">Diseñado para llenarse en segundos con un par de toques.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BLOQUE 1: CHECK-IN MATUTINO -->
+            <div class="bg-white rounded-3xl p-5 shadow-xs border border-amber-200/80 space-y-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <span class="text-lg">☀️</span>
+                        <h3 class="text-sm sm:text-base font-bold text-slate-900">¿Cómo despertaste hoy?</h3>
+                    </div>
+                    <span class="text-[11px] font-semibold text-amber-800 bg-amber-50 px-2.5 py-1 rounded-xl">Check-in Mañana</span>
+                </div>
+
+                <!-- Escala 1 al 5 -->
+                <div class="space-y-1.5">
+                    <div class="flex justify-between items-center text-xs">
+                        <span class="font-semibold text-slate-700">Nivel de malestar al despertar:</span>
+                        <span id="morning-score-desc" class="font-bold text-sage-700">1 (Excelente)</span>
+                    </div>
+                    <div id="morning-score-selector" class="flex gap-2"></div>
+                </div>
+
+                <!-- Síntomas -->
+                <div class="space-y-1.5">
+                    <span class="text-xs font-semibold text-slate-700 block">Síntomas al despertar (puedes elegir varios):</span>
+                    <div id="morning-symptoms-chips" class="flex flex-wrap gap-1.5"></div>
+                </div>
+
+                <!-- Calidad de sueño -->
+                <div class="space-y-1.5">
+                    <span class="text-xs font-semibold text-slate-700 block">Calidad de sueño:</span>
+                    <div id="morning-sleep-options" class="space-y-1.5"></div>
+                </div>
+
+                <button onclick="Diario.saveMorningCheckIn()"
+                    class="w-full py-2.5 px-4 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs sm:text-sm shadow-xs transition flex items-center justify-center gap-1.5">
+                    <span>☀️</span> Guardar Check-in de la Mañana
+                </button>
+            </div>
+
+            <!-- BLOQUE 2: EVALUACIÓN DE COMIDAS -->
+            <div class="bg-white rounded-3xl p-5 shadow-xs border border-teal-200/80 space-y-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <span class="text-lg">🍽️</span>
+                        <h3 class="text-sm sm:text-base font-bold text-slate-900">¿Cómo te cayó la comida?</h3>
+                    </div>
+                    <span class="text-[11px] font-semibold text-teal-800 bg-teal-50 px-2.5 py-1 rounded-xl">Por Comida</span>
+                </div>
+
+                <!-- Momento -->
+                <div class="space-y-1.5">
+                    <span class="text-xs font-semibold text-slate-700 block">Momento del día:</span>
+                    <div id="meal-slot-chips" class="flex flex-wrap gap-1.5"></div>
+                </div>
+
+                <!-- Tolerancia 1 al 5 -->
+                <div class="space-y-1.5">
+                    <div class="flex justify-between items-center text-xs">
+                        <span class="font-semibold text-slate-700">¿Cómo te cayó?</span>
+                        <span id="meal-score-desc" class="font-bold text-teal-700">1 (Excelente, cero pesadez)</span>
+                    </div>
+                    <div id="meal-score-selector" class="flex gap-2"></div>
+                </div>
+
+                <!-- Síntomas posteriores -->
+                <div class="space-y-1.5">
+                    <span class="text-xs font-semibold text-slate-700 block">Sensaciones posteriores:</span>
+                    <div id="meal-symptoms-chips" class="flex flex-wrap gap-1.5"></div>
+                </div>
+
+                <!-- Qué comiste (opcional) -->
+                <div class="space-y-1.5">
+                    <label class="text-xs font-semibold text-slate-700 flex items-center justify-between">
+                        <span>¿Qué comiste? <span class="text-slate-400 font-normal">(Opcional)</span></span>
+                    </label>
+                    <input type="text" id="meal-food-input" placeholder="Ej. Caldo de pollo con arroz y manzana cocida"
+                        class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:ring-2 focus:ring-teal-600 focus:outline-none">
+                </div>
+
+                <button onclick="Diario.saveMealRecord()"
+                    class="w-full py-2.5 px-4 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs sm:text-sm shadow-xs transition flex items-center justify-center gap-1.5">
+                    <span>🍽️</span> Guardar Registro de Comida
+                </button>
+            </div>
+
+            <!-- BLOQUE 3: ESPACIO LIBRE -->
+            <div class="bg-white rounded-3xl p-5 shadow-xs border border-sage-200/80 space-y-3">
+                <div class="flex items-center gap-2">
+                    <span class="text-lg">💬</span>
+                    <h3 class="text-sm sm:text-base font-bold text-slate-900">Nota Libre o Medicamentos</h3>
+                </div>
+                <textarea id="free-note-input" rows="2" placeholder="Escribe notas del día, medicamentos tomados o cómo te has sentido..."
+                    class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:ring-2 focus:ring-sage-500 focus:outline-none"></textarea>
+                <button onclick="Diario.saveFreeNote()"
+                    class="py-2 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs transition">
+                    + Guardar Nota
+                </button>
+            </div>
+
+            <!-- BLOQUE 4: HISTORIAL Y EXPORTACIÓN CLÍNICA -->
+            <div class="space-y-3.5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white rounded-3xl p-4 sm:p-5 shadow-xs border border-sage-200/80">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h3 class="text-base font-bold text-slate-900">Historial Registrado</h3>
+                            <span id="diary-history-count" class="text-xs bg-sage-100 text-sage-800 font-semibold px-2.5 py-0.5 rounded-full">0 registros</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-0.5">Toda la información se guarda solo en tu dispositivo.</p>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="Diario.copyDoctorSummary()"
+                            class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-xs shadow-xs transition flex items-center gap-1.5">
+                            <span>📋</span> Copiar para el Médico
+                        </button>
+                        <button onclick="Diario.exportCsv()"
+                            class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition flex items-center gap-1.5">
+                            <span>📥</span> CSV
+                        </button>
+                    </div>
+                </div>
+
+                <div id="diary-history-container" class="space-y-2.5"></div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- PESTAÑA 3: CONTADOR DE HIDRATACIÓN                                  -->
+        <!-- =================================================================== -->
+        <section id="view-agua" class="hidden space-y-5">
+            <!-- Encabezado y Meta -->
+            <div class="bg-white rounded-3xl p-5 shadow-xs border border-sage-200/80 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <span class="w-10 h-10 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center text-xl shrink-0">💧</span>
+                        <div>
+                            <h2 class="text-base sm:text-lg font-bold text-slate-900">Control de Hidratación</h2>
+                            <p class="text-xs text-slate-500">Esencial para proteger tu mucosa y prevenir espasmos.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 self-start sm:self-center">
+                        <span class="text-xs font-semibold text-slate-600">Meta:</span>
+                        <select onchange="Hidratacion.setGoal(this.value)"
+                            class="bg-sage-50 border border-sage-200 rounded-xl px-2.5 py-1.5 text-xs font-bold text-slate-800 focus:outline-none">
+                            <option value="6">6 vasos (1,500 ml)</option>
+                            <option value="8" selected>8 vasos (2,000 ml)</option>
+                            <option value="10">10 vasos (2,500 ml)</option>
+                        </select>
+                        <button onclick="Hidratacion.resetToday()" title="Reiniciar día"
+                            class="p-2 text-slate-400 hover:text-slate-600 text-xs">↺</button>
+                    </div>
+                </div>
+
+                <!-- Barra de Progreso y Mensaje -->
+                <div class="bg-gradient-to-r from-sky-500 to-teal-600 text-white rounded-2xl p-4 sm:p-5 shadow-sm space-y-3">
+                    <div class="flex justify-between items-end">
+                        <div>
+                            <span class="text-xs font-medium text-sky-100">Progreso del día</span>
+                            <div class="text-2xl sm:text-3xl font-extrabold mt-0.5">
+                                <span id="hydro-total-glasses">0</span> / <span id="hydro-goal-glasses">8</span> <span class="text-sm font-semibold text-sky-100">vasos</span>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <span id="hydro-pct" class="text-2xl font-bold">0%</span>
+                            <span id="hydro-total-ml" class="block text-xs text-sky-100 font-medium">0 ml</span>
+                        </div>
+                    </div>
+                    <div class="w-full bg-white/25 rounded-full h-2.5 overflow-hidden">
+                        <div id="hydro-progress-bar" class="bg-white h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                    <p id="hydro-motivation-msg" class="text-xs text-sky-50 bg-white/10 rounded-xl p-2.5 leading-relaxed">
+                        Empieza tu día con pequeños sorbos tibios para despertar tu digestión con calma.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Contadores Independientes -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                <!-- Agua Natural -->
+                <div class="bg-white rounded-3xl p-5 shadow-xs border border-sky-200/80 flex flex-col justify-between space-y-4">
+                    <div class="flex items-center gap-3">
+                        <span class="w-10 h-10 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center text-xl shrink-0">💧</span>
+                        <div>
+                            <h4 class="text-sm font-bold text-slate-900">Agua Natural</h4>
+                            <span class="text-[11px] text-slate-400">Vaso de 250 ml (tibia)</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between bg-sky-50/60 rounded-2xl p-2">
+                        <button onclick="Hidratacion.remove('agua')"
+                            class="w-9 h-9 rounded-xl bg-white hover:bg-sky-100 text-sky-900 font-bold text-base shadow-xs flex items-center justify-center">−</button>
+                        <span id="count-agua" class="text-2xl font-black text-slate-800">0</span>
+                        <button onclick="Hidratacion.add('agua')"
+                            class="w-9 h-9 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-base shadow-xs flex items-center justify-center">+</button>
+                    </div>
+                </div>
+
+                <!-- Té de Manzanilla -->
+                <div class="bg-white rounded-3xl p-5 shadow-xs border border-amber-200/80 flex flex-col justify-between space-y-4">
+                    <div class="flex items-center gap-3">
+                        <span class="w-10 h-10 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center text-xl shrink-0">🍵</span>
+                        <div>
+                            <h4 class="text-sm font-bold text-slate-900">Té de Manzanilla</h4>
+                            <span class="text-[11px] text-slate-400">Taza tibia desinflamatoria</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between bg-amber-50/60 rounded-2xl p-2">
+                        <button onclick="Hidratacion.remove('te')"
+                            class="w-9 h-9 rounded-xl bg-white hover:bg-amber-100 text-amber-900 font-bold text-base shadow-xs flex items-center justify-center">−</button>
+                        <span id="count-te" class="text-2xl font-black text-slate-800">0</span>
+                        <button onclick="Hidratacion.add('te')"
+                            class="w-9 h-9 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-base shadow-xs flex items-center justify-center">+</button>
+                    </div>
+                </div>
+
+                <!-- Suero Oral -->
+                <div class="bg-white rounded-3xl p-5 shadow-xs border border-emerald-200/80 flex flex-col justify-between space-y-4">
+                    <div class="flex items-center gap-3">
+                        <span class="w-10 h-10 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-xl shrink-0">🩹</span>
+                        <div>
+                            <h4 class="text-sm font-bold text-slate-900">Suero Oral</h4>
+                            <span class="text-[11px] text-slate-400">Electrolitos a sorbos</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between bg-emerald-50/60 rounded-2xl p-2">
+                        <button onclick="Hidratacion.remove('suero')"
+                            class="w-9 h-9 rounded-xl bg-white hover:bg-emerald-100 text-emerald-900 font-bold text-base shadow-xs flex items-center justify-center">−</button>
+                        <span id="count-suero" class="text-2xl font-black text-slate-800">0</span>
+                        <button onclick="Hidratacion.add('suero')"
+                            class="w-9 h-9 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-base shadow-xs flex items-center justify-center">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Consejo de hidratación -->
+            <div class="bg-white rounded-3xl p-5 shadow-xs border border-sage-200/80 text-xs sm:text-sm text-slate-700 space-y-1.5">
+                <p class="font-bold text-slate-900 flex items-center gap-2">
+                    <span>💡</span> Regla de oro para la hidratación en colitis:
+                </p>
+                <p>
+                    Toma líquidos <strong>entre comidas</strong> (30 minutos antes o 1 hora después) en lugar de beber vasos grandes mientras comes. Esto evita diluir los jugos digestivos y reduce la sensación de pesadez.
+                </p>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- PESTAÑA 4: HORARIOS, RECORDATORIOS (.ICS) Y APP PWA                 -->
+        <!-- =================================================================== -->
+        <section id="view-horarios" class="hidden space-y-5">
+            <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-xs border border-sage-200/80 space-y-3">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <span class="w-10 h-10 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-xl shrink-0">⏰</span>
+                        <div>
+                            <h2 class="text-base sm:text-lg font-bold text-slate-900">Horarios y Recordatorios</h2>
+                            <p class="text-xs text-slate-500">Mantener un reloj regular entrena a tu colon para desinflamar.</p>
+                        </div>
+                    </div>
+                    <button onclick="Horarios.resetDefaults()"
+                        class="text-xs text-slate-500 hover:text-slate-800 self-start sm:self-center font-medium">
+                        ↺ Restaurar sugeridos
+                    </button>
+                </div>
+            </div>
+
+            <!-- Lista de Horarios Editables -->
+            <div id="schedule-list-container" class="space-y-3"></div>
+
+            <!-- Generador de Archivo .ICS para Calendarios -->
+            <div class="bg-gradient-to-r from-indigo-700 to-teal-800 text-white rounded-3xl p-5 shadow-sm space-y-3">
+                <div class="flex items-start gap-3">
+                    <span class="text-2xl mt-0.5">📅</span>
+                    <div>
+                        <h3 class="text-base font-bold">Sincronizar con tu Calendario (Android / iOS)</h3>
+                        <p class="text-xs text-indigo-100 mt-1 leading-relaxed">
+                            Descarga un archivo <strong>.ics</strong> que creará alarmas diarias (10 minutos antes de cada comida) en Google Calendar, Apple Calendar o Samsung Calendar.
+                        </p>
+                    </div>
+                </div>
+                <button onclick="Horarios.downloadIcsCalendar()"
+                    class="w-full py-3 px-4 rounded-xl bg-white text-indigo-950 font-bold text-xs sm:text-sm hover:bg-indigo-50 shadow-xs transition flex items-center justify-center gap-2">
+                    <span>📲</span> Descargar Recordatorios (.ics para Calendario)
+                </button>
+            </div>
+
+            <!-- Tutorial PWA: Cómo guardar como App -->
+            <div class="bg-white rounded-3xl p-5 shadow-xs border border-sage-200/80 space-y-4">
+                <h3 class="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
+                    <span>📲</span> Cómo guardar esta página como App en tu celular
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+                    <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 space-y-2">
+                        <span class="font-bold text-slate-900 block flex items-center gap-1.5">
+                            <span>🍏</span> En iPhone o iPad (Safari)
+                        </span>
+                        <ol class="list-decimal list-inside space-y-1 text-slate-600">
+                            <li>Abre esta página en el navegador <strong>Safari</strong>.</li>
+                            <li>Toca el botón <strong>Compartir</strong> (el ícono del cuadrado con la flecha hacia arriba).</li>
+                            <li>Desliza hacia abajo y elige <strong>"Agregar a pantalla de inicio"</strong>.</li>
+                            <li>Listo: se abrirá como app a pantalla completa sin barras.</li>
+                        </ol>
+                    </div>
+
+                    <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 space-y-2">
+                        <span class="font-bold text-slate-900 block flex items-center gap-1.5">
+                            <span>🤖</span> En Android (Chrome)
+                        </span>
+                        <ol class="list-decimal list-inside space-y-1 text-slate-600">
+                            <li>Abre esta página en el navegador <strong>Chrome</strong>.</li>
+                            <li>Toca los <strong>tres puntos</strong> en la esquina superior derecha.</li>
+                            <li>Toca en <strong>"Instalar aplicación"</strong> o <strong>"Agregar a la pantalla principal"</strong>.</li>
+                            <li>Acepta y tendrás el ícono directo en tus aplicaciones.</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Barra de Navegación Inferior Fija (Mobile-First Style) -->
+    <nav id="bottom-nav"
+        class="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-lg border-t border-sage-200 z-50 safe-bottom no-print shadow-lg">
+        <div class="max-w-md mx-auto grid grid-cols-4 px-2 py-1">
+            <button onclick="App.switchTab('plan')" id="nav-btn-plan"
+                class="flex flex-col items-center justify-center py-2 rounded-2xl transition text-sage-700 font-bold">
+                <span id="nav-icon-plan" class="text-xl transition-transform">🥣</span>
+                <span id="nav-label-plan" class="text-[11px] font-bold text-sage-800 mt-0.5">Plan</span>
+            </button>
+
+            <button onclick="App.switchTab('diario')" id="nav-btn-diario"
+                class="flex flex-col items-center justify-center py-2 rounded-2xl transition text-slate-400">
+                <span id="nav-icon-diario" class="text-xl transition-transform">📝</span>
+                <span id="nav-label-diario" class="text-[11px] mt-0.5">Diario</span>
+            </button>
+
+            <button onclick="App.switchTab('agua')" id="nav-btn-agua"
+                class="flex flex-col items-center justify-center py-2 rounded-2xl transition text-slate-400">
+                <span id="nav-icon-agua" class="text-xl transition-transform">💧</span>
+                <span id="nav-label-agua" class="text-[11px] mt-0.5">Agua</span>
+            </button>
+
+            <button onclick="App.switchTab('horarios')" id="nav-btn-horarios"
+                class="flex flex-col items-center justify-center py-2 rounded-2xl transition text-slate-400">
+                <span id="nav-icon-horarios" class="text-xl transition-transform">⏰</span>
+                <span id="nav-label-horarios" class="text-[11px] mt-0.5">Horarios</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Módulos de Javascript -->
+    <script src="./js/storage.js"></script>
+    <script src="./js/plan-comidas.js"></script>
+    <script src="./js/diario.js"></script>
+    <script src="./js/hidratacion.js"></script>
+    <script src="./js/horarios.js"></script>
+    <script src="./js/app.js"></script>
+</body>
+
+</html>
