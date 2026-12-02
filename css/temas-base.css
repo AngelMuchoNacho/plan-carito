@@ -1,6 +1,6 @@
 /* ==========================================================================
    Plan de Carito — Infraestructura Común de Temas (temas-base.css)
-   Fondo decorativo, saludo hero, acento por pestaña y selector de estilos.
+   Fondo decorativo, saludo hero, acento por pestaña y selector en ajustes.
    ========================================================================== */
 
 @media screen {
@@ -13,22 +13,18 @@
         display: none;
     }
 
-    html[data-theme="jardin"] .app-bg-decor,
-    html[data-theme="aurora"] .app-bg-decor,
-    html[data-theme="cuaderno"] .app-bg-decor {
+    html[data-theme="jardin"] .app-bg-decor {
         display: block;
     }
 
-    /* Saludo hero (oculto en el tema actual de referencia) */
+    /* Saludo hero (oculto en el estilo clásico) */
     .app-hero {
         display: none;
         position: relative;
         overflow: hidden;
     }
 
-    html[data-theme="jardin"] .app-hero,
-    html[data-theme="aurora"] .app-hero,
-    html[data-theme="cuaderno"] .app-hero {
+    html[data-theme="jardin"] .app-hero {
         display: block;
     }
 
@@ -82,115 +78,7 @@
     body[data-tab="agua"]     { --tab-accent: var(--accent-agua, rgb(var(--sage-600))); }
     body[data-tab="horarios"] { --tab-accent: var(--accent-horarios, rgb(var(--sage-600))); }
 
-    /* ======================================================================
-       Botón Flotante Temporal de Estilos (#theme-fab)
-       TEMPORAL: retirar al consolidar (ver PLAN_REDISENO_VISUAL.md §7)
-       ====================================================================== */
-    .theme-fab {
-        position: fixed;
-        right: 1rem;
-        bottom: calc(var(--nav-h) + 1rem + env(safe-area-inset-bottom, 0px));
-        z-index: 45;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.4rem;
-        min-height: 44px;
-        min-width: 44px;
-        padding: 0.5rem 0.9rem;
-        border-radius: 9999px;
-        background: #1e293b;
-        color: #ffffff;
-        font-family: 'Inter', sans-serif;
-        font-size: 0.8125rem;
-        font-weight: 700;
-        border: 1.5px solid rgba(255, 255, 255, 0.22);
-        box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.35), 0 4px 10px -2px rgba(15, 23, 42, 0.2);
-        cursor: pointer;
-        transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
-    }
-
-    .theme-fab:hover {
-        background: #0f172a;
-        transform: translateY(-2px);
-    }
-
-    .theme-fab:active {
-        transform: scale(0.96);
-    }
-
-    /* Hoja inferior de selección de estilos (#theme-sheet) */
-    .theme-sheet-backdrop {
-        position: fixed;
-        inset: 0;
-        z-index: 60;
-        background: rgba(15, 23, 42, 0.55);
-        backdrop-filter: blur(4px);
-        -webkit-backdrop-filter: blur(4px);
-        display: flex;
-        align-items: flex-end;
-        justify-content: center;
-        padding: 0;
-    }
-
-    .theme-sheet-backdrop.hidden {
-        display: none;
-    }
-
-    @media (min-width: 640px) {
-        .theme-sheet-backdrop {
-            align-items: center;
-            padding: 1rem;
-        }
-    }
-
-    .theme-sheet-panel {
-        width: 100%;
-        max-width: 28rem;
-        background: #ffffff;
-        color: #0f172a;
-        border-radius: 1.75rem 1.75rem 0 0;
-        padding: 1.25rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom, 0px));
-        box-shadow: 0 -10px 40px rgba(15, 23, 42, 0.22);
-        font-family: 'Inter', sans-serif;
-    }
-
-    @media (min-width: 640px) {
-        .theme-sheet-panel {
-            border-radius: 1.75rem;
-            padding: 1.5rem;
-            box-shadow: 0 24px 48px rgba(15, 23, 42, 0.25);
-        }
-    }
-
-    .theme-option-btn {
-        width: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 0.75rem;
-        padding: 0.75rem 0.9rem;
-        min-height: 56px;
-        border-radius: 1rem;
-        border: 1.5px solid #e2e8f0;
-        background: #f8fafc;
-        color: #0f172a;
-        text-align: left;
-        cursor: pointer;
-        transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
-    }
-
-    .theme-option-btn:hover {
-        border-color: #94a3b8;
-        background: #f1f5f9;
-    }
-
-    .theme-option-btn[aria-pressed="true"] {
-        border-color: #3c7260;
-        background: #f0f9f5;
-        box-shadow: 0 0 0 2px rgba(60, 114, 96, 0.16);
-    }
-
+    /* Muestras de color y tarjeta de Apariencia en Ajustes */
     .theme-swatches {
         display: inline-flex;
         align-items: center;
@@ -209,7 +97,6 @@
         margin-left: -0.45rem;
     }
 
-    /* Tarjeta de Apariencia en Ajustes (grid 2x2) */
     .theme-settings-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -246,9 +133,7 @@
 
 @media print {
     .app-bg-decor,
-    .app-hero,
-    .theme-fab,
-    .theme-sheet-backdrop {
+    .app-hero {
         display: none !important;
     }
 }

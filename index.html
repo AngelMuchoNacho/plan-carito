@@ -9,7 +9,7 @@
     <!-- Meta PWA y Móvil -->
     <meta name="description"
         content="Plan de acompañamiento digestivo, comidas suaves, diario de síntomas e hidratación para Carito.">
-    <meta name="theme-color" content="#4f8e78">
+    <meta name="theme-color" content="#3f7a66">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Plan Carito">
@@ -19,23 +19,23 @@
     <!-- Aplicar tema guardado antes del primer pintado para evitar parpadeo -->
     <script>
         (function () {
-            var validos = ['actual', 'jardin', 'aurora', 'cuaderno'];
+            var validos = ['jardin', 'actual'];
             var tema = null;
             try { tema = new URLSearchParams(location.search).get('tema'); } catch (e) {}
             if (validos.indexOf(tema) === -1) {
                 try { tema = JSON.parse(localStorage.getItem('tema_visual')); } catch (e) { tema = null; }
             }
-            if (validos.indexOf(tema) === -1) tema = 'actual';
+            if (validos.indexOf(tema) === -1) tema = 'jardin';
             document.documentElement.setAttribute('data-theme', tema);
         })();
     </script>
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter + fuentes de las 3 propuestas visuales -->
+    <!-- Google Fonts: Inter + Fraunces (Jardín Sereno) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&family=Nunito:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <script>
         // Paleta sage dinámica: cada tema re-mapea --sage-* y la opacidad (/80, /70…) sigue funcionando
@@ -67,8 +67,6 @@
     <link rel="stylesheet" href="./css/styles.css">
     <link rel="stylesheet" href="./css/temas-base.css">
     <link rel="stylesheet" href="./css/tema-jardin.css">
-    <link rel="stylesheet" href="./css/tema-aurora.css">
-    <link rel="stylesheet" href="./css/tema-cuaderno.css">
 </head>
 
 <body class="bg-sage-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
@@ -1309,7 +1307,7 @@
                     </span>
                     <div>
                         <h3 class="text-sm sm:text-base font-bold text-slate-900">Apariencia</h3>
-                        <p class="text-xs text-slate-500">Prueba y compara los estilos visuales con tus datos reales.</p>
+                        <p class="text-xs text-slate-500">Elige entre el diseño Jardín Sereno o el estilo clásico.</p>
                     </div>
                 </div>
                 <div id="theme-settings-grid" class="theme-settings-grid"></div>

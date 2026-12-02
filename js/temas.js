@@ -1,47 +1,29 @@
 /**
- * Plan de Carito — Módulo de Temas Visuales (temas.js)
- * Permite alternar en vivo entre el diseño actual y las 3 propuestas visuales,
- * persistir la elección en localStorage vía Storage y renderizar el saludo hero.
+ * Plan de Carito — Módulo de Apariencia y Saludo Hero (temas.js)
+ * Aplica Jardín Sereno como tema principal (con opción de volver al estilo
+ * clásico desde Ajustes) y renderiza el saludo contextual del día.
  */
 
 const Temas = {
     STORAGE_KEY: 'tema_visual',
-    currentTheme: 'actual',
-    _lastFocusedEl: null,
-    _escHandler: null,
+    currentTheme: 'jardin',
 
     LISTA: [
         {
-            id: 'actual',
-            nombre: 'Actual',
-            desc: 'Diseño de hoy',
-            themeColor: '#4f8e78',
-            emojiHero: '🥣',
-            muestra: ['#f4f8f6', '#4f8e78', '#ffffff']
-        },
-        {
             id: 'jardin',
-            nombre: 'A · Jardín Sereno',
+            nombre: 'Jardín Sereno',
             desc: 'Suave, orgánico y profundo',
             themeColor: '#3f7a66',
             emojiHero: '🌿',
             muestra: ['#faf7f2', '#cde8dc', '#fbd9c4']
         },
         {
-            id: 'aurora',
-            nombre: 'B · Aurora de Vidrio',
-            desc: 'Vidrio luminoso y color',
-            themeColor: '#1b7d65',
-            emojiHero: '✨',
-            muestra: ['#a8e6cf', '#a9d8f5', '#d7c6f2']
-        },
-        {
-            id: 'cuaderno',
-            nombre: 'C · Cuaderno Cálido',
-            desc: 'Papel, tinta y calidez',
-            themeColor: '#c2633a',
+            id: 'actual',
+            nombre: 'Clásico',
+            desc: 'Diseño minimalista original',
+            themeColor: '#4f8e78',
             emojiHero: '🥣',
-            muestra: ['#f7f1e6', '#d9774b', '#2b2620']
+            muestra: ['#f4f8f6', '#4f8e78', '#ffffff']
         }
     ],
 
@@ -64,16 +46,15 @@ const Temas = {
                 temaInicial = guardado;
             } else {
                 const attr = document.documentElement.getAttribute('data-theme');
-                temaInicial = validIds.includes(attr) ? attr : 'actual';
+                temaInicial = validIds.includes(attr) ? attr : 'jardin';
             }
         }
 
-        // Aplicar sin toast al iniciar; persistir si llegó por URL
-        this.aplicar(temaInicial, { silencioso: true, persistir: vinoDeUrl || Boolean(Storage.get(this.STORAGE_KEY, null)) });
+        // Si en localStorage había un tema descartado, actualizar al valor por defecto
+        const guardadoPrevio = window.Storage ? Storage.get(this.STORAGE_KEY, null) : null;
+        const debePersistir = vinoDeUrl || Boolean(guardadoPrevio && !validIds.includes(guardadoPrevio));
 
-        // TEMPORAL: retirar al consolidar (ver PLAN_REDISENO_VISUAL.md §7)
-        this._mountFab();
-        this._mountSheet();
+        this.aplicar(temaInicial, { silencioso: true, persistir: debePersistir });
         this.renderSettingsGrid();
         this.renderHero();
     },
@@ -95,94 +76,12 @@ const Temas = {
             metaTheme.setAttribute('content', info.themeColor);
         }
 
-        this.renderSheetOptions();
         this.renderSettingsGrid();
         this.renderHero();
 
         if (!silencioso && window.App && typeof App.showToast === 'function') {
-            App.showToast(`Estilo ${info.nombre} aplicado`, '🎨');
+            App.showToast(`Estilo ${info.nombre} aplicado`, '🌿');
         }
-    },
-
-    // TEMPORAL: retirar al consolidar (ver PLAN_REDISENO_VISUAL.md §7)
-    _mountFab() {
-        if (document.getElementById('theme-fab')) return;
-        const btn = document.createElement('button');
-        btn.id = 'theme-fab';
-        btn.type = 'button';
-        btn.className = 'theme-fab no-print';
-        btn.setAttribute('aria-label', 'Probar estilos visuales');
-        btn.setAttribute('aria-haspopup', 'dialog');
-        btn.innerHTML = '<span aria-hidden="true">🎨</span><span>Estilos</span>';
-        btn.addEventListener('click', () => this.abrirSelector());
-        document.body.appendChild(btn);
-    },
-
-    _mountSheet() {
-        if (document.getElementById('theme-sheet')) return;
-        const backdrop = document.createElement('div');
-        backdrop.id = 'theme-sheet';
-        backdrop.className = 'theme-sheet-backdrop hidden no-print';
-        backdrop.setAttribute('role', 'dialog');
-        backdrop.setAttribute('aria-modal', 'true');
-        backdrop.setAttribute('aria-labelledby', 'theme-sheet-title');
-
-        backdrop.innerHTML = `
-            <div class="theme-sheet-panel">
-                <div class="flex items-center justify-between gap-3 mb-3">
-                    <div>
-                        <h2 id="theme-sheet-title" class="text-base font-bold text-slate-900">Probar estilos visuales</h2>
-                        <p class="text-xs text-slate-500 mt-0.5">Cambia en vivo sin perder ninguno de tus datos.</p>
-                    </div>
-                    <button type="button" id="theme-sheet-close"
-                        aria-label="Cerrar selector de estilos"
-                        class="w-11 h-11 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center text-base font-bold shrink-0">
-                        ✕
-                    </button>
-                </div>
-                <div id="theme-sheet-options" class="space-y-2"></div>
-            </div>
-        `;
-
-        backdrop.addEventListener('click', (e) => {
-            if (e.target === backdrop) this.cerrarSelector();
-        });
-
-        document.body.appendChild(backdrop);
-
-        const closeBtn = document.getElementById('theme-sheet-close');
-        if (closeBtn) {
-            closeBtn.addEventListener('click', () => this.cerrarSelector());
-        }
-
-        this.renderSheetOptions();
-    },
-
-    renderSheetOptions() {
-        const container = document.getElementById('theme-sheet-options');
-        if (!container) return;
-
-        container.innerHTML = this.LISTA.map(t => {
-            const activo = t.id === this.currentTheme;
-            const swatches = t.muestra
-                .map(c => `<span class="theme-swatch" style="background:${c}"></span>`)
-                .join('');
-            return `
-                <button type="button" class="theme-option-btn"
-                    data-theme-choice="${t.id}"
-                    aria-pressed="${activo ? 'true' : 'false'}"
-                    onclick="Temas.aplicar('${t.id}')">
-                    <div class="flex items-center gap-3 min-w-0">
-                        <span class="theme-swatches" aria-hidden="true">${swatches}</span>
-                        <div class="min-w-0">
-                            <span class="text-sm font-bold block leading-tight truncate">${t.nombre}</span>
-                            <span class="text-xs text-slate-500 block truncate mt-0.5">${t.desc}</span>
-                        </div>
-                    </div>
-                    <span class="text-sm font-bold text-emerald-700 shrink-0" aria-hidden="true">${activo ? '✓' : ''}</span>
-                </button>
-            `;
-        }).join('');
     },
 
     renderSettingsGrid() {
@@ -212,42 +111,6 @@ const Temas = {
         }).join('');
     },
 
-    abrirSelector() {
-        const sheet = document.getElementById('theme-sheet');
-        if (!sheet) return;
-
-        this._lastFocusedEl = document.activeElement;
-        this.renderSheetOptions();
-        sheet.classList.remove('hidden');
-
-        // Llevar foco al primer botón de opción
-        const firstOpt = sheet.querySelector('.theme-option-btn');
-        if (firstOpt) firstOpt.focus();
-
-        this._escHandler = (e) => {
-            if (e.key === 'Escape') this.cerrarSelector();
-        };
-        document.addEventListener('keydown', this._escHandler);
-    },
-
-    cerrarSelector() {
-        const sheet = document.getElementById('theme-sheet');
-        if (!sheet) return;
-        sheet.classList.add('hidden');
-
-        if (this._escHandler) {
-            document.removeEventListener('keydown', this._escHandler);
-            this._escHandler = null;
-        }
-
-        const fab = document.getElementById('theme-fab');
-        if (fab) {
-            fab.focus();
-        } else if (this._lastFocusedEl && typeof this._lastFocusedEl.focus === 'function') {
-            this._lastFocusedEl.focus();
-        }
-    },
-
     renderHero() {
         const hero = document.getElementById('app-hero');
         if (!hero) return;
@@ -256,26 +119,20 @@ const Temas = {
         const hora = now.getHours();
         const saludo = hora < 12 ? 'Buenos días' : hora < 19 ? 'Buenas tardes' : 'Buenas noches';
 
-        // Nombre desde el perfil si existe
         const perfil = window.Perfil && typeof Perfil.get === 'function' ? Perfil.get() : null;
         const nombre = (perfil && perfil.nombre && perfil.nombre.trim()) ? perfil.nombre.trim() : 'Carito';
 
-        // Fecha larga en español de México
         const fecha = now.toLocaleDateString('es-MX', {
             weekday: 'long',
             day: 'numeric',
             month: 'long'
         });
 
-        // Vasos de hidratación desde el módulo existente
         const vasos = window.Hidratacion && typeof Hidratacion.getTotalGlasses === 'function'
             ? Hidratacion.getTotalGlasses()
             : 0;
         const meta = window.Hidratacion && Hidratacion.goal ? Hidratacion.goal : 8;
-
-        // Estado del modo diarrea
         const modoDiarrea = Boolean(window.PlanComidas && PlanComidas.diarrheaMode);
-
         const info = this.LISTA.find(t => t.id === this.currentTheme) || this.LISTA[0];
 
         hero.innerHTML = `
