@@ -9,21 +9,37 @@
     <!-- Meta PWA y Móvil -->
     <meta name="description"
         content="Plan de acompañamiento digestivo, comidas suaves, diario de síntomas e hidratación para Carito.">
-    <meta name="theme-color" content="#4f8e78">
+    <meta name="theme-color" content="#3f7a66">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Plan Carito">
     <link rel="manifest" href="./manifest.json">
     <link rel="apple-touch-icon" href="./assets/icon-192.png">
 
+    <!-- Aplicar tema guardado antes del primer pintado para evitar parpadeo -->
+    <script>
+        (function () {
+            var validos = ['jardin', 'actual'];
+            var tema = null;
+            try { tema = new URLSearchParams(location.search).get('tema'); } catch (e) {}
+            if (validos.indexOf(tema) === -1) {
+                try { tema = JSON.parse(localStorage.getItem('tema_visual')); } catch (e) { tema = null; }
+            }
+            if (validos.indexOf(tema) === -1) tema = 'jardin';
+            document.documentElement.setAttribute('data-theme', tema);
+        })();
+    </script>
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Font: Inter -->
+    <!-- Google Fonts: Inter + Fraunces (Jardín Sereno) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <script>
+        // Paleta sage dinámica: cada tema re-mapea --sage-* y la opacidad (/80, /70…) sigue funcionando
+        const sageVar = (n) => `rgb(var(--sage-${n}) / <alpha-value>)`;
         tailwind.config = {
             theme: {
                 extend: {
@@ -32,16 +48,16 @@
                     },
                     colors: {
                         sage: {
-                            50: '#f4f8f6',
-                            100: '#e3efe9',
-                            200: '#c7dfd4',
-                            300: '#9ec7b6',
-                            400: '#70aa94',
-                            500: '#4f8e78',
-                            600: '#3c7260',
-                            700: '#325b4e',
-                            800: '#2a4a40',
-                            900: '#243e36',
+                            50: sageVar(50),
+                            100: sageVar(100),
+                            200: sageVar(200),
+                            300: sageVar(300),
+                            400: sageVar(400),
+                            500: sageVar(500),
+                            600: sageVar(600),
+                            700: sageVar(700),
+                            800: sageVar(800),
+                            900: sageVar(900),
                         }
                     }
                 }
@@ -49,9 +65,13 @@
         }
     </script>
     <link rel="stylesheet" href="./css/styles.css">
+    <link rel="stylesheet" href="./css/temas-base.css">
+    <link rel="stylesheet" href="./css/tema-jardin.css">
 </head>
 
 <body class="bg-sage-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+    <!-- Fondo decorativo de temas visuales -->
+    <div class="app-bg-decor no-print" aria-hidden="true"></div>
 
     <!-- Toast Flotante -->
     <div id="toast" role="status" aria-live="polite"
@@ -140,6 +160,9 @@
 
     <!-- Contenido Principal Dinámico -->
     <main class="max-w-4xl mx-auto w-full px-4 sm:px-6 py-5 flex-1 space-y-5">
+
+        <!-- Saludo Hero Contextual (visible en las propuestas visuales) -->
+        <section id="app-hero" class="app-hero no-print" aria-label="Resumen de hoy"></section>
 
         <!-- Banner de Modo Diarrea Activado -->
         <div id="diarrhea-banner" role="alert"
@@ -1275,6 +1298,21 @@
                 <div id="perfil-form-container"></div>
             </div>
 
+            <!-- Apariencia / Selector de Estilos Visuales -->
+            <div id="apariencia-card" class="bg-white rounded-3xl p-5 shadow-sm border border-sage-200/80 space-y-3.5 no-print">
+                <div class="flex items-center gap-3">
+                    <span
+                        class="w-10 h-10 rounded-2xl bg-sage-100 text-sage-800 flex items-center justify-center text-xl shrink-0">
+                        🎨
+                    </span>
+                    <div>
+                        <h3 class="text-sm sm:text-base font-bold text-slate-900">Apariencia</h3>
+                        <p class="text-xs text-slate-500">Elige entre el diseño Jardín Sereno o el estilo clásico.</p>
+                    </div>
+                </div>
+                <div id="theme-settings-grid" class="theme-settings-grid"></div>
+            </div>
+
             <!-- Centro de Actualizaciones y Resincronización -->
             <div class="bg-white rounded-3xl p-5 shadow-sm border border-sage-200/80 space-y-3">
                 <div class="flex items-center justify-between gap-3">
@@ -1373,6 +1411,7 @@
     <script src="./js/hidratacion.js"></script>
     <script src="./js/horarios.js"></script>
     <script src="./js/recomendaciones.js"></script>
+    <script src="./js/temas.js"></script>
     <script src="./js/app.js"></script>
 </body>
 

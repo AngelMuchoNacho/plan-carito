@@ -945,6 +945,7 @@ const PlanComidas = {
         this.renderDailyMeals();
         if (this.currentSubTab === 'opciones') this.renderOptionsCatalog();
         if (this.currentSubTab === 'alacena') this.renderPantry();
+        if (window.Temas) Temas.renderHero();
 
         App.showToast(
             this.diarrheaMode ? 'Modo día con diarrea activado (sin lácteos)' : 'Modo estándar restaurado',

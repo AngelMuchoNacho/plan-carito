@@ -10,6 +10,10 @@ En la pestaña **Horarios** (sección **Mi Perfil de Salud**) se pueden capturar
 - **Nutrición e impacto por receta** en las 64 recetas del menú (calorías, proteína, macronutrientes aproximados y consejos de impacto positivo y precaución).
 - **Recomendaciones diarias** (hasta 4 tarjetas) que combinan el perfil, el historial de peso, el diario de síntomas y la hidratación, además de enriquecer el resumen exportable para el médico.
 
+## Diseño Visual (Jardín Sereno)
+
+La interfaz utiliza el tema **Jardín Sereno** por defecto (`css/tema-jardin.css` + `css/temas-base.css`): fondo crema cálido con manchas orgánicas difusas, sombras en capas, tipografía *Fraunces* para títulos + *Inter* para lectura, saludo contextual con resumen del día, barra inferior flotante y acentos de color por pestaña. Desde **Horarios → Apariencia** también se puede alternar al estilo **Clásico**.
+
 ### Pruebas locales
 - `tests/requerimientos.test.html`: valida los 6 casos de cálculo de requerimientos y exclusiones.
 - `tests/verificar-nutricion.html`: valida las 64 entradas de `js/nutricion-recetas.js`.
