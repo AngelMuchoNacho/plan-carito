@@ -19,6 +19,7 @@ const App = {
         if (window.Hidratacion) Hidratacion.init();
         if (window.Horarios) Horarios.init();
         if (window.Recomendaciones) Recomendaciones.init();
+        if (window.Temas) Temas.init();
 
         this.switchTab('plan');
     },
@@ -114,6 +115,7 @@ const App = {
      */
     switchTab(tabName) {
         this.currentTab = tabName;
+        document.body.dataset.tab = tabName;
         const tabs = ['plan', 'diario', 'agua', 'horarios'];
 
         tabs.forEach(t => {
@@ -172,6 +174,9 @@ const App = {
             Perfil.loadDraft();
             Perfil.renderForm();
         }
+
+        // Refrescar el saludo hero con datos actualizados
+        if (window.Temas) Temas.renderHero();
     },
 
     /**

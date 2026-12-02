@@ -190,6 +190,8 @@ const Hidratacion = {
                 diarEl.innerHTML = '';
             }
         }
+
+        if (window.Temas) Temas.renderHero();
     }
 };
 

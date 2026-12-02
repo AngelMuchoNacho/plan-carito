@@ -8,11 +8,24 @@
     --radius-panel: 1rem;       /* rounded-2xl: contenedores internos */
     --radius-control: 0.75rem;  /* rounded-xl: botones e inputs */
     --radius-pill: 9999px;      /* rounded-full: badges y chips */
-    --color-sage-50: #f4f8f6;
-    --color-sage-200: #c7dfd4;
-    --color-sage-500: #4f8e78;
-    --color-sage-600: #3c7260;
-    --focus-ring: #4f8e78;
+
+    /* Paleta sage dinámica (tripletes RGB para soportar opacidad de Tailwind) */
+    --sage-50: 244 248 246;     /* #f4f8f6 */
+    --sage-100: 227 239 233;    /* #e3efe9 */
+    --sage-200: 199 223 212;    /* #c7dfd4 */
+    --sage-300: 158 199 182;    /* #9ec7b6 */
+    --sage-400: 112 170 148;    /* #70aa94 */
+    --sage-500: 79 142 120;     /* #4f8e78 */
+    --sage-600: 60 114 96;      /* #3c7260 */
+    --sage-700: 50 91 78;       /* #325b4e */
+    --sage-800: 42 74 64;       /* #2a4a40 */
+    --sage-900: 36 62 54;       /* #243e36 */
+
+    --color-sage-50: rgb(var(--sage-50));
+    --color-sage-200: rgb(var(--sage-200));
+    --color-sage-500: rgb(var(--sage-500));
+    --color-sage-600: rgb(var(--sage-600));
+    --focus-ring: rgb(var(--sage-500));
 }
 
 /* Suavidad en transiciones y desplazamiento */
