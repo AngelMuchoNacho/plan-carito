@@ -131,6 +131,65 @@ const Hidratacion = {
         if (elPct) elPct.textContent = `${pct}%`;
         if (elBar) elBar.style.width = `${pct}%`;
         if (elMsg) elMsg.textContent = this.getMotivationalMessage(pct);
+
+        // Sincronizar selector de meta
+        const goalSelect = document.getElementById('hydro-goal-select');
+        if (goalSelect) {
+            const valStr = String(this.goal);
+            if (!Array.from(goalSelect.options).some(o => o.value === valStr)) {
+                const opt = document.createElement('option');
+                opt.value = valStr;
+                opt.textContent = `${this.goal} vasos (${(this.goal * 250).toLocaleString('es-MX')} ml)`;
+                goalSelect.appendChild(opt);
+            }
+            goalSelect.value = valStr;
+        }
+
+        // Sugerencia personalizada según el perfil de salud (sin sobrescribir automáticamente)
+        const sugEl = document.getElementById('hydro-profile-suggestion');
+        if (sugEl) {
+            const calculo = window.Perfil ? Perfil.getCalculo() : null;
+            if (calculo && calculo.valido && calculo.agua && calculo.agua.vasos !== this.goal) {
+                sugEl.className = 'bg-sky-50 border border-sky-200/90 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2.5 text-xs text-sky-950';
+                sugEl.innerHTML = `
+                    <span>
+                        💧 <strong>Tu meta sugerida es ${calculo.agua.vasos} vasos</strong> (${calculo.agua.ml.toLocaleString('es-MX')} ml) según tu perfil.
+                        ${calculo.agua.avisoEmbarazo ? `<span class="block text-sky-800 mt-0.5">${calculo.agua.avisoEmbarazo}</span>` : ''}
+                    </span>
+                    <button type="button" onclick="Hidratacion.setGoal(${calculo.agua.vasos})"
+                        class="shrink-0 min-h-[38px] px-3.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs transition">
+                        Usar esta meta
+                    </button>
+                `;
+            } else {
+                sugEl.className = 'hidden';
+                sugEl.innerHTML = '';
+            }
+        }
+
+        // Recordatorio de suero oral si hoy se registró "Urgencia de ir al baño" en el Diario
+        const diarEl = document.getElementById('hydro-diarrhea-reminder');
+        if (diarEl) {
+            const today = Storage.getTodayKey();
+            const entries = window.Diario ? Diario.getEntries() : Storage.get('dieta_blanda_diario_v1', []);
+            const hasUrgencyToday = entries.some(e =>
+                e && e.dateKey === today && Array.isArray(e.symptoms) &&
+                e.symptoms.some(s => String(s).toLowerCase().includes('urgencia'))
+            );
+            if (hasUrgencyToday) {
+                diarEl.className = 'bg-amber-50 border border-amber-200 rounded-2xl p-3.5 text-xs text-amber-950 flex items-start gap-2.5';
+                diarEl.innerHTML = `
+                    <span class="text-base shrink-0">🩹</span>
+                    <span>
+                        <strong>Recordatorio de suero oral:</strong> hoy registraste urgencia para ir al baño en tu Diario.
+                        Suma <strong>+1 vaso pequeño de suero oral</strong> a sorbos por cada evacuación líquida.
+                    </span>
+                `;
+            } else {
+                diarEl.className = 'hidden';
+                diarEl.innerHTML = '';
+            }
+        }
     }
 };
 

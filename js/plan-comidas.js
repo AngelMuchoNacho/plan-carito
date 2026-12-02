@@ -861,6 +861,7 @@ const PlanComidas = {
 
     SUBTAB_META: {
         semanal: { icon: '📅', label: 'Rotación Semanal', desc: 'Menú de 14 días' },
+        metas: { icon: '✨', label: 'Mis Metas y Salud', desc: 'Requerimientos y consejos' },
         opciones: { icon: '🍽️', label: 'Catálogo', desc: '64 recetas suaves' },
         alacena: { icon: '🗄️', label: 'Mi Alacena', desc: 'Lo que tienes en casa' },
         compras: { icon: '🛒', label: 'Lista del Súper', desc: 'Presupuesto y faltantes' },
@@ -891,7 +892,7 @@ const PlanComidas = {
 
     switchSubTab(subTabName) {
         this.currentSubTab = subTabName;
-        const subTabs = ['semanal', 'opciones', 'alacena', 'compras', 'registro', 'utensilios', 'guia'];
+        const subTabs = ['semanal', 'metas', 'opciones', 'alacena', 'compras', 'registro', 'utensilios', 'guia'];
 
         const meta = this.SUBTAB_META[subTabName] || this.SUBTAB_META.semanal;
         const iconEl = document.getElementById('plan-menu-current-icon');
@@ -929,6 +930,7 @@ const PlanComidas = {
 
         this.closePlanMenu();
 
+        if (subTabName === 'metas' && window.Recomendaciones) Recomendaciones.render();
         if (subTabName === 'opciones') this.renderOptionsCatalog();
         if (subTabName === 'alacena') this.renderPantry();
         if (subTabName === 'compras') this.renderShoppingList();
@@ -1077,6 +1079,143 @@ const PlanComidas = {
         );
     },
 
+    getMealNutrition(mealId) {
+        return (window.NUTRICION_RECETAS && window.NUTRICION_RECETAS[mealId]) || null;
+    },
+
+    getTodayActiveMeals() {
+        const planIdx = this.getActivePlanIndex();
+        const dayPlan = this.weeklyPlan[planIdx] || this.DEFAULT_TWO_WEEK_PLAN[0];
+        return this.MEAL_SLOTS.map(slot => {
+            let meal = this.MEAL_OPTIONS[slot.key].find(m => m.id === dayPlan[slot.key]) || this.MEAL_OPTIONS[slot.key][0];
+            if (this.diarrheaMode && meal.hasDairy && meal.fallbackId) {
+                const fallback = this.MEAL_OPTIONS[slot.key].find(m => m.id === meal.fallbackId);
+                if (fallback) meal = fallback;
+            }
+            return { slot, meal, nutrition: this.getMealNutrition(meal.id) };
+        });
+    },
+
+    renderDailyNutritionSummary(activeMeals) {
+        const container = document.getElementById('daily-nutrition-summary');
+        if (!container) return;
+
+        let totalKcal = 0;
+        let totalProt = 0;
+        let counted = 0;
+        activeMeals.forEach(item => {
+            if (item.nutrition) {
+                totalKcal += item.nutrition.kcal || 0;
+                totalProt += item.nutrition.proteinaG || 0;
+                counted++;
+            }
+        });
+        if (counted === 0) {
+            container.innerHTML = '';
+            return;
+        }
+
+        const perfil = window.Perfil ? Perfil.get() : null;
+        const calculo = window.Perfil ? Perfil.getCalculo() : null;
+        const tieneMetas = Boolean(calculo && calculo.valido && (calculo.energia || calculo.proteina));
+
+        if (!tieneMetas) {
+            container.innerHTML = `
+                <div class="bg-white rounded-2xl px-4 py-3 shadow-sm border border-sage-200/80 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="font-bold text-slate-800">Total del día (aprox.):</span>
+                        <span class="bg-amber-50 text-amber-800 border border-amber-200/70 px-2.5 py-0.5 rounded-full font-semibold">🔥 ${totalKcal.toLocaleString('es-MX')} kcal</span>
+                        <span class="bg-teal-50 text-teal-800 border border-teal-200/70 px-2.5 py-0.5 rounded-full font-semibold">💪 ${totalProt} g proteína</span>
+                    </div>
+                    <span class="text-[11px] text-slate-500">Valores aproximados</span>
+                </div>
+            `;
+            return;
+        }
+
+        const kcalMetaMin = calculo.energia ? calculo.energia.rango[0] : null;
+        const kcalMetaMax = calculo.energia ? calculo.energia.rango[1] : null;
+        const kcalMetaLabel = kcalMetaMin
+            ? (kcalMetaMin === kcalMetaMax ? `${kcalMetaMin.toLocaleString('es-MX')} kcal` : `${kcalMetaMin.toLocaleString('es-MX')}–${kcalMetaMax.toLocaleString('es-MX')} kcal`)
+            : null;
+        const kcalPct = kcalMetaMin ? Math.min(100, Math.round((totalKcal / kcalMetaMin) * 100)) : 0;
+
+        const protMetaMin = calculo.proteina ? calculo.proteina.gramos[0] : null;
+        const protMetaMax = calculo.proteina ? calculo.proteina.gramos[1] : null;
+        const protMetaLabel = protMetaMin
+            ? (protMetaMin === protMetaMax ? `${protMetaMin} g` : `${protMetaMin}–${protMetaMax} g`)
+            : null;
+        const protPct = protMetaMin ? Math.min(100, Math.round((totalProt / protMetaMin) * 100)) : 0;
+
+        // Si falta proteína respecto a la meta mínima, sugerir una colación más alta en proteína compatible con la fase
+        let sugerenciaHtml = '';
+        if (protMetaMin && totalProt < protMetaMin - 4) {
+            const fase = perfil ? perfil.fase : 'recuperacion';
+            const currentIds = activeMeals.map(a => a.meal.id);
+            const snackSlots = ['colacion1', 'colacion2'];
+            let bestSnack = null;
+            snackSlots.forEach(sKey => {
+                (this.MEAL_OPTIONS[sKey] || []).forEach(opt => {
+                    if (currentIds.includes(opt.id)) return;
+                    if (this.diarrheaMode && opt.hasDairy) return;
+                    const nut = this.getMealNutrition(opt.id);
+                    if (!nut || !nut.impacto || !nut.impacto.mejorEn.includes(fase)) return;
+                    if (!bestSnack || nut.proteinaG > bestSnack.nut.proteinaG) {
+                        bestSnack = { slotKey: sKey, opt, nut };
+                    }
+                });
+            });
+            if (bestSnack && bestSnack.nut.proteinaG >= 6) {
+                const slotLabel = bestSnack.slotKey === 'colacion1' ? 'Colación Matutina' : 'Colación Vespertina';
+                sugerenciaHtml = `
+                    <div class="bg-teal-50/80 border border-teal-200/80 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs text-teal-950">
+                        <span>
+                            💪 <strong>Para acercarte a tu meta de proteína:</strong> prueba cambiar tu ${slotLabel} por <strong>${bestSnack.opt.title}</strong> (+${bestSnack.nut.proteinaG} g).
+                        </span>
+                        <button type="button" onclick="PlanComidas.assignOptionToDay('${bestSnack.slotKey}', '${bestSnack.opt.id}')"
+                            class="shrink-0 px-3 py-1.5 min-h-[36px] rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs transition">
+                            Usar hoy
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        container.innerHTML = `
+            <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-sage-200/80 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h4 class="text-xs sm:text-sm font-bold text-slate-900">📊 Aporte aproximado de este día frente a tus metas</h4>
+                    <span class="text-[11px] text-slate-500">Valores aproximados</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    ${calculo.energia ? `
+                        <div class="bg-amber-50/60 border border-amber-200/70 rounded-2xl p-3 space-y-1.5">
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="font-bold text-amber-950">🔥 Energía</span>
+                                <span class="font-semibold text-amber-900">≈ ${totalKcal.toLocaleString('es-MX')} / ${kcalMetaLabel}</span>
+                            </div>
+                            <div class="w-full bg-amber-100 rounded-full h-2 overflow-hidden">
+                                <div class="bg-amber-500 h-2 rounded-full transition-all" style="width: ${kcalPct}%"></div>
+                            </div>
+                        </div>
+                    ` : ''}
+                    ${calculo.proteina ? `
+                        <div class="bg-teal-50/60 border border-teal-200/70 rounded-2xl p-3 space-y-1.5">
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="font-bold text-teal-950">💪 Proteína</span>
+                                <span class="font-semibold text-teal-900">≈ ${totalProt} g / ${protMetaLabel}</span>
+                            </div>
+                            <div class="w-full bg-teal-100 rounded-full h-2 overflow-hidden">
+                                <div class="bg-teal-600 h-2 rounded-full transition-all" style="width: ${protPct}%"></div>
+                            </div>
+                        </div>
+                    ` : ''}
+                </div>
+                ${sugerenciaHtml}
+            </div>
+        `;
+    },
+
     renderDailyMeals() {
         const titleEl = document.getElementById('selected-day-title');
         if (titleEl) {
@@ -1089,6 +1228,8 @@ const PlanComidas = {
         const planIdx = this.getActivePlanIndex();
         const dayPlan = this.weeklyPlan[planIdx] || this.DEFAULT_TWO_WEEK_PLAN[0];
         const hasPantryItems = this.getPantryCount() > 0;
+        const perfil = window.Perfil ? Perfil.get() : null;
+        const activeMeals = [];
 
         container.innerHTML = this.MEAL_SLOTS.map((slot, index) => {
             let meal = this.MEAL_OPTIONS[slot.key].find(m => m.id === dayPlan[slot.key]) || this.MEAL_OPTIONS[slot.key][0];
@@ -1114,6 +1255,21 @@ const PlanComidas = {
 
             const safeTitle = meal.title.replace(/'/g, "\\'");
             const detail = (window.RECETAS_DETALLE && window.RECETAS_DETALLE[meal.id]) || null;
+            const nut = this.getMealNutrition(meal.id);
+            activeMeals.push({ slot, meal, nutrition: nut });
+
+            const phaseCautionChip = (perfil && perfil.fase && nut && nut.impacto && !nut.impacto.mejorEn.includes(perfil.fase))
+                ? `<span class="inline-flex items-center gap-1 text-xs font-medium bg-amber-50 text-amber-800 border border-amber-200/80 px-2 py-0.5 rounded-full">🌿 Mejor para cuando te sientas mejor</span>`
+                : '';
+
+            const nutritionChipsHtml = nut ? `
+                <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+                    <span class="text-xs font-semibold bg-amber-50/90 text-amber-800 border border-amber-200/70 px-2 py-0.5 rounded-full">🔥 ${nut.kcal} kcal</span>
+                    <span class="text-xs font-semibold bg-teal-50/90 text-teal-800 border border-teal-200/70 px-2 py-0.5 rounded-full">💪 ${nut.proteinaG} g proteína</span>
+                    ${phaseCautionChip}
+                </div>
+            ` : '';
+
             const pantryStatus = hasPantryItems ? this.getMealPantryStatus(meal.id) : null;
             let pantryBadgeHtml = '';
             if (pantryStatus) {
@@ -1149,6 +1305,7 @@ const PlanComidas = {
                                     class="text-base sm:text-lg font-bold text-slate-900 hover:text-sage-700 pt-0.5 cursor-pointer transition">
                                     ${meal.title}
                                 </h4>
+                                ${nutritionChipsHtml}
                                 <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
                                     ${meal.desc}
                                 </p>
@@ -1171,7 +1328,7 @@ const PlanComidas = {
                                 class="no-print px-3.5 py-2.5 rounded-xl bg-sage-50 hover:bg-sage-100 text-sage-800 border border-sage-200 text-xs font-semibold transition flex items-center justify-center gap-1.5">
                                 <span>🔄</span> Rotar (${totalOpts})
                             </button>
-                            <button onclick="Diario.registrarComidaDirecta('${slot.label}', '${safeTitle}')"
+                            <button onclick="Diario.registrarComidaDirecta('${slot.label}', '${safeTitle}', '${meal.id}')"
                                 class="no-print px-3.5 py-2.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-xs font-semibold transition flex items-center justify-center gap-1.5"
                                 title="Registrar cómo te cayó esta comida en el Diario">
                                 <span>✍️</span> En Diario
@@ -1181,6 +1338,8 @@ const PlanComidas = {
                 </article>
             `;
         }).join('');
+
+        this.renderDailyNutritionSummary(activeMeals);
     },
 
     renderOptionsCatalog() {
@@ -1304,6 +1463,10 @@ const PlanComidas = {
                         </div>
                         <h3 onclick="PlanComidas.openRecipeModal('${slot.key}', '${opt.id}')"
                             class="text-base font-bold text-slate-900 hover:text-sage-700 cursor-pointer transition">${opt.title}</h3>
+                        ${(() => {
+                            const nut = this.getMealNutrition(opt.id);
+                            return nut ? `<div class="flex flex-wrap items-center gap-1.5"><span class="text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200/70 px-2 py-0.5 rounded-full">🔥 ${nut.kcal} kcal</span><span class="text-xs font-semibold bg-teal-50 text-teal-800 border border-teal-200/70 px-2 py-0.5 rounded-full">💪 ${nut.proteinaG} g proteína</span></div>` : '';
+                        })()}
                         <p class="text-sm text-slate-600 leading-relaxed">${opt.desc}</p>
                         <div class="flex flex-wrap items-center gap-1 pt-0.5">
                             <span class="text-xs font-semibold text-slate-500">🍳</span>
@@ -2106,6 +2269,34 @@ const PlanComidas = {
                 </div>
             </div>
 
+            ${(() => {
+                const nut = this.getMealNutrition(meal.id);
+                if (!nut || !nut.impacto) return '';
+                return `
+                    <div class="bg-teal-50/70 border border-teal-200/80 rounded-2xl p-4 space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <h4 class="text-xs sm:text-sm font-bold text-teal-950 flex items-center gap-1.5">
+                                <span>🩺</span> ¿Cómo te ayuda esta receta?
+                            </h4>
+                            <span class="text-[11px] text-slate-500">Valores aproximados</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-emerald-950 leading-relaxed">
+                            ✅ <strong>Te ayuda:</strong> ${nut.impacto.positivo}
+                        </p>
+                        <p class="text-xs sm:text-sm text-amber-950 bg-amber-50/80 border border-amber-200/70 rounded-xl p-2.5 leading-relaxed">
+                            ⚠️ <strong>Ten en cuenta:</strong> ${nut.impacto.precaucion}
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 pt-1 text-[11px] font-semibold text-slate-700">
+                            <span class="bg-white border border-slate-200 px-2 py-0.5 rounded-lg">🔥 ${nut.kcal} kcal</span>
+                            <span class="bg-white border border-slate-200 px-2 py-0.5 rounded-lg">💪 ${nut.proteinaG} g prot</span>
+                            <span class="bg-white border border-slate-200 px-2 py-0.5 rounded-lg">🌾 ${nut.carbohidratosG} g carbos</span>
+                            <span class="bg-white border border-slate-200 px-2 py-0.5 rounded-lg">🫒 ${nut.grasaG} g grasa</span>
+                            <span class="bg-white border border-slate-200 px-2 py-0.5 rounded-lg">🌿 ${nut.fibraG} g fibra (${nut.fibraTipo})</span>
+                        </div>
+                    </div>
+                `;
+            })()}
+
             <div class="bg-emerald-50 border border-emerald-200/70 rounded-2xl p-3.5 text-xs sm:text-sm text-emerald-900">
                 💡 <strong>Consejo digestivo:</strong> ${meal.tip}
             </div>
@@ -2113,7 +2304,7 @@ const PlanComidas = {
 
         const safeTitle = meal.title.replace(/'/g, "\\'");
         footerEl.innerHTML = `
-            <button type="button" onclick="PlanComidas.closeRecipeModal(); Diario.registrarComidaDirecta('${slot.label}', '${safeTitle}')"
+            <button type="button" onclick="PlanComidas.closeRecipeModal(); Diario.registrarComidaDirecta('${slot.label}', '${safeTitle}', '${meal.id}')"
                 class="px-3.5 py-2.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-xs font-bold transition flex items-center gap-1.5">
                 <span>✍️</span> Registrar en Diario
             </button>

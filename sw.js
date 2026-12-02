@@ -1,16 +1,20 @@
 // Service Worker básico para Plan de Carito (PWA)
-const CACHE_NAME = 'plan-carito-v8';
+const CACHE_NAME = 'plan-carito-v10';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './css/styles.css',
   './js/storage.js',
+  './js/requerimientos.js',
+  './js/perfil.js',
   './js/recetas.js',
+  './js/nutricion-recetas.js',
   './js/plan-comidas.js',
   './js/registro-compras.js',
   './js/diario.js',
   './js/hidratacion.js',
   './js/horarios.js',
+  './js/recomendaciones.js',
   './js/app.js',
   './manifest.json',
   './assets/icon-192.png',

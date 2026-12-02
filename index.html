@@ -210,6 +210,18 @@
                         <span id="plan-subtab-check-semanal" class="text-sm font-bold shrink-0">✓</span>
                     </button>
 
+                    <button type="button" onclick="PlanComidas.switchSubTab('metas')" id="plan-subtab-metas"
+                        class="plan-subtab-btn w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-2xl text-left transition hover:bg-sage-50 text-slate-800">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="w-9 h-9 rounded-xl bg-teal-100/80 flex items-center justify-center text-lg shrink-0">✨</span>
+                            <div class="min-w-0">
+                                <span class="text-sm font-semibold block leading-tight">Mis Metas y Salud</span>
+                                <span class="plan-subtab-desc text-xs text-slate-500 block truncate">Energía, proteína, agua y recomendaciones</span>
+                            </div>
+                        </div>
+                        <span id="plan-subtab-check-metas" class="hidden text-sm font-bold shrink-0">✓</span>
+                    </button>
+
                     <button type="button" onclick="PlanComidas.switchSubTab('opciones')" id="plan-subtab-opciones"
                         class="plan-subtab-btn w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-2xl text-left transition hover:bg-sage-50 text-slate-800">
                         <div class="flex items-center gap-3 min-w-0">
@@ -386,8 +398,16 @@
                     </div>
                 </div>
 
+                <!-- Resumen Nutricional del Día vs Metas -->
+                <div id="daily-nutrition-summary" class="no-print"></div>
+
                 <!-- 5 Comidas -->
                 <div id="daily-meals-container" class="space-y-3.5"></div>
+            </div>
+
+            <!-- SUBVISTA 1.1b: MIS METAS Y RECOMENDACIONES -->
+            <div id="plan-view-metas" class="hidden space-y-4">
+                <div id="metas-hoy-container" class="space-y-3.5 no-print"></div>
             </div>
 
             <!-- SUBVISTA 1.2: CATÁLOGO DE OPCIONES -->
@@ -1001,8 +1021,13 @@
                         <select id="hydro-goal-select" onchange="Hidratacion.setGoal(this.value)"
                             class="bg-sage-50 border border-sage-200 rounded-xl px-3 py-2 min-h-[44px] text-xs font-bold text-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-500">
                             <option value="6">6 vasos (1,500 ml)</option>
+                            <option value="7">7 vasos (1,750 ml)</option>
                             <option value="8" selected>8 vasos (2,000 ml)</option>
+                            <option value="9">9 vasos (2,250 ml)</option>
                             <option value="10">10 vasos (2,500 ml)</option>
+                            <option value="11">11 vasos (2,750 ml)</option>
+                            <option value="12">12 vasos (3,000 ml)</option>
+                            <option value="14">14 vasos (3,500 ml)</option>
                         </select>
                         <button type="button" onclick="Hidratacion.resetToday()" title="Reiniciar día"
                             aria-label="Reiniciar vasos de hidratación de hoy"
@@ -1035,6 +1060,12 @@
                         Empieza tu día con pequeños sorbos tibios para despertar tu digestión con calma.
                     </p>
                 </div>
+
+                <!-- Sugerencia personalizada de meta según perfil -->
+                <div id="hydro-profile-suggestion" class="hidden"></div>
+
+                <!-- Recordatorio de suero oral si hoy se registró urgencia en el diario -->
+                <div id="hydro-diarrhea-reminder" class="hidden"></div>
             </div>
 
             <!-- Contadores Independientes -->
@@ -1229,6 +1260,21 @@
                 </div>
             </div>
 
+            <!-- Mi Perfil de Salud (Requerimientos Personalizados) -->
+            <div id="perfil-salud-card" class="bg-white rounded-3xl p-5 shadow-sm border border-sage-200/80 space-y-4">
+                <div class="flex items-center gap-3">
+                    <span
+                        class="w-10 h-10 rounded-2xl bg-sage-100 text-sage-800 flex items-center justify-center text-xl shrink-0">
+                        🌿
+                    </span>
+                    <div>
+                        <h3 class="text-sm sm:text-base font-bold text-slate-900">Mi Perfil de Salud</h3>
+                        <p class="text-xs text-slate-500">Calcula tus metas estimadas de energía, proteína, agua y recomendaciones.</p>
+                    </div>
+                </div>
+                <div id="perfil-form-container"></div>
+            </div>
+
             <!-- Centro de Actualizaciones y Resincronización -->
             <div class="bg-white rounded-3xl p-5 shadow-sm border border-sage-200/80 space-y-3">
                 <div class="flex items-center justify-between gap-3">
@@ -1317,12 +1363,16 @@
 
     <!-- Módulos de Javascript -->
     <script src="./js/storage.js"></script>
+    <script src="./js/requerimientos.js"></script>
+    <script src="./js/perfil.js"></script>
     <script src="./js/recetas.js"></script>
+    <script src="./js/nutricion-recetas.js"></script>
     <script src="./js/plan-comidas.js"></script>
     <script src="./js/registro-compras.js"></script>
     <script src="./js/diario.js"></script>
     <script src="./js/hidratacion.js"></script>
     <script src="./js/horarios.js"></script>
+    <script src="./js/recomendaciones.js"></script>
     <script src="./js/app.js"></script>
 </body>
 

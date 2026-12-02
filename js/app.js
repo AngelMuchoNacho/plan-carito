@@ -12,11 +12,13 @@ const App = {
         this.registerServiceWorker();
 
         // Inicializar submódulos
+        if (window.Perfil) Perfil.init();
         if (window.PlanComidas) PlanComidas.init();
         if (window.RegistroCompras) RegistroCompras.init();
         if (window.Diario) Diario.init();
         if (window.Hidratacion) Hidratacion.init();
         if (window.Horarios) Horarios.init();
+        if (window.Recomendaciones) Recomendaciones.init();
 
         this.switchTab('plan');
     },
@@ -151,6 +153,11 @@ const App = {
         const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
 
+        // Si cambia al plan, refrescar recomendaciones y resumen nutricional
+        if (tabName === 'plan') {
+            if (window.Recomendaciones) Recomendaciones.render();
+            if (window.PlanComidas) PlanComidas.renderDailyMeals();
+        }
         // Si cambia al diario, refrescar historial
         if (tabName === 'diario' && window.Diario) {
             Diario.renderHistory();
@@ -159,6 +166,11 @@ const App = {
         if (tabName === 'agua' && window.Hidratacion) {
             Hidratacion.checkAndLoadToday();
             Hidratacion.render();
+        }
+        // Si cambia a horarios/ajustes, refrescar formulario de perfil
+        if (tabName === 'horarios' && window.Perfil) {
+            Perfil.loadDraft();
+            Perfil.renderForm();
         }
     },
 

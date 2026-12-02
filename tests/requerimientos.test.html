@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pruebas — Requerimientos (Plan de Carito)</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 820px; margin: 24px auto; padding: 0 16px; color: #1e293b; background: #f8fafc; }
+        h1 { font-size: 1.4rem; }
+        .case { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 16px; margin-bottom: 10px; }
+        .pass { border-left: 5px solid #10b981; }
+        .fail { border-left: 5px solid #ef4444; background: #fef2f2; }
+        .summary { font-weight: 700; padding: 12px 16px; border-radius: 12px; margin-bottom: 16px; }
+        .summary.ok { background: #d1fae5; color: #065f46; }
+        .summary.err { background: #fee2e2; color: #991b1b; }
+        pre { font-size: 0.8rem; overflow-x: auto; background: #f1f5f9; padding: 8px; border-radius: 8px; }
+    </style>
+</head>
+<body>
+    <h1>Pruebas Unitarias — <code>js/requerimientos.js</code></h1>
+    <div id="summary" class="summary">Ejecutando pruebas...</div>
+    <div id="results"></div>
+
+    <script src="../js/requerimientos.js"></script>
+    <script>
+        const resultsEl = document.getElementById('results');
+        const summaryEl = document.getElementById('summary');
+        let passed = 0;
+        let failed = 0;
+
+        function assertCase(name, fn) {
+            try {
+                const info = fn();
+                passed++;
+                resultsEl.innerHTML += `<div class="case pass"><strong>✅ ${name}</strong><pre>${JSON.stringify(info, null, 2)}</pre></div>`;
+            } catch (err) {
+                failed++;
+                console.error(name, err);
+                resultsEl.innerHTML += `<div class="case fail"><strong>❌ ${name}</strong><pre>${err.message}</pre></div>`;
+            }
+        }
+
+        function expect(cond, msg) {
+            console.assert(cond, msg);
+            if (!cond) throw new Error(msg);
+        }
+
+        const hoy = new Date('2026-12-01T12:00:00');
+
+        // Caso A: Mujer, 30 a, 60 kg, 160 cm, sedentaria, brote
+        assertCase('Caso A — Mujer 30 a, 60 kg, 160 cm, sedentaria, brote', () => {
+            const r = Requerimientos.calcular({
+                sexo: 'mujer', fechaNacimiento: '1996-06-01', pesoKg: 60, alturaCm: 160,
+                actividad: 'sedentario', fase: 'brote', objetivo: 'mantener'
+            }, [], hoy);
+            expect(r.valido === true, 'Debe ser válido');
+            expect(Math.abs(r.energia.tmb - 1289) <= 1, `TMB esperado 1289, obtenido ${r.energia.tmb}`);
+            expect(r.energia.get === 1550, `GET redondeado esperado 1550, obtenido ${r.energia.get}`);
+            expect(r.proteina.gramos[0] === 72 && r.proteina.gramos[1] === 90, `Proteína esperada 72-90, obtenida ${r.proteina.gramos}`);
+            expect(r.agua.ml === 1800 && r.agua.vasos === 8, `Agua esperada 1800ml/8v, obtenida ${r.agua.ml}ml/${r.agua.vasos}v`);
+            expect(r.imc === 23.4, `IMC esperado 23.4, obtenido ${r.imc}`);
+            expect(r.fibra.gramos === null, 'En brote no debe dar cifra numérica de fibra');
+            return { tmb: r.energia.tmb, get: r.energia.get, prot: r.proteina.gramos, agua: r.agua, imc: r.imc };
+        });
+
+        // Caso B: Hombre, 35 a, 80 kg, 178 cm, moderado, remisión
+        assertCase('Caso B — Hombre 35 a, 80 kg, 178 cm, moderado, remisión', () => {
+            const r = Requerimientos.calcular({
+                sexo: 'hombre', fechaNacimiento: '1991-06-01', pesoKg: 80, alturaCm: 178,
+                actividad: 'moderado', fase: 'remision', objetivo: 'mantener'
+            }, [], hoy);
+            expect(r.valido === true, 'Debe ser válido');
+            expect(Math.abs(r.energia.tmb - 1742.5) <= 1, `TMB esperado 1742.5, obtenido ${r.energia.tmb}`);
+            expect(r.energia.get === 2700, `GET redondeado esperado 2700, obtenido ${r.energia.get}`);
+            expect(r.proteina.gramos[0] === 80 && r.proteina.gramos[1] === 80, `Proteína esperada 80, obtenida ${r.proteina.gramos}`);
+            expect(r.agua.ml === 2400 && r.agua.vasos === 10, `Agua esperada 2400ml/10v, obtenida ${r.agua.ml}ml/${r.agua.vasos}v`);
+            expect(Math.abs(r.fibra.gramos - 38) <= 1, `Fibra esperada ~38 g, obtenida ${r.fibra.gramos}`);
+            return { tmb: r.energia.tmb, get: r.energia.get, prot: r.proteina.gramos, agua: r.agua, fibra: r.fibra.gramos };
+        });
+
+        // Caso C: Mujer, 72 a, 50 kg, 160 cm, sedentaria, remisión
+        assertCase('Caso C — Mujer 72 a, 50 kg, 160 cm (GLIM ≥70 y proteína mayor)', () => {
+            const r = Requerimientos.calcular({
+                sexo: 'mujer', fechaNacimiento: '1954-06-01', pesoKg: 50, alturaCm: 160,
+                actividad: 'sedentario', fase: 'remision', objetivo: 'mantener'
+            }, [], hoy);
+            expect(r.imc === 19.5, `IMC esperado 19.5, obtenido ${r.imc}`);
+            expect(r.banderas.imcBajo === true, 'Debe activar bandera imcBajo por umbral 22 en ≥70');
+            expect(r.proteina.gramos[0] === 50 && r.proteina.gramos[1] === 60, `Proteína esperada 50-60, obtenida ${r.proteina.gramos}`);
+            return { imc: r.imc, imcBajo: r.banderas.imcBajo, prot: r.proteina.gramos };
+        });
+
+        // Caso D: Mujer, 40 a, 95 kg, 160 cm (IMC 37.1 → peso ajustado ~66.0 kg)
+        assertCase('Caso D — Mujer 40 a, 95 kg, 160 cm (peso ajustado)', () => {
+            const r = Requerimientos.calcular({
+                sexo: 'mujer', fechaNacimiento: '1986-06-01', pesoKg: 95, alturaCm: 160,
+                actividad: 'sedentario', fase: 'recuperacion', objetivo: 'mantener'
+            }, [], hoy);
+            expect(r.imc === 37.1, `IMC esperado 37.1, obtenido ${r.imc}`);
+            expect(r.usaPesoAjustado === true, 'Debe marcar usaPesoAjustado');
+            expect(Math.abs(r.pesoRef - 66.0) <= 0.2, `Peso ajustado esperado ~66.0, obtenido ${r.pesoRef}`);
+            return { imc: r.imc, pesoRef: r.pesoRef, prot: r.proteina.gramos, agua: r.agua };
+        });
+
+        // Caso E: Exclusiones (edad 16 / embarazo / renal)
+        assertCase('Caso E — Exclusiones (edad 16, embarazo, renal)', () => {
+            const rMenor = Requerimientos.calcular({
+                sexo: 'mujer', fechaNacimiento: '2010-06-01', pesoKg: 55, alturaCm: 160, actividad: 'ligero', fase: 'brote'
+            }, [], hoy);
+            expect(rMenor.valido === false && rMenor.motivosExclusion.includes('menor_edad'), 'Menor de 18 debe ser inválido');
+
+            const rEmb = Requerimientos.calcular({
+                sexo: 'mujer', fechaNacimiento: '1996-06-01', pesoKg: 60, alturaCm: 160,
+                actividad: 'ligero', fase: 'recuperacion', condiciones: ['embarazo']
+            }, [], hoy);
+            expect(rEmb.energia === null && rEmb.proteina === null && rEmb.agua !== null, 'Embarazo oculta energía/proteína y conserva agua con aviso');
+
+            const rRenal = Requerimientos.calcular({
+                sexo: 'mujer', fechaNacimiento: '1996-06-01', pesoKg: 60, alturaCm: 160,
+                actividad: 'ligero', fase: 'recuperacion', condiciones: ['renal']
+            }, [], hoy);
+            expect(rRenal.proteina === null && rRenal.agua === null, 'Condición renal oculta proteína y agua');
+
+            return { menorValido: rMenor.valido, embEnergia: rEmb.energia, embAgua: rEmb.agua.vasos, renalProt: rRenal.proteina, renalAgua: rRenal.agua };
+        });
+
+        // Caso F: Pérdida de peso 63 → 59.5 kg en 30 días (-5.6 %)
+        assertCase('Caso F — Pérdida de peso 63 → 59.5 kg en 30 días', () => {
+            const hist = [
+                { fecha: '2026-11-01', kg: 63 },
+                { fecha: '2026-12-01', kg: 59.5 }
+            ];
+            const r = Requerimientos.calcular({
+                sexo: 'mujer', fechaNacimiento: '1996-06-01', pesoKg: 59.5, alturaCm: 160,
+                actividad: 'sedentario', fase: 'recuperacion', objetivo: 'mantener'
+            }, hist, hoy);
+            expect(r.banderas.perdidaPeso === true, 'Debe activar bandera perdidaPeso');
+            expect(r.tendenciaPeso.pct30Dias <= -5.5, `Cambio esperado ~ -5.6%, obtenido ${r.tendenciaPeso.pct30Dias}`);
+            expect(r.energia.rango[0] > r.energia.get, 'Debe sumar extra calórico por pérdida de peso');
+            return { pct30Dias: r.tendenciaPeso.pct30Dias, perdidaPeso: r.banderas.perdidaPeso, energiaRango: r.energia.rango };
+        });
+
+        summaryEl.className = 'summary ' + (failed === 0 ? 'ok' : 'err');
+        summaryEl.textContent = failed === 0
+            ? `✅ Todas las pruebas pasaron (${passed}/${passed})`
+            : `❌ Fallaron ${failed} de ${passed + failed} pruebas`;
+    </script>
+</body>
+</html>

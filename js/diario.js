@@ -37,7 +37,8 @@ const Diario = {
         slot: 'Desayuno',
         score: 1,
         symptoms: ['Ninguno ✨'],
-        foodDetail: ''
+        foodDetail: '',
+        mealId: null
     },
 
     init() {
@@ -59,6 +60,8 @@ const Diario = {
     saveEntries(entries) {
         Storage.set(this.STORAGE_KEY, entries);
         this.renderHistory();
+        if (window.Recomendaciones) Recomendaciones.render();
+        if (window.Hidratacion) Hidratacion.render();
     },
 
     // ==========================================
@@ -250,6 +253,21 @@ const Diario = {
         const inputDetail = document.getElementById('meal-food-input');
         const foodDetail = inputDetail ? inputDetail.value.trim() : '';
 
+        // Deducir mealId del menú activo del día si no vino explícito
+        let mealId = this.mealForm.mealId || null;
+        if (!mealId && window.PlanComidas && typeof PlanComidas.getTodayActiveMeals === 'function') {
+            const slotMap = {
+                'Desayuno': 'desayuno',
+                'Colación 1': 'colacion1',
+                'Comida': 'comida',
+                'Colación 2': 'colacion2',
+                'Cena': 'cena'
+            };
+            const targetKey = slotMap[this.mealForm.slot];
+            const found = PlanComidas.getTodayActiveMeals().find(a => a.slot.key === targetKey);
+            if (found && found.meal) mealId = found.meal.id;
+        }
+
         const entries = this.getEntries();
         const newEntry = {
             id: 'meal_' + Date.now(),
@@ -259,7 +277,8 @@ const Diario = {
             slot: this.mealForm.slot,
             score: this.mealForm.score,
             symptoms: [...this.mealForm.symptoms],
-            foodDetail: foodDetail
+            foodDetail: foodDetail,
+            mealId: mealId
         };
 
         entries.unshift(newEntry);
@@ -270,7 +289,8 @@ const Diario = {
             slot: 'Desayuno',
             score: 1,
             symptoms: ['Ninguno ✨'],
-            foodDetail: ''
+            foodDetail: '',
+            mealId: null
         };
         if (inputDetail) inputDetail.value = '';
         this.renderMealForm();
@@ -281,11 +301,12 @@ const Diario = {
     /**
      * Permite invocar el registro de comida directamente desde el Plan semanal
      */
-    registrarComidaDirecta(slotLabel, dishTitle) {
+    registrarComidaDirecta(slotLabel, dishTitle, mealId = null) {
         App.switchTab('diario');
         // Seleccionar slot equivalente
         const matched = this.MOMENTOS_COMIDA.find(m => slotLabel.toLowerCase().includes(m.toLowerCase())) || this.MOMENTOS_COMIDA[0];
         this.mealForm.slot = matched;
+        this.mealForm.mealId = mealId || null;
         const inputDetail = document.getElementById('meal-food-input');
         if (inputDetail) {
             inputDetail.value = dishTitle;
@@ -428,16 +449,80 @@ const Diario = {
         App.showToast('Registro eliminado', '🗑️');
     },
 
+    getClinicalContextSummary() {
+        const perfil = window.Perfil ? Perfil.get() : null;
+        const calculo = window.Perfil ? Perfil.getCalculo() : null;
+
+        // Promedio de hidratación de los últimos 7 días con registro
+        let sumaVasos = 0;
+        let diasConAgua = 0;
+        for (let i = 0; i < 7; i++) {
+            const d = new Date();
+            d.setDate(d.getDate() - i);
+            const dk = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+            const reg = Storage.get('dieta_blanda_hidra_' + dk, null);
+            if (reg) {
+                const tot = (reg.agua || 0) + (reg.te || 0) + (reg.suero || 0);
+                if (tot > 0) {
+                    sumaVasos += tot;
+                    diasConAgua++;
+                }
+            }
+        }
+        const avgVasos = diasConAgua > 0 ? Math.round((sumaVasos / diasConAgua) * 10) / 10 : null;
+
+        // Recetas mejor y peor toleradas
+        const mealEntries = this.getEntries().filter(e => e.type === 'meal' && (e.foodDetail || e.mealId));
+        const byDish = {};
+        mealEntries.forEach(e => {
+            const label = e.foodDetail || e.mealId;
+            if (!byDish[label]) byDish[label] = { sum: 0, count: 0 };
+            byDish[label].sum += Number(e.score) || 1;
+            byDish[label].count++;
+        });
+        const ranked = Object.entries(byDish).map(([name, stats]) => ({
+            name,
+            avg: Math.round((stats.sum / stats.count) * 10) / 10,
+            count: stats.count
+        }));
+        const mejorToleradas = ranked.filter(r => r.avg <= 2).sort((a, b) => a.avg - b.avg).slice(0, 3);
+        const peorToleradas = ranked.filter(r => r.avg >= 4).sort((a, b) => b.avg - a.avg).slice(0, 3);
+
+        return { perfil, calculo, avgVasos, diasConAgua, mejorToleradas, peorToleradas };
+    },
+
     copyDoctorSummary() {
         const entries = this.getEntries();
-        if (entries.length === 0) {
+        const ctx = this.getClinicalContextSummary();
+        if (entries.length === 0 && !ctx.perfil) {
             App.showToast('No hay registros en el diario aún', '⚠️');
             return;
         }
 
-        let summary = `📋 RESUMEN CLÍNICO — DIARIO DE DIETA Y SÍNTOMAS (CARITO)\n`;
+        const nombre = (ctx.perfil && ctx.perfil.nombre ? ctx.perfil.nombre : 'CARITO').toUpperCase();
+        let summary = `📋 RESUMEN CLÍNICO — DIARIO DE DIETA Y SÍNTOMAS (${nombre})\n`;
         summary += `Fecha de exportación: ${new Date().toLocaleDateString('es-MX')} ${new Date().toLocaleTimeString('es-MX')}\n`;
-        summary += `Total de registros: ${entries.length}\n`;
+        summary += `Total de registros en diario: ${entries.length}\n`;
+
+        if (ctx.perfil && ctx.calculo) {
+            const faseMap = { brote: 'Brote activo', recuperacion: 'En recuperación', remision: 'En remisión' };
+            summary += `\n--- DATOS DE PERFIL ---\n`;
+            summary += `• Edad: ${ctx.calculo.edad} años | Estatura: ${ctx.perfil.alturaCm} cm | Peso actual: ${ctx.perfil.pesoKg} kg | IMC: ${ctx.calculo.imc}\n`;
+            summary += `• Fase declarada: ${faseMap[ctx.perfil.fase] || ctx.perfil.fase}\n`;
+            if (ctx.calculo.tendenciaPeso && ctx.calculo.tendenciaPeso.pct30Dias !== null) {
+                summary += `• Cambio de peso (30 días): ${ctx.calculo.tendenciaPeso.kg30Dias > 0 ? '+' : ''}${ctx.calculo.tendenciaPeso.kg30Dias} kg (${ctx.calculo.tendenciaPeso.pct30Dias}%)\n`;
+            }
+        }
+        if (ctx.avgVasos !== null) {
+            summary += `• Promedio de hidratación (últimos ${ctx.diasConAgua} días con registro): ${ctx.avgVasos} vasos/día (≈ ${Math.round(ctx.avgVasos * 250)} ml)\n`;
+        }
+        if (ctx.mejorToleradas.length > 0) {
+            summary += `• Platillos mejor tolerados: ${ctx.mejorToleradas.map(r => `${r.name} (${r.avg}/5)`).join('; ')}\n`;
+        }
+        if (ctx.peorToleradas.length > 0) {
+            summary += `• Platillos peor tolerados: ${ctx.peorToleradas.map(r => `${r.name} (${r.avg}/5)`).join('; ')}\n`;
+        }
+
         summary += `====================================================\n\n`;
 
         entries.slice(0, 30).forEach(e => {
@@ -449,7 +534,7 @@ const Diario = {
                 summary += `• Síntomas matutinos: ${e.symptoms.join(', ')}\n\n`;
             } else if (e.type === 'meal') {
                 summary += `[${timeStr}] REGISTRO DE COMIDA (${e.slot.toUpperCase()})\n`;
-                summary += `• Platillo consumido: ${e.foodDetail || 'No especificado'}\n`;
+                summary += `• Platillo consumido: ${e.foodDetail || 'No especificado'}${e.mealId ? ` [${e.mealId}]` : ''}\n`;
                 summary += `• Tolerancia digestiva: ${e.score}/5 (1=Excelente, 5=Cayó mal)\n`;
                 summary += `• Síntomas posteriores: ${e.symptoms.join(', ')}\n\n`;
             } else if (e.type === 'note') {
@@ -465,19 +550,31 @@ const Diario = {
 
     exportCsv() {
         const entries = this.getEntries();
+        const ctx = this.getClinicalContextSummary();
         if (entries.length === 0) {
             App.showToast('No hay registros para exportar', '⚠️');
             return;
         }
 
-        const headers = ['Fecha_Hora', 'Tipo_Registro', 'Momento_Comida', 'Escala_1_a_5', 'Sintomas', 'Sueno_O_Detalle', 'Notas'];
+        const headers = [
+            'Fecha_Hora', 'Tipo_Registro', 'Momento_Comida', 'Escala_1_a_5', 'Sintomas',
+            'Sueno_O_Detalle', 'Receta_ID', 'Notas', 'Edad', 'Peso_kg', 'IMC', 'Fase', 'Cambio_Peso_30d_pct', 'Hidratacion_Prom_7d_vasos'
+        ];
+        const edad = ctx.calculo ? ctx.calculo.edad : '';
+        const peso = ctx.perfil ? ctx.perfil.pesoKg : '';
+        const imc = ctx.calculo ? ctx.calculo.imc : '';
+        const fase = ctx.perfil ? ctx.perfil.fase : '';
+        const cambio30 = ctx.calculo && ctx.calculo.tendenciaPeso && ctx.calculo.tendenciaPeso.pct30Dias !== null
+            ? ctx.calculo.tendenciaPeso.pct30Dias : '';
+        const hidra7 = ctx.avgVasos !== null ? ctx.avgVasos : '';
+
         const rows = entries.map(e => {
             if (e.type === 'morning') {
-                return [e.timestamp, 'Check-in Mañana', 'Despertar', e.score, e.symptoms.join('; '), e.sleep, ''];
+                return [e.timestamp, 'Check-in Mañana', 'Despertar', e.score, e.symptoms.join('; '), e.sleep, '', '', edad, peso, imc, fase, cambio30, hidra7];
             } else if (e.type === 'meal') {
-                return [e.timestamp, 'Comida', e.slot, e.score, e.symptoms.join('; '), e.foodDetail, ''];
+                return [e.timestamp, 'Comida', e.slot, e.score, e.symptoms.join('; '), e.foodDetail, e.mealId || '', '', edad, peso, imc, fase, cambio30, hidra7];
             } else {
-                return [e.timestamp, 'Nota Libre', '', '', '', '', e.content];
+                return [e.timestamp, 'Nota Libre', '', '', '', '', '', e.content, edad, peso, imc, fase, cambio30, hidra7];
             }
         });
 
