@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Plan de Carito — Dieta Blanda y Bienestar</title>
+    <title>Plan de Carito — Transición a Dieta Regular y Bienestar</title>
 
     <!-- Meta PWA y Móvil -->
     <meta name="description"
@@ -111,7 +111,7 @@
                             Plan de Carito
                         </h1>
                         <p class="text-xs text-slate-600 hidden sm:block truncate">
-                            Dieta blanda • 5 comidas • Cuidado digestivo
+                            Transición a dieta regular • 5 comidas • Cuidado digestivo
                         </p>
                     </div>
                 </div>
@@ -227,7 +227,7 @@
                             <span class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center text-lg shrink-0">📅</span>
                             <div class="min-w-0">
                                 <span class="text-sm font-bold block leading-tight">Rotación Semanal</span>
-                                <span class="plan-subtab-desc text-xs text-sage-100 block truncate">Menú de 14 días y ajuste diario</span>
+                                <span class="plan-subtab-desc text-xs text-sage-100 block truncate">Transición a dieta regular y etapa blanda</span>
                             </div>
                         </div>
                         <span id="plan-subtab-check-semanal" class="text-sm font-bold shrink-0">✓</span>
@@ -251,7 +251,7 @@
                             <span class="w-9 h-9 rounded-xl bg-sage-100/80 flex items-center justify-center text-lg shrink-0">🍽️</span>
                             <div class="min-w-0">
                                 <span class="text-sm font-semibold block leading-tight">Catálogo</span>
-                                <span class="plan-subtab-desc text-xs text-slate-500 block truncate">Las 64 recetas suaves filtrables</span>
+                                <span class="plan-subtab-desc text-xs text-slate-500 block truncate">110 recetas (64 blandas + 46 transición)</span>
                             </div>
                         </div>
                         <span id="plan-subtab-check-opciones" class="hidden text-sm font-bold shrink-0">✓</span>
@@ -307,7 +307,7 @@
                             <span class="w-9 h-9 rounded-xl bg-sky-100/80 flex items-center justify-center text-lg shrink-0">🍳</span>
                             <div class="min-w-0">
                                 <span class="text-sm font-semibold block leading-tight">Utensilios</span>
-                                <span class="plan-subtab-desc text-xs text-slate-500 block truncate">Herramientas recomendadas para cocina suave</span>
+                                <span class="plan-subtab-desc text-xs text-slate-500 block truncate">Thermomix TM6 y herramientas de cocina suave</span>
                             </div>
                         </div>
                         <span id="plan-subtab-check-utensilios" class="hidden text-sm font-bold shrink-0">✓</span>
@@ -330,11 +330,32 @@
             <!-- SUBVISTA 1.1: ROTACIÓN SEMANAL (2 SEMANAS / 14 DÍAS) -->
             <div id="plan-view-semanal" class="space-y-4">
                 <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-sage-200/80 space-y-4">
+                    <!-- Selector de Etapa (Transición a Regular vs Dieta Blanda) -->
+                    <div class="bg-teal-50/80 p-1.5 rounded-2xl border border-teal-200/80 flex flex-col sm:flex-row gap-1.5 no-print">
+                        <button type="button" id="stage-btn-transicion" onclick="PlanComidas.setPlanStage('transicion')"
+                            class="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition bg-teal-700 text-white shadow-sm text-center">
+                            🌱 Transición a Regular (Sem. 3–4)
+                        </button>
+                        <button type="button" id="stage-btn-blanda" onclick="PlanComidas.setPlanStage('blanda')"
+                            class="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition text-slate-700 hover:bg-white/70 text-center">
+                            🥣 Dieta Blanda Base (Sem. 1–2)
+                        </button>
+                    </div>
+
+                    <!-- Banner de celebración y guía de transición -->
+                    <div id="transition-stage-banner"
+                        class="bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-200/80 rounded-2xl px-3.5 py-3 text-xs text-emerald-950 flex items-start gap-2.5 no-print">
+                        <span class="text-lg shrink-0" aria-hidden="true">🎉</span>
+                        <p class="leading-relaxed">
+                            <strong>¡Completaste tus 2 semanas de dieta blanda y tu tratamiento!</strong> Ahora toca reintroducir alimentos poco a poco (1 novedad por comida) y anotar en el <strong>Diario</strong> cómo te sienta. Si algún día estás sensible, activa el <strong>Modo diarrea</strong> arriba para volver al instante a dieta blanda sin lácteos.
+                        </p>
+                    </div>
+
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div>
-                            <h2 class="text-base sm:text-lg font-bold text-slate-900">Menú de 14 Días (2 Semanas)</h2>
-                            <p class="text-xs text-slate-500">
-                                64 recetas suaves sin monotonía. Puedes rotar cualquier plato o ajustarlos a tu alacena.
+                            <h2 id="plan-stage-title" class="text-base sm:text-lg font-bold text-slate-900">Menú de Transición a Dieta Regular (14 Días)</h2>
+                            <p id="plan-stage-subtitle" class="text-xs text-slate-500">
+                                46 recetas nuevas de reintroducción gradual combinadas con tu base suave (110 en total).
                             </p>
                         </div>
                         <div class="flex flex-wrap items-center gap-2 no-print">
@@ -436,12 +457,12 @@
             <!-- SUBVISTA 1.2: CATÁLOGO DE OPCIONES -->
             <div id="plan-view-opciones" class="hidden space-y-4">
                 <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-sage-200/80">
-                    <h2 class="text-base sm:text-lg font-bold text-slate-900">Catálogo de Platillos Suaves</h2>
+                    <h2 class="text-base sm:text-lg font-bold text-slate-900">Catálogo de Platillos (110 Recetas)</h2>
                     <p class="text-xs sm:text-sm text-slate-500 mt-1">
-                        Explora todas las alternativas preparadas con tus ingredientes tolerados. Puedes asignar
-                        cualquiera directamente al día en curso.
+                        Explora las 46 recetas nuevas de transición gradual a dieta regular (incluyendo hot cakes, crepas y platillos para tu Thermomix TM6), además de las 64 opciones de dieta blanda.
                     </p>
-                    <div id="meal-filter-buttons" class="flex flex-wrap gap-2 mt-3.5"></div>
+                    <div id="catalog-stage-filters" class="flex flex-wrap gap-2 mt-3.5"></div>
+                    <div id="meal-filter-buttons" class="flex flex-wrap gap-2 mt-2.5"></div>
                 </div>
                 <div id="options-catalog-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
             </div>
@@ -472,11 +493,11 @@
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div class="bg-emerald-50 border border-emerald-200/70 rounded-2xl p-3">
                             <span class="text-xs text-emerald-800 font-medium block">Ingredientes en casa</span>
-                            <span id="pantry-stat-items" class="text-lg font-bold text-emerald-950">0 / 36</span>
+                            <span id="pantry-stat-items" class="text-lg font-bold text-emerald-950">0 / 60</span>
                         </div>
                         <div class="bg-sage-50 border border-sage-200/70 rounded-2xl p-3">
                             <span class="text-xs text-sage-800 font-medium block">Platillos 100% listos</span>
-                            <span id="pantry-stat-ready" class="text-lg font-bold text-sage-950">0 de 64</span>
+                            <span id="pantry-stat-ready" class="text-lg font-bold text-sage-950">0 de 110</span>
                         </div>
                         <div class="bg-amber-50 border border-amber-200/70 rounded-2xl p-3">
                             <span class="text-xs text-amber-800 font-medium block">Casi listos (falta 1)</span>
@@ -568,6 +589,9 @@
                             🛒 Súper de 2 Semanas (14 días)
                         </button>
                     </div>
+
+                    <!-- Filtro por etapa (Todo / Solo nuevos de transición / Solo dieta blanda) -->
+                    <div id="shopping-stage-filters" class="flex flex-wrap gap-2"></div>
 
                     <!-- Consejo de conservación para 2 semanas -->
                     <div id="shopping-2weeks-tip"
@@ -821,16 +845,42 @@
             <!-- SUBVISTA 1.4: GUÍA DE UTENSILIOS -->
             <div id="plan-view-utensilios" class="hidden space-y-4">
                 <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-sage-200/80">
-                    <h2 class="text-base sm:text-lg font-bold text-slate-900">Utensilios Recomendados</h2>
+                    <h2 class="text-base sm:text-lg font-bold text-slate-900">Thermomix TM6 y Utensilios de Cocina</h2>
                     <p class="text-xs sm:text-sm text-slate-500 mt-1">
-                        Cocinar suave ablanda las fibras de los alimentos y previene espasmos intestinales.
+                        Aprovecha tu <strong>Thermomix TM6 (v 6-0)</strong> para moler harina de avena, cocer al vapor en Varoma, hacer cremas y deshebrar pollo en un solo vaso, además de los básicos para cocinar suave.
                     </p>
                 </div>
+                <div id="thermomix-quick-guide" class="space-y-3"></div>
                 <div id="utensils-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
             </div>
 
             <!-- SUBVISTA 1.5: REGLAS Y CONSEJOS -->
             <div id="plan-view-guia" class="hidden space-y-4">
+                <!-- Guía de Transición a Dieta Regular -->
+                <div class="bg-gradient-to-br from-emerald-50 to-teal-50 rounded-3xl p-5 shadow-sm border border-emerald-200/80 space-y-3">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-lg">🌱</span>
+                        <div>
+                            <h3 class="text-base font-bold text-slate-900">Guía de Transición a Dieta Regular (Post-tratamiento)</h3>
+                            <p class="text-xs text-emerald-900">Después de 2 semanas de dieta blanda exitosa y concluir medicinas</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+                        <div class="bg-white/90 rounded-2xl p-3.5 border border-emerald-200/70 space-y-1.5">
+                            <p class="font-bold text-emerald-900">1. Semana 3 · Primeros pasos</p>
+                            <p class="text-slate-700 leading-relaxed">Prueba 1 alimento nuevo por comida: harina de avena (hot cakes), moras azules, miel de maple pura, aguacate, papaya, melón, salmón, espinaca o champiñones bien cocidos, jitomate pelado sin semillas y pan integral suave.</p>
+                        </div>
+                        <div class="bg-white/90 rounded-2xl p-3.5 border border-emerald-200/70 space-y-1.5">
+                            <p class="font-bold text-emerald-900">2. Semana 4 · Hacia regular</p>
+                            <p class="text-slate-700 leading-relaxed">Suma res magra (95/5), nopales tiernos, ejotes, fresas maduras y lentejas bien cocidas. Anota en el <strong>Diario</strong> si alguno te inflama.</p>
+                        </div>
+                        <div class="bg-white/90 rounded-2xl p-3.5 border border-emerald-200/70 space-y-1.5">
+                            <p class="font-bold text-emerald-900">3. Dejar para después</p>
+                            <p class="text-slate-700 leading-relaxed">Espera 2 semanas más antes de picante fuerte, frituras, café cargado, alcohol, embutidos, col/brócoli crudos y frijoles enteros con cáscara.</p>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div class="bg-white rounded-3xl p-5 shadow-sm border border-sage-200/80 space-y-3">
                         <div class="flex items-center gap-2">
@@ -839,10 +889,10 @@
                             <h3 class="text-base font-bold text-slate-900">Reglas de Oro</h3>
                         </div>
                         <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700">
-                            <li><strong>• Sin cáscara:</strong> Pela manzana, papas, zanahorias y calabacitas.</li>
-                            <li><strong>• Cocción suave:</strong> Hervido, vapor o plancha en sartén antiadherente.</li>
-                            <li><strong>• Temperatura tibia:</strong> Evita alimentos muy fríos o hirviendo.</li>
-                            <li><strong>• Masticar despacio:</strong> Reduce drásticamente gases y cólicos.</li>
+                            <li><strong>• Sin exceso de fibra dura:</strong> Pela jitomate (y quita semillas), manzana y pera al iniciar.</li>
+                            <li><strong>• Cocción suave:</strong> Plancha, vapor, horno o caldillos caseros sin aceite quemado.</li>
+                            <li><strong>• Regla de 1 novedad:</strong> No estrenes 3 alimentos nuevos a la vez para identificar qué te cae bien.</li>
+                            <li><strong>• Masticar despacio:</strong> Reduce drásticamente gases y cólicos al volver a comida regular.</li>
                         </ul>
                     </div>
 
@@ -850,15 +900,15 @@
                         <div class="flex items-center gap-2">
                             <span
                                 class="w-9 h-9 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center text-lg">🚫</span>
-                            <h3 class="text-base font-bold text-slate-900">Pausar Temporalmente</h3>
+                            <h3 class="text-base font-bold text-slate-900">Evitar Todavía Unas Semanas</h3>
                         </div>
                         <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700">
-                            <li><strong>• Irritantes:</strong> Chile, salsas, pimienta, ajo/cebolla crudos, café,
-                                chocolate.</li>
-                            <li><strong>• Productores de gas:</strong> Frijoles, brócoli, coliflor, repollo, bebidas con
+                            <li><strong>• Irritantes fuertes:</strong> Chile, salsas picantes, pimienta en exceso, café cargado,
+                                alcohol.</li>
+                            <li><strong>• Productores de gas:</strong> Frijoles enteros, brócoli, coliflor, repollo, refrescos con
                                 gas.</li>
-                            <li><strong>• Grasas y enteros:</strong> Leche entera, crema, embutidos, frituras y pan
-                                dulce.</li>
+                            <li><strong>• Grasas pesadas:</strong> Frituras, capeados, chicharrón, crema espesa, embutidos y pan
+                                dulce industrial.</li>
                         </ul>
                     </div>
                 </div>
@@ -982,10 +1032,10 @@
             <div class="bg-white rounded-3xl p-5 shadow-sm border border-sage-200/80 space-y-3">
                 <div class="flex items-center gap-2">
                     <span class="text-lg">💬</span>
-                    <h3 class="text-sm sm:text-base font-bold text-slate-900">Nota Libre o Medicamentos</h3>
+                    <h3 class="text-sm sm:text-base font-bold text-slate-900">Nota Libre del Día</h3>
                 </div>
                 <textarea id="free-note-input" rows="2"
-                    placeholder="Escribe notas del día, medicamentos tomados o cómo te has sentido..."
+                    placeholder="Escribe notas del día, alimentos nuevos que probaste o cómo te has sentido..."
                     class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs sm:text-sm text-slate-800 placeholder-slate-500 focus:ring-2 focus:ring-sage-500 focus:outline-none"></textarea>
                 <button onclick="Diario.saveFreeNote()"
                     class="py-2 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs transition">
@@ -1236,7 +1286,7 @@
                 <ol
                     class="list-decimal list-inside text-xs text-amber-900 font-medium space-y-1.5 bg-white/70 rounded-2xl p-3.5 border border-amber-200/60">
                     <li>Abre tu aplicación de <strong>Calendario</strong> en el celular y toca cualquier evento de
-                        <strong>"Desayuno (Dieta Blanda)"</strong>.</li>
+                        <strong>"Desayuno (Plan de Carito)"</strong> (o <em>"Desayuno (Dieta Blanda)"</em> si los importaste antes).</li>
                     <li>Toca el botón <strong>Eliminar</strong> (icono de papelera).</li>
                     <li>Cuando pregunte, selecciona <strong>"Todos los eventos de la serie"</strong> (o <em>"Este y
                             todos los eventos futuros"</em>). ¡Se borrarán todos los desayunos de todos los meses de

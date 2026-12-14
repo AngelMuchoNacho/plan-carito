@@ -133,6 +133,7 @@ const Temas = {
             : 0;
         const meta = window.Hidratacion && Hidratacion.goal ? Hidratacion.goal : 8;
         const modoDiarrea = Boolean(window.PlanComidas && PlanComidas.diarrheaMode);
+        const enTransicion = Boolean(window.PlanComidas && PlanComidas.planStage === 'transicion' && !modoDiarrea);
         const info = this.LISTA.find(t => t.id === this.currentTheme) || this.LISTA[0];
 
         hero.innerHTML = `
@@ -142,7 +143,7 @@ const Temas = {
                 <p class="app-hero-date">${fecha}</p>
                 <div class="app-hero-chips">
                     <span class="app-hero-chip app-hero-chip-agua">💧 ${vasos}/${meta} vasos</span>
-                    <span class="app-hero-chip app-hero-chip-comidas">🍽️ 5 comidas suaves</span>
+                    <span class="app-hero-chip app-hero-chip-comidas">${enTransicion ? '🌱 Transición a regular' : '🥣 5 comidas suaves'}</span>
                     ${modoDiarrea ? '<span class="app-hero-chip app-hero-chip-alerta">🩹 Día sensible</span>' : ''}
                 </div>
             </div>
