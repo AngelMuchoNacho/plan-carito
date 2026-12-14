@@ -126,13 +126,69 @@
             errors.push(`Se esperaban al menos 64 recetas con guía Thermomix TM6 (encontradas: ${tm6Count}).`);
         }
 
+        // Verificar preservación de índices base en SHOPPING_LIST (localStorage ${gIdx}-${iIdx})
+        const expectedBaseIndices = [
+            [0, 0, 'pollo'],
+            [1, 0, 'flor_calabaza'],
+            [2, 3, 'avena'],
+            [3, 0, 'panela'],
+            [4, 7, 'aceite_oliva']
+        ];
+        expectedBaseIndices.forEach(([gIdx, iIdx, expectedId]) => {
+            const actualId = PlanComidas.SHOPPING_LIST[gIdx]?.items?.[iIdx]?.id;
+            if (actualId !== expectedId) {
+                errors.push(`SHOPPING_LIST[${gIdx}][${iIdx}] cambió de '${expectedId}' a '${actualId}' (riesgo en localStorage).`);
+            }
+        });
+
+        const activePlanIngIds = PlanComidas.getActivePlanIngredientIds();
+        const hotcakeIngIds = PlanComidas.getHotcakeIngredientIds();
+        if (!(activePlanIngIds instanceof Set) || activePlanIngIds.size === 0) {
+            errors.push('getActivePlanIngredientIds() devolvió un conjunto vacío.');
+        } else {
+            activePlanIngIds.forEach(id => {
+                if (!shoppingIds.has(id)) errors.push(`getActivePlanIngredientIds(): '${id}' no existe en SHOPPING_LIST.`);
+            });
+        }
+        if (!(hotcakeIngIds instanceof Set) || hotcakeIngIds.size === 0) {
+            errors.push('getHotcakeIngredientIds() devolvió un conjunto vacío.');
+        } else {
+            hotcakeIngIds.forEach(id => {
+                if (!shoppingIds.has(id)) errors.push(`getHotcakeIngredientIds(): '${id}' no existe en SHOPPING_LIST.`);
+            });
+        }
+
+        // Verificar separación de Lista del Súper entre Dieta Blanda y Transición + Alacena compartida
+        const blandaShopIds = PlanComidas.getShoppingStageItemIds('blanda');
+        const transShopIds = PlanComidas.getShoppingStageItemIds('transicion');
+        const sharedStageIds = PlanComidas.getSharedStageIngredientIds();
+        if (blandaShopIds.size !== 36) {
+            errors.push(`getShoppingStageItemIds('blanda') devolvió ${blandaShopIds.size} ítems (se esperaban 36).`);
+        }
+        PlanComidas.SHOPPING_LIST.forEach(g => g.items.forEach(item => {
+            if (blandaShopIds.has(item.id) && item.stage === 'transicion') {
+                errors.push(`Lista Dieta Blanda incluye artículo de transición: '${item.id}'.`);
+            }
+            if (item.stage === 'transicion' && !transShopIds.has(item.id)) {
+                errors.push(`Lista Transición no incluye artículo de transición: '${item.id}'.`);
+            }
+        }));
+        ['suero', 'gelatina', 'maicena', 'mayonesa', 'carne_pavo', 'te_hierbabuena', 'te_tila', 'perejil'].forEach(exId => {
+            if (transShopIds.has(exId)) {
+                errors.push(`Lista Transición incluyó artículo exclusivo de Dieta Blanda: '${exId}'.`);
+            }
+        });
+        if (!(sharedStageIds instanceof Set) || sharedStageIds.size === 0) {
+            errors.push('getSharedStageIngredientIds() devolvió un conjunto vacío.');
+        }
+
         summaryEl.className = 'summary ' + (errors.length === 0 ? 'ok' : 'err');
         summaryEl.textContent = errors.length === 0
             ? `✅ Verificación exitosa: 110/110 recetas válidas (${tm6Count} con guía Thermomix TM6) y 60/60 ingredientes.`
             : `❌ Se encontraron ${errors.length} problema(s):`;
 
         if (errors.length === 0) {
-            logEl.innerHTML = `<li>110/110 IDs presentes en MEAL_OPTIONS, RECETAS_DETALLE, NUTRICION_RECETAS y MEAL_INGREDIENTS.</li><li>60 ingredientes en SHOPPING_LIST sin referencias rotas.</li><li>${tm6Count} recetas con guía Thermomix TM6 válida (meta ≥ 64).</li><li>Coherencia de macronutrientes (4P+4C+9G ±16 %) verificada en todas las recetas.</li><li>Fallbacks de Modo Diarrea y planes de 14 días (Semanas 1–2 y Semanas 3–4) verificados.</li>`;
+            logEl.innerHTML = `<li>110/110 IDs presentes en MEAL_OPTIONS, RECETAS_DETALLE, NUTRICION_RECETAS y MEAL_INGREDIENTS.</li><li>60 ingredientes en SHOPPING_LIST sin referencias rotas e índices base preservados.</li><li>Listas del Súper separadas: Dieta Blanda (${blandaShopIds.size}), Transición (${transShopIds.size}) y ${sharedStageIds.size} compartidos en Alacena.</li><li>Plan activo (${activePlanIngIds.size} ing.) y Kit Hot Cakes (${hotcakeIngIds.size} ing.) validados.</li><li>${tm6Count} recetas con guía Thermomix TM6 válida (meta ≥ 64).</li><li>Coherencia de macronutrientes (4P+4C+9G ±16 %) verificada en todas las recetas.</li><li>Fallbacks de Modo Diarrea y planes de 14 días (Semanas 1–2 y Semanas 3–4) verificados.</li>`;
         } else {
             logEl.innerHTML = errors.map(e => `<li>${e}</li>`).join('');
         }

@@ -506,13 +506,21 @@ const RegistroCompras = {
         if (!window.PlanComidas) return;
 
         const isTwoWeeks = PlanComidas.shoppingWeeks === 2;
+        const checkedMap = PlanComidas.getActiveShoppingCheckedMap
+            ? PlanComidas.getActiveShoppingCheckedMap()
+            : PlanComidas.checkedShoppingItems;
+        const stageIds = PlanComidas.getShoppingStageItemIds
+            ? PlanComidas.getShoppingStageItemIds(PlanComidas.shoppingStage)
+            : null;
+        const stageLabel = PlanComidas.shoppingStage === 'blanda' ? 'Dieta Blanda' : 'Transición';
         const today = Storage.getTodayKey();
         let addedCount = 0;
 
         PlanComidas.SHOPPING_LIST.forEach((group, gIdx) => {
             group.items.forEach((item, iIdx) => {
+                if (stageIds && !stageIds.has(item.id)) return;
                 const key = `${gIdx}-${iIdx}`;
-                if (!PlanComidas.checkedShoppingItems[key]) return;
+                if (!checkedMap[key]) return;
 
                 // Evitar duplicar si ya se registró hoy el mismo producto
                 const alreadyToday = this.entries.some(e => e.itemId === item.id && e.purchaseDate === today);
@@ -528,7 +536,7 @@ const RegistroCompras = {
                     cost: isTwoWeeks ? item.price2 : item.price1,
                     purchaseDate: today,
                     expiryDate: '',
-                    note: 'Importado del Súper (editar si varió el precio)',
+                    note: `Importado del Súper — ${stageLabel} (editar si varió el precio)`,
                     consumed: false,
                     createdAt: new Date().toISOString()
                 });

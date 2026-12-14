@@ -472,9 +472,9 @@
                 <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-sage-200/80 space-y-4">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div>
-                            <h2 class="text-base sm:text-lg font-bold text-slate-900">Mi Alacena</h2>
+                            <h2 class="text-base sm:text-lg font-bold text-slate-900">Mi Alacena Compartida</h2>
                             <p class="text-xs text-slate-500">
-                                Marca lo que ya tienes en casa de la lista de ingredientes para ver qué platillos puedes preparar y ajustar tu menú.
+                                Una sola alacena compartida para Dieta Blanda y Transición: lo que ya compraste en dieta blanda se reutiliza automáticamente en transición.
                             </p>
                         </div>
                         <div class="flex flex-wrap gap-2">
@@ -487,6 +487,15 @@
                                 <span>📅</span> Ajustar semana
                             </button>
                         </div>
+                    </div>
+
+                    <!-- Banner de Alacena compartida -->
+                    <div id="pantry-shared-banner"
+                        class="bg-emerald-50/70 border border-emerald-200/80 rounded-2xl p-3 text-xs text-emerald-950 flex items-start gap-2.5">
+                        <span class="text-base shrink-0">♻️</span>
+                        <p class="leading-relaxed">
+                            <strong>Alacena compartida:</strong> guarda lo que ya tienes en casa una sola vez para aprovechar tus básicos de Dieta Blanda también durante Transición.
+                        </p>
                     </div>
 
                     <!-- Estadísticas de Alacena -->
@@ -523,10 +532,15 @@
                         <div class="relative flex-1">
                             <input type="text" id="pantry-search-input"
                                 oninput="PlanComidas.setPantrySearch(this.value)"
-                                placeholder="🔍 Buscar ingrediente (ej. pollo, camote, panela...)"
+                                placeholder="🔍 Buscar ingrediente (ej. avena, aguacate, moras, salmón...)"
                                 class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 placeholder-slate-500 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
                         </div>
                         <div class="flex flex-wrap gap-2">
+                            <button onclick="PlanComidas.openMissingInShopping()"
+                                class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200/80 text-xs font-semibold transition flex items-center gap-1"
+                                title="Ver en la Lista del Súper solo los ingredientes que faltan en tu Alacena">
+                                <span>🛒</span> Faltantes al Súper
+                            </button>
                             <button onclick="PlanComidas.importFromShoppingList()"
                                 class="px-3 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200/80 text-xs font-semibold transition flex items-center gap-1"
                                 title="Agregar a tu alacena los artículos ya marcados en la Lista del Súper">
@@ -542,6 +556,9 @@
                             </button>
                         </div>
                     </div>
+
+                    <!-- Filtros de Mi Alacena -->
+                    <div id="pantry-filters" class="flex flex-wrap gap-2"></div>
                 </div>
                 <div id="pantry-categories-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
             </div>
@@ -553,10 +570,15 @@
                         <div>
                             <h2 class="text-base sm:text-lg font-bold text-slate-900">Despensa y Lista del Súper</h2>
                             <p class="text-xs text-slate-500">
-                                Elige si harás el súper para 1 o 2 semanas. Los básicos que rinden más no se duplican.
+                                Listas separadas por etapa (Dieta Blanda vs Transición) para comprar solo lo necesario, conectadas a tu Alacena compartida.
                             </p>
                         </div>
                         <div class="flex flex-wrap gap-2">
+                            <button onclick="PlanComidas.markPantryItemsInShoppingList()"
+                                class="px-3.5 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-xs font-semibold transition flex items-center gap-1.5"
+                                title="Marcar automáticamente en esta lista lo que ya tienes en Mi Alacena">
+                                <span>✓</span> Marcar lo de Alacena
+                            </button>
                             <button onclick="PlanComidas.syncCheckedShoppingToPantry()"
                                 class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-semibold transition flex items-center gap-1.5"
                                 title="Guardar los artículos marcados en tu sección de Alacena">
@@ -578,6 +600,18 @@
                         </div>
                     </div>
 
+                    <!-- Selector de Etapa de Lista del Súper (Transición vs Dieta Blanda) -->
+                    <div class="bg-teal-50/80 p-1.5 rounded-2xl border border-teal-200/80 flex gap-1.5">
+                        <button type="button" id="shopping-stage-btn-transicion" onclick="PlanComidas.setShoppingStage('transicion')"
+                            class="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition bg-teal-700 text-white shadow-sm text-center">
+                            🌱 Lista Transición (Sem. 3–4)
+                        </button>
+                        <button type="button" id="shopping-stage-btn-blanda" onclick="PlanComidas.setShoppingStage('blanda')"
+                            class="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition text-slate-700 hover:bg-white/70 text-center">
+                            🥣 Lista Dieta Blanda (Sem. 1–2)
+                        </button>
+                    </div>
+
                     <!-- Selector Súper 1 Semana vs 2 Semanas -->
                     <div class="bg-sage-50 p-1.5 rounded-2xl border border-sage-200/80 flex gap-1.5">
                         <button id="shopping-weeks-btn-1" onclick="PlanComidas.setShoppingWeeks(1)"
@@ -590,17 +624,31 @@
                         </button>
                     </div>
 
-                    <!-- Filtro por etapa (Todo / Solo nuevos de transición / Solo dieta blanda) -->
+                    <!-- Buscador de artículos del súper -->
+                    <div>
+                        <input type="text" id="shopping-search-input"
+                            oninput="PlanComidas.setShoppingSearch(this.value)"
+                            placeholder="🔍 Buscar en la lista del súper (ej. avena, aguacate, moras, salmón...)"
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-800 placeholder-slate-500 focus:ring-2 focus:ring-teal-500 focus:outline-none">
+                    </div>
+
+                    <!-- Filtro por etapa / plan activo / faltantes / kit hot cakes -->
                     <div id="shopping-stage-filters" class="flex flex-wrap gap-2"></div>
+
+                    <!-- Resumen de Alacena compartida para la etapa activa -->
+                    <div id="shopping-shared-pantry-banner"
+                        class="bg-teal-50/80 border border-teal-200/80 rounded-2xl p-3 text-xs text-teal-950 flex items-start gap-2.5"></div>
 
                     <!-- Consejo de conservación para 2 semanas -->
                     <div id="shopping-2weeks-tip"
                         class="hidden bg-sky-50 border border-sky-200/80 rounded-2xl p-3 text-xs text-sky-900 flex items-start gap-2.5">
                         <span class="text-base">❄️</span>
-                        <p class="leading-relaxed">
-                            <strong>Tip de quincena:</strong> Congela la mitad del pollo, pavo y pescado en porciones
-                            para la Semana 2. Frutas y verduras delicadas (plátano, calabacita, perejil) llevan etiqueta
-                            para reponerlas frescas a mitad de quincena.
+                        <p id="shopping-2weeks-tip-text" class="leading-relaxed">
+                            <strong>Tip de quincena:</strong> Congela la mitad del pollo, res magra, salmón y pescado en
+                            porciones para la segunda semana. Los productos delicados (aguacate, fresas, moras azules,
+                            espinaca, champiñones, plátano, calabacita y cilantro) llevan etiqueta para comprarlos frescos
+                            por tanda. La avena, bebida de avena sin abrir, miel de maple y polvo para hornear rinden
+                            toda la quincena.
                         </p>
                     </div>
 

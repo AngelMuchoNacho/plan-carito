@@ -1100,9 +1100,9 @@ const PlanComidas = {
                 { id: 'calabacita', shortName: 'Calabacita', name: 'Calabacitas tiernas', qty1: '1 kg', price1: 38, qty2: '1.5 kg', price2: 57, freshNote: '🛒 Reponer fresco a mitad de quincena' },
                 { id: 'chayote', shortName: 'Chayote', name: 'Chayotes tiernos', qty1: '750 g (2-3 pzas)', price1: 26, qty2: '1.5 kg', price2: 52 },
                 { id: 'perejil', shortName: 'Perejil fresco', name: 'Perejil fresco (para caldo y pescado)', qty1: '1 manojo', price1: 12, qty2: '2 manojos', price2: 24, freshNote: '🛒 Reponer fresco en Semana 2' },
-                { id: 'aguacate', shortName: 'Aguacate', name: 'Aguacate Hass maduro', qty1: '2 piezas', price1: 42, qty2: '4 piezas', price2: 84, freshNote: '🛒 Comprar mitad verde para después', stage: 'transicion' },
+                { id: 'aguacate', shortName: 'Aguacate', name: 'Aguacate Hass maduro', qty1: '3 piezas', price1: 58, qty2: '5 piezas', price2: 95, freshNote: '🛒 Compra mitad verde para Sem. 4', stage: 'transicion' },
                 { id: 'espinaca', shortName: 'Espinaca baby', name: 'Espinaca baby o tierna limpia', qty1: '1 bolsa 150 g', price1: 32, qty2: '2 bolsas', price2: 64, freshNote: '🛒 Comprar fresca por semana', stage: 'transicion' },
-                { id: 'jitomate', shortName: 'Jitomate', name: 'Jitomate saladet maduro (para pelar/colar)', qty1: '750 g', price1: 28, qty2: '1.5 kg', price2: 56, stage: 'transicion' },
+                { id: 'jitomate', shortName: 'Jitomate', name: 'Jitomate saladet maduro (para pelar/colar)', qty1: '1 kg', price1: 36, qty2: '2 kg', price2: 70, freshNote: '🛒 Compra mitad firmes para Sem. 4', stage: 'transicion' },
                 { id: 'champinones', shortName: 'Champiñones', name: 'Champiñones frescos rebanados', qty1: '225 g', price1: 38, qty2: '450 g', price2: 76, freshNote: '🛒 Comprar frescos por semana', stage: 'transicion' },
                 { id: 'ejotes', shortName: 'Ejotes tiernos', name: 'Ejotes verdes tiernos', qty1: '300 g', price1: 22, qty2: '600 g', price2: 44, freshNote: '🛒 Reponer frescos en Semana 4', stage: 'transicion' },
                 { id: 'nopales', shortName: 'Nopales tiernos', name: 'Nopalitos limpios en tiras', qty1: '400 g', price1: 24, qty2: '800 g', price2: 48, freshNote: '🛒 Comprar frescos por semana', stage: 'transicion' },
@@ -1117,10 +1117,10 @@ const PlanComidas = {
             category: 'Cereales y Carbohidratos',
             icon: '🍚',
             items: [
-                { id: 'tortilla', shortName: 'Tortillas de maíz', name: 'Tortillas de maíz (para quesadillas al comal)', qty1: '750 g', price1: 20, qty2: '1.5 kg', price2: 40, freshNote: '❄️ Puedes refrigerar o congelar' },
+                { id: 'tortilla', shortName: 'Tortillas de maíz', name: 'Tortillas de maíz (tacos, entomatadas y quesadillas)', qty1: '750 g', price1: 20, qty2: '1.5 kg', price2: 40, freshNote: '❄️ Puedes refrigerar o congelar' },
                 { id: 'pan_blanco', shortName: 'Pan blanco', name: 'Pan blanco de caja (para tostar y sándwiches)', qty1: '1 paq. 620 g', price1: 49, qty2: '2 paq. 620 g', price2: 98 },
                 { id: 'galletas_avena', shortName: 'Galletas de avena', name: 'Galletas de avena sencillas (sin nueces ni chocolate)', qty1: '1 paq. 220 g', price1: 34, qty2: '2 paq.', price2: 68 },
-                { id: 'avena', shortName: 'Avena', name: 'Avena en hojuelas o molida (papillas)', qty1: '500 g', price1: 26, qty2: '500 g (rinde 2 sem.)', price2: 26 },
+                { id: 'avena', shortName: 'Avena', name: 'Avena en hojuelas (harina en TM6, hot cakes, crepas y bowls)', qty1: '500 g', price1: 26, qty2: '1 kg', price2: 48 },
                 { id: 'arroz', shortName: 'Arroz blanco', name: 'Arroz blanco', qty1: '1 kg', price1: 32, qty2: '1.5 kg', price2: 48 },
                 { id: 'pasta', shortName: 'Pasta blanca', name: 'Pasta blanca (fideo, letras/estrellitas y espagueti)', qty1: '2 paq. 200 g', price1: 24, qty2: '4 paq. 200 g', price2: 48 },
                 { id: 'maicena', shortName: 'Maicena', name: 'Fécula de maíz (maicena natural)', qty1: '1 caja 160 g', price1: 22, qty2: '1 caja (rinde 2 sem.)', price2: 22 },
@@ -1135,11 +1135,11 @@ const PlanComidas = {
             category: 'Lácteos Ligeros (Opcional)',
             icon: '🥛',
             items: [
-                { id: 'panela', shortName: 'Queso panela', name: 'Queso panela deslactosado o bajo en grasa (quesadillas)', qty1: '500 g', price1: 98, qty2: '1 kg', price2: 196, freshNote: '🛒 Mejor comprar 1 por semana' },
+                { id: 'panela', shortName: 'Queso panela', name: 'Queso panela deslactosado o bajo en grasa (tacos, omelette y quesadillas)', qty1: '500 g', price1: 98, qty2: '1 kg', price2: 196, freshNote: '🛒 Mejor comprar 1 por semana' },
                 { id: 'requeson', shortName: 'Requesón / cottage', name: 'Requesón o queso cottage deslactosado', qty1: '250 g', price1: 52, qty2: '500 g', price2: 104, freshNote: '🛒 Mejor comprar 1 por semana' },
                 { id: 'yogur', shortName: 'Yogur deslactosado', name: 'Yogur natural deslactosado sin azúcar', qty1: '900 g', price1: 58, qty2: '1.8 kg (2 botes)', price2: 116 },
                 { id: 'queso_oaxaca', shortName: 'Queso Oaxaca ligero', name: 'Queso Oaxaca reducido en grasa', qty1: '250 g', price1: 62, qty2: '500 g', price2: 124, freshNote: '🛒 Mejor comprar 1 por semana', stage: 'transicion' },
-                { id: 'bebida_avena', shortName: 'Bebida de avena', name: 'Bebida de avena sin azúcar (o leche deslactosada light)', qty1: '1 litro', price1: 38, qty2: '2 litros', price2: 76, stage: 'transicion' }
+                { id: 'bebida_avena', shortName: 'Bebida de avena', name: 'Bebida de avena sin azúcar (o leche deslactosada light)', qty1: '1.5 litros', price1: 54, qty2: '3 litros', price2: 108, freshNote: '❄️ Refrigerar solo el cartón abierto', stage: 'transicion' }
             ]
         },
         {
@@ -1150,7 +1150,7 @@ const PlanComidas = {
                 { id: 'te_manzanilla', shortName: 'Té de manzanilla', name: 'Té de manzanilla', qty1: '25 sobres', price1: 26, qty2: '25 sobres (rinde 2 sem.)', price2: 26 },
                 { id: 'te_hierbabuena', shortName: 'Té de hierbabuena', name: 'Té de hierbabuena', qty1: '25 sobres', price1: 26, qty2: '25 sobres (rinde 2 sem.)', price2: 26 },
                 { id: 'te_tila', shortName: 'Té de tila', name: 'Té de tila o toronjil (relajante digestivo)', qty1: '25 sobres', price1: 32, qty2: '25 sobres (rinde 2 sem.)', price2: 32 },
-                { id: 'canela', shortName: 'Canela en raja', name: 'Canela en raja (compotas, atole y camote)', qty1: '1 bolsita', price1: 18, qty2: '1 bolsita (rinde 2 sem.)', price2: 18 },
+                { id: 'canela', shortName: 'Canela en raja', name: 'Canela en raja o molida (hot cakes, compotas y atole)', qty1: '1 bolsita', price1: 18, qty2: '1 bolsita (rinde 2 sem.)', price2: 18 },
                 { id: 'suero', shortName: 'Suero oral', name: 'Suero oral / electrolitos (días con diarrea)', qty1: '2 botellas', price1: 56, qty2: '4 botellas', price2: 112 },
                 { id: 'gelatina', shortName: 'Gelatina de agua', name: 'Gelatina de agua (manzana o uva)', qty1: '2 sobres', price1: 30, qty2: '4 sobres', price2: 60 },
                 { id: 'aceite_oliva', shortName: 'Aceite de oliva', name: 'Aceite de oliva (uso mínimo, rinde semanas)', qty1: '250 ml', price1: 95, qty2: '250 ml (rinde semanas)', price2: 95 },
@@ -1158,7 +1158,7 @@ const PlanComidas = {
                 { id: 'miel', shortName: 'Miel natural', name: 'Miel de abeja natural (toque suave)', qty1: '1 frasco 250 g', price1: 55, qty2: '1 frasco (rinde semanas)', price2: 55, stage: 'transicion' },
                 { id: 'limon', shortName: 'Limón', name: 'Limones (uso muy suave en transición)', qty1: '4 piezas', price1: 12, qty2: '8 piezas', price2: 24, stage: 'transicion' },
                 { id: 'polvo_hornear', shortName: 'Polvo p/ hornear y vainilla', name: 'Polvo para hornear y esencia de vainilla (hot cakes esponjosos)', qty1: '1 lata + esencia', price1: 42, qty2: 'Rinde meses', price2: 42, stage: 'transicion' },
-                { id: 'miel_maple', shortName: 'Miel de maple pura', name: 'Miel de maple pura natural (topping suave para hot cakes)', qty1: '1 botella 250 ml', price1: 95, qty2: 'Rinde semanas', price2: 95, stage: 'transicion' }
+                { id: 'miel_maple', shortName: 'Miel de maple pura', name: 'Miel de maple pura natural (topping para hot cakes y crepas)', qty1: '1 botella 250 ml', price1: 95, qty2: 'Rinde semanas', price2: 95, stage: 'transicion' }
             ]
         }
     ],
@@ -1460,12 +1460,16 @@ const PlanComidas = {
     catalogOnlyThermomix: false,
     diarrheaMode: false,
     pantryMode: false,
+    pantryFilter: 'all', // 'all' | 'plan' | 'shared' | 'transicion' | 'blanda' | 'hotcakes'
     pantrySearch: '',
+    shoppingStage: 'transicion', // 'transicion' | 'blanda'
     shoppingWeeks: 1, // 1 = Súper 1 semana, 2 = Súper 2 semanas
-    shoppingStageFilter: 'all', // 'all' | 'transicion' | 'blanda'
+    shoppingStageFilter: 'all', // 'all' | 'missing_pantry' | 'new_only' | 'reused' | 'plan' | 'hotcakes'
+    shoppingSearch: '',
     weeklyPlan: [],
     transitionPlan: [],
     checkedShoppingItems: {},
+    checkedShoppingItemsTransition: {},
     pantryItems: {},
     _ingredientIndexCache: null,
 
@@ -1523,6 +1527,11 @@ const PlanComidas = {
         this.planStage = savedStage === 'blanda' ? 'blanda' : 'transicion';
 
         this.checkedShoppingItems = Storage.get('dieta_blanda_shopping_v3', {});
+        this.checkedShoppingItemsTransition = Storage.get('dieta_blanda_shopping_transicion_v1', {});
+        const savedShoppingStage = Storage.get('dieta_blanda_shopping_stage_v1', null);
+        this.shoppingStage = (savedShoppingStage === 'blanda' || savedShoppingStage === 'transicion')
+            ? savedShoppingStage
+            : this.planStage;
         this.pantryItems = Storage.get('dieta_blanda_pantry_v1', {});
         this.pantryMode = Storage.get('dieta_blanda_pantry_mode_v1', false);
         this.diarrheaMode = Storage.get('dieta_blanda_diarrhea_v1', false);
@@ -1534,6 +1543,8 @@ const PlanComidas = {
         Storage.set('dieta_blanda_transition_plan_v1', this.transitionPlan);
         Storage.set('dieta_blanda_plan_stage_v1', this.planStage);
         Storage.set('dieta_blanda_shopping_v3', this.checkedShoppingItems);
+        Storage.set('dieta_blanda_shopping_transicion_v1', this.checkedShoppingItemsTransition);
+        Storage.set('dieta_blanda_shopping_stage_v1', this.shoppingStage);
         Storage.set('dieta_blanda_pantry_v1', this.pantryItems);
         Storage.set('dieta_blanda_pantry_mode_v1', this.pantryMode);
         Storage.set('dieta_blanda_diarrhea_v1', this.diarrheaMode);
@@ -1659,11 +1670,15 @@ const PlanComidas = {
 
     setPlanStage(stage) {
         this.planStage = stage === 'blanda' ? 'blanda' : 'transicion';
+        this.shoppingStage = this.planStage;
+        this.shoppingStageFilter = this.normalizeShoppingStageFilter(this.shoppingStageFilter, this.shoppingStage);
         this.saveState();
         this.updatePlanStageUI();
         this.renderWeekSelector();
         this.renderDailyMeals();
         if (this.currentSubTab === 'opciones') this.renderOptionsCatalog();
+        if (this.currentSubTab === 'alacena') this.renderPantry();
+        if (this.currentSubTab === 'compras') this.renderShoppingList();
         if (window.Recomendaciones) Recomendaciones.render();
         if (window.Temas) Temas.renderHero();
 
@@ -2406,6 +2421,147 @@ const PlanComidas = {
         return Object.keys(this.getIngredientIndex()).length;
     },
 
+    SHOPPING_FILTER_LABELS: {
+        all: 'Lista completa',
+        missing_pantry: 'Falta en alacena',
+        new_only: 'Solo nuevos transición',
+        reused: 'Reutilizados de blanda',
+        plan: 'Mi menú de la etapa',
+        hotcakes: 'Kit Hot Cakes'
+    },
+
+    /** Devuelve un Set con los IDs de ingredientes usados en los 14 días del plan de una etapa. */
+    getPlanIngredientIdsForStage(stage) {
+        const ids = new Set();
+        const targetStage = stage === 'blanda' ? 'blanda' : 'transicion';
+        const stored = targetStage === 'transicion' ? this.transitionPlan : this.weeklyPlan;
+        const plan = (Array.isArray(stored) && stored.length > 0)
+            ? stored
+            : (targetStage === 'transicion' ? this.DEFAULT_TRANSITION_PLAN : this.DEFAULT_TWO_WEEK_PLAN);
+        if (!Array.isArray(plan)) return ids;
+        plan.forEach(day => {
+            this.MEAL_SLOTS.forEach(slot => {
+                const mealId = day[slot.key];
+                (this.MEAL_INGREDIENTS[mealId] || []).forEach(id => ids.add(id));
+            });
+        });
+        return ids;
+    },
+
+    /** Devuelve un Set con los IDs de ingredientes usados en los 14 días del plan activo según planStage. */
+    getActivePlanIngredientIds() {
+        return this.getPlanIngredientIdsForStage(this.planStage);
+    },
+
+    /** Devuelve los IDs de ingredientes necesarios únicamente para la etapa indicada ('blanda' o 'transicion'). */
+    getShoppingStageItemIds(stage = this.shoppingStage) {
+        const targetStage = stage === 'blanda' ? 'blanda' : 'transicion';
+        const ids = new Set();
+
+        if (targetStage === 'blanda') {
+            this.SHOPPING_LIST.forEach(group => {
+                group.items.forEach(item => {
+                    if (item.stage !== 'transicion') ids.add(item.id);
+                });
+            });
+            return ids;
+        }
+
+        // Transición: nuevos de transición + ingredientes base usados en recetas/menú de transición
+        this.SHOPPING_LIST.forEach(group => {
+            group.items.forEach(item => {
+                if (item.stage === 'transicion') ids.add(item.id);
+            });
+        });
+        Object.values(this.MEAL_OPTIONS).forEach(opts => {
+            opts.forEach(opt => {
+                if (opt.stage !== 'transicion') return;
+                (this.MEAL_INGREDIENTS[opt.id] || []).forEach(id => ids.add(id));
+            });
+        });
+        this.getPlanIngredientIdsForStage('transicion').forEach(id => ids.add(id));
+        return ids;
+    },
+
+    /** Devuelve un Set con los ingredientes base de Dieta Blanda que también se reutilizan en Transición. */
+    getSharedStageIngredientIds() {
+        const transIds = this.getShoppingStageItemIds('transicion');
+        const shared = new Set();
+        this.SHOPPING_LIST.forEach(group => {
+            group.items.forEach(item => {
+                if (item.stage !== 'transicion' && transIds.has(item.id)) {
+                    shared.add(item.id);
+                }
+            });
+        });
+        return shared;
+    },
+
+    /** Devuelve el mapa de artículos comprados (checked) para la etapa de compras indicada. */
+    getActiveShoppingCheckedMap(stage = this.shoppingStage) {
+        return stage === 'blanda' ? this.checkedShoppingItems : this.checkedShoppingItemsTransition;
+    },
+
+    normalizeShoppingStageFilter(filter, stage = this.shoppingStage) {
+        const valid = stage === 'blanda'
+            ? ['all', 'missing_pantry', 'plan', 'reused']
+            : ['all', 'missing_pantry', 'new_only', 'reused', 'plan', 'hotcakes'];
+        return valid.includes(filter) ? filter : 'all';
+    },
+
+    /** Devuelve un Set con los IDs de ingredientes usados en recetas de hot cakes y crepas de avena. */
+    getHotcakeIngredientIds() {
+        const ids = new Set();
+        Object.values(this.MEAL_OPTIONS).forEach(opts => {
+            opts.forEach(opt => {
+                if (!opt.isHotcake) return;
+                (this.MEAL_INGREDIENTS[opt.id] || []).forEach(id => ids.add(id));
+            });
+        });
+        return ids;
+    },
+
+    /** Cuenta cuántos platillos permitidos en el modo actual utilizan cada ingrediente. */
+    getIngredientRecipeCounts() {
+        const counts = {};
+        this.MEAL_SLOTS.forEach(slot => {
+            this.MEAL_OPTIONS[slot.key].forEach(opt => {
+                if (!this.isMealAllowedInCurrentMode(opt)) return;
+                (this.MEAL_INGREDIENTS[opt.id] || []).forEach(id => {
+                    counts[id] = (counts[id] || 0) + 1;
+                });
+            });
+        });
+        return counts;
+    },
+
+    matchesCollectionFilter(filter, item, query, activePlanIds, hotcakeIds, groupCategory = '', sharedIds = null) {
+        if (filter === 'plan' && !activePlanIds.has(item.id)) return false;
+        if (filter === 'missing_pantry' && this.pantryItems[item.id]) return false;
+        if ((filter === 'shared' || filter === 'reused') && sharedIds && !sharedIds.has(item.id)) return false;
+        if ((filter === 'transicion' || filter === 'new_only') && item.stage !== 'transicion') return false;
+        if (filter === 'blanda' && item.stage === 'transicion') return false;
+        if (filter === 'hotcakes' && !hotcakeIds.has(item.id)) return false;
+        if (query) {
+            const haystack = `${item.name} ${item.shortName} ${groupCategory}`.toLowerCase();
+            if (!haystack.includes(query)) return false;
+        }
+        return true;
+    },
+
+    matchesShoppingFilter(item, stageItemIds, stagePlanIds, hotcakeIds, sharedIds, groupCategory = '') {
+        if (stageItemIds && !stageItemIds.has(item.id)) return false;
+        return this.matchesCollectionFilter(
+            this.shoppingStageFilter,
+            item,
+            this.shoppingSearch,
+            stagePlanIds,
+            hotcakeIds,
+            groupCategory,
+            sharedIds
+        );
+    },
+
     getPantryCount() {
         return Object.values(this.pantryItems).filter(Boolean).length;
     },
@@ -2561,6 +2717,65 @@ const PlanComidas = {
         this.renderPantry();
     },
 
+    setPantryFilter(filter) {
+        this.pantryFilter = ['all', 'plan', 'shared', 'transicion', 'blanda', 'hotcakes'].includes(filter) ? filter : 'all';
+        this.renderPantry();
+    },
+
+    updatePantryFilterUI(
+        activePlanIds = this.getActivePlanIngredientIds(),
+        hotcakeIds = this.getHotcakeIngredientIds(),
+        sharedIds = this.getSharedStageIngredientIds()
+    ) {
+        const filterContainer = document.getElementById('pantry-filters');
+        if (!filterContainer) return;
+
+        const allItems = this.SHOPPING_LIST.flatMap(g => g.items);
+        const transCount = allItems.filter(i => i.stage === 'transicion').length;
+        const blandaCount = allItems.length - transCount;
+        const sharedCount = allItems.filter(i => sharedIds.has(i.id)).length;
+        const planCount = allItems.filter(i => activePlanIds.has(i.id)).length;
+        const hotcakeCount = allItems.filter(i => hotcakeIds.has(i.id)).length;
+
+        const buttons = [
+            { key: 'all', label: `🗄️ Todos (${allItems.length})` },
+            { key: 'plan', label: `📅 De mi plan activo (${planCount})` },
+            { key: 'shared', label: `♻️ Ambas etapas (${sharedCount})` },
+            { key: 'transicion', label: `🌱 Solo transición (${transCount})` },
+            { key: 'blanda', label: `🥣 Base blanda (${blandaCount})` },
+            { key: 'hotcakes', label: `🥞 Kit Hot Cakes (${hotcakeCount})` }
+        ];
+
+        filterContainer.innerHTML = buttons.map(b => {
+            const active = this.pantryFilter === b.key;
+            return `
+                <button type="button" onclick="PlanComidas.setPantryFilter('${b.key}')"
+                    class="px-3 py-1.5 rounded-xl text-xs font-semibold transition ${active
+                    ? 'bg-emerald-700 text-white shadow-sm'
+                    : 'bg-emerald-50/80 text-emerald-900 hover:bg-emerald-100 border border-emerald-200/70'
+                }">
+                    ${b.label}
+                </button>
+            `;
+        }).join('');
+    },
+
+    openMissingInShopping() {
+        this.shoppingStage = this.planStage;
+        this.shoppingStageFilter = 'missing_pantry';
+        this.shoppingSearch = '';
+        const searchInput = document.getElementById('shopping-search-input');
+        if (searchInput) searchInput.value = '';
+        this.saveState();
+        this.switchSubTab('compras');
+        App.showToast(
+            this.shoppingStage === 'transicion'
+                ? 'Mostrando faltantes de Transición en el Súper'
+                : 'Mostrando faltantes de Dieta Blanda en el Súper',
+            '🛒'
+        );
+    },
+
     selectAllPantry() {
         Object.keys(this.getIngredientIndex()).forEach(id => {
             this.pantryItems[id] = true;
@@ -2587,7 +2802,8 @@ const PlanComidas = {
         this.SHOPPING_LIST.forEach((group, gIdx) => {
             group.items.forEach((item, iIdx) => {
                 const key = `${gIdx}-${iIdx}`;
-                if (this.checkedShoppingItems[key] && !this.pantryItems[item.id]) {
+                const isCheckedAnywhere = Boolean(this.checkedShoppingItems[key] || this.checkedShoppingItemsTransition[key]);
+                if (isCheckedAnywhere && !this.pantryItems[item.id]) {
                     this.pantryItems[item.id] = true;
                     added++;
                 }
@@ -2595,7 +2811,7 @@ const PlanComidas = {
         });
 
         if (added === 0) {
-            App.showToast('No hay artículos nuevos marcados en la Lista del Súper', 'ℹ️');
+            App.showToast('No hay artículos nuevos marcados en las Listas del Súper', 'ℹ️');
             return;
         }
 
@@ -2603,16 +2819,19 @@ const PlanComidas = {
         this.updatePantryModeUI();
         this.renderPantry();
         this.renderDailyMeals();
-        App.showToast(`Se agregaron ${added} ingrediente(s) desde la Lista del Súper`, '📥');
+        App.showToast(`Se agregaron ${added} ingrediente(s) a tu Alacena compartida`, '📥');
     },
 
     syncCheckedShoppingToPantry() {
+        const checkedMap = this.getActiveShoppingCheckedMap();
+        const stageIds = this.getShoppingStageItemIds(this.shoppingStage);
         let added = 0;
         let totalChecked = 0;
         this.SHOPPING_LIST.forEach((group, gIdx) => {
             group.items.forEach((item, iIdx) => {
+                if (!stageIds.has(item.id)) return;
                 const key = `${gIdx}-${iIdx}`;
-                if (this.checkedShoppingItems[key]) {
+                if (checkedMap[key]) {
                     totalChecked++;
                     if (!this.pantryItems[item.id]) {
                         this.pantryItems[item.id] = true;
@@ -2633,8 +2852,8 @@ const PlanComidas = {
         this.renderDailyMeals();
         App.showToast(
             added > 0
-                ? `${added} ingrediente(s) guardados en Mi Alacena`
-                : 'Todos los marcados ya estaban en tu Alacena',
+                ? `${added} ingrediente(s) guardados en tu Alacena compartida`
+                : 'Todos los marcados ya estaban en tu Alacena compartida',
             '🗄️'
         );
     },
@@ -2726,6 +2945,31 @@ const PlanComidas = {
 
         this.updatePantryModeUI();
 
+        const activePlanIds = this.getActivePlanIngredientIds();
+        const hotcakeIds = this.getHotcakeIngredientIds();
+        const sharedIds = this.getSharedStageIngredientIds();
+        const recipeCounts = this.getIngredientRecipeCounts();
+        this.updatePantryFilterUI(activePlanIds, hotcakeIds, sharedIds);
+
+        const sharedBanner = document.getElementById('pantry-shared-banner');
+        if (sharedBanner) {
+            const allItems = this.SHOPPING_LIST.flatMap(g => g.items);
+            const reusedHave = allItems.filter(i => sharedIds.has(i.id) && this.pantryItems[i.id]).length;
+            const transHave = allItems.filter(i => i.stage === 'transicion' && this.pantryItems[i.id]).length;
+            sharedBanner.innerHTML = stats.pantryCount > 0
+                ? `<span class="text-base shrink-0">♻️</span>
+                   <p class="leading-relaxed">
+                       <strong>Alacena compartida entre Dieta Blanda y Transición:</strong>
+                       tienes <strong>${stats.pantryCount}</strong> ingrediente(s) en casa
+                       (<strong>${reusedHave}</strong> reutilizable(s) en ambas etapas y <strong>${transHave}</strong> nuevo(s) de transición).
+                       Todo lo que ya compraste en Dieta Blanda sigue contando en Transición.
+                   </p>`
+                : `<span class="text-base shrink-0">♻️</span>
+                   <p class="leading-relaxed">
+                       <strong>Alacena compartida:</strong> guarda lo que ya tienes en casa una sola vez. Los ingredientes base de Dieta Blanda marcados con <strong>♻️ Ambas etapas</strong> se descuentan automáticamente cuando pasas a la Lista de Transición.
+                   </p>`;
+        }
+
         const container = document.getElementById('pantry-categories-container');
         if (!container) return;
 
@@ -2733,21 +2977,20 @@ const PlanComidas = {
         let renderedGroups = 0;
 
         const html = this.SHOPPING_LIST.map(group => {
-            const filteredItems = query
-                ? group.items.filter(item =>
-                    item.name.toLowerCase().includes(query) ||
-                    item.shortName.toLowerCase().includes(query) ||
-                    group.category.toLowerCase().includes(query)
-                )
-                : group.items;
+            const filteredItems = group.items.filter(item =>
+                this.matchesCollectionFilter(this.pantryFilter, item, query, activePlanIds, hotcakeIds, group.category, sharedIds)
+            );
 
             if (filteredItems.length === 0) return '';
             renderedGroups++;
 
-            const groupHaveCount = group.items.filter(item => Boolean(this.pantryItems[item.id])).length;
+            const visibleHaveCount = filteredItems.filter(item => Boolean(this.pantryItems[item.id])).length;
 
             const itemsHtml = filteredItems.map(item => {
                 const inPantry = Boolean(this.pantryItems[item.id]);
+                const inActivePlan = activePlanIds.has(item.id);
+                const isShared = sharedIds.has(item.id);
+                const recipeCount = recipeCounts[item.id] || 0;
                 const purchaseInfo = window.RegistroCompras ? RegistroCompras.getActiveInfoForItem(item.id) : null;
 
                 let purchaseBadgeHtml = '';
@@ -2763,6 +3006,12 @@ const PlanComidas = {
                         purchaseBadgeHtml = `<span class="text-xs font-medium bg-sage-100 text-sage-800 px-1.5 py-0.5 rounded-md">📦 ${entry.quantity}</span>`;
                     }
                 }
+
+                const stageBadgeHtml = item.stage === 'transicion'
+                    ? '<span class="text-[11px] font-semibold bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded-md">🌱 Transición</span>'
+                    : (isShared
+                        ? '<span class="text-[11px] font-semibold bg-teal-50 text-teal-800 border border-teal-200/70 px-1.5 py-0.5 rounded-md">♻️ Ambas etapas</span>'
+                        : '<span class="text-[11px] font-semibold bg-amber-50 text-amber-900 border border-amber-200/70 px-1.5 py-0.5 rounded-md">🥣 Solo blanda</span>');
 
                 return `
                     <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border transition ${inPantry
@@ -2781,8 +3030,12 @@ const PlanComidas = {
                                     <span class="text-xs text-slate-500 truncate max-w-[180px]">
                                         ${item.name}
                                     </span>
-                                    ${item.stage === 'transicion'
-                        ? '<span class="text-[11px] font-semibold bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded-md">🌱 Transición</span>'
+                                    ${stageBadgeHtml}
+                                    ${inActivePlan
+                        ? '<span class="text-[11px] font-semibold bg-sky-50 text-sky-800 border border-sky-200/70 px-1.5 py-0.5 rounded-md">📅 En tu plan</span>'
+                        : ''}
+                                    ${recipeCount > 0
+                        ? `<span class="text-[11px] font-medium bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded-md">${recipeCount} rec.</span>`
                         : ''}
                                     ${purchaseBadgeHtml}
                                 </div>
@@ -2811,8 +3064,8 @@ const PlanComidas = {
                         <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
                             <span>${group.icon}</span> ${group.category}
                         </h3>
-                        <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full ${groupHaveCount > 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-500'}">
-                            ${groupHaveCount} / ${group.items.length}
+                        <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full ${visibleHaveCount > 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-500'}">
+                            ${visibleHaveCount} / ${filteredItems.length}
                         </span>
                     </div>
                     <div class="space-y-1.5">
@@ -2823,11 +3076,14 @@ const PlanComidas = {
         }).join('');
 
         if (renderedGroups === 0) {
+            const emptyTitle = this.pantrySearch
+                ? `No se encontró "${this.pantrySearch}"`
+                : 'No hay ingredientes en este filtro';
             container.innerHTML = `
                 <div class="md:col-span-2 bg-white rounded-3xl p-8 text-center border border-sage-200/80 space-y-2">
                     <span class="text-2xl block">🔍</span>
-                    <p class="text-sm font-bold text-slate-800">No se encontró "${this.pantrySearch}"</p>
-                    <p class="text-xs text-slate-500">Prueba buscando otro ingrediente de tu dieta blanda.</p>
+                    <p class="text-sm font-bold text-slate-800">${emptyTitle}</p>
+                    <p class="text-xs text-slate-500">Prueba buscando otro ingrediente o cambia el filtro de Mi Alacena.</p>
                 </div>
             `;
         } else {
@@ -2849,11 +3105,34 @@ const PlanComidas = {
         );
     },
 
+    setShoppingStage(stage) {
+        this.shoppingStage = stage === 'blanda' ? 'blanda' : 'transicion';
+        this.shoppingStageFilter = this.normalizeShoppingStageFilter(this.shoppingStageFilter, this.shoppingStage);
+        this.saveState();
+        this.renderShoppingList();
+        App.showToast(
+            this.shoppingStage === 'transicion'
+                ? 'Lista del Súper: Transición a Regular'
+                : 'Lista del Súper: Dieta Blanda',
+            this.shoppingStage === 'transicion' ? '🌱' : '🥣'
+        );
+    },
+
     updateShoppingWeeksUI() {
+        const stTransBtn = document.getElementById('shopping-stage-btn-transicion');
+        const stBlandaBtn = document.getElementById('shopping-stage-btn-blanda');
         const btn1 = document.getElementById('shopping-weeks-btn-1');
         const btn2 = document.getElementById('shopping-weeks-btn-2');
         const tipBanner = document.getElementById('shopping-2weeks-tip');
+        const tipText = document.getElementById('shopping-2weeks-tip-text');
         const budgetLabel = document.getElementById('budget-total-label');
+
+        const stageActiveCls = 'flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition bg-teal-700 text-white shadow-sm text-center';
+        const stageInactiveCls = 'flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition text-slate-700 hover:bg-white/70 text-center';
+        if (stTransBtn && stBlandaBtn) {
+            stTransBtn.className = this.shoppingStage === 'transicion' ? stageActiveCls : stageInactiveCls;
+            stBlandaBtn.className = this.shoppingStage === 'blanda' ? stageActiveCls : stageInactiveCls;
+        }
 
         const activeCls = 'flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition bg-sage-600 text-white shadow-sm';
         const inactiveCls = 'flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition text-sage-800 hover:bg-sage-100';
@@ -2865,29 +3144,92 @@ const PlanComidas = {
         if (tipBanner) {
             tipBanner.classList.toggle('hidden', this.shoppingWeeks !== 2);
         }
+        if (tipText) {
+            tipText.innerHTML = this.shoppingStage === 'transicion'
+                ? '<strong>Tip de quincena (Transición):</strong> Congela la mitad del pollo, res magra, salmón y pescado en porciones para la segunda semana. Los productos delicados (aguacate, fresas, moras azules, espinaca, champiñones, plátano, calabacita y cilantro) llevan etiqueta para comprarlos frescos por tanda. La avena, bebida de avena sin abrir, miel de maple y polvo para hornear rinden toda la quincena.'
+                : '<strong>Tip de quincena (Dieta Blanda):</strong> Congela la mitad del pollo, pavo y pescado en porciones para la Semana 2. Frutas y verduras delicadas (plátano, calabacita, perejil) llevan etiqueta para reponerlas frescas a mitad de quincena. Los básicos duraderos (avena, arroz, pasta, canela, aceite) se reutilizan también cuando pases a Transición.';
+        }
         if (budgetLabel) {
-            budgetLabel.textContent = this.shoppingWeeks === 2 ? 'Despensa completa (2 sem.)' : 'Despensa completa (1 sem.)';
+            const stageShort = this.shoppingStage === 'transicion' ? 'Transición' : 'Dieta Blanda';
+            const filterLabel = this.SHOPPING_FILTER_LABELS[this.shoppingStageFilter] || 'Lista completa';
+            const periodShort = this.shoppingWeeks === 2 ? '2 sem.' : '1 sem.';
+            budgetLabel.textContent = `${stageShort} · ${filterLabel} (${periodShort})`;
         }
     },
 
     setShoppingStageFilter(filter) {
-        this.shoppingStageFilter = ['transicion', 'blanda'].includes(filter) ? filter : 'all';
+        this.shoppingStageFilter = this.normalizeShoppingStageFilter(filter, this.shoppingStage);
         this.renderShoppingList();
     },
 
-    updateShoppingStageUI() {
+    setShoppingSearch(query) {
+        this.shoppingSearch = (query || '').trim().toLowerCase();
+        this.renderShoppingList();
+    },
+
+    markPantryItemsInShoppingList() {
+        if (this.getPantryCount() === 0) {
+            App.showToast('Primero marca qué tienes en Mi Alacena', '🗄️');
+            return;
+        }
+        const checkedMap = this.getActiveShoppingCheckedMap();
+        const stageIds = this.getShoppingStageItemIds(this.shoppingStage);
+        let marked = 0;
+        this.SHOPPING_LIST.forEach((group, gIdx) => {
+            group.items.forEach((item, iIdx) => {
+                if (!stageIds.has(item.id)) return;
+                const key = `${gIdx}-${iIdx}`;
+                if (this.pantryItems[item.id] && !checkedMap[key]) {
+                    checkedMap[key] = true;
+                    marked++;
+                }
+            });
+        });
+
+        if (marked === 0) {
+            App.showToast('Lo que tienes en Alacena de esta lista ya estaba marcado', '✓');
+            return;
+        }
+
+        this.saveState();
+        this.renderShoppingList();
+        App.showToast(`${marked} artículo(s) de tu Alacena marcados en esta lista`, '✓');
+    },
+
+    updateShoppingStageUI(
+        stageItemIds = this.getShoppingStageItemIds(this.shoppingStage),
+        stagePlanIds = this.getPlanIngredientIdsForStage(this.shoppingStage),
+        hotcakeIds = this.getHotcakeIngredientIds(),
+        sharedIds = this.getSharedStageIngredientIds()
+    ) {
         const filterContainer = document.getElementById('shopping-stage-filters');
         if (!filterContainer) return;
 
-        const allItems = this.SHOPPING_LIST.flatMap(g => g.items);
-        const transCount = allItems.filter(i => i.stage === 'transicion').length;
-        const blandaCount = allItems.length - transCount;
+        const stageItems = this.SHOPPING_LIST.flatMap(g => g.items).filter(i => stageItemIds.has(i.id));
+        const missingPantryCount = stageItems.filter(i => !this.pantryItems[i.id]).length;
+        const planCount = stageItems.filter(i => stagePlanIds.has(i.id)).length;
+        const reusedCount = stageItems.filter(i => sharedIds.has(i.id)).length;
 
-        const buttons = [
-            { key: 'all', label: `🛒 Todo el súper (${allItems.length})` },
-            { key: 'transicion', label: `🌱 Nuevos de transición (${transCount})` },
-            { key: 'blanda', label: `🥣 Base dieta blanda (${blandaCount})` }
-        ];
+        let buttons;
+        if (this.shoppingStage === 'blanda') {
+            buttons = [
+                { key: 'all', label: `🥣 Toda Dieta Blanda (${stageItems.length})` },
+                { key: 'missing_pantry', label: `🗄️ Falta en Alacena (${missingPantryCount})` },
+                { key: 'plan', label: `📅 Mi menú blanda (${planCount})` },
+                { key: 'reused', label: `♻️ También en transición (${reusedCount})` }
+            ];
+        } else {
+            const newCount = stageItems.filter(i => i.stage === 'transicion').length;
+            const hotcakeCount = stageItems.filter(i => hotcakeIds.has(i.id)).length;
+            buttons = [
+                { key: 'all', label: `🌱 Toda Transición (${stageItems.length})` },
+                { key: 'missing_pantry', label: `🗄️ Falta en Alacena (${missingPantryCount})` },
+                { key: 'new_only', label: `✨ Solo nuevos transición (${newCount})` },
+                { key: 'reused', label: `♻️ Reutilizados de blanda (${reusedCount})` },
+                { key: 'plan', label: `📅 Mi menú transición (${planCount})` },
+                { key: 'hotcakes', label: `🥞 Kit Hot Cakes (${hotcakeCount})` }
+            ];
+        }
 
         filterContainer.innerHTML = buttons.map(b => {
             const active = this.shoppingStageFilter === b.key;
@@ -2904,36 +3246,84 @@ const PlanComidas = {
     },
 
     renderShoppingList() {
+        const stageItemIds = this.getShoppingStageItemIds(this.shoppingStage);
+        const stagePlanIds = this.getPlanIngredientIdsForStage(this.shoppingStage);
+        const hotcakeIds = this.getHotcakeIngredientIds();
+        const sharedIds = this.getSharedStageIngredientIds();
+        const checkedMap = this.getActiveShoppingCheckedMap();
+
         this.updateShoppingWeeksUI();
-        this.updateShoppingStageUI();
-        const container = document.getElementById('shopping-categories-container');
-        if (!container) return;
+        this.updateShoppingStageUI(stageItemIds, stagePlanIds, hotcakeIds, sharedIds);
 
         const isTwoWeeks = this.shoppingWeeks === 2;
-        const matchesShoppingStage = (item) => {
-            if (this.shoppingStageFilter === 'transicion') return item.stage === 'transicion';
-            if (this.shoppingStageFilter === 'blanda') return item.stage !== 'transicion';
-            return true;
-        };
+
+        // Resumen de Alacena compartida para la etapa seleccionada
+        const sharedBanner = document.getElementById('shopping-shared-pantry-banner');
+        if (sharedBanner) {
+            let inPantryCount = 0;
+            let reusedInPantryCount = 0;
+            let savedByPantry = 0;
+            this.SHOPPING_LIST.forEach(group => {
+                group.items.forEach(item => {
+                    if (!stageItemIds.has(item.id)) return;
+                    if (this.pantryItems[item.id]) {
+                        inPantryCount++;
+                        savedByPantry += isTwoWeeks ? item.price2 : item.price1;
+                        if (sharedIds.has(item.id)) reusedInPantryCount++;
+                    }
+                });
+            });
+
+            if (this.shoppingStage === 'transicion') {
+                sharedBanner.innerHTML = inPantryCount > 0
+                    ? `<span class="text-base shrink-0">🗄️</span>
+                       <p class="leading-relaxed">
+                           <strong>Alacena compartida aplicada:</strong> ya tienes <strong>${inPantryCount} de ${stageItemIds.size}</strong> artículos de Transición en casa
+                           ${reusedInPantryCount > 0 ? `(incluyendo <strong>${reusedInPantryCount}</strong> que ya compraste en Dieta Blanda)` : ''},
+                           ahorrando <strong>~$${savedByPantry.toLocaleString('es-MX')} MXN</strong>. Usa <strong>Falta en Alacena</strong> o <strong>✓ Marcar lo de Alacena</strong> para comprar solo lo nuevo.
+                       </p>`
+                    : `<span class="text-base shrink-0">🌱</span>
+                       <p class="leading-relaxed">
+                           <strong>Lista exclusiva de Transición (${stageItemIds.size} artículos):</strong> solo incluye lo necesario para esta etapa (sin artículos exclusivos de dieta blanda). Lo que ya compraste y marcaste en <strong>Mi Alacena</strong> se reutiliza automáticamente aquí.
+                       </p>`;
+            } else {
+                sharedBanner.innerHTML = inPantryCount > 0
+                    ? `<span class="text-base shrink-0">🗄️</span>
+                       <p class="leading-relaxed">
+                           <strong>Lista de Dieta Blanda (${stageItemIds.size} básicos):</strong> tienes <strong>${inPantryCount}</strong> en tu Alacena compartida (<strong>~$${savedByPantry.toLocaleString('es-MX')} MXN</strong> cubiertos). Los marcados con <strong>♻️ Sirve en transición</strong> seguirán aprovechándose en Semanas 3–4.
+                       </p>`
+                    : `<span class="text-base shrink-0">🥣</span>
+                       <p class="leading-relaxed">
+                           <strong>Lista exclusiva de Dieta Blanda (${stageItemIds.size} artículos):</strong> solo básicos suaves sin ingredientes de transición. <strong>${sharedIds.size}</strong> de estos artículos llevan sello <strong>♻️ Sirve en transición</strong> porque también se usan después.
+                       </p>`;
+            }
+        }
+
+        const container = document.getElementById('shopping-categories-container');
+        if (!container) return;
 
         let total = 0;
         let completed = 0;
         let totalCost = 0;
         let remainingCost = 0;
+        let renderedGroups = 0;
 
-        container.innerHTML = this.SHOPPING_LIST.map((group, gIdx) => {
+        const groupsHtml = this.SHOPPING_LIST.map((group, gIdx) => {
             let categorySubtotal = 0;
             const visibleEntries = group.items
                 .map((item, iIdx) => ({ item, iIdx }))
-                .filter(({ item }) => matchesShoppingStage(item));
+                .filter(({ item }) => this.matchesShoppingFilter(item, stageItemIds, stagePlanIds, hotcakeIds, sharedIds, group.category));
 
             if (visibleEntries.length === 0) return '';
+            renderedGroups++;
 
             const itemsHtml = visibleEntries.map(({ item, iIdx }) => {
                 // Conservar siempre el índice original ${gIdx}-${iIdx} para no romper checkboxes en localStorage
                 const key = `${gIdx}-${iIdx}`;
-                const isChecked = Boolean(this.checkedShoppingItems[key]);
+                const isChecked = Boolean(checkedMap[key]);
                 const inPantry = Boolean(this.pantryItems[item.id]);
+                const inStagePlan = stagePlanIds.has(item.id);
+                const isShared = sharedIds.has(item.id);
                 const unit = isTwoWeeks ? item.qty2 : item.qty1;
                 const price = isTwoWeeks ? item.price2 : item.price1;
 
@@ -2944,6 +3334,15 @@ const PlanComidas = {
                     completed++;
                 } else {
                     remainingCost += price;
+                }
+
+                let stageTagHtml = '';
+                if (this.shoppingStage === 'transicion') {
+                    stageTagHtml = item.stage === 'transicion'
+                        ? '<span class="text-xs bg-emerald-100 text-emerald-800 font-semibold px-1.5 py-0.5 rounded-md">🌱 Nuevo transición</span>'
+                        : '<span class="text-xs bg-teal-50 text-teal-800 font-semibold px-1.5 py-0.5 rounded-md border border-teal-200/70">♻️ De Dieta Blanda</span>';
+                } else if (isShared) {
+                    stageTagHtml = '<span class="text-xs bg-teal-50 text-teal-800 font-semibold px-1.5 py-0.5 rounded-md border border-teal-200/70">♻️ Sirve en transición</span>';
                 }
 
                 return `
@@ -2958,8 +3357,9 @@ const PlanComidas = {
                                 </span>
                                 <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
                                     <span class="text-xs font-semibold text-slate-500">${unit}</span>
-                                    ${item.stage === 'transicion'
-                        ? '<span class="text-xs bg-emerald-100 text-emerald-800 font-semibold px-1.5 py-0.5 rounded-md">🌱 Transición</span>'
+                                    ${stageTagHtml}
+                                    ${inStagePlan
+                        ? '<span class="text-xs bg-sky-50 text-sky-800 font-semibold px-1.5 py-0.5 rounded-md border border-sky-200/70">📅 En tu menú</span>'
                         : ''}
                                     ${inPantry
                         ? '<span class="text-xs bg-emerald-50 text-emerald-700 font-semibold px-1.5 py-0.5 rounded-md border border-emerald-200/80">🗄️ En alacena</span>'
@@ -2992,6 +3392,24 @@ const PlanComidas = {
             `;
         }).join('');
 
+        if (renderedGroups === 0) {
+            const allInPantry = this.shoppingStageFilter === 'missing_pantry' && !this.shoppingSearch;
+            const stageLabel = this.shoppingStage === 'transicion' ? 'Transición' : 'Dieta Blanda';
+            container.innerHTML = `
+                <div class="md:col-span-2 bg-white rounded-3xl p-8 text-center border border-sage-200/80 space-y-2">
+                    <span class="text-2xl block">${allInPantry ? '🎉' : '🔍'}</span>
+                    <p class="text-sm font-bold text-slate-800">
+                        ${allInPantry ? `¡Ya tienes en tu Alacena todo lo de ${stageLabel}!` : 'No hay artículos que coincidan con este filtro'}
+                    </p>
+                    <p class="text-xs text-slate-500">
+                        ${allInPantry ? 'Puedes revisar la lista completa en el filtro "Toda ' + stageLabel + '".' : 'Prueba limpiando el buscador o seleccionando otro filtro.'}
+                    </p>
+                </div>
+            `;
+        } else {
+            container.innerHTML = groupsHtml;
+        }
+
         const savedCost = totalCost - remainingCost;
         const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
 
@@ -3011,29 +3429,40 @@ const PlanComidas = {
     },
 
     toggleShoppingItem(key) {
-        this.checkedShoppingItems[key] = !this.checkedShoppingItems[key];
+        const checkedMap = this.getActiveShoppingCheckedMap();
+        checkedMap[key] = !checkedMap[key];
         this.saveState();
         this.renderShoppingList();
     },
 
     resetShoppingList() {
-        this.checkedShoppingItems = {};
+        if (this.shoppingStage === 'blanda') {
+            this.checkedShoppingItems = {};
+        } else {
+            this.checkedShoppingItemsTransition = {};
+        }
         this.saveState();
         this.renderShoppingList();
-        App.showToast('Lista de compras reiniciada', '↺');
+        const label = this.shoppingStage === 'transicion' ? 'Transición' : 'Dieta Blanda';
+        App.showToast(`Lista de ${label} reiniciada`, '↺');
     },
 
     copyShoppingList() {
         const isTwoWeeks = this.shoppingWeeks === 2;
         const periodLabel = isTwoWeeks ? '2 Semanas (14 días)' : '1 Semana (7 días)';
+        const stageName = this.shoppingStage === 'transicion' ? 'Transición a Regular' : 'Dieta Blanda';
+        const stageItemIds = this.getShoppingStageItemIds(this.shoppingStage);
+        const stagePlanIds = this.getPlanIngredientIdsForStage(this.shoppingStage);
+        const hotcakeIds = this.getHotcakeIngredientIds();
+        const sharedIds = this.getSharedStageIngredientIds();
+        const checkedMap = this.getActiveShoppingCheckedMap();
         const missing = [];
         let missingTotal = 0;
 
         this.SHOPPING_LIST.forEach((group, gIdx) => {
             const groupMissing = group.items.filter((item, iIdx) => {
-                if (this.shoppingStageFilter === 'transicion' && item.stage !== 'transicion') return false;
-                if (this.shoppingStageFilter === 'blanda' && item.stage === 'transicion') return false;
-                return !this.checkedShoppingItems[`${gIdx}-${iIdx}`];
+                if (!this.matchesShoppingFilter(item, stageItemIds, stagePlanIds, hotcakeIds, sharedIds, group.category)) return false;
+                return !checkedMap[`${gIdx}-${iIdx}`];
             });
             if (groupMissing.length > 0) {
                 const lines = groupMissing.map(item => {
@@ -3052,10 +3481,12 @@ const PlanComidas = {
             return;
         }
 
-        const textToCopy = `🛒 Lista del Súper — ${periodLabel} (Plan de Carito)\nEstimado por comprar: ~$${missingTotal.toLocaleString('es-MX')} MXN\n\n${missing.join('\n\n')}`;
+        const filterLabel = this.SHOPPING_FILTER_LABELS[this.shoppingStageFilter] || 'Lista completa';
+        const filterNote = this.shoppingStageFilter !== 'all' ? ` [${filterLabel}]` : '';
+        const textToCopy = `🛒 Lista del Súper (${stageName})${filterNote} — ${periodLabel} (Plan de Carito)\nEstimado por comprar: ~$${missingTotal.toLocaleString('es-MX')} MXN\n\n${missing.join('\n\n')}`;
 
         Storage.copyToClipboard(textToCopy)
-            .then(() => App.showToast(`Lista de ${periodLabel} copiada`, '📋'))
+            .then(() => App.showToast(`Lista de ${stageName} (${periodLabel}) copiada`, '📋'))
             .catch(() => App.showToast('No se pudo copiar automáticamente', '⚠️'));
     },
 
