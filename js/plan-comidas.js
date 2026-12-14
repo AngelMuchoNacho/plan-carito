@@ -1,8 +1,9 @@
 /**
  * Plan de Carito — Módulo de Plan de Comidas (plan-comidas.js)
- * Contiene el menú rotativo de 2 semanas (14 días, 64 recetas suaves adaptadas a los gustos de Carito:
- * quesadillas, panela, flor de calabaza, atún, toque de mayonesa, camote, papillas, pan tostado y galletas de avena),
- * catálogo filtrable, lista del súper (1 o 2 semanas) y utensilios.
+ * Contiene el menú rotativo en dos etapas:
+ * - Dieta Blanda (Semanas 1–2: 14 días, 64 recetas suaves)
+ * - Transición a Dieta Regular (Semanas 3–4: 14 días, +46 recetas progresivas incl. hot cakes y Thermomix TM6, 110 en total)
+ * Incluye catálogo filtrable (con 88 recetas con guía Thermomix TM6), Mi Alacena, lista del súper (1 o 2 semanas) y utensilios.
  */
 
 const PlanComidas = {
@@ -118,6 +119,144 @@ const PlanComidas = {
                 utensils: ['Tostador o comal', 'Vaporera o colador'],
                 hasDairy: true,
                 fallbackId: 'd4'
+            },
+            {
+                id: 'd13',
+                title: 'Tostada integral con aguacate suave y huevo pochado',
+                desc: '1 rebanada de pan integral suave bien tostado con ¼ de aguacate maduro machacado, 1 huevo pochado o tibio y té de manzanilla.',
+                tip: 'Grasas buenas del aguacate y pan integral suave para iniciar la transición.',
+                utensils: ['Tostador o comal', 'Olla pequeña', 'Machacador o tenedor'],
+                hasDairy: false,
+                stage: 'transicion',
+                reintroduces: ['Pan integral suave', 'Aguacate'],
+                fallbackId: 'd1'
+            },
+            {
+                id: 'd14',
+                title: 'Omelette tierno de espinaca, champiñones y queso panela',
+                desc: '2 huevos batidos cuajados a fuego bajo con espinaca baby cocida, champiñones salteados sin aceite y queso panela + 1 tortilla de maíz tibia.',
+                tip: 'Cocinar bien los champiñones y la espinaca suaviza su fibra para digerirlos sin gases.',
+                utensils: ['Sartén antiadherente', 'Tostador o comal', 'Tabla de picar y cuchillo'],
+                hasDairy: true,
+                stage: 'transicion',
+                reintroduces: ['Espinaca cocida', 'Champiñones'],
+                fallbackId: 'd6'
+            },
+            {
+                id: 'd15',
+                title: 'Hot cakes caseros de avena, plátano y toque de miel',
+                desc: '2 hot cakes esponjosos hechos con harina de avena, plátano maduro, 1 huevo y canela, dorados en sartén antiadherente con 1 cdita de miel natural.',
+                tip: 'Desayuno reconfortante con dulzor natural y avena cocida en textura tierna.',
+                utensils: ['Thermomix TM6 (o licuadora)', 'Sartén antiadherente'],
+                hasDairy: false,
+                isHotcake: true,
+                stage: 'transicion',
+                reintroduces: ['Miel natural', 'Avena en plancha'],
+                fallbackId: 'd5'
+            },
+            {
+                id: 'd16',
+                title: 'Huevos a la mexicana suaves (jitomate pelado sin semillas)',
+                desc: '2 huevos revueltos con jitomate cocido pelado y sin semillas, pizca de cilantro tierno (sin chile ni cebolla cruda) y 2 tortillas de maíz.',
+                tip: 'Retirar piel y semillas del jitomate evita la acidez y permite volver a sabores mexicanos.',
+                utensils: ['Sartén antiadherente', 'Olla pequeña', 'Tostador o comal'],
+                hasDairy: false,
+                stage: 'transicion',
+                reintroduces: ['Jitomate cocido sin semillas', 'Cilantro'],
+                fallbackId: 'd1'
+            },
+            {
+                id: 'd17',
+                title: 'Bowl de papaya fresca con yogur deslactosado y avena',
+                desc: '1 taza de papaya madura en cubos suaves con ½ taza de yogur natural deslactosado, 2 cdas de avena cocida o remojada y ½ cdita de miel.',
+                tip: 'La papaya aporta papaína, una enzima natural que facilita la digestión matutina.',
+                utensils: ['Bowl y cuchara', 'Tabla de picar y cuchillo'],
+                hasDairy: true,
+                stage: 'transicion',
+                reintroduces: ['Papaya fresca'],
+                fallbackId: 'd5'
+            },
+            {
+                id: 'd18',
+                title: 'Quesadillas de queso Oaxaca ligero con champiñones y epazote',
+                desc: '2 tortillas de maíz tibias al comal con queso Oaxaca ligero deshebrado y champiñones bien cocidos aromatizados con hojitas suaves.',
+                tip: 'Introduce el queso Oaxaca poco a poco y en porción moderada junto a verduras tiernas.',
+                utensils: ['Tostador o comal', 'Sartén antiadherente', 'Tabla de picar y cuchillo'],
+                hasDairy: true,
+                stage: 'transicion',
+                reintroduces: ['Queso Oaxaca ligero', 'Champiñones', 'Epazote'],
+                fallbackId: 'd8'
+            },
+            {
+                id: 'd19',
+                title: 'Hot cakes de harina de avena con moras azules y compota tibia',
+                desc: '2 hot cakes esponjosos de harina de avena con bebida de avena y polvo para hornear, con moras azules suaves integradas y 1 cdita de miel de maple pura.',
+                tip: 'Las moras azules cocidas dentro del hot cake quedan blanditas y ricas en antioxidantes sin irritar.',
+                utensils: ['Thermomix TM6 (o licuadora)', 'Sartén antiadherente'],
+                hasDairy: false,
+                isHotcake: true,
+                stage: 'transicion',
+                reintroduces: ['Harina de avena', 'Moras azules', 'Miel de maple pura'],
+                fallbackId: 'd5'
+            },
+            {
+                id: 'd20',
+                title: 'Hot cakes de harina de avena con fresas, yogur deslactosado y maple',
+                desc: '2 hot cakes tibios de harina de avena con vainilla, coronados con ¼ taza de yogur natural deslactosado, 4 fresas maduras picadas y 1 cdita de miel de maple.',
+                tip: 'El yogur deslactosado a temperatura ambiente hace una crema suave ideal como topping.',
+                utensils: ['Thermomix TM6 (o licuadora)', 'Sartén antiadherente'],
+                hasDairy: true,
+                isHotcake: true,
+                stage: 'transicion',
+                reintroduces: ['Harina de avena', 'Fresas frescas', 'Miel de maple pura'],
+                fallbackId: 'd5'
+            },
+            {
+                id: 'd21',
+                title: 'Hot cakes de harina de avena con plátano a la plancha y crema de cacahuate',
+                desc: '2 hot cakes de harina de avena acompañados de rodajas de plátano maduro entibiadas en el sartén con canela y 1 cdita rasa de crema de cacahuate lisa.',
+                tip: 'Energía sostenida y grasa saludable en porción suave que sustituye mantequilla y jarabes pesados.',
+                utensils: ['Thermomix TM6 (o licuadora)', 'Sartén antiadherente'],
+                hasDairy: false,
+                isHotcake: true,
+                stage: 'transicion',
+                reintroduces: ['Harina de avena', 'Crema de cacahuate', 'Plátano a la plancha'],
+                fallbackId: 'd5'
+            },
+            {
+                id: 'd22',
+                title: 'Hot cakes de harina de avena con compota de manzana y requesón cremoso',
+                desc: '2 hot cakes de harina de avena servidos con compota tibia de manzana pelada con canela y 2 cdas de requesón deslactosado batido.',
+                tip: 'Combina la fibra soluble protectora de la manzana cocida con proteína ligera del requesón.',
+                utensils: ['Thermomix TM6 (o licuadora)', 'Sartén antiadherente', 'Pelador'],
+                hasDairy: true,
+                isHotcake: true,
+                stage: 'transicion',
+                reintroduces: ['Harina de avena', 'Topping cremoso de requesón'],
+                fallbackId: 'd10'
+            },
+            {
+                id: 'd23',
+                title: 'Bowl tibio de avena cremosa con moras azules y crema de cacahuate',
+                desc: '½ taza de avena cocida en bebida de avena hasta quedar cremosa, con moras azules tibias, canela y 1 cdita rasa de crema de cacahuate lisa.',
+                tip: 'Desayuno de un solo vaso en Thermomix TM6: textura cremosa con fibra soluble y antioxidantes.',
+                utensils: ['Thermomix TM6 (o olla pequeña)'],
+                hasDairy: false,
+                stage: 'transicion',
+                reintroduces: ['Moras azules', 'Crema de cacahuate', 'Bebida de avena'],
+                fallbackId: 'd5'
+            },
+            {
+                id: 'd24',
+                title: 'Crepas suaves de harina de avena con plátano, yogur y maple',
+                desc: '2 crepas delgadas de harina de avena con huevo y bebida de avena, rellenas de plátano tibio con ¼ taza de yogur deslactosado y ½ cdita de maple.',
+                tip: 'La mezcla ligera de la TM6 deja crepas flexibles y fáciles de masticar y digerir.',
+                utensils: ['Thermomix TM6 (o licuadora)', 'Sartén antiadherente'],
+                hasDairy: true,
+                isHotcake: true,
+                stage: 'transicion',
+                reintroduces: ['Harina de avena', 'Miel de maple pura'],
+                fallbackId: 'd10'
             }
         ],
         colacion1: [
@@ -218,6 +357,95 @@ const PlanComidas = {
                 tip: 'El contraste crujiente del pan y la cremosidad del plátano quita cualquier antojo.',
                 utensils: ['Tostador o comal', 'Machacador o tenedor'],
                 hasDairy: false
+            },
+            {
+                id: 'c1_13',
+                title: 'Taza de papaya fresca madura con toque de miel',
+                desc: '1 taza de papaya madura fresca sin semillas en cubos tiernos con ½ cdita de miel natural.',
+                tip: 'Primera fruta cruda ideal en transición: suave, hidratante y muy amable con el colon.',
+                utensils: ['Tabla de picar y cuchillo', 'Bowl y cuchara'],
+                hasDairy: false,
+                stage: 'transicion',
+                reintroduces: ['Papaya fresca'],
+                fallbackId: 'c1_1'
+            },
+            {
+                id: 'c1_14',
+                title: 'Cubitos de melón fresco suave',
+                desc: '1 taza de melón maduro sin semillas ni cáscara cortado en cubitos frescos (a temperatura ambiente o fresco, no helado).',
+                tip: 'Fruta suave con alto contenido de agua que refresca sin irritar ni fermentar de más.',
+                utensils: ['Tabla de picar y cuchillo', 'Bowl y cuchara'],
+                hasDairy: false,
+                stage: 'transicion',
+                reintroduces: ['Melón fresco'],
+                fallbackId: 'c1_6'
+            },
+            {
+                id: 'c1_15',
+                title: 'Pan integral tostado con crema de cacahuate suave y plátano',
+                desc: '1 rebanada de pan integral suave tostado untado con 1 cdita rasa de crema de cacahuate lisa (sin trocitos) y rodajas de plátano maduro.',
+                tip: 'Introduce grasa saludable y proteína vegetal en una porción pequeña y fácil de tolerar.',
+                utensils: ['Tostador o comal', 'Tabla de picar y cuchillo'],
+                hasDairy: false,
+                stage: 'transicion',
+                reintroduces: ['Pan integral suave', 'Crema de cacahuate'],
+                fallbackId: 'c1_12'
+            },
+            {
+                id: 'c1_16',
+                title: 'Yogur deslactosado con fresas maduras picadas',
+                desc: '½ taza de yogur natural deslactosado con 4 fresas maduras bien lavadas y picadas en cuadritos pequeños y ½ cdita de miel.',
+                tip: 'Ideal para Semana 4: introduce frutos rojos maduros en porción moderada.',
+                utensils: ['Bowl y cuchara', 'Tabla de picar y cuchillo'],
+                hasDairy: true,
+                stage: 'transicion',
+                reintroduces: ['Fresas frescas'],
+                fallbackId: 'c1_1'
+            },
+            {
+                id: 'c1_17',
+                title: 'Tostada horneada con aguacate machacado y panela',
+                desc: '1 tostada horneada de maíz untada con 2 cdas de aguacate machacado y 1 lámina de queso panela fresco con pizca de sal.',
+                tip: 'Alternativa crujiente horneada (sin aceite frito) para retomar texturas regulares.',
+                utensils: ['Machacador o tenedor', 'Tabla de picar y cuchillo'],
+                hasDairy: true,
+                stage: 'transicion',
+                reintroduces: ['Tostada horneada', 'Aguacate'],
+                fallbackId: 'c1_9'
+            },
+            {
+                id: 'c1_18',
+                title: 'Mini hot cakes de harina de avena con moras azules y yogur',
+                desc: '3 mini hot cakes suaves de harina de avena con moras azules tibias y 2 cdas de yogur natural deslactosado como topping.',
+                tip: 'Porción medida de media mañana rica en betaglucanos y antioxidantes.',
+                utensils: ['Thermomix TM6 (o licuadora)', 'Sartén antiadherente'],
+                hasDairy: true,
+                isHotcake: true,
+                stage: 'transicion',
+                reintroduces: ['Harina de avena', 'Moras azules'],
+                fallbackId: 'c1_9'
+            },
+            {
+                id: 'c1_19',
+                title: 'Smoothie suave de moras azules, avena y bebida de avena',
+                desc: '1 vaso (250 ml) licuado sedoso de ½ taza de moras azules, 2 cdas de avena, bebida de avena a temperatura ambiente y ½ cdita de miel.',
+                tip: 'La potencia de la Thermomix TM6 tritura la piel de la mora por completo para digestión suave.',
+                utensils: ['Thermomix TM6 (o licuadora)'],
+                hasDairy: false,
+                stage: 'transicion',
+                reintroduces: ['Moras azules', 'Bebida de avena'],
+                fallbackId: 'c1_9'
+            },
+            {
+                id: 'c1_20',
+                title: 'Mousse cremoso de requesón, manzana cocida y canela',
+                desc: 'Compota tibia de manzana pelada batida con 3 cdas de requesón deslactosado, canela y ½ cdita de miel hasta lograr textura aérea.',
+                tip: 'Postre proteico sin azúcar refinada ni grasas pesadas, listo en 1 vaso.',
+                utensils: ['Thermomix TM6 (o licuadora)', 'Pelador'],
+                hasDairy: true,
+                stage: 'transicion',
+                reintroduces: ['Topping cremoso de requesón'],
+                fallbackId: 'c1_1'
             }
         ],
         comida: [
@@ -341,6 +569,116 @@ const PlanComidas = {
                 tip: 'Variante de quesadilla sin lácteos (apta incluso en días sensibles de diarrea).',
                 utensils: ['Tostador o comal', 'Sartén antiadherente', 'Colador'],
                 hasDairy: false
+            },
+            {
+                id: 'm16',
+                title: 'Salmón a la plancha con arroz blanco y ejotes tiernos',
+                desc: 'Filete de salmón sellado a la plancha con ½ cdita de aceite de oliva y pizca de sal, servido con arroz blanco y ejotes sin puntas bien cocidos.',
+                tip: 'El salmón aporta omega-3 naturalmente antiinflamatorio para la mucosa del colon.',
+                utensils: ['Sartén antiadherente', 'Olla mediana con tapa', 'Vaporera o colador'],
+                hasDairy: false,
+                stage: 'transicion',
+                reintroduces: ['Salmón (Omega-3)', 'Ejotes cocidos'],
+                fallbackId: 'm2'
+            },
+            {
+                id: 'm17',
+                title: 'Pechuga en caldillo casero de jitomate suave con arroz',
+                desc: 'Pechuga de pollo cocida en caldillo licuado de jitomate cocido, pelado y sin semillas (sin chile), con cubitos de zanahoria, cilantro y arroz blanco.',
+                tip: 'Retomar salsas caseras pelando y colando el jitomate te devuelve el sabor tradicional sin acidez.',
+                utensils: ['Olla mediana con tapa', 'Licuadora', 'Colador / espumadera'],
+                hasDairy: false,
+                stage: 'transicion',
+                reintroduces: ['Caldillo de jitomate sin semillas', 'Cilantro'],
+                fallbackId: 'm1'
+            },
+            {
+                id: 'm18',
+                title: 'Picadillo magro de res con papa, zanahoria y ejotes',
+                desc: 'Carne molida magra de res (95/5) cocinada sin aceite extra con cubitos de papa, zanahoria, ejotes tiernos y caldillo ligero de jitomate sin semillas + 2 tortillas.',
+                tip: 'Primera carne roja magra muy picada y cocida con verduras suaves para facilitar su digestión.',
+                utensils: ['Sartén antiadherente', 'Licuadora', 'Pelador', 'Tabla de picar y cuchillo'],
+                hasDairy: false,
+                stage: 'transicion',
+                reintroduces: ['Res magra', 'Jitomate cocido', 'Ejotes'],
+                fallbackId: 'm6'
+            },
+            {
+                id: 'm19',
+                title: 'Pasta con salsa casera suave de jitomate, pollo y espinaca',
+                desc: 'Pasta bien cocida bañada en salsa ligera de jitomate pelado sin semillas, tiras de pechuga de pollo a la plancha y hojas de espinaca cocida.',
+                tip: 'Combina pasta con salsa casera suave sin crema ni ajo crudo; ideal para sentir comida regular.',
+                utensils: ['Olla mediana con tapa', 'Sartén antiadherente', 'Licuadora'],
+                hasDairy: false,
+                stage: 'transicion',
+                reintroduces: ['Salsa suave de jitomate', 'Espinaca cocida'],
+                fallbackId: 'm14'
+            },
+            {
+                id: 'm20',
+                title: 'Tostadas horneadas de tinga suave de pollo (sin chile) y aguacate',
+                desc: '3 tostadas horneadas con pechuga de pollo deshebrada en caldillo suave de jitomate sin chipotle, coronadas con rebanaditas de aguacate maduro.',
+                tip: 'Toda la satisfacción de la tinga casera pero sin chile, sin grasa frita y con aguacate fresco.',
+                utensils: ['Olla mediana', 'Licuadora', 'Colador / espumadera'],
+                hasDairy: false,
+                stage: 'transicion',
+                reintroduces: ['Tostadas horneadas', 'Aguacate', 'Caldillo suave'],
+                fallbackId: 'm9'
+            },
+            {
+                id: 'm21',
+                title: 'Bistec magro a la plancha con nopales tiernos y puré de camote',
+                desc: 'Bistec de res magro cortado en tiritas suaves a la plancha, acompañado de nopalitos cocidos sin baba, puré de camote y 2 tortillas de maíz.',
+                tip: 'Los nopales bien cocidos aportan fibra soluble y mucílago muy amigable para el tránsito intestinal.',
+                utensils: ['Sartén antiadherente', 'Olla mediana', 'Machacador de papas'],
+                hasDairy: false,
+                stage: 'transicion',
+                reintroduces: ['Bistec magro de res', 'Nopales tiernos'],
+                fallbackId: 'm7'
+            },
+            {
+                id: 'm22',
+                title: 'Sopa suave de lentejas bien cocidas con pollo y zanahoria',
+                desc: '½ taza de lentejas remojadas y cocidas hasta quedar muy tiernas en caldo ligero con jitomate pelado, zanahoria, cilantro y pollo deshebrado.',
+                tip: 'Las lentejas remojadas y bien cocidas son la leguminosa más gentil para reintroducir en Semana 4.',
+                utensils: ['Olla mediana con tapa', 'Pelador', 'Tabla de picar y cuchillo'],
+                hasDairy: false,
+                stage: 'transicion',
+                reintroduces: ['Lentejas suaves (leguminosa inicial)'],
+                fallbackId: 'm1'
+            },
+            {
+                id: 'm23',
+                title: 'Bowl tibio de salmón, arroz, aguacate y calabacita',
+                desc: 'Cubitos de salmón a la plancha sobre arroz blanco tibio con calabacita al vapor, ¼ de aguacate en rebanadas y unas gotitas suaves de limón.',
+                tip: 'Un toque ligero de limón en transición ayuda a realzar el sabor sin exceso de acidez.',
+                utensils: ['Sartén antiadherente', 'Olla mediana', 'Vaporera o colador'],
+                hasDairy: false,
+                stage: 'transicion',
+                reintroduces: ['Salmón', 'Aguacate', 'Toque de limón'],
+                fallbackId: 'm8'
+            },
+            {
+                id: 'm24',
+                title: 'Risotto cremoso de arroz con champiñones, espinaca y pollo',
+                desc: 'Arroz cocido en caldo claro sin lácteos ni crema, con champiñones rebanados tiernos, espinaca cocida, tiritas de pollo y ½ cdita de aceite de oliva.',
+                tip: 'En Thermomix TM6 queda cremoso sin revolver manualmente ni usar mantequilla o queso pesado.',
+                utensils: ['Thermomix TM6 (o olla mediana)'],
+                hasDairy: false,
+                stage: 'transicion',
+                reintroduces: ['Champiñones', 'Espinaca cocida'],
+                fallbackId: 'm4'
+            },
+            {
+                id: 'm25',
+                title: 'Pescado y ejotes al vapor en niveles con salsa dorada de zanahoria',
+                desc: 'Filete de pescado blanco y ejotes cocidos al vapor en Varoma, acompañados de papa en puré ligero y salsa tersa de zanahoria cocida.',
+                tip: 'Cocina completa en 1 solo ciclo de TM6 (base + cestillo + Varoma) sin gota de aceite quemado.',
+                utensils: ['Thermomix TM6 (o vaporera + licuadora)', 'Pelador'],
+                hasDairy: false,
+                stage: 'transicion',
+                reintroduces: ['Ejotes cocidos'],
+                fallbackId: 'm2'
             }
         ],
         colacion2: [
@@ -441,6 +779,95 @@ const PlanComidas = {
                 utensils: ['Tostador o comal', 'Pocillo o tetera'],
                 hasDairy: true,
                 fallbackId: 'c2_9'
+            },
+            {
+                id: 'c2_13',
+                title: 'Manzana fresca en gajos con crema de cacahuate suave',
+                desc: '1 manzana pelada en gajos frescos (sin cáscara) acompañada de 1 cdita rasa de crema de cacahuate natural.',
+                tip: 'Paso intermedio perfecto para volver a la fruta cruda sin cáscara y con grasa saludable.',
+                utensils: ['Pelador', 'Tabla de picar y cuchillo'],
+                hasDairy: false,
+                stage: 'transicion',
+                reintroduces: ['Manzana cruda pelada', 'Crema de cacahuate'],
+                fallbackId: 'c2_2'
+            },
+            {
+                id: 'c2_14',
+                title: 'Tostada horneada con requesón, aguacate y pizca de sal',
+                desc: '1 tostada horneada untada con 2 cdas de requesón deslactosado y rebanadas delgadas de aguacate fresco.',
+                tip: 'Merienda salada con proteína y grasa suave que da saciedad hasta la cena.',
+                utensils: ['Tabla de picar y cuchillo'],
+                hasDairy: true,
+                stage: 'transicion',
+                reintroduces: ['Tostada horneada', 'Aguacate'],
+                fallbackId: 'c2_1'
+            },
+            {
+                id: 'c2_15',
+                title: 'Licuado suave de plátano, fresas y yogur deslactosado',
+                desc: '½ taza de yogur deslactosado licuado con ½ plátano maduro, 3 fresas maduras y chorrito de agua (fresco, sin hielo).',
+                tip: 'Consistencia cremosa y refrescante ideal para las tardes cálidas en Semana 4.',
+                utensils: ['Licuadora', 'Tabla de picar y cuchillo'],
+                hasDairy: true,
+                stage: 'transicion',
+                reintroduces: ['Fresas maduras'],
+                fallbackId: 'c2_7'
+            },
+            {
+                id: 'c2_16',
+                title: 'Rollitos de pechuga de pavo con aguacate y galletas de avena',
+                desc: '2 rebanadas de pechuga de pavo natural enrolladas con tiritas de aguacate y 2 galletas de avena sencillas.',
+                tip: 'Colación práctica y nutritiva para recuperar energía a media tarde sin inflamación.',
+                utensils: ['Tabla de picar y cuchillo'],
+                hasDairy: false,
+                stage: 'transicion',
+                reintroduces: ['Aguacate'],
+                fallbackId: 'c2_6'
+            },
+            {
+                id: 'c2_17',
+                title: 'Taza de melón y papaya con galletas de avena',
+                desc: '1 taza combinada de melón y papaya frescos en cubitos suaves acompañada de 2 galletas de avena sencillas.',
+                tip: 'Combina frutas frescas suaves con fibra soluble de la avena en porción ligera.',
+                utensils: ['Tabla de picar y cuchillo', 'Bowl y cuchara'],
+                hasDairy: false,
+                stage: 'transicion',
+                reintroduces: ['Melón fresco', 'Papaya fresca'],
+                fallbackId: 'c2_9'
+            },
+            {
+                id: 'c2_18',
+                title: 'Mini hot cakes de avena con pera tibia, canela y maple',
+                desc: '3 mini hot cakes de harina de avena cubiertos con ½ pera pelada cocida al vapor con canela y 1 cdita de miel de maple pura.',
+                tip: 'Merienda tibia sin lácteos ideal para antojo dulce suave en la tarde.',
+                utensils: ['Thermomix TM6 (o licuadora)', 'Sartén antiadherente', 'Pelador'],
+                hasDairy: false,
+                isHotcake: true,
+                stage: 'transicion',
+                reintroduces: ['Harina de avena', 'Miel de maple pura'],
+                fallbackId: 'c2_9'
+            },
+            {
+                id: 'c2_19',
+                title: 'Arroz cremoso con bebida de avena, manzana tibia y canela',
+                desc: 'Postre tibio estilo arroz con leche pero 100 % sin lácteos: arroz cocido lento en bebida de avena con canela, manzana en cubitos suaves y maple.',
+                tip: 'En Thermomix TM6 se cocina sin pegarse ni vigilar; ultra reconfortante y digestivo.',
+                utensils: ['Thermomix TM6 (o olla pequeña)', 'Pelador'],
+                hasDairy: false,
+                stage: 'transicion',
+                reintroduces: ['Bebida de avena', 'Miel de maple pura'],
+                fallbackId: 'c2_9'
+            },
+            {
+                id: 'c2_20',
+                title: 'Dip suave de aguacate y requesón con tostadas horneadas',
+                desc: 'Guacamole cremoso emulsionado con ¼ de aguacate, 2 cdas de requesón deslactosado y gotitas de limón, servido con 2 tostadas horneadas.',
+                tip: 'Textura suave tipo mousse salada para disfrutar botana ligera sin chile ni frituras.',
+                utensils: ['Thermomix TM6 (o machacador)'],
+                hasDairy: true,
+                stage: 'transicion',
+                reintroduces: ['Aguacate', 'Tostadas horneadas'],
+                fallbackId: 'c2_1'
             }
         ],
         cena: [
@@ -550,6 +977,94 @@ const PlanComidas = {
                 utensils: ['Tostador o comal', 'Vaporera o colador'],
                 hasDairy: true,
                 fallbackId: 'n10'
+            },
+            {
+                id: 'n14',
+                title: 'Wrap integral tibio de pollo, espinaca cocida y aguacate',
+                desc: '1 tortilla de harina integral tibia al comal rellena de pollo deshebrado, espinaca cocida salteada sin grasa y ¼ de aguacate en rebanadas.',
+                tip: 'Cena estilo wrap ligero con fibra suave de la espinaca cocida y proteína magra.',
+                utensils: ['Tostador o comal', 'Sartén antiadherente', 'Tabla de picar y cuchillo'],
+                hasDairy: false,
+                stage: 'transicion',
+                reintroduces: ['Tortilla integral suave', 'Espinaca', 'Aguacate'],
+                fallbackId: 'n2'
+            },
+            {
+                id: 'n15',
+                title: 'Entomatadas suaves de pollo con queso panela',
+                desc: '2 tortillas de maíz pasadas por comal (sin freír), rellenas de pollo deshebrado y bañadas en salsa tibia de jitomate sin semillas + queso panela.',
+                tip: 'Sabor tradicional de entomatadas caseras pero sin aceite frito ni picante.',
+                utensils: ['Tostador o comal', 'Olla pequeña', 'Licuadora'],
+                hasDairy: true,
+                stage: 'transicion',
+                reintroduces: ['Salsa suave de jitomate cocido'],
+                fallbackId: 'n2'
+            },
+            {
+                id: 'n16',
+                title: 'Sándwich integral de atún, aguacate y espinaca tierna',
+                desc: '2 rebanadas de pan integral suave ligeramente tostado con ½ lata de atún en agua, ¼ de aguacate machacado (sustituyendo mayonesa) y espinaca cocida o tierna.',
+                tip: 'El aguacate reemplaza aderezos pesados dando cremosidad y omega-9 al sándwich.',
+                utensils: ['Tostador o comal', 'Machacador o tenedor', 'Colador'],
+                hasDairy: false,
+                stage: 'transicion',
+                reintroduces: ['Pan integral suave', 'Aguacate', 'Espinaca'],
+                fallbackId: 'n10'
+            },
+            {
+                id: 'n17',
+                title: 'Sincronizadas de queso Oaxaca ligero con champiñones y flor de calabaza',
+                desc: '2 tortillas de maíz al comal con queso Oaxaca ligero deshebrado, champiñones bien cocidos y flor de calabaza al vapor + té de tila.',
+                tip: 'Combina ingredientes favoritos de tu dieta blanda con champiñones cocidos y Oaxaca ligero.',
+                utensils: ['Tostador o comal', 'Sartén antiadherente', 'Vaporera o colador'],
+                hasDairy: true,
+                stage: 'transicion',
+                reintroduces: ['Queso Oaxaca ligero', 'Champiñones'],
+                fallbackId: 'n2'
+            },
+            {
+                id: 'n18',
+                title: 'Crema casera de jitomate asado suave con pollo y crutones integrales',
+                desc: 'Jitomates asados pelados y sin semillas licuados con caldo de pollo desgrasado, servidos con pollo deshebrado y cuadritos de pan integral tostado.',
+                tip: 'Pelar y quitar las semillas al jitomate asado da sabor profundo sin causar reflujo nocturno.',
+                utensils: ['Olla mediana', 'Licuadora', 'Colador / espumadera', 'Tostador o comal'],
+                hasDairy: false,
+                stage: 'transicion',
+                reintroduces: ['Jitomate sin piel/semillas', 'Pan integral'],
+                fallbackId: 'n4'
+            },
+            {
+                id: 'n19',
+                title: 'Tacos de nopalitos tiernos con queso panela y aguacate',
+                desc: '2 tortillas de maíz tibias rellenas de nopales cocidos en tiritas, queso panela asado, cubitos de aguacate y cilantro picado fino.',
+                tip: 'Cena mexicana ligera, rica en calcio y fibra suave para cerrar el día sin pesadez.',
+                utensils: ['Olla pequeña', 'Tostador o comal', 'Tabla de picar y cuchillo'],
+                hasDairy: true,
+                stage: 'transicion',
+                reintroduces: ['Nopales tiernos', 'Aguacate'],
+                fallbackId: 'n3'
+            },
+            {
+                id: 'n20',
+                title: 'Crema suave de champiñones y papa (sin lácteos) con pollo deshebrado',
+                desc: 'Champiñones frescos y papa pelada cocidos en caldo de pollo y emulsionados con ½ cdita de aceite de oliva + pollo deshebrado y pan integral tostado.',
+                tip: 'La papa emulsionada en TM6 da cremosidad de crema de champiñones sin lácteos ni mantequilla.',
+                utensils: ['Thermomix TM6 (o olla mediana + licuadora)', 'Tostador o comal'],
+                hasDairy: false,
+                stage: 'transicion',
+                reintroduces: ['Champiñones', 'Pan integral suave'],
+                fallbackId: 'n4'
+            },
+            {
+                id: 'n21',
+                title: 'Crema aterciopelada de camote y zanahoria con huevo cocido',
+                desc: 'Crema tibia ligeramente dulce de camote y zanahoria cocidos en caldo claro con ½ cdita de aceite de oliva, servida con 1 huevo cocido tibio.',
+                tip: 'Cena tibia de un vaso en TM6 mientras el huevo se cuece en el cestillo al mismo tiempo.',
+                utensils: ['Thermomix TM6 (o olla mediana + licuadora)', 'Pelador'],
+                hasDairy: false,
+                stage: 'transicion',
+                reintroduces: ['Aceite de oliva en crema'],
+                fallbackId: 'n12'
             }
         ]
     },
@@ -565,7 +1080,10 @@ const PlanComidas = {
                 { id: 'pescado', shortName: 'Pescado blanco', name: 'Filetes de pescado blanco (basa o tilapia)', qty1: '500 g', price1: 65, qty2: '1 kg', price2: 130, freshNote: '❄️ Mantener congelado' },
                 { id: 'huevo', shortName: 'Huevo blanco', name: 'Huevo blanco', qty1: '12 piezas', price1: 36, qty2: '24 piezas', price2: 72 },
                 { id: 'jamon_pavo', shortName: 'Pechuga de pavo', name: 'Pechuga de pavo natural baja en sodio', qty1: '250 g', price1: 65, qty2: '500 g', price2: 130, freshNote: '🛒 Mejor comprar en 2 tandas' },
-                { id: 'atun', shortName: 'Atún en agua', name: 'Atún en agua (latas 140 g)', qty1: '3 latas', price1: 69, qty2: '6 latas', price2: 138 }
+                { id: 'atun', shortName: 'Atún en agua', name: 'Atún en agua (latas 140 g)', qty1: '3 latas', price1: 69, qty2: '6 latas', price2: 138 },
+                { id: 'salmon', shortName: 'Salmón fresco', name: 'Filete de salmón fresco o congelado', qty1: '300 g', price1: 155, qty2: '600 g', price2: 310, freshNote: '❄️ Congela una porción para Sem. 4', stage: 'transicion' },
+                { id: 'res_magra', shortName: 'Res magra', name: 'Res magra (molida 95/5 o bistec suave)', qty1: '350 g', price1: 95, qty2: '700 g', price2: 190, freshNote: '❄️ Congela la mitad para Sem. 4', stage: 'transicion' },
+                { id: 'lentejas', shortName: 'Lentejas', name: 'Lentejas secas (para remojar y cocer suave)', qty1: '250 g', price1: 24, qty2: '500 g', price2: 42, stage: 'transicion' }
             ]
         },
         {
@@ -581,7 +1099,18 @@ const PlanComidas = {
                 { id: 'zanahoria', shortName: 'Zanahoria', name: 'Zanahorias', qty1: '1 kg', price1: 20, qty2: '1.5 kg', price2: 30 },
                 { id: 'calabacita', shortName: 'Calabacita', name: 'Calabacitas tiernas', qty1: '1 kg', price1: 38, qty2: '1.5 kg', price2: 57, freshNote: '🛒 Reponer fresco a mitad de quincena' },
                 { id: 'chayote', shortName: 'Chayote', name: 'Chayotes tiernos', qty1: '750 g (2-3 pzas)', price1: 26, qty2: '1.5 kg', price2: 52 },
-                { id: 'perejil', shortName: 'Perejil fresco', name: 'Perejil fresco (para caldo y pescado)', qty1: '1 manojo', price1: 12, qty2: '2 manojos', price2: 24, freshNote: '🛒 Reponer fresco en Semana 2' }
+                { id: 'perejil', shortName: 'Perejil fresco', name: 'Perejil fresco (para caldo y pescado)', qty1: '1 manojo', price1: 12, qty2: '2 manojos', price2: 24, freshNote: '🛒 Reponer fresco en Semana 2' },
+                { id: 'aguacate', shortName: 'Aguacate', name: 'Aguacate Hass maduro', qty1: '2 piezas', price1: 42, qty2: '4 piezas', price2: 84, freshNote: '🛒 Comprar mitad verde para después', stage: 'transicion' },
+                { id: 'espinaca', shortName: 'Espinaca baby', name: 'Espinaca baby o tierna limpia', qty1: '1 bolsa 150 g', price1: 32, qty2: '2 bolsas', price2: 64, freshNote: '🛒 Comprar fresca por semana', stage: 'transicion' },
+                { id: 'jitomate', shortName: 'Jitomate', name: 'Jitomate saladet maduro (para pelar/colar)', qty1: '750 g', price1: 28, qty2: '1.5 kg', price2: 56, stage: 'transicion' },
+                { id: 'champinones', shortName: 'Champiñones', name: 'Champiñones frescos rebanados', qty1: '225 g', price1: 38, qty2: '450 g', price2: 76, freshNote: '🛒 Comprar frescos por semana', stage: 'transicion' },
+                { id: 'ejotes', shortName: 'Ejotes tiernos', name: 'Ejotes verdes tiernos', qty1: '300 g', price1: 22, qty2: '600 g', price2: 44, freshNote: '🛒 Reponer frescos en Semana 4', stage: 'transicion' },
+                { id: 'nopales', shortName: 'Nopales tiernos', name: 'Nopalitos limpios en tiras', qty1: '400 g', price1: 24, qty2: '800 g', price2: 48, freshNote: '🛒 Comprar frescos por semana', stage: 'transicion' },
+                { id: 'papaya', shortName: 'Papaya madura', name: 'Papaya maradol madura', qty1: '1 mediana', price1: 42, qty2: '2 medianas', price2: 84, freshNote: '🛒 Comprar fresca por semana', stage: 'transicion' },
+                { id: 'melon', shortName: 'Melón', name: 'Melón chino maduro', qty1: '1 pieza', price1: 38, qty2: '2 piezas', price2: 76, freshNote: '🛒 Reponer en Semana 4', stage: 'transicion' },
+                { id: 'fresas', shortName: 'Fresas', name: 'Fresas frescas (para lavar y desinfectar)', qty1: '250 g', price1: 42, qty2: '500 g', price2: 84, freshNote: '🛒 Comprar frescas por semana', stage: 'transicion' },
+                { id: 'cilantro', shortName: 'Cilantro fresco', name: 'Cilantro fresco (aroma suave)', qty1: '1 manojo', price1: 10, qty2: '2 manojos', price2: 20, freshNote: '🛒 Reponer fresco en Semana 4', stage: 'transicion' },
+                { id: 'moras_azules', shortName: 'Moras azules', name: 'Moras azules / blueberries frescas (para hot cakes y toppings)', qty1: '1 cajita 170 g', price1: 48, qty2: '2 cajitas', price2: 96, freshNote: '🛒 Comprar frescas por semana', stage: 'transicion' }
             ]
         },
         {
@@ -596,7 +1125,10 @@ const PlanComidas = {
                 { id: 'pasta', shortName: 'Pasta blanca', name: 'Pasta blanca (fideo, letras/estrellitas y espagueti)', qty1: '2 paq. 200 g', price1: 24, qty2: '4 paq. 200 g', price2: 48 },
                 { id: 'maicena', shortName: 'Maicena', name: 'Fécula de maíz (maicena natural)', qty1: '1 caja 160 g', price1: 22, qty2: '1 caja (rinde 2 sem.)', price2: 22 },
                 { id: 'galletas_saladas', shortName: 'Galletas saladas', name: 'Galletas saladas sencillas (sin mantequilla)', qty1: '240 g', price1: 35, qty2: '480 g', price2: 70 },
-                { id: 'galletas_maria', shortName: 'Galletas María', name: 'Galletas tipo María', qty1: '3 rollos', price1: 38, qty2: '5 rollos', price2: 63 }
+                { id: 'galletas_maria', shortName: 'Galletas María', name: 'Galletas tipo María', qty1: '3 rollos', price1: 38, qty2: '5 rollos', price2: 63 },
+                { id: 'pan_integral', shortName: 'Pan integral suave', name: 'Pan integral suave de caja (sin semillas enteras)', qty1: '1 paq. 620 g', price1: 54, qty2: '2 paq.', price2: 108, stage: 'transicion' },
+                { id: 'tostadas_horneadas', shortName: 'Tostadas horneadas', name: 'Tostadas de maíz horneadas (sin aceite frito)', qty1: '1 paq. 200 g', price1: 32, qty2: '2 paq.', price2: 64, stage: 'transicion' },
+                { id: 'tortilla_harina_integral', shortName: 'Tortillas integrales', name: 'Tortillas de harina integral suaves (wraps)', qty1: '1 paq. 10 pzas', price1: 34, qty2: '2 paq.', price2: 68, stage: 'transicion' }
             ]
         },
         {
@@ -605,7 +1137,9 @@ const PlanComidas = {
             items: [
                 { id: 'panela', shortName: 'Queso panela', name: 'Queso panela deslactosado o bajo en grasa (quesadillas)', qty1: '500 g', price1: 98, qty2: '1 kg', price2: 196, freshNote: '🛒 Mejor comprar 1 por semana' },
                 { id: 'requeson', shortName: 'Requesón / cottage', name: 'Requesón o queso cottage deslactosado', qty1: '250 g', price1: 52, qty2: '500 g', price2: 104, freshNote: '🛒 Mejor comprar 1 por semana' },
-                { id: 'yogur', shortName: 'Yogur deslactosado', name: 'Yogur natural deslactosado sin azúcar', qty1: '900 g', price1: 58, qty2: '1.8 kg (2 botes)', price2: 116 }
+                { id: 'yogur', shortName: 'Yogur deslactosado', name: 'Yogur natural deslactosado sin azúcar', qty1: '900 g', price1: 58, qty2: '1.8 kg (2 botes)', price2: 116 },
+                { id: 'queso_oaxaca', shortName: 'Queso Oaxaca ligero', name: 'Queso Oaxaca reducido en grasa', qty1: '250 g', price1: 62, qty2: '500 g', price2: 124, freshNote: '🛒 Mejor comprar 1 por semana', stage: 'transicion' },
+                { id: 'bebida_avena', shortName: 'Bebida de avena', name: 'Bebida de avena sin azúcar (o leche deslactosada light)', qty1: '1 litro', price1: 38, qty2: '2 litros', price2: 76, stage: 'transicion' }
             ]
         },
         {
@@ -619,7 +1153,12 @@ const PlanComidas = {
                 { id: 'canela', shortName: 'Canela en raja', name: 'Canela en raja (compotas, atole y camote)', qty1: '1 bolsita', price1: 18, qty2: '1 bolsita (rinde 2 sem.)', price2: 18 },
                 { id: 'suero', shortName: 'Suero oral', name: 'Suero oral / electrolitos (días con diarrea)', qty1: '2 botellas', price1: 56, qty2: '4 botellas', price2: 112 },
                 { id: 'gelatina', shortName: 'Gelatina de agua', name: 'Gelatina de agua (manzana o uva)', qty1: '2 sobres', price1: 30, qty2: '4 sobres', price2: 60 },
-                { id: 'aceite_oliva', shortName: 'Aceite de oliva', name: 'Aceite de oliva (uso mínimo, rinde semanas)', qty1: '250 ml', price1: 95, qty2: '250 ml (rinde semanas)', price2: 95 }
+                { id: 'aceite_oliva', shortName: 'Aceite de oliva', name: 'Aceite de oliva (uso mínimo, rinde semanas)', qty1: '250 ml', price1: 95, qty2: '250 ml (rinde semanas)', price2: 95 },
+                { id: 'crema_cacahuate', shortName: 'Crema de cacahuate', name: 'Crema de cacahuate natural lisa (sin trozos ni azúcar)', qty1: '1 frasco 250 g', price1: 65, qty2: '1 frasco (rinde 2 sem.)', price2: 65, stage: 'transicion' },
+                { id: 'miel', shortName: 'Miel natural', name: 'Miel de abeja natural (toque suave)', qty1: '1 frasco 250 g', price1: 55, qty2: '1 frasco (rinde semanas)', price2: 55, stage: 'transicion' },
+                { id: 'limon', shortName: 'Limón', name: 'Limones (uso muy suave en transición)', qty1: '4 piezas', price1: 12, qty2: '8 piezas', price2: 24, stage: 'transicion' },
+                { id: 'polvo_hornear', shortName: 'Polvo p/ hornear y vainilla', name: 'Polvo para hornear y esencia de vainilla (hot cakes esponjosos)', qty1: '1 lata + esencia', price1: 42, qty2: 'Rinde meses', price2: 42, stage: 'transicion' },
+                { id: 'miel_maple', shortName: 'Miel de maple pura', name: 'Miel de maple pura natural (topping suave para hot cakes)', qty1: '1 botella 250 ml', price1: 95, qty2: 'Rinde semanas', price2: 95, stage: 'transicion' }
             ]
         }
     ],
@@ -639,6 +1178,18 @@ const PlanComidas = {
         d10: ['pan_blanco', 'huevo', 'pera'],
         d11: ['avena', 'platano', 'pan_blanco'],
         d12: ['pan_blanco', 'panela', 'flor_calabaza'],
+        d13: ['pan_integral', 'aguacate', 'huevo'],
+        d14: ['huevo', 'espinaca', 'champinones', 'panela', 'tortilla'],
+        d15: ['avena', 'platano', 'huevo', 'miel'],
+        d16: ['huevo', 'jitomate', 'cilantro', 'tortilla'],
+        d17: ['papaya', 'yogur', 'avena', 'miel'],
+        d18: ['tortilla', 'queso_oaxaca', 'champinones', 'cilantro'],
+        d19: ['avena', 'huevo', 'bebida_avena', 'polvo_hornear', 'moras_azules', 'miel_maple'],
+        d20: ['avena', 'huevo', 'bebida_avena', 'polvo_hornear', 'yogur', 'fresas', 'miel_maple'],
+        d21: ['avena', 'huevo', 'bebida_avena', 'polvo_hornear', 'platano', 'crema_cacahuate', 'canela'],
+        d22: ['avena', 'huevo', 'bebida_avena', 'polvo_hornear', 'manzana', 'requeson', 'canela'],
+        d23: ['avena', 'bebida_avena', 'moras_azules', 'crema_cacahuate', 'canela'],
+        d24: ['avena', 'huevo', 'bebida_avena', 'platano', 'yogur', 'miel_maple'],
         // Colación matutina
         c1_1: ['manzana'],
         c1_2: ['gelatina', 'galletas_maria'],
@@ -652,6 +1203,14 @@ const PlanComidas = {
         c1_10: ['camote', 'manzana'],
         c1_11: ['tortilla', 'panela'],
         c1_12: ['pan_blanco', 'platano'],
+        c1_13: ['papaya', 'miel'],
+        c1_14: ['melon'],
+        c1_15: ['pan_integral', 'crema_cacahuate', 'platano'],
+        c1_16: ['yogur', 'fresas', 'miel'],
+        c1_17: ['tostadas_horneadas', 'aguacate', 'panela'],
+        c1_18: ['avena', 'huevo', 'bebida_avena', 'moras_azules', 'yogur'],
+        c1_19: ['moras_azules', 'avena', 'bebida_avena', 'miel'],
+        c1_20: ['manzana', 'requeson', 'canela', 'miel'],
         // Comidas
         m1: ['pollo', 'arroz', 'zanahoria', 'calabacita'],
         m2: ['pescado', 'papa', 'zanahoria'],
@@ -668,6 +1227,16 @@ const PlanComidas = {
         m13: ['pescado', 'camote', 'calabacita'],
         m14: ['pasta', 'pollo', 'flor_calabaza', 'chayote'],
         m15: ['tortilla', 'atun', 'flor_calabaza', 'arroz'],
+        m16: ['salmon', 'arroz', 'ejotes', 'aceite_oliva'],
+        m17: ['pollo', 'jitomate', 'arroz', 'zanahoria', 'cilantro'],
+        m18: ['res_magra', 'papa', 'zanahoria', 'ejotes', 'jitomate', 'tortilla'],
+        m19: ['pasta', 'pollo', 'jitomate', 'espinaca', 'aceite_oliva'],
+        m20: ['tostadas_horneadas', 'pollo', 'jitomate', 'aguacate'],
+        m21: ['res_magra', 'nopales', 'camote', 'tortilla'],
+        m22: ['lentejas', 'pollo', 'zanahoria', 'jitomate', 'cilantro'],
+        m23: ['salmon', 'arroz', 'aguacate', 'calabacita', 'limon'],
+        m24: ['arroz', 'pollo', 'champinones', 'espinaca', 'aceite_oliva'],
+        m25: ['pescado', 'zanahoria', 'papa', 'ejotes', 'aceite_oliva'],
         // Colación vespertina
         c2_1: ['galletas_saladas', 'te_manzanilla'],
         c2_2: ['manzana'],
@@ -681,6 +1250,14 @@ const PlanComidas = {
         c2_10: ['camote', 'pan_blanco'],
         c2_11: ['tortilla', 'flor_calabaza'],
         c2_12: ['pan_blanco', 'panela'],
+        c2_13: ['manzana', 'crema_cacahuate'],
+        c2_14: ['tostadas_horneadas', 'requeson', 'aguacate'],
+        c2_15: ['platano', 'fresas', 'yogur'],
+        c2_16: ['jamon_pavo', 'aguacate', 'galletas_avena'],
+        c2_17: ['melon', 'papaya', 'galletas_avena'],
+        c2_18: ['avena', 'huevo', 'bebida_avena', 'pera', 'canela', 'miel_maple'],
+        c2_19: ['arroz', 'bebida_avena', 'manzana', 'canela', 'miel_maple'],
+        c2_20: ['aguacate', 'requeson', 'tostadas_horneadas', 'limon'],
         // Cenas
         n1: ['pan_blanco', 'panela', 'jamon_pavo'],
         n2: ['arroz', 'pollo', 'zanahoria'],
@@ -694,10 +1271,27 @@ const PlanComidas = {
         n10: ['pan_blanco', 'atun', 'mayonesa'],
         n11: ['papa', 'zanahoria', 'pollo', 'pan_blanco'],
         n12: ['camote', 'huevo', 'calabacita'],
-        n13: ['tortilla', 'panela', 'jamon_pavo', 'flor_calabaza']
+        n13: ['tortilla', 'panela', 'jamon_pavo', 'flor_calabaza'],
+        n14: ['tortilla_harina_integral', 'pollo', 'espinaca', 'aguacate'],
+        n15: ['tortilla', 'pollo', 'jitomate', 'panela'],
+        n16: ['pan_integral', 'atun', 'aguacate', 'espinaca'],
+        n17: ['tortilla', 'queso_oaxaca', 'champinones', 'flor_calabaza'],
+        n18: ['jitomate', 'pollo', 'pan_integral', 'aceite_oliva'],
+        n19: ['tortilla', 'nopales', 'panela', 'aguacate', 'cilantro'],
+        n20: ['champinones', 'papa', 'pollo', 'aceite_oliva', 'pan_integral'],
+        n21: ['camote', 'zanahoria', 'huevo', 'aceite_oliva']
     },
 
     UTENSILS_DATA: [
+        {
+            name: 'Thermomix TM6 (v 6-0 · Todo en uno)',
+            icon: '🤖',
+            priceRange: '✅ Ya la tienes',
+            owned: true,
+            usedIn: 'Moler harina de avena en 10 seg, mezclar masa de hot cakes, cocinar al vapor en Varoma, cremas, compotas, caldillos, deshebrar pollo en 4 seg, licuados y huevos al punto.',
+            whyHelps: 'Sustituye olla, vaporera, licuadora, batidora y procesador en un solo vaso con control exacto de temperatura para no quemar grasas ni sobrecocer verduras.',
+            alternative: 'Se complementa perfecto con un sartén antiadherente o comal para dorar los hot cakes y las quesadillas.'
+        },
         {
             name: 'Sartén antiadherente',
             icon: '🍳',
@@ -780,6 +1374,39 @@ const PlanComidas = {
         }
     ],
 
+    THERMOMIX_SHORTCUTS: [
+        {
+            title: 'Harina de avena casera',
+            setting: '10–15 seg / Vel 10',
+            detail: 'Coloca hojuelas de avena en el vaso seco para lograr harina fina lista para hot cakes y papillas.'
+        },
+        {
+            title: 'Masa de hot cakes sin grumos',
+            setting: '15 seg / Vel 5',
+            detail: 'Agrega harina de avena, huevo, bebida de avena, polvo para hornear y fruta; baja restos con espátula.'
+        },
+        {
+            title: 'Deshebrar pechuga cocida',
+            setting: '4 seg / ↺ Giro inverso / Vel 4',
+            detail: 'Deshebra pechuga tibia en segundos sin esfuerzo; repite 2 seg si la prefieres más fina.'
+        },
+        {
+            title: 'Compotas y papillas sedosas',
+            setting: '10–12 min / 100 °C / Vel 1 + 15 seg / Vel 7–9',
+            detail: 'Cuece fruta o camote sin quemarse y tritura al punto exacto para estómago sensible.'
+        },
+        {
+            title: 'Vapor en recipiente Varoma',
+            setting: '15–20 min / Varoma / Vel 1',
+            detail: 'Pescado blanco, salmón, chayote, ejotes y flor de calabaza al vapor sin una gota de aceite.'
+        },
+        {
+            title: 'Cremas y caldillos sin colar',
+            setting: '15 min / 100 °C / Vel 1 + 40 seg / Vel 5→10',
+            detail: 'Cocina y tritura jitomate pelado o verduras a máxima suavidad en un solo vaso.'
+        }
+    ],
+
     DAYS: ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'],
 
     // Plan rotativo de 14 días con las preferencias favoritas integradas
@@ -802,17 +1429,42 @@ const PlanComidas = {
         { desayuno: 'd11', colacion1: 'c1_9', comida: 'm12', colacion2: 'c2_4', cena: 'n11' }
     ],
 
+    // Plan progresivo de 14 días para transición a dieta regular (Semanas 3 y 4)
+    DEFAULT_TRANSITION_PLAN: [
+        // Semana 3 (Transición suave: 1 a 3 novedades por día combinadas con dieta blanda)
+        { desayuno: 'd13', colacion1: 'c1_13', comida: 'm17', colacion2: 'c2_9', cena: 'n9' },
+        { desayuno: 'd19', colacion1: 'c1_14', comida: 'm16', colacion2: 'c2_16', cena: 'n5' },
+        { desayuno: 'd14', colacion1: 'c1_5', comida: 'm25', colacion2: 'c2_13', cena: 'n15' },
+        { desayuno: 'd17', colacion1: 'c1_17', comida: 'm19', colacion2: 'c2_18', cena: 'n14' },
+        { desayuno: 'd16', colacion1: 'c1_19', comida: 'm20', colacion2: 'c2_14', cena: 'n18' },
+        { desayuno: 'd22', colacion1: 'c1_15', comida: 'm12', colacion2: 'c2_17', cena: 'n16' },
+        { desayuno: 'd23', colacion1: 'c1_13', comida: 'm23', colacion2: 'c2_19', cena: 'n21' },
+        // Semana 4 (Hacia dieta regular: res magra, nopales, fresas, lentejas bien cocidas)
+        { desayuno: 'd13', colacion1: 'c1_16', comida: 'm18', colacion2: 'c2_20', cena: 'n14' },
+        { desayuno: 'd21', colacion1: 'c1_14', comida: 'm21', colacion2: 'c2_13', cena: 'n18' },
+        { desayuno: 'd16', colacion1: 'c1_15', comida: 'm24', colacion2: 'c2_17', cena: 'n19' },
+        { desayuno: 'd15', colacion1: 'c1_17', comida: 'm22', colacion2: 'c2_1', cena: 'n20' },
+        { desayuno: 'd17', colacion1: 'c1_18', comida: 'm20', colacion2: 'c2_15', cena: 'n15' },
+        { desayuno: 'd24', colacion1: 'c1_20', comida: 'm19', colacion2: 'c2_16', cena: 'n17' },
+        { desayuno: 'd20', colacion1: 'c1_14', comida: 'm23', colacion2: 'c2_13', cena: 'n19' }
+    ],
+
     // Estado interno
     currentSubTab: 'semanal',
-    selectedWeek: 0, // 0 = Semana 1, 1 = Semana 2
+    planStage: 'transicion', // 'transicion' (Semanas 3-4) | 'blanda' (Semanas 1-2)
+    selectedWeek: 0, // 0 = Primera semana de la etapa, 1 = Segunda semana de la etapa
     selectedDayIndex: 0,
     selectedCatalogFilter: 'all',
+    selectedCatalogStage: 'all', // 'all' | 'transicion' | 'blanda' | 'hotcakes'
     catalogOnlyPantry: false,
+    catalogOnlyThermomix: false,
     diarrheaMode: false,
     pantryMode: false,
     pantrySearch: '',
     shoppingWeeks: 1, // 1 = Súper 1 semana, 2 = Súper 2 semanas
+    shoppingStageFilter: 'all', // 'all' | 'transicion' | 'blanda'
     weeklyPlan: [],
+    transitionPlan: [],
     checkedShoppingItems: {},
     pantryItems: {},
     _ingredientIndexCache: null,
@@ -820,6 +1472,7 @@ const PlanComidas = {
     init() {
         this.selectedDayIndex = this.getTodayDayIndex();
         this.loadState();
+        this.updatePlanStageUI();
         this.renderWeekSelector();
         this.renderDaySelector();
         this.renderDailyMeals();
@@ -836,6 +1489,21 @@ const PlanComidas = {
         return (this.selectedWeek * 7) + this.selectedDayIndex;
     },
 
+    getActivePlan() {
+        return this.planStage === 'transicion' ? this.transitionPlan : this.weeklyPlan;
+    },
+
+    isMealAllowedInCurrentMode(opt) {
+        if (!opt) return false;
+        if (this.diarrheaMode) {
+            return !opt.hasDairy && opt.stage !== 'transicion';
+        }
+        if (this.planStage === 'blanda') {
+            return opt.stage !== 'transicion';
+        }
+        return true;
+    },
+
     loadState() {
         const savedPlan = Storage.get('dieta_blanda_plan_v3', null);
         if (savedPlan && Array.isArray(savedPlan) && savedPlan.length === 14) {
@@ -843,6 +1511,17 @@ const PlanComidas = {
         } else {
             this.weeklyPlan = JSON.parse(JSON.stringify(this.DEFAULT_TWO_WEEK_PLAN));
         }
+
+        const savedTransitionPlan = Storage.get('dieta_blanda_transition_plan_v1', null);
+        if (savedTransitionPlan && Array.isArray(savedTransitionPlan) && savedTransitionPlan.length === 14) {
+            this.transitionPlan = savedTransitionPlan;
+        } else {
+            this.transitionPlan = JSON.parse(JSON.stringify(this.DEFAULT_TRANSITION_PLAN));
+        }
+
+        const savedStage = Storage.get('dieta_blanda_plan_stage_v1', 'transicion');
+        this.planStage = savedStage === 'blanda' ? 'blanda' : 'transicion';
+
         this.checkedShoppingItems = Storage.get('dieta_blanda_shopping_v3', {});
         this.pantryItems = Storage.get('dieta_blanda_pantry_v1', {});
         this.pantryMode = Storage.get('dieta_blanda_pantry_mode_v1', false);
@@ -852,6 +1531,8 @@ const PlanComidas = {
 
     saveState() {
         Storage.set('dieta_blanda_plan_v3', this.weeklyPlan);
+        Storage.set('dieta_blanda_transition_plan_v1', this.transitionPlan);
+        Storage.set('dieta_blanda_plan_stage_v1', this.planStage);
         Storage.set('dieta_blanda_shopping_v3', this.checkedShoppingItems);
         Storage.set('dieta_blanda_pantry_v1', this.pantryItems);
         Storage.set('dieta_blanda_pantry_mode_v1', this.pantryMode);
@@ -860,14 +1541,14 @@ const PlanComidas = {
     },
 
     SUBTAB_META: {
-        semanal: { icon: '📅', label: 'Rotación Semanal', desc: 'Menú de 14 días' },
+        semanal: { icon: '📅', label: 'Rotación Semanal', desc: 'Transición y dieta blanda' },
         metas: { icon: '✨', label: 'Mis Metas y Salud', desc: 'Requerimientos y consejos' },
-        opciones: { icon: '🍽️', label: 'Catálogo', desc: '64 recetas suaves' },
+        opciones: { icon: '🍽️', label: 'Catálogo', desc: '110 recetas (blanda + transición)' },
         alacena: { icon: '🗄️', label: 'Mi Alacena', desc: 'Lo que tienes en casa' },
         compras: { icon: '🛒', label: 'Lista del Súper', desc: 'Presupuesto y faltantes' },
         registro: { icon: '🧾', label: 'Registro de Compras', desc: 'Gastos reales y caducidad' },
-        utensilios: { icon: '🍳', label: 'Utensilios', desc: 'Cocina suave' },
-        guia: { icon: '📋', label: 'Consejos', desc: 'Reglas digestivas' }
+        utensilios: { icon: '🍳', label: 'Utensilios', desc: 'Thermomix TM6 y cocina suave' },
+        guia: { icon: '📋', label: 'Consejos', desc: 'Reglas de transición y cuidado' }
     },
 
     togglePlanMenu(forceState) {
@@ -976,6 +1657,53 @@ const PlanComidas = {
         }
     },
 
+    setPlanStage(stage) {
+        this.planStage = stage === 'blanda' ? 'blanda' : 'transicion';
+        this.saveState();
+        this.updatePlanStageUI();
+        this.renderWeekSelector();
+        this.renderDailyMeals();
+        if (this.currentSubTab === 'opciones') this.renderOptionsCatalog();
+        if (window.Recomendaciones) Recomendaciones.render();
+        if (window.Temas) Temas.renderHero();
+
+        App.showToast(
+            this.planStage === 'transicion'
+                ? 'Etapa activa: Transición a dieta regular (Semanas 3–4)'
+                : 'Etapa activa: Dieta blanda suave (Semanas 1–2)',
+            this.planStage === 'transicion' ? '🌱' : '🥣'
+        );
+    },
+
+    updatePlanStageUI() {
+        const btnTrans = document.getElementById('stage-btn-transicion');
+        const btnBlanda = document.getElementById('stage-btn-blanda');
+        const banner = document.getElementById('transition-stage-banner');
+        const titleEl = document.getElementById('plan-stage-title');
+        const subtitleEl = document.getElementById('plan-stage-subtitle');
+
+        const activeCls = 'flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition bg-teal-700 text-white shadow-sm text-center';
+        const inactiveCls = 'flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition text-slate-700 hover:bg-white/70 text-center';
+
+        if (btnTrans && btnBlanda) {
+            btnTrans.className = this.planStage === 'transicion' ? activeCls : inactiveCls;
+            btnBlanda.className = this.planStage === 'blanda' ? activeCls : inactiveCls;
+        }
+        if (banner) {
+            banner.classList.toggle('hidden', this.planStage !== 'transicion');
+        }
+        if (titleEl) {
+            titleEl.textContent = this.planStage === 'transicion'
+                ? 'Menú de Transición a Dieta Regular (14 Días)'
+                : 'Menú de Dieta Blanda (14 Días)';
+        }
+        if (subtitleEl) {
+            subtitleEl.textContent = this.planStage === 'transicion'
+                ? '46 recetas nuevas de reintroducción gradual combinadas con tu base suave (110 en total).'
+                : '64 recetas suaves sin monotonía. Puedes rotar cualquier plato o ajustarlos a tu alacena.';
+        }
+    },
+
     selectWeek(weekIdx) {
         this.selectedWeek = weekIdx === 1 ? 1 : 0;
         this.renderWeekSelector();
@@ -990,6 +1718,13 @@ const PlanComidas = {
 
         const activeCls = 'flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition bg-sage-600 text-white shadow-sm';
         const inactiveCls = 'flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold transition text-sage-800 hover:bg-sage-100';
+
+        w1Btn.textContent = this.planStage === 'transicion'
+            ? '🌱 Semana 3 · Transición Suave'
+            : '📅 Semana 1 (Días 1–7)';
+        w2Btn.textContent = this.planStage === 'transicion'
+            ? '🥗 Semana 4 · Hacia Regular'
+            : '📅 Semana 2 (Días 8–14)';
 
         w1Btn.className = this.selectedWeek === 0 ? activeCls : inactiveCls;
         w2Btn.className = this.selectedWeek === 1 ? activeCls : inactiveCls;
@@ -1022,7 +1757,8 @@ const PlanComidas = {
 
     rotateMeal(slotKey) {
         const planIdx = this.getActivePlanIndex();
-        const baseOptions = this.MEAL_OPTIONS[slotKey].filter(opt => !this.diarrheaMode || !opt.hasDairy);
+        const activePlan = this.getActivePlan();
+        const baseOptions = this.MEAL_OPTIONS[slotKey].filter(opt => this.isMealAllowedInCurrentMode(opt));
         let options = baseOptions;
 
         if (this.pantryMode && this.getPantryCount() > 0) {
@@ -1039,11 +1775,11 @@ const PlanComidas = {
             }
         }
 
-        const currentId = this.weeklyPlan[planIdx][slotKey];
+        const currentId = activePlan[planIdx][slotKey];
         const currentIdx = options.findIndex(o => o.id === currentId);
         const nextOption = options[(currentIdx + 1) % options.length];
 
-        this.weeklyPlan[planIdx][slotKey] = nextOption.id;
+        activePlan[planIdx][slotKey] = nextOption.id;
         this.saveState();
         this.renderDailyMeals();
         App.showToast(`Plato rotado: ${nextOption.title}`, '🔄');
@@ -1051,10 +1787,12 @@ const PlanComidas = {
 
     randomizeCurrentDay() {
         const planIdx = this.getActivePlanIndex();
+        const activePlan = this.getActivePlan();
         const usePantry = this.pantryMode && this.getPantryCount() > 0;
+        const weekDisplay = this.planStage === 'transicion' ? this.selectedWeek + 3 : this.selectedWeek + 1;
 
         this.MEAL_SLOTS.forEach(slot => {
-            const basePool = this.MEAL_OPTIONS[slot.key].filter(opt => !this.diarrheaMode || !opt.hasDairy);
+            const basePool = this.MEAL_OPTIONS[slot.key].filter(opt => this.isMealAllowedInCurrentMode(opt));
             let pool = basePool;
 
             if (usePantry) {
@@ -1068,14 +1806,14 @@ const PlanComidas = {
             }
 
             const randomOpt = pool[Math.floor(Math.random() * pool.length)];
-            this.weeklyPlan[planIdx][slot.key] = randomOpt.id;
+            activePlan[planIdx][slot.key] = randomOpt.id;
         });
         this.saveState();
         this.renderDailyMeals();
         App.showToast(
             usePantry
                 ? `Menú combinado con tu alacena para ${this.DAYS[this.selectedDayIndex]}`
-                : `Menú combinado para ${this.DAYS[this.selectedDayIndex]} (Sem. ${this.selectedWeek + 1})`,
+                : `Menú combinado para ${this.DAYS[this.selectedDayIndex]} (Sem. ${weekDisplay})`,
             usePantry ? '🗄️' : '🎲'
         );
     },
@@ -1086,10 +1824,11 @@ const PlanComidas = {
 
     getTodayActiveMeals() {
         const planIdx = this.getActivePlanIndex();
-        const dayPlan = this.weeklyPlan[planIdx] || this.DEFAULT_TWO_WEEK_PLAN[0];
+        const activePlan = this.getActivePlan();
+        const dayPlan = activePlan[planIdx] || (this.planStage === 'transicion' ? this.DEFAULT_TRANSITION_PLAN[0] : this.DEFAULT_TWO_WEEK_PLAN[0]);
         return this.MEAL_SLOTS.map(slot => {
             let meal = this.MEAL_OPTIONS[slot.key].find(m => m.id === dayPlan[slot.key]) || this.MEAL_OPTIONS[slot.key][0];
-            if (this.diarrheaMode && meal.hasDairy && meal.fallbackId) {
+            if (this.diarrheaMode && (meal.hasDairy || meal.stage === 'transicion') && meal.fallbackId) {
                 const fallback = this.MEAL_OPTIONS[slot.key].find(m => m.id === meal.fallbackId);
                 if (fallback) meal = fallback;
             }
@@ -1158,7 +1897,7 @@ const PlanComidas = {
             snackSlots.forEach(sKey => {
                 (this.MEAL_OPTIONS[sKey] || []).forEach(opt => {
                     if (currentIds.includes(opt.id)) return;
-                    if (this.diarrheaMode && opt.hasDairy) return;
+                    if (!this.isMealAllowedInCurrentMode(opt)) return;
                     const nut = this.getMealNutrition(opt.id);
                     if (!nut || !nut.impacto || !nut.impacto.mejorEn.includes(fase)) return;
                     if (!bestSnack || nut.proteinaG > bestSnack.nut.proteinaG) {
@@ -1220,14 +1959,17 @@ const PlanComidas = {
     renderDailyMeals() {
         const titleEl = document.getElementById('selected-day-title');
         if (titleEl) {
-            titleEl.textContent = `${this.DAYS[this.selectedDayIndex]} · Semana ${this.selectedWeek + 1}`;
+            const weekNum = this.planStage === 'transicion' ? this.selectedWeek + 3 : this.selectedWeek + 1;
+            const stageTag = this.planStage === 'transicion' ? 'Transición' : 'Dieta Blanda';
+            titleEl.textContent = `${this.DAYS[this.selectedDayIndex]} · Semana ${weekNum} (${stageTag})`;
         }
 
         const container = document.getElementById('daily-meals-container');
         if (!container) return;
 
         const planIdx = this.getActivePlanIndex();
-        const dayPlan = this.weeklyPlan[planIdx] || this.DEFAULT_TWO_WEEK_PLAN[0];
+        const activePlan = this.getActivePlan();
+        const dayPlan = activePlan[planIdx] || (this.planStage === 'transicion' ? this.DEFAULT_TRANSITION_PLAN[0] : this.DEFAULT_TWO_WEEK_PLAN[0]);
         const hasPantryItems = this.getPantryCount() > 0;
         const perfil = window.Perfil ? Perfil.get() : null;
         const activeMeals = [];
@@ -1236,18 +1978,18 @@ const PlanComidas = {
             let meal = this.MEAL_OPTIONS[slot.key].find(m => m.id === dayPlan[slot.key]) || this.MEAL_OPTIONS[slot.key][0];
             let swappedNotice = '';
 
-            if (this.diarrheaMode && meal.hasDairy && meal.fallbackId) {
+            if (this.diarrheaMode && (meal.hasDairy || meal.stage === 'transicion') && meal.fallbackId) {
                 const fallback = this.MEAL_OPTIONS[slot.key].find(m => m.id === meal.fallbackId);
                 if (fallback) {
                     swappedNotice = `
                         <span class="inline-flex items-center gap-1 text-xs font-medium bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full">
-                            🩹 Adaptado sin lácteos
+                            🩹 Adaptado a dieta blanda sin lácteos
                         </span>`;
                     meal = fallback;
                 }
             }
 
-            const baseOpts = this.MEAL_OPTIONS[slot.key].filter(o => !this.diarrheaMode || !o.hasDairy);
+            const baseOpts = this.MEAL_OPTIONS[slot.key].filter(o => this.isMealAllowedInCurrentMode(o));
             let totalOpts = baseOpts.length;
             if (this.pantryMode && hasPantryItems) {
                 const readyCount = baseOpts.filter(o => this.getMealPantryStatus(o.id).isReady).length;
@@ -1258,6 +2000,20 @@ const PlanComidas = {
             const detail = (window.RECETAS_DETALLE && window.RECETAS_DETALLE[meal.id]) || null;
             const nut = this.getMealNutrition(meal.id);
             activeMeals.push({ slot, meal, nutrition: nut });
+
+            const transitionBadge = meal.stage === 'transicion'
+                ? '<span class="inline-flex items-center gap-1 text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200/80 px-2.5 py-0.5 rounded-full">🌱 Transición</span>'
+                : '';
+
+            const tm6Badge = detail && detail.thermomix
+                ? '<span class="inline-flex items-center gap-1 text-xs font-semibold bg-teal-50 text-teal-800 border border-teal-200/80 px-2 py-0.5 rounded-full">🤖 TM6</span>'
+                : '';
+
+            const reintroducesHtml = meal.stage === 'transicion' && Array.isArray(meal.reintroduces) && meal.reintroduces.length > 0
+                ? `<p class="text-xs font-medium text-teal-800 bg-teal-50/80 border border-teal-200/70 inline-flex flex-wrap items-center gap-1 px-2.5 py-1 rounded-xl">
+                        <span>✨ <strong>Reintroduce:</strong> ${meal.reintroduces.join(' · ')}</span>
+                   </p>`
+                : '';
 
             const phaseCautionChip = (perfil && perfil.fase && nut && nut.impacto && !nut.impacto.mejorEn.includes(perfil.fase))
                 ? `<span class="inline-flex items-center gap-1 text-xs font-medium bg-amber-50 text-amber-800 border border-amber-200/80 px-2 py-0.5 rounded-full">🌿 Mejor para cuando te sientas mejor</span>`
@@ -1298,7 +2054,9 @@ const PlanComidas = {
                                     </span>
                                     <span class="text-xs text-slate-500 font-medium">⏰ ${slot.time}</span>
                                     ${detail ? `<span class="text-xs font-medium bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">⏱️ ${detail.prepTime}</span>` : ''}
-                                    ${meal.hasDairy ? '<span class="text-xs font-medium bg-blue-50 text-blue-700 px-2 py-0.5 rounded-full">🥛 Con Panela / Lácteo</span>' : ''}
+                                    ${transitionBadge}
+                                    ${tm6Badge}
+                                    ${meal.hasDairy ? '<span class="text-xs font-medium bg-blue-50 text-blue-700 px-2 py-0.5 rounded-full">🥛 Con Lácteo ligero</span>' : ''}
                                     ${swappedNotice}
                                     ${pantryBadgeHtml}
                                 </div>
@@ -1307,6 +2065,7 @@ const PlanComidas = {
                                     ${meal.title}
                                 </h4>
                                 ${nutritionChipsHtml}
+                                ${reintroducesHtml}
                                 <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
                                     ${meal.desc}
                                 </p>
@@ -1343,17 +2102,87 @@ const PlanComidas = {
         this.renderDailyNutritionSummary(activeMeals);
     },
 
+    setCatalogStageFilter(stage) {
+        this.selectedCatalogStage = ['transicion', 'blanda', 'hotcakes'].includes(stage) ? stage : 'all';
+        this.renderOptionsCatalog();
+    },
+
+    toggleCatalogThermomixFilter() {
+        this.catalogOnlyThermomix = !this.catalogOnlyThermomix;
+        this.renderOptionsCatalog();
+    },
+
+    openThermomixCatalog() {
+        this.selectedCatalogStage = 'all';
+        this.selectedCatalogFilter = 'all';
+        this.catalogOnlyPantry = false;
+        this.catalogOnlyThermomix = true;
+        this.switchSubTab('opciones');
+        App.showToast('Mostrando todas las recetas con guía Thermomix TM6', '🤖');
+    },
+
     renderOptionsCatalog() {
+        const stageContainer = document.getElementById('catalog-stage-filters');
         const filterContainer = document.getElementById('meal-filter-buttons');
         if (!filterContainer) return;
 
+        const allOpts = Object.values(this.MEAL_OPTIONS).flat();
+        const totalAll = allOpts.length;
+        const totalTransicion = allOpts.filter(o => o.stage === 'transicion').length;
+        const totalBlanda = totalAll - totalTransicion;
+        const totalHotcakes = allOpts.filter(o => Boolean(o.isHotcake)).length;
+        const hasThermomixGuide = (optId) => Boolean(window.RECETAS_DETALLE && window.RECETAS_DETALLE[optId] && window.RECETAS_DETALLE[optId].thermomix);
+
+        if (stageContainer) {
+            const stageFilters = [
+                { key: 'all', label: `Todas (${totalAll})` },
+                { key: 'transicion', label: `🌱 Transición a Regular (${totalTransicion})` },
+                { key: 'blanda', label: `🥣 Dieta Blanda (${totalBlanda})` },
+                { key: 'hotcakes', label: `🥞 Hot cakes y crepas (${totalHotcakes})` }
+            ];
+            stageContainer.innerHTML = stageFilters.map(sf => {
+                const active = this.selectedCatalogStage === sf.key;
+                return `
+                    <button type="button" onclick="PlanComidas.setCatalogStageFilter('${sf.key}')"
+                        class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition ${active
+                        ? 'bg-teal-700 text-white shadow-sm'
+                        : 'bg-teal-50/80 text-teal-900 hover:bg-teal-100 border border-teal-200/70'
+                    }">
+                        ${sf.label}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        const matchesStage = (opt) => {
+            if (this.selectedCatalogStage === 'transicion') return opt.stage === 'transicion';
+            if (this.selectedCatalogStage === 'blanda') return opt.stage !== 'transicion';
+            if (this.selectedCatalogStage === 'hotcakes') return Boolean(opt.isHotcake);
+            return true;
+        };
+        const matchesStageAndTm6 = (opt) => matchesStage(opt) && (!this.catalogOnlyThermomix || hasThermomixGuide(opt.id));
+
         const hasPantryItems = this.getPantryCount() > 0;
         const stats = this.getPantrySummaryStats();
-        const totalRecipes = Object.values(this.MEAL_OPTIONS).reduce((acc, arr) => acc + arr.length, 0);
+        const stageTotal = allOpts.filter(matchesStageAndTm6).length;
+        const tm6Count = allOpts.filter(o => matchesStage(o) && hasThermomixGuide(o.id)).length;
         const filters = [
-            { key: 'all', label: `Todas (${totalRecipes})` },
-            ...this.MEAL_SLOTS.map(s => ({ key: s.key, label: `${s.icon} ${s.label} (${this.MEAL_OPTIONS[s.key].length})` }))
+            { key: 'all', label: `Todos los tiempos (${stageTotal})` },
+            ...this.MEAL_SLOTS.map(s => ({
+                key: s.key,
+                label: `${s.icon} ${s.label} (${this.MEAL_OPTIONS[s.key].filter(matchesStageAndTm6).length})`
+            }))
         ];
+
+        const tm6FilterChip = `
+            <button type="button" onclick="PlanComidas.toggleCatalogThermomixFilter()"
+                class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 ${this.catalogOnlyThermomix
+                ? 'bg-teal-700 text-white shadow-sm'
+                : 'bg-teal-50 text-teal-800 hover:bg-teal-100 border border-teal-200/80'
+            }">
+                <span>🤖</span> Thermomix TM6 (${tm6Count})
+            </button>
+        `;
 
         const pantryFilterChip = `
             <button onclick="PlanComidas.toggleCatalogPantryFilter()"
@@ -1376,7 +2205,7 @@ const PlanComidas = {
                     ${f.label}
                 </button>
             `;
-        }).join('') + pantryFilterChip;
+        }).join('') + tm6FilterChip + pantryFilterChip;
 
         const catalog = document.getElementById('options-catalog-container');
         if (!catalog) return;
@@ -1386,10 +2215,12 @@ const PlanComidas = {
             : this.MEAL_SLOTS.filter(s => s.key === this.selectedCatalogFilter);
 
         const planIdx = this.getActivePlanIndex();
+        const activePlan = this.getActivePlan();
 
         let cards = [];
         slotsToShow.forEach(slot => {
             this.MEAL_OPTIONS[slot.key].forEach(opt => {
+                if (!matchesStageAndTm6(opt)) return;
                 const pantryStatus = hasPantryItems ? this.getMealPantryStatus(opt.id) : null;
                 if (this.catalogOnlyPantry && (!pantryStatus || !pantryStatus.isReady)) {
                     return;
@@ -1430,8 +2261,8 @@ const PlanComidas = {
 
         let html = '';
         cards.forEach(({ slot, opt, pantryStatus }) => {
-            const isPaused = this.diarrheaMode && opt.hasDairy;
-            const isAssigned = (this.weeklyPlan[planIdx] || {})[slot.key] === opt.id;
+            const isPaused = this.diarrheaMode && (opt.hasDairy || opt.stage === 'transicion');
+            const isAssigned = (activePlan[planIdx] || {})[slot.key] === opt.id;
             const detail = (window.RECETAS_DETALLE && window.RECETAS_DETALLE[opt.id]) || null;
 
             let pantryBadge = '';
@@ -1444,6 +2275,17 @@ const PlanComidas = {
                 }
             }
 
+            const stageBadge = opt.stage === 'transicion'
+                ? '<span class="text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200/80 px-2 py-0.5 rounded-full">🌱 Transición</span>'
+                : '<span class="text-xs font-medium bg-sage-100 text-sage-800 px-2 py-0.5 rounded-full">🥣 Blanda</span>';
+            const tm6CardBadge = detail && detail.thermomix
+                ? '<span class="text-xs font-semibold bg-teal-50 text-teal-800 border border-teal-200/80 px-2 py-0.5 rounded-full">🤖 TM6</span>'
+                : '';
+
+            const reintroText = opt.stage === 'transicion' && Array.isArray(opt.reintroduces) && opt.reintroduces.length > 0
+                ? `<p class="text-xs font-medium text-teal-800 bg-teal-50/80 border border-teal-200/70 px-2.5 py-1 rounded-xl">✨ <strong>Reintroduce:</strong> ${opt.reintroduces.join(' · ')}</p>`
+                : '';
+
             html += `
                 <div class="bg-white rounded-3xl p-5 shadow-sm border ${isPaused ? 'border-amber-200 opacity-70' : pantryStatus && pantryStatus.isReady ? 'border-emerald-300/80' : 'border-sage-200/80'} flex flex-col justify-between gap-4">
                     <div class="space-y-2">
@@ -1452,14 +2294,18 @@ const PlanComidas = {
                                 <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${slot.badgeColor}">
                                     ${slot.icon} ${slot.label}
                                 </span>
+                                ${stageBadge}
+                                ${tm6CardBadge}
                                 ${detail ? `<span class="text-xs font-medium bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">⏱️ ${detail.prepTime}</span>` : ''}
                                 ${pantryBadge}
                             </div>
                             ${opt.hasDairy
                     ? `<span class="text-xs font-medium px-2 py-0.5 rounded-full ${isPaused ? 'bg-amber-100 text-amber-800' : 'bg-blue-50 text-blue-700'}">
-                                    ${isPaused ? '⏸️ Pausado hoy (diarrea)' : '🥛 Con Panela / Lácteo'}
+                                    ${isPaused ? '⏸️ Pausado hoy (diarrea)' : '🥛 Con Lácteo ligero'}
                                    </span>`
-                    : '<span class="text-xs font-medium bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full">🌿 Apto siempre</span>'
+                    : (isPaused
+                        ? '<span class="text-xs font-medium px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">⏸️ Pausado hoy (diarrea)</span>'
+                        : '<span class="text-xs font-medium bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full">🌿 Sin lácteos</span>')
                 }
                         </div>
                         <h3 onclick="PlanComidas.openRecipeModal('${slot.key}', '${opt.id}')"
@@ -1468,6 +2314,7 @@ const PlanComidas = {
                             const nut = this.getMealNutrition(opt.id);
                             return nut ? `<div class="flex flex-wrap items-center gap-1.5"><span class="text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200/70 px-2 py-0.5 rounded-full">🔥 ${nut.kcal} kcal</span><span class="text-xs font-semibold bg-teal-50 text-teal-800 border border-teal-200/70 px-2 py-0.5 rounded-full">💪 ${nut.proteinaG} g proteína</span></div>` : '';
                         })()}
+                        ${reintroText}
                         <p class="text-sm text-slate-600 leading-relaxed">${opt.desc}</p>
                         <div class="flex flex-wrap items-center gap-1 pt-0.5">
                             <span class="text-xs font-semibold text-slate-500">🍳</span>
@@ -1513,11 +2360,20 @@ const PlanComidas = {
 
     assignOptionToDay(slotKey, optionId) {
         const planIdx = this.getActivePlanIndex();
-        this.weeklyPlan[planIdx][slotKey] = optionId;
+        const activePlan = this.getActivePlan();
+        const opt = (this.MEAL_OPTIONS[slotKey] || []).find(o => o.id === optionId);
+        // Si asignan una receta de transición mientras está en etapa blanda, cambiamos a transición para que sea coherente
+        if (opt && opt.stage === 'transicion' && this.planStage === 'blanda') {
+            this.planStage = 'transicion';
+            this.updatePlanStageUI();
+            this.renderWeekSelector();
+        }
+        this.getActivePlan()[planIdx][slotKey] = optionId;
         this.saveState();
         this.renderDailyMeals();
         this.renderOptionsCatalog();
-        App.showToast(`Agregado al ${this.DAYS[this.selectedDayIndex]} (Sem. ${this.selectedWeek + 1})`, '🍽️');
+        const weekNum = this.planStage === 'transicion' ? this.selectedWeek + 3 : this.selectedWeek + 1;
+        App.showToast(`Agregado al ${this.DAYS[this.selectedDayIndex]} (Sem. ${weekNum})`, '🍽️');
     },
 
     // =========================================================================
@@ -1583,7 +2439,7 @@ const PlanComidas = {
 
         this.MEAL_SLOTS.forEach(slot => {
             this.MEAL_OPTIONS[slot.key].forEach(opt => {
-                if (this.diarrheaMode && opt.hasDairy) return;
+                if (!this.isMealAllowedInCurrentMode(opt)) return;
                 totalMeals++;
                 const status = this.getMealPantryStatus(opt.id);
                 if (status.isReady) readyCount++;
@@ -1601,7 +2457,7 @@ const PlanComidas = {
     },
 
     getBestPantryOption(slotKey, excludeIds = []) {
-        const pool = this.MEAL_OPTIONS[slotKey].filter(opt => !this.diarrheaMode || !opt.hasDairy);
+        const pool = this.MEAL_OPTIONS[slotKey].filter(opt => this.isMealAllowedInCurrentMode(opt));
         if (pool.length === 0) return this.MEAL_OPTIONS[slotKey][0];
 
         const scored = pool.map(opt => ({
@@ -1791,12 +2647,13 @@ const PlanComidas = {
         }
 
         const planIdx = this.getActivePlanIndex();
+        const activePlan = this.getActivePlan();
         let readyMeals = 0;
 
         this.MEAL_SLOTS.forEach(slot => {
-            const currentId = this.weeklyPlan[planIdx][slot.key];
+            const currentId = activePlan[planIdx][slot.key];
             const best = this.getBestPantryOption(slot.key, [currentId]);
-            this.weeklyPlan[planIdx][slot.key] = best.id;
+            activePlan[planIdx][slot.key] = best.id;
             if (this.getMealPantryStatus(best.id).isReady) readyMeals++;
         });
 
@@ -1820,6 +2677,7 @@ const PlanComidas = {
         }
 
         const startIdx = this.selectedWeek * 7;
+        const activePlan = this.getActivePlan();
         const recentBySlot = { desayuno: [], colacion1: [], comida: [], colacion2: [], cena: [] };
         let readyTotal = 0;
 
@@ -1828,7 +2686,7 @@ const PlanComidas = {
             this.MEAL_SLOTS.forEach(slot => {
                 const exclude = recentBySlot[slot.key].slice(-2);
                 const best = this.getBestPantryOption(slot.key, exclude);
-                this.weeklyPlan[planIdx][slot.key] = best.id;
+                activePlan[planIdx][slot.key] = best.id;
                 recentBySlot[slot.key].push(best.id);
                 if (this.getMealPantryStatus(best.id).isReady) readyTotal++;
             });
@@ -1840,8 +2698,9 @@ const PlanComidas = {
         this.renderDailyMeals();
         if (goToWeekly) this.switchSubTab('semanal');
 
+        const weekNum = this.planStage === 'transicion' ? this.selectedWeek + 3 : this.selectedWeek + 1;
         App.showToast(
-            `Semana ${this.selectedWeek + 1} ajustada: ${readyTotal} de 35 platillos 100% con tu alacena`,
+            `Semana ${weekNum} ajustada: ${readyTotal} de 35 platillos 100% con tu alacena`,
             '✨'
         );
     },
@@ -1922,6 +2781,9 @@ const PlanComidas = {
                                     <span class="text-xs text-slate-500 truncate max-w-[180px]">
                                         ${item.name}
                                     </span>
+                                    ${item.stage === 'transicion'
+                        ? '<span class="text-[11px] font-semibold bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded-md">🌱 Transición</span>'
+                        : ''}
                                     ${purchaseBadgeHtml}
                                 </div>
                             </div>
@@ -2008,12 +2870,52 @@ const PlanComidas = {
         }
     },
 
+    setShoppingStageFilter(filter) {
+        this.shoppingStageFilter = ['transicion', 'blanda'].includes(filter) ? filter : 'all';
+        this.renderShoppingList();
+    },
+
+    updateShoppingStageUI() {
+        const filterContainer = document.getElementById('shopping-stage-filters');
+        if (!filterContainer) return;
+
+        const allItems = this.SHOPPING_LIST.flatMap(g => g.items);
+        const transCount = allItems.filter(i => i.stage === 'transicion').length;
+        const blandaCount = allItems.length - transCount;
+
+        const buttons = [
+            { key: 'all', label: `🛒 Todo el súper (${allItems.length})` },
+            { key: 'transicion', label: `🌱 Nuevos de transición (${transCount})` },
+            { key: 'blanda', label: `🥣 Base dieta blanda (${blandaCount})` }
+        ];
+
+        filterContainer.innerHTML = buttons.map(b => {
+            const active = this.shoppingStageFilter === b.key;
+            return `
+                <button type="button" onclick="PlanComidas.setShoppingStageFilter('${b.key}')"
+                    class="px-3 py-1.5 rounded-xl text-xs font-semibold transition ${active
+                    ? 'bg-teal-700 text-white shadow-sm'
+                    : 'bg-teal-50/80 text-teal-900 hover:bg-teal-100 border border-teal-200/70'
+                }">
+                    ${b.label}
+                </button>
+            `;
+        }).join('');
+    },
+
     renderShoppingList() {
         this.updateShoppingWeeksUI();
+        this.updateShoppingStageUI();
         const container = document.getElementById('shopping-categories-container');
         if (!container) return;
 
         const isTwoWeeks = this.shoppingWeeks === 2;
+        const matchesShoppingStage = (item) => {
+            if (this.shoppingStageFilter === 'transicion') return item.stage === 'transicion';
+            if (this.shoppingStageFilter === 'blanda') return item.stage !== 'transicion';
+            return true;
+        };
+
         let total = 0;
         let completed = 0;
         let totalCost = 0;
@@ -2021,7 +2923,14 @@ const PlanComidas = {
 
         container.innerHTML = this.SHOPPING_LIST.map((group, gIdx) => {
             let categorySubtotal = 0;
-            const itemsHtml = group.items.map((item, iIdx) => {
+            const visibleEntries = group.items
+                .map((item, iIdx) => ({ item, iIdx }))
+                .filter(({ item }) => matchesShoppingStage(item));
+
+            if (visibleEntries.length === 0) return '';
+
+            const itemsHtml = visibleEntries.map(({ item, iIdx }) => {
+                // Conservar siempre el índice original ${gIdx}-${iIdx} para no romper checkboxes en localStorage
                 const key = `${gIdx}-${iIdx}`;
                 const isChecked = Boolean(this.checkedShoppingItems[key]);
                 const inPantry = Boolean(this.pantryItems[item.id]);
@@ -2049,6 +2958,9 @@ const PlanComidas = {
                                 </span>
                                 <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
                                     <span class="text-xs font-semibold text-slate-500">${unit}</span>
+                                    ${item.stage === 'transicion'
+                        ? '<span class="text-xs bg-emerald-100 text-emerald-800 font-semibold px-1.5 py-0.5 rounded-md">🌱 Transición</span>'
+                        : ''}
                                     ${inPantry
                         ? '<span class="text-xs bg-emerald-50 text-emerald-700 font-semibold px-1.5 py-0.5 rounded-md border border-emerald-200/80">🗄️ En alacena</span>'
                         : ''}
@@ -2118,7 +3030,11 @@ const PlanComidas = {
         let missingTotal = 0;
 
         this.SHOPPING_LIST.forEach((group, gIdx) => {
-            const groupMissing = group.items.filter((_, iIdx) => !this.checkedShoppingItems[`${gIdx}-${iIdx}`]);
+            const groupMissing = group.items.filter((item, iIdx) => {
+                if (this.shoppingStageFilter === 'transicion' && item.stage !== 'transicion') return false;
+                if (this.shoppingStageFilter === 'blanda' && item.stage === 'transicion') return false;
+                return !this.checkedShoppingItems[`${gIdx}-${iIdx}`];
+            });
             if (groupMissing.length > 0) {
                 const lines = groupMissing.map(item => {
                     const unit = isTwoWeeks ? item.qty2 : item.qty1;
@@ -2144,20 +3060,56 @@ const PlanComidas = {
     },
 
     renderUtensils() {
+        const tm6Container = document.getElementById('thermomix-quick-guide');
+        if (tm6Container) {
+            const tm6Total = Object.values(window.RECETAS_DETALLE || {}).filter(d => d && d.thermomix).length;
+            tm6Container.innerHTML = `
+                <div class="bg-gradient-to-br from-emerald-50 to-teal-50 rounded-3xl p-5 shadow-sm border border-emerald-200/90 space-y-3.5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                        <div class="flex items-center gap-3">
+                            <span class="w-10 h-10 rounded-2xl bg-emerald-600 text-white flex items-center justify-center text-xl shrink-0">🤖</span>
+                            <div>
+                                <h3 class="text-base font-bold text-slate-900">Tu Thermomix TM6 (v 6-0) en 1 solo instrumento</h3>
+                                <p class="text-xs text-emerald-900">Atajos rápidos para harina de avena, hot cakes, cremas, vapor en Varoma y deshebrado.</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 self-start sm:self-center">
+                            <span class="text-xs font-bold bg-white text-emerald-800 border border-emerald-200 px-3 py-1.5 rounded-full">
+                                ${tm6Total} recetas con guía TM6
+                            </span>
+                            <button type="button" onclick="PlanComidas.openThermomixCatalog()"
+                                class="text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-1.5 rounded-full shadow-sm transition">
+                                🤖 Explorar las ${tm6Total} recetas TM6 →
+                            </button>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                        ${this.THERMOMIX_SHORTCUTS.map(s => `
+                            <div class="bg-white/90 rounded-2xl p-3 border border-emerald-200/70 space-y-1">
+                                <p class="text-xs font-bold text-slate-900">${s.title}</p>
+                                <span class="inline-block text-[11px] font-bold bg-teal-50 text-teal-800 border border-teal-200/70 px-2 py-0.5 rounded-lg">${s.setting}</span>
+                                <p class="text-[11px] text-slate-600 leading-relaxed">${s.detail}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
         const container = document.getElementById('utensils-container');
         if (!container) return;
 
         container.innerHTML = this.UTENSILS_DATA.map(u => `
-            <article class="bg-white rounded-3xl p-5 shadow-sm border border-sage-200/80 flex flex-col justify-between gap-3">
+            <article class="bg-white rounded-3xl p-5 shadow-sm border ${u.owned ? 'border-emerald-300 ring-1 ring-emerald-200/70 md:col-span-2' : 'border-sage-200/80'} flex flex-col justify-between gap-3">
                 <div class="space-y-2.5">
                     <div class="flex items-start justify-between gap-3">
                         <div class="flex items-center gap-3">
-                            <span class="w-11 h-11 rounded-2xl bg-sage-50 border border-sage-200/70 flex items-center justify-center text-2xl shrink-0">
+                            <span class="w-11 h-11 rounded-2xl ${u.owned ? 'bg-emerald-100 border-emerald-200' : 'bg-sage-50 border-sage-200/70'} border flex items-center justify-center text-2xl shrink-0">
                                 ${u.icon}
                             </span>
                             <h3 class="text-base font-bold text-slate-900 leading-snug">${u.name}</h3>
                         </div>
-                        <span class="text-xs font-semibold bg-sage-100 text-sage-800 px-2.5 py-1 rounded-xl shrink-0">
+                        <span class="text-xs font-semibold ${u.owned ? 'bg-emerald-100 text-emerald-800' : 'bg-sage-100 text-sage-800'} px-2.5 py-1 rounded-xl shrink-0">
                             ${u.priceRange}
                         </span>
                     </div>
@@ -2169,7 +3121,7 @@ const PlanComidas = {
                     </p>
                 </div>
                 <p class="text-xs text-slate-500 pt-2 border-t border-slate-100">
-                    <strong>💡 Si no tienes uno:</strong> ${u.alternative}
+                    <strong>💡 ${u.owned ? 'Complemento ideal:' : 'Si no tienes uno:'}</strong> ${u.alternative}
                 </p>
             </article>
         `).join('');
@@ -2228,19 +3180,52 @@ const PlanComidas = {
                    </div>`)
             : '';
 
+        const modalTransitionBadge = meal.stage === 'transicion'
+            ? '<span class="text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200/80 px-2.5 py-0.5 rounded-full">🌱 Transición a regular</span>'
+            : '<span class="text-xs font-semibold bg-sage-100 text-sage-800 px-2.5 py-0.5 rounded-full">🥣 Dieta blanda</span>';
+
+        const modalReintroBanner = meal.stage === 'transicion' && Array.isArray(meal.reintroduces) && meal.reintroduces.length > 0
+            ? `<div class="bg-teal-50/90 border border-teal-200/80 rounded-2xl px-3.5 py-2.5 text-xs text-teal-950 flex items-start gap-2">
+                <span>✨</span> <span><strong>Alimentos nuevos que reintroduce:</strong> ${meal.reintroduces.join(', ')}. Anota en tu Diario cómo te sienta.</span>
+               </div>`
+            : '';
+
+        const tm6ModalHtml = detail && detail.thermomix ? `
+            <div class="bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-200/90 rounded-2xl p-4 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h4 class="text-xs sm:text-sm font-bold text-emerald-950 flex items-center gap-1.5">
+                        <span>🤖</span> Cómo hacerlo en tu Thermomix TM6
+                    </h4>
+                    ${detail.thermomix.time ? `<span class="text-[11px] font-bold bg-white text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded-full">⏱️ ${detail.thermomix.time}</span>` : ''}
+                </div>
+                ${detail.thermomix.summary ? `<p class="text-xs text-emerald-900 font-medium leading-relaxed">${detail.thermomix.summary}</p>` : ''}
+                <ol class="space-y-2">
+                    ${detail.thermomix.steps.map((st, idx) => `
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-5 h-5 rounded-full bg-emerald-600 text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+                            <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">${st}</p>
+                        </li>
+                    `).join('')}
+                </ol>
+            </div>
+        ` : '';
+
         bodyEl.innerHTML = `
             <div class="space-y-2">
                 <div class="flex flex-wrap items-center gap-2">
+                    ${modalTransitionBadge}
+                    ${detail && detail.thermomix ? '<span class="text-xs font-semibold bg-teal-50 text-teal-800 border border-teal-200/80 px-2.5 py-0.5 rounded-full">🤖 Guía TM6</span>' : ''}
                     ${detail ? `<span class="text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200/70 px-2.5 py-0.5 rounded-full">⏱️ ${detail.prepTime}</span>` : ''}
                     ${detail ? `<span class="text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded-full">⭐ ${detail.difficulty}</span>` : ''}
                     ${meal.hasDairy
-                        ? '<span class="text-xs font-semibold bg-blue-50 text-blue-700 px-2.5 py-0.5 rounded-full">🥛 Con Panela / Lácteo</span>'
+                        ? '<span class="text-xs font-semibold bg-blue-50 text-blue-700 px-2.5 py-0.5 rounded-full">🥛 Con Lácteo ligero</span>'
                         : '<span class="text-xs font-semibold bg-emerald-50 text-emerald-700 px-2.5 py-0.5 rounded-full">🌿 Sin lácteos · Apto siempre</span>'}
                 </div>
                 <h3 class="text-lg sm:text-xl font-bold text-slate-900 leading-snug">${meal.title}</h3>
                 <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">${meal.desc}</p>
             </div>
 
+            ${modalReintroBanner}
             ${pantryModalBanner}
 
             <div class="bg-sage-50/80 border border-sage-200/70 rounded-2xl p-4 space-y-2">
@@ -2260,6 +3245,8 @@ const PlanComidas = {
                     ${stepsHtml}
                 </ol>
             </div>
+
+            ${tm6ModalHtml}
 
             <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 space-y-2">
                 <h4 class="text-xs sm:text-sm font-bold text-slate-800 flex items-center gap-1.5">

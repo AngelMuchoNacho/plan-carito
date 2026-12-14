@@ -601,6 +601,448 @@ const NUTRICION_RECETAS = {
             mejorEn: ['recuperacion', 'remision'],
             evitarSi: ['diarrea']
         }
+    },
+
+    // =========================================================================
+    // TRANSICIÓN A DIETA REGULAR — DESAYUNOS (d13 – d18)
+    // =========================================================================
+    d13: {
+        kcal: 340, proteinaG: 16, carbohidratosG: 27, grasaG: 18, fibraG: 6.5, fibraTipo: 'mixta',
+        impacto: {
+            positivo: 'Reintroduce pan integral suave y aguacate con proteína completa del huevo y grasas buenas.',
+            precaucion: 'Si notas pesadez o diarrea por la grasa del aguacate, reduce la porción a 2 cucharadas.',
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: ['diarrea', 'nauseas']
+        }
+    },
+    d14: {
+        kcal: 320, proteinaG: 24, carbohidratosG: 20, grasaG: 15, fibraG: 3.8, fibraTipo: 'mixta',
+        impacto: {
+            positivo: 'Alta en proteína y calcio; la espinaca y champiñones bien cocidos aportan hierro y folato.',
+            precaucion: 'Cocina muy bien los champiñones y evita el panela si hoy presentas diarrea o gases.',
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: ['diarrea', 'gases']
+        }
+    },
+    d15: {
+        kcal: 340, proteinaG: 12, carbohidratosG: 56, grasaG: 7, fibraG: 6.0, fibraTipo: 'soluble',
+        impacto: {
+            positivo: 'Energía sostenida con fibra soluble de la avena y proteína del huevo en textura esponjosa.',
+            precaucion: 'Usa plátano bien maduro y máximo 1 cdita de miel para evitar fermentación o dulzor excesivo.',
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: []
+        }
+    },
+    d16: {
+        kcal: 310, proteinaG: 17, carbohidratosG: 31, grasaG: 12, fibraG: 4.0, fibraTipo: 'mixta',
+        impacto: {
+            positivo: 'Devuelve el sabor tradicional mexicano con licopeno del jitomate cocido, proteína y calcio.',
+            precaucion: 'Siempre pela y quita las semillas del jitomate; evítalo si hoy notas acidez o reflujo.',
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: ['reflujo']
+        }
+    },
+    d17: {
+        kcal: 250, proteinaG: 8, carbohidratosG: 45, grasaG: 4, fibraG: 4.8, fibraTipo: 'soluble',
+        impacto: {
+            positivo: 'La papaya fresca aporta enzimas digestivas naturales junto a probióticos del yogur deslactosado.',
+            precaucion: 'Consume el yogur a temperatura templada y pausa esta opción si tienes evacuaciones líquidas.',
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: ['diarrea']
+        }
+    },
+    d18: {
+        kcal: 320, proteinaG: 17, carbohidratosG: 31, grasaG: 14, fibraG: 3.8, fibraTipo: 'mixta',
+        impacto: {
+            positivo: 'Permite probar queso Oaxaca ligero fundido con champiñones tiernos y calcio de la tortilla.',
+            precaucion: 'Al tener más lactosa/grasa que el panela, inicia con porción moderada y pausa en diarrea.',
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: ['diarrea', 'gases']
+        }
+    },
+
+    // =========================================================================
+    // TRANSICIÓN A DIETA REGULAR — COLACIÓN MATUTINA (c1_13 – c1_17)
+    // =========================================================================
+    c1_13: {
+        kcal: 90, proteinaG: 1, carbohidratosG: 22, grasaG: 0, fibraG: 2.5, fibraTipo: 'soluble',
+        impacto: {
+            positivo: 'Fruta cruda de arranque ideal: hidrata, aporta vitamina C y papaína que facilita la digestión.',
+            precaucion: 'Elige papaya madura sin semillas y modera la porción si el tránsito está muy acelerado.',
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: ['diarrea']
+        }
+    },
+    c1_14: {
+        kcal: 70, proteinaG: 1, carbohidratosG: 16, grasaG: 0, fibraG: 1.5, fibraTipo: 'soluble',
+        impacto: {
+            positivo: 'Refrescante, bajo en residuo insoluble y muy hidratante para media mañana.',
+            precaucion: 'No lo comas recién salido del refrigerador; tómate unos minutos para masticar bien.',
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: ['diarrea']
+        }
+    },
+    c1_15: {
+        kcal: 240, proteinaG: 8, carbohidratosG: 33, grasaG: 9, fibraG: 4.5, fibraTipo: 'mixta',
+        impacto: {
+            positivo: 'Combina energía, potasio del plátano y grasas saludables con proteína vegetal de cacahuate.',
+            precaucion: 'Usa crema de cacahuate lisa (sin trocitos) y máximo 1 cdita rasa si apenas reintroduces grasas.',
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: ['diarrea', 'nauseas']
+        }
+    },
+    c1_16: {
+        kcal: 150, proteinaG: 6, carbohidratosG: 24, grasaG: 3, fibraG: 2.0, fibraTipo: 'mixta',
+        impacto: {
+            positivo: 'Antioxidantes de fresas maduras con probióticos suaves del yogur deslactosado.',
+            precaucion: 'Por las semillitas de la fresa, conviene probarla en Semana 4 y pausarla si hay cólicos.',
+            mejorEn: ['remision'],
+            evitarSi: ['diarrea', 'reflujo']
+        }
+    },
+    c1_17: {
+        kcal: 200, proteinaG: 10, carbohidratosG: 15, grasaG: 11, fibraG: 3.2, fibraTipo: 'mixta',
+        impacto: {
+            positivo: 'Aporta textura crujiente sin fritura, proteína del panela y grasa antiinflamatoria del aguacate.',
+            precaucion: 'Usa tostada horneada (no frita) y mastica muy bien antes de tragar.',
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: ['diarrea']
+        }
+    },
+
+    // =========================================================================
+    // TRANSICIÓN A DIETA REGULAR — COMIDAS (m16 – m23)
+    // =========================================================================
+    m16: {
+        kcal: 460, proteinaG: 32, carbohidratosG: 40, grasaG: 18, fibraG: 3.5, fibraTipo: 'mixta',
+        impacto: {
+            positivo: 'Rico en ácidos grasos omega-3 antiinflamatorios y vitamina D junto a ejotes suaves.',
+            precaucion: 'Al ser un pescado más graso que la tilapia, cocínalo con poca grasa y evita si hay náuseas.',
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: ['nauseas']
+        }
+    },
+    m17: {
+        kcal: 420, proteinaG: 36, carbohidratosG: 48, grasaG: 7, fibraG: 4.0, fibraTipo: 'mixta',
+        impacto: {
+            positivo: 'Excelente proteína magra en caldillo suave sin semillas que hidrata y reincorpora salsas caseras.',
+            precaucion: 'Cuela el caldillo y evita agregar cebolla o ajo crudos si sueles tener reflujo.',
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: ['reflujo']
+        }
+    },
+    m18: {
+        kcal: 450, proteinaG: 31, carbohidratosG: 47, grasaG: 14, fibraG: 6.2, fibraTipo: 'mixta',
+        impacto: {
+            positivo: 'Reintroduce carne roja magra muy picada rica en hierro hemo y zinc junto a verduras cocidas.',
+            precaucion: 'Elige res molida 95/5 sin grasa visible y mastica con calma; evita si hay náuseas o reflujo.',
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: ['reflujo', 'nauseas']
+        }
+    },
+    m19: {
+        kcal: 440, proteinaG: 34, carbohidratosG: 52, grasaG: 9, fibraG: 4.5, fibraTipo: 'mixta',
+        impacto: {
+            positivo: 'Plato completo con energía, proteína magra y hierro/folato de la espinaca bien cocida.',
+            precaucion: 'Cuece la pasta hasta quedar blanda y prepara la salsa sin crema ni chile.',
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: ['reflujo']
+        }
+    },
+    m20: {
+        kcal: 420, proteinaG: 33, carbohidratosG: 38, grasaG: 14, fibraG: 5.5, fibraTipo: 'mixta',
+        impacto: {
+            positivo: 'Satisface antojos mexicanos con alta proteína magra, tostadas horneadas y aguacate.',
+            precaucion: 'Prepara la tinga sin chile chipotle y omite las tostadas si hay diarrea activa.',
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: ['reflujo', 'diarrea']
+        }
+    },
+    m21: {
+        kcal: 430, proteinaG: 32, carbohidratosG: 48, grasaG: 11, fibraG: 6.5, fibraTipo: 'soluble',
+        impacto: {
+            positivo: 'Combina hierro de res magra en tiritas con mucílago soluble del nopal y potasio del camote.',
+            precaucion: 'Corta el bistec en tiras delgadas y cuece bien los nopales; modera si notas gases.',
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: ['gases']
+        }
+    },
+    m22: {
+        kcal: 400, proteinaG: 35, carbohidratosG: 45, grasaG: 7, fibraG: 8.5, fibraTipo: 'mixta',
+        impacto: {
+            positivo: 'Introduce la primera leguminosa aportando proteína vegetal, hierro, folato y fibra prebiótica.',
+            precaucion: 'Remoja las lentejas al menos 4 h y cuécelas muy suaves; ideal para Semana 4 sin gases.',
+            mejorEn: ['remision'],
+            evitarSi: ['gases', 'diarrea']
+        }
+    },
+    m23: {
+        kcal: 490, proteinaG: 30, carbohidratosG: 43, grasaG: 21, fibraG: 5.5, fibraTipo: 'mixta',
+        impacto: {
+            positivo: 'Combina omega-3 del salmón con grasas monoinsaturadas del aguacate para nutrir el colon.',
+            precaucion: 'Es una comida más densa en grasas buenas; usa solo unas gotas de limón si aún eres sensible.',
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: ['diarrea', 'nauseas']
+        }
+    },
+
+    // =========================================================================
+    // TRANSICIÓN A DIETA REGULAR — COLACIÓN VESPERTINA (c2_13 – c2_17)
+    // =========================================================================
+    c2_13: {
+        kcal: 180, proteinaG: 4, carbohidratosG: 23, grasaG: 8, fibraG: 3.8, fibraTipo: 'mixta',
+        impacto: {
+            positivo: 'Reintroduce manzana cruda pelada con grasa saludable y saciedad suave para la tarde.',
+            precaucion: 'Retira siempre la cáscara y mastica bien; si notas gases, vuelve temporalmente a compota.',
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: ['gases']
+        }
+    },
+    c2_14: {
+        kcal: 180, proteinaG: 8, carbohidratosG: 15, grasaG: 10, fibraG: 3.0, fibraTipo: 'mixta',
+        impacto: {
+            positivo: 'Suma calcio, proteína ligera del requesón y aguacate en una merienda crujiente sin freír.',
+            precaucion: 'Elige requesón deslactosado y evita si tienes evacuaciones líquidas hoy.',
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: ['diarrea']
+        }
+    },
+    c2_15: {
+        kcal: 190, proteinaG: 6, carbohidratosG: 33, grasaG: 3, fibraG: 3.0, fibraTipo: 'mixta',
+        impacto: {
+            positivo: 'Licuado nutritivo con potasio, probióticos y antioxidantes de fresas maduras.',
+            precaucion: 'Bébelo sin hielo y a sorbos lentos; resérvalo para días estables sin reflujo ni diarrea.',
+            mejorEn: ['remision'],
+            evitarSi: ['diarrea', 'reflujo']
+        }
+    },
+    c2_16: {
+        kcal: 220, proteinaG: 11, carbohidratosG: 22, grasaG: 10, fibraG: 4.0, fibraTipo: 'mixta',
+        impacto: {
+            positivo: 'Aporta buena proteína magra y fibra soluble de la avena con grasas suaves del aguacate.',
+            precaucion: 'Usa pechuga de pavo natural baja en sodio y sin pimienta.',
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: ['diarrea']
+        }
+    },
+    c2_17: {
+        kcal: 170, proteinaG: 3, carbohidratosG: 33, grasaG: 3, fibraG: 3.5, fibraTipo: 'soluble',
+        impacto: {
+            positivo: 'Dúo hidratante y digestivo de frutas frescas suaves acompañado de avena.',
+            precaucion: 'Sirve la fruta a temperatura ambiente y modera la porción si notas tránsito rápido.',
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: ['diarrea']
+        }
+    },
+
+    // =========================================================================
+    // TRANSICIÓN A DIETA REGULAR — CENAS (n14 – n19)
+    // =========================================================================
+    n14: {
+        kcal: 360, proteinaG: 28, carbohidratosG: 29, grasaG: 14, fibraG: 6.0, fibraTipo: 'mixta',
+        impacto: {
+            positivo: 'Cena práctica rica en proteína de pollo, fibra integral suave y grasas benéficas del aguacate.',
+            precaucion: 'Usa tortilla integral suave bien tibia y cocina la espinaca para digerirla mejor de noche.',
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: ['diarrea']
+        }
+    },
+    n15: {
+        kcal: 350, proteinaG: 30, carbohidratosG: 34, grasaG: 10, fibraG: 4.2, fibraTipo: 'mixta',
+        impacto: {
+            positivo: 'Cena mexicana reconfortante sin frituras, con alta proteína del pollo y panela.',
+            precaucion: 'Pela y retira semillas del jitomate; cena al menos 2 h antes de dormir si hay reflujo.',
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: ['reflujo', 'diarrea']
+        }
+    },
+    n16: {
+        kcal: 350, proteinaG: 28, carbohidratosG: 32, grasaG: 11, fibraG: 6.5, fibraTipo: 'mixta',
+        impacto: {
+            positivo: 'Sustituye mayonesa por aguacate cremoso junto a pan integral suave, atún y espinaca.',
+            precaucion: 'Tuesta ligeramente el pan integral y escurre bien el atún para dormir ligera.',
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: ['diarrea']
+        }
+    },
+    n17: {
+        kcal: 310, proteinaG: 16, carbohidratosG: 31, grasaG: 13, fibraG: 3.8, fibraTipo: 'mixta',
+        impacto: {
+            positivo: 'Une la flor de calabaza de tu dieta blanda con champiñones cocidos y queso Oaxaca ligero.',
+            precaucion: 'Usa porción moderada de queso Oaxaca y evita si hoy tienes diarrea o distensión.',
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: ['diarrea', 'gases']
+        }
+    },
+    n18: {
+        kcal: 300, proteinaG: 24, carbohidratosG: 32, grasaG: 8, fibraG: 4.5, fibraTipo: 'mixta',
+        impacto: {
+            positivo: 'Crema casera sin lácteos ni crema pesada, con buena proteína del pollo y crutones integrales.',
+            precaucion: 'Quita piel y semillas del jitomate asado y tómala tibia; evita si presentas acidez nocturna.',
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: ['reflujo']
+        }
+    },
+    n19: {
+        kcal: 310, proteinaG: 15, carbohidratosG: 32, grasaG: 14, fibraG: 6.5, fibraTipo: 'soluble',
+        impacto: {
+            positivo: 'Aporta calcio de tortilla y panela junto a la fibra soluble protectora de los nopalitos.',
+            precaucion: 'Cuece bien los nopales hasta suavizar y omite el queso en días de diarrea.',
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: ['diarrea']
+        }
+    },
+
+    // =========================================================================
+    // HOT CAKES DE HARINA DE AVENA CON FRUTOS Y TOPPINGS (d19–d22, c1_18, c2_18)
+    // =========================================================================
+    d19: {
+        kcal: 340, proteinaG: 13, carbohidratosG: 56, grasaG: 7, fibraG: 6.8, fibraTipo: 'soluble',
+        impacto: {
+            positivo: 'Harina de avena con fibra soluble protectora, proteína del huevo y antioxidantes de moras tibias.',
+            precaucion: 'Cuece las moras dentro del hot cake o en compota ligera y usa solo 1 cdita de maple pura.',
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: []
+        }
+    },
+    d20: {
+        kcal: 370, proteinaG: 17, carbohidratosG: 58, grasaG: 8, fibraG: 6.5, fibraTipo: 'mixta',
+        impacto: {
+            positivo: 'Desayuno completo con betaglucanos de la avena, proteína y probióticos del yogur deslactosado.',
+            precaucion: 'Usa yogur a temperatura ambiente y pausa fresas o lácteo si hoy tienes diarrea o reflujo.',
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: ['diarrea', 'reflujo']
+        }
+    },
+    d21: {
+        kcal: 390, proteinaG: 15, carbohidratosG: 55, grasaG: 12, fibraG: 7.5, fibraTipo: 'mixta',
+        impacto: {
+            positivo: 'Energía sostenida y potasio del plátano maduro con grasas saludables de la crema de cacahuate.',
+            precaucion: 'Limita la crema de cacahuate a 1 cdita rasa y usa crema lisa (sin trocitos) para no irritar.',
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: ['diarrea', 'nauseas']
+        }
+    },
+    d22: {
+        kcal: 360, proteinaG: 19, carbohidratosG: 54, grasaG: 8, fibraG: 6.8, fibraTipo: 'soluble',
+        impacto: {
+            positivo: 'Alta en proteína y calcio gracias al requesón ligero, junto a pectina calmante de manzana cocida.',
+            precaucion: 'Pela bien la manzana para la compota y omite el requesón si hoy presentas diarrea.',
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: ['diarrea']
+        }
+    },
+    c1_18: {
+        kcal: 210, proteinaG: 9, carbohidratosG: 33, grasaG: 5, fibraG: 3.8, fibraTipo: 'soluble',
+        impacto: {
+            positivo: 'Merienda medida de harina de avena con moras azules suaves y probióticos del yogur deslactosado.',
+            precaucion: 'Pausa el yogur si presentas evacuaciones líquidas y mastica bien cada bocado.',
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: ['diarrea']
+        }
+    },
+    c2_18: {
+        kcal: 210, proteinaG: 7, carbohidratosG: 38, grasaG: 4, fibraG: 4.5, fibraTipo: 'soluble',
+        impacto: {
+            positivo: 'Colación tibia sin lácteos rica en fibra soluble de avena y pera pelada cocida.',
+            precaucion: 'La pera contiene sorbitol natural; si hoy tienes muchos gases, cámbiala por compota de manzana.',
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: ['gases']
+        }
+    },
+
+    // =========================================================================
+    // ESPECIALES PARA THERMOMIX TM6 v 6-0 (d23–d24, c1_19–c1_20, m24–m25, c2_19–c2_20, n20–n21)
+    // =========================================================================
+    d23: {
+        kcal: 320, proteinaG: 10, carbohidratosG: 47, grasaG: 10, fibraG: 7.5, fibraTipo: 'soluble',
+        impacto: {
+            positivo: 'Rica en betaglucanos de la avena y antioxidantes de moras tibias, con grasas buenas suaves.',
+            precaucion: 'Usa crema de cacahuate lisa (1 cdita rasa) y pausa si hoy tienes diarrea activa.',
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: ['diarrea']
+        }
+    },
+    d24: {
+        kcal: 350, proteinaG: 15, carbohidratosG: 56, grasaG: 7, fibraG: 5.5, fibraTipo: 'soluble',
+        impacto: {
+            positivo: 'Textura ligera de crepa de avena con potasio del plátano y probióticos del yogur deslactosado.',
+            precaucion: 'Sirve el yogur a temperatura ambiente y pausa el lácteo si hoy hay evacuaciones líquidas.',
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: ['diarrea']
+        }
+    },
+    c1_19: {
+        kcal: 180, proteinaG: 5, carbohidratosG: 34, grasaG: 3, fibraG: 4.2, fibraTipo: 'soluble',
+        impacto: {
+            positivo: 'Emulsión fina sin piel dura gracias a la TM6, hidratante y rica en antocianinas calmantes.',
+            precaucion: 'Tómalo a temperatura ambiente (sin hielo) y a sorbos lentos para no distender el estómago.',
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: ['diarrea']
+        }
+    },
+    c1_20: {
+        kcal: 160, proteinaG: 10, carbohidratosG: 23, grasaG: 3, fibraG: 2.4, fibraTipo: 'soluble',
+        impacto: {
+            positivo: 'Suma proteína ligera y calcio del requesón con pectina protectora de la manzana cocida.',
+            precaucion: 'Elige requesón deslactosado y omítelo en días de diarrea o sensibilidad a lácteos.',
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: ['diarrea']
+        }
+    },
+    m24: {
+        kcal: 440, proteinaG: 35, carbohidratosG: 52, grasaG: 10, fibraG: 4.5, fibraTipo: 'mixta',
+        impacto: {
+            positivo: 'Alta en proteína magra y hierro/folato de espinaca bien cocida, sin crema ni quesos pesados.',
+            precaucion: 'Usa arroz bien cocido y champiñones tiernos; modera si notas gases con champiñones.',
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: ['gases']
+        }
+    },
+    m25: {
+        kcal: 410, proteinaG: 33, carbohidratosG: 45, grasaG: 10, fibraG: 6.0, fibraTipo: 'mixta',
+        impacto: {
+            positivo: 'Pescado blanco de fácil absorción al vapor con betacarotenos de zanahoria y ejotes suaves.',
+            precaucion: 'Cocina los ejotes hasta que queden muy tiernos para evitar fibra dura.',
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: []
+        }
+    },
+    c2_19: {
+        kcal: 210, proteinaG: 4, carbohidratosG: 43, grasaG: 2, fibraG: 2.2, fibraTipo: 'soluble',
+        impacto: {
+            positivo: 'Reconfortante y 100 % libre de lácteos; el arroz y la manzana cocida calman el intestino.',
+            precaucion: 'Usa máximo 1 cdita de miel de maple para mantenerlo ligero por la tarde.',
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: []
+        }
+    },
+    c2_20: {
+        kcal: 210, proteinaG: 9, carbohidratosG: 17, grasaG: 12, fibraG: 3.5, fibraTipo: 'mixta',
+        impacto: {
+            positivo: 'Combina grasas antiinflamatorias del aguacate con proteína del requesón en textura suave.',
+            precaucion: 'Usa solo unas gotitas de limón y evita si hoy tienes diarrea o intolerancia láctea.',
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: ['diarrea']
+        }
+    },
+    n20: {
+        kcal: 330, proteinaG: 26, carbohidratosG: 36, grasaG: 8, fibraG: 5.2, fibraTipo: 'mixta',
+        impacto: {
+            positivo: 'Crema sin lácteos rica en proteína del pollo y textura aterciopelada fácil de digerir.',
+            precaucion: 'Tritura muy bien los champiñones y evita si notas distensión o gases por la noche.',
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: ['gases']
+        }
+    },
+    n21: {
+        kcal: 300, proteinaG: 11, carbohidratosG: 45, grasaG: 8, fibraG: 6.5, fibraTipo: 'soluble',
+        impacto: {
+            positivo: 'Rica en fibra soluble y vitamina A del camote y zanahoria con proteína suave del huevo.',
+            precaucion: 'Tómala tibia y mastica despacio para disfrutar una cena ligera antes de dormir.',
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: []
+        }
     }
 };
 

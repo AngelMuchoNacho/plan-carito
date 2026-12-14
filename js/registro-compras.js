@@ -12,7 +12,11 @@ const RegistroCompras = {
         'pollo', 'carne_pavo', 'pescado', 'huevo', 'jamon_pavo',
         'flor_calabaza', 'camote', 'manzana', 'pera', 'platano',
         'papa', 'zanahoria', 'calabacita', 'chayote', 'perejil',
-        'tortilla', 'pan_blanco', 'panela', 'requeson', 'yogur', 'mayonesa'
+        'tortilla', 'pan_blanco', 'panela', 'requeson', 'yogur', 'mayonesa',
+        'salmon', 'res_magra', 'aguacate', 'espinaca', 'jitomate',
+        'champinones', 'ejotes', 'nopales', 'papaya', 'melon',
+        'fresas', 'cilantro', 'pan_integral', 'tortilla_harina_integral',
+        'queso_oaxaca', 'limon', 'moras_azules', 'bebida_avena'
     ]),
 
     // Estado interno

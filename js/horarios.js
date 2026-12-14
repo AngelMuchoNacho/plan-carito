@@ -7,11 +7,11 @@ const Horarios = {
     STORAGE_KEY: 'dieta_blanda_horarios_v1',
 
     DEFAULT_SCHEDULE: [
-        { id: 'h_desayuno', label: 'Desayuno', icon: '🌅', time: '09:30', durationMin: 30, note: 'Huevos revueltos, pan tostado y manzana cocida', enabled: true },
-        { id: 'h_colacion1', label: 'Colación Matutina', icon: '🍎', time: '12:30', durationMin: 20, note: 'Compota de manzana o gelatina + té tibio', enabled: true },
-        { id: 'h_comida', label: 'Comida', icon: '🍲', time: '15:00', durationMin: 45, note: 'Caldo con pollo deshebrado o pescado al vapor', enabled: true },
-        { id: 'h_colacion2', label: 'Colación Vespertina', icon: '🍵', time: '18:00', durationMin: 20, note: 'Galletas María/saladas con té de manzanilla', enabled: true },
-        { id: 'h_cena', label: 'Cena Ligera', icon: '🌙', time: '21:00', durationMin: 30, note: 'Sopa de arroz caldosa o puré con huevo cocido', enabled: true }
+        { id: 'h_desayuno', label: 'Desayuno', icon: '🌅', time: '09:30', durationMin: 30, note: 'Desayuno suave o de transición (huevo, avena, tostada con aguacate)', enabled: true },
+        { id: 'h_colacion1', label: 'Colación Matutina', icon: '🍎', time: '12:30', durationMin: 20, note: 'Fruta suave, papaya, melón o galletas con té tibio', enabled: true },
+        { id: 'h_comida', label: 'Comida', icon: '🍲', time: '15:00', durationMin: 45, note: 'Pollo en caldillo suave, salmón, picadillo magro o pescado al vapor', enabled: true },
+        { id: 'h_colacion2', label: 'Colación Vespertina', icon: '🍵', time: '18:00', durationMin: 20, note: 'Tostada horneada, manzana con crema de cacahuate o té tibio', enabled: true },
+        { id: 'h_cena', label: 'Cena Ligera', icon: '🌙', time: '21:00', durationMin: 30, note: 'Wrap integral suave, entomatadas ligeras, crema o quesadillas', enabled: true }
     ],
 
     schedule: [],
@@ -125,7 +125,7 @@ const Horarios = {
         let ics = [
             'BEGIN:VCALENDAR',
             'VERSION:2.0',
-            'PRODID:-//Plan de Carito//Dieta Blanda//ES',
+            'PRODID:-//Plan de Carito//Transicion a Dieta Regular//ES',
             'CALSCALE:GREGORIAN',
             'METHOD:PUBLISH',
             'X-WR-CALNAME:Plan de Comidas de Carito',
@@ -155,7 +155,7 @@ const Horarios = {
                 `DTSTART:${dtStart}`,
                 `DTEND:${dtEnd}`,
                 `RRULE:FREQ=DAILY;COUNT=${count}`,
-                `SUMMARY:${item.icon} ${item.label} (Dieta Blanda)`,
+                `SUMMARY:${item.icon} ${item.label} (Plan de Carito)`,
                 `DESCRIPTION:Hora de tu ${item.label}. Recuerda comer tranquila, porciones pequeñas y masticar lento.\\nSugerencia: ${item.note}`,
                 'STATUS:CONFIRMED',
                 // Alarma 10 minutos antes
@@ -187,7 +187,7 @@ const Horarios = {
         let ics = [
             'BEGIN:VCALENDAR',
             'VERSION:2.0',
-            'PRODID:-//Plan de Carito//Dieta Blanda//ES',
+            'PRODID:-//Plan de Carito//Transicion a Dieta Regular//ES',
             'CALSCALE:GREGORIAN',
             'METHOD:CANCEL',
             'X-WR-CALNAME:Plan de Comidas de Carito'
@@ -199,7 +199,7 @@ const Horarios = {
                 `UID:carito_${item.id}_plan@plancarito.app`,
                 `DTSTAMP:${dtStamp}`,
                 'STATUS:CANCELLED',
-                `SUMMARY:${item.icon} ${item.label} (Dieta Blanda)`,
+                `SUMMARY:${item.icon} ${item.label} (Plan de Carito)`,
                 'END:VEVENT'
             );
         });

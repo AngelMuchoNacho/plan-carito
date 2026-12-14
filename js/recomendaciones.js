@@ -297,6 +297,14 @@ const Recomendaciones = {
             texto: 'A partir de los 65 años incluir proteína desde el desayuno (huevo, pollo o panela) protege tu fuerza y masa muscular.'
         },
         {
+            id: 'nutri_transicion_gradual',
+            categoria: 'nutricion',
+            prioridad: 2,
+            cuando: ctx => !ctx.tieneUrgenciaHoy && (!ctx.perfil || ctx.perfil.fase !== 'brote') && Boolean(window.PlanComidas && PlanComidas.planStage === 'transicion'),
+            titulo: 'Transición gradual: 1 novedad a la vez',
+            texto: '¡Felicidades por completar tus 2 semanas y tu tratamiento! Reintroduce los alimentos nuevos poco a poco y anota en el Diario cómo te cae cada uno.'
+        },
+        {
             id: 'nutri_remision_fibra',
             categoria: 'nutricion',
             prioridad: 3,

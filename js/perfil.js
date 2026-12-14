@@ -17,8 +17,8 @@ const Perfil = {
 
     OPCIONES_FASE: [
         { key: 'brote', label: '🩹 Brote activo', desc: 'Síntomas frecuentes hoy' },
-        { key: 'recuperacion', label: '🌱 En recuperación', desc: 'Mejorando poco a poco' },
-        { key: 'remision', label: '✨ En remisión', desc: 'Sin síntomas activos' }
+        { key: 'recuperacion', label: '🌱 En recuperación', desc: 'Transición a dieta regular' },
+        { key: 'remision', label: '✨ En remisión', desc: 'Sin síntomas · dieta regular' }
     ],
 
     OPCIONES_OBJETIVO: [
@@ -37,7 +37,7 @@ const Perfil = {
     ],
 
     OPCIONES_MEDICAMENTOS: [
-        { key: 'ninguno', label: 'Ninguno / Otro' },
+        { key: 'ninguno', label: 'Ninguno / Tratamiento concluido' },
         { key: 'mesalazina', label: 'Mesalazina' },
         { key: 'sulfasalazina', label: 'Sulfasalazina' },
         { key: 'metotrexato', label: 'Metotrexato' },
@@ -432,7 +432,7 @@ const Perfil = {
 
                 <!-- Medicamentos -->
                 <div>
-                    <span class="block text-xs font-semibold text-slate-700 mb-1.5">Medicamentos actuales (opcional, para cuidar vitaminas)</span>
+                    <span class="block text-xs font-semibold text-slate-700 mb-1.5">Medicamentos actuales (si ya concluiste tu tratamiento, deja "Ninguno / Tratamiento concluido")</span>
                     <div class="flex flex-wrap gap-2">
                         ${this.OPCIONES_MEDICAMENTOS.map(m => {
                             const active = (d.medicamentos || []).includes(m.key);
