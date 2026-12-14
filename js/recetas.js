@@ -18,6 +18,13 @@ const RECETAS_DETALLE = {
             '1 sobre de té de manzanilla y 1 taza de agua',
             '1 pizca mínima de sal y 2 gotas de aceite de oliva (opcional)'
         ],
+        items: [
+            { foodId: 'huevo', qty: 2, unit: 'pza', label: 'huevos blancos', labelSing: 'huevo blanco', shortLabel: 'huevo', role: 'proteina', step: 1, min: 1, max: 3 },
+            { foodId: 'pan_blanco', qty: 1, unit: 'rebanada', label: 'pan blanco de caja', shortLabel: 'pan blanco', role: 'energia', step: 1, min: 1, max: 3 },
+            { foodId: 'manzana', qty: 0.5, unit: 'pza', label: 'manzana', shortLabel: 'manzana', note: '(golden o gala)', role: 'volumen', step: 0.5, min: 0.5, max: 1 },
+            { foodId: 'te_manzanilla', qty: 1, unit: 'sobre', label: 'té de manzanilla', note: 'en 1 taza de agua', role: 'fijo' },
+            { foodId: 'aceite_oliva', qty: 2, unit: 'gota', label: 'aceite de oliva', note: '(opcional) y pizca de sal', role: 'fijo' }
+        ],
         steps: [
             'Pela la media manzana, retira el corazón y córtala en gajos pequeños. Hiérvela en una olla pequeña con 3 cucharadas de agua a fuego medio-bajo por 6–8 minutos hasta que esté muy suave.',
             'Mientras tanto, calienta agua en un pocillo para preparar tu té de manzanilla y deja reposar el sobre 3 minutos.',
@@ -44,6 +51,13 @@ const RECETAS_DETALLE = {
             '1 sobre de té de hierbabuena y 1 taza de agua',
             '1 pizca mínima de sal'
         ],
+        items: [
+            { foodId: 'panela', qty: 70, unit: 'g', label: 'queso panela deslactosado', shortLabel: 'queso panela', note: '(2–3 rebanadas)', role: 'proteina', step: 20, min: 40, max: 100 },
+            { foodId: 'calabacita', qty: 0.5, unit: 'pza', label: 'calabacita tierna', role: 'volumen', step: 0.5, min: 0.5, max: 1 },
+            { foodId: 'pan_blanco', qty: 1, unit: 'rebanada', label: 'pan blanco de caja', shortLabel: 'pan blanco', role: 'energia', step: 1, min: 1, max: 3 },
+            { foodId: 'te_hierbabuena', qty: 1, unit: 'sobre', label: 'té de hierbabuena', note: 'en 1 taza de agua', role: 'fijo' },
+            { foodId: 'sal', qty: 1, unit: 'pizca', label: 'sal mínima', role: 'fijo' }
+        ],
         steps: [
             'Pela la calabacita, pártela a lo largo, retira las semillas del centro con una cucharita y córtala en medias lunas.',
             'Cuece la calabacita al vapor (en vaporera o colador tapado sobre agua hirviendo) durante 6–8 minutos hasta que entre un tenedor con facilidad.',
@@ -69,6 +83,12 @@ const RECETAS_DETALLE = {
             '4 galletas tipo María sencillas',
             '1 trocito de canela en raja (opcional)'
         ],
+        items: [
+            { foodId: 'yogur', qty: 0.5, unit: 'taza', label: 'yogur natural deslactosado', shortLabel: 'yogur', note: 'sin azúcar', role: 'proteina', step: 0.25, min: 0.5, max: 1 },
+            { foodId: 'manzana', qty: 0.5, unit: 'pza', label: 'manzana', note: '(golden o gala)', role: 'volumen', step: 0.5, min: 0.5, max: 1 },
+            { foodId: 'galletas_maria', qty: 4, unit: 'pza', label: 'galletas tipo María sencillas', labelSing: 'galleta tipo María', shortLabel: 'galletas María', role: 'energia', step: 2, min: 2, max: 8 },
+            { foodId: 'canela', qty: 1, unit: 'pizca', label: 'canela en raja', note: '(opcional)', role: 'fijo' }
+        ],
         steps: [
             'Saca el yogur del refrigerador 10 minutos antes para que no esté helado al comerlo.',
             'Pela la media manzana, quita el centro y córtala en cuadritos. Cuécela en olla pequeña con 3 cucharadas de agua y la rajita de canela por 7 minutos.',
@@ -92,6 +112,12 @@ const RECETAS_DETALLE = {
             '2 rebanadas de pechuga de pavo natural baja en sodio',
             '1 rebanada de pan blanco de caja',
             '1 sobre de té de manzanilla y 1 taza de agua'
+        ],
+        items: [
+            { foodId: 'huevo', qty: 1, unit: 'pza', label: 'huevos blancos', labelSing: 'huevo blanco', shortLabel: 'huevo', role: 'proteina', step: 1, min: 1, max: 3 },
+            { foodId: 'jamon_pavo', qty: 2, unit: 'rebanada', label: 'pechuga de pavo natural', labelSing: 'pechuga de pavo natural', shortLabel: 'pavo', note: 'baja en sodio', role: 'proteina', step: 1, min: 1, max: 4 },
+            { foodId: 'pan_blanco', qty: 1, unit: 'rebanada', label: 'pan blanco de caja', shortLabel: 'pan blanco', role: 'energia', step: 1, min: 1, max: 3 },
+            { foodId: 'te_manzanilla', qty: 1, unit: 'sobre', label: 'té de manzanilla', note: 'en 1 taza de agua', role: 'fijo' }
         ],
         steps: [
             'Coloca el huevo en una olla pequeña cubierto con agua. Al romper hervor, baja el fuego y cuece 8 minutos (huevo tibio-firme) o 10 minutos (duro).',
@@ -118,6 +144,13 @@ const RECETAS_DETALLE = {
             '1 rajita pequeña de canela',
             '1 sobre de té de manzanilla'
         ],
+        items: [
+            { foodId: 'avena', qty: 0.5, unit: 'taza', label: 'avena en hojuelas o molida', shortLabel: 'avena', role: 'energia', step: 0.25, min: 0.25, max: 1 },
+            { foodId: 'agua', qty: 1.25, unit: 'taza', label: 'agua natural', role: 'fijo' },
+            { foodId: 'platano', qty: 0.5, unit: 'pza', label: 'plátano tabasco maduro', shortLabel: 'plátano', note: '(sin partes verdes)', role: 'energia', step: 0.5, min: 0.5, max: 1.5 },
+            { foodId: 'canela', qty: 1, unit: 'pza', label: 'rajita pequeña de canela', labelSing: 'rajita pequeña de canela', role: 'fijo' },
+            { foodId: 'te_manzanilla', qty: 1, unit: 'sobre', label: 'té de manzanilla', role: 'fijo' }
+        ],
         steps: [
             'Pon a hervir el agua en una olla pequeña junto con la rajita de canela.',
             'Agrega la avena, baja a fuego lento y cocina removiendo frecuentemente durante 6–8 minutos hasta que la avena esté muy blanda y cremosa (agrega un chorrito extra de agua si espesa demasiado).',
@@ -143,6 +176,13 @@ const RECETAS_DETALLE = {
             '1 rebanada de pan blanco de caja',
             '1 pizca mínima de sal'
         ],
+        items: [
+            { foodId: 'clara_huevo', qty: 3, unit: 'pza', label: 'claras de huevo', labelSing: 'clara de huevo', shortLabel: 'claras', note: '(o 1 huevo + 2 claras)', role: 'proteina', step: 1, min: 2, max: 4 },
+            { foodId: 'chayote', qty: 0.5, unit: 'taza', label: 'chayote pelado en cubitos', role: 'volumen', step: 0.25, min: 0.5, max: 1 },
+            { foodId: 'jamon_pavo', qty: 1, unit: 'rebanada', label: 'pechuga de pavo picada', shortLabel: 'pavo', role: 'proteina', step: 1, min: 1, max: 3 },
+            { foodId: 'pan_blanco', qty: 1, unit: 'rebanada', label: 'pan blanco de caja', shortLabel: 'pan blanco', role: 'energia', step: 1, min: 1, max: 3 },
+            { foodId: 'sal', qty: 1, unit: 'pizca', label: 'sal mínima', role: 'fijo' }
+        ],
         steps: [
             'Cuece los cubitos de chayote en agua hirviendo durante 8 minutos hasta que estén muy blandos; escúrrelos bien.',
             'Bate las claras (o huevo + claras) con una pizca mínima de sal y mezcla dentro el chayote cocido y la pechuga de pavo picada.',
@@ -166,6 +206,12 @@ const RECETAS_DETALLE = {
             '3 cucharadas de requesón o queso cottage deslactosado',
             '½ pera madura',
             '1 sobre de té de tila y 1 taza de agua'
+        ],
+        items: [
+            { foodId: 'pan_blanco', qty: 2, unit: 'rebanada', label: 'pan blanco de caja', shortLabel: 'pan blanco', role: 'energia', step: 1, min: 1, max: 3 },
+            { foodId: 'requeson', qty: 3, unit: 'cda', label: 'requesón o cottage deslactosado', shortLabel: 'requesón', role: 'proteina', step: 1, min: 2, max: 5 },
+            { foodId: 'pera', qty: 0.5, unit: 'pza', label: 'pera madura', role: 'volumen', step: 0.5, min: 0.5, max: 1 },
+            { foodId: 'te_tila', qty: 1, unit: 'sobre', label: 'té de tila', note: 'en 1 taza de agua', role: 'fijo' }
         ],
         steps: [
             'Pela la media pera, retira semillas y corazón, y córtala en gajos. Cuécela al vapor o en olla con 3 cucharadas de agua durante 6–7 minutos hasta que quede tierna.',
@@ -192,6 +238,13 @@ const RECETAS_DETALLE = {
             '2 cucharadas de caldo de pollo desgrasado',
             '1 sobre de té de hierbabuena'
         ],
+        items: [
+            { foodId: 'tortilla', qty: 2, unit: 'pza', label: 'tortillas de maíz', labelSing: 'tortilla de maíz', shortLabel: 'tortilla', role: 'energia', step: 1, min: 1, max: 4 },
+            { foodId: 'pollo', qty: 80, unit: 'g', label: 'pechuga de pollo cocida deshebrada', shortLabel: 'pollo', role: 'proteina', step: 20, min: 60, max: 140 },
+            { foodId: 'calabacita', qty: 0.5, unit: 'pza', label: 'calabacita tierna', role: 'volumen', step: 0.5, min: 0.5, max: 1 },
+            { foodId: 'caldo_pollo', qty: 2, unit: 'cda', label: 'caldo de pollo desgrasado', role: 'fijo' },
+            { foodId: 'te_hierbabuena', qty: 1, unit: 'sobre', label: 'té de hierbabuena', role: 'fijo' }
+        ],
         steps: [
             'Pela la calabacita, retira las semillas y córtala en tiritas finas. Cuécela al vapor 6 minutos hasta que quede suave.',
             'Calienta el pollo deshebrado en un sartén pequeño con 2 cucharadas de su propio caldo para que quede jugoso sin usar aceite.',
@@ -217,6 +270,13 @@ const RECETAS_DETALLE = {
             '1 sobre de té de manzanilla y 1 taza de agua',
             '1 pizca mínima de sal'
         ],
+        items: [
+            { foodId: 'tortilla', qty: 2, unit: 'pza', label: 'tortillas de maíz', labelSing: 'tortilla de maíz', shortLabel: 'tortilla', role: 'energia', step: 1, min: 1, max: 4 },
+            { foodId: 'panela', qty: 60, unit: 'g', label: 'queso panela en rebanadas', shortLabel: 'queso panela', role: 'proteina', step: 20, min: 40, max: 100 },
+            { foodId: 'flor_calabaza', qty: 1, unit: 'taza', label: 'flor de calabaza limpia', role: 'volumen', step: 0.5, min: 0.5, max: 1.5 },
+            { foodId: 'te_manzanilla', qty: 1, unit: 'sobre', label: 'té de manzanilla', note: 'en 1 taza de agua', role: 'fijo' },
+            { foodId: 'sal', qty: 1, unit: 'pizca', label: 'sal mínima', role: 'fijo' }
+        ],
         steps: [
             'Limpia la flor de calabaza retirando el tallo, los sépalos verdes de la base y el pistilo del centro; enjuágala suavemente en un colador.',
             'Cuece la flor de calabaza al vapor (o en sartén tapado con 1 cucharada de agua) por 2–3 minutos hasta que se suavice.',
@@ -240,6 +300,12 @@ const RECETAS_DETALLE = {
             '1 huevo blanco (o 2 claras)',
             '1 cucharada de agua tibia y 1 pizca de canela molida',
             '½ pera madura pelada'
+        ],
+        items: [
+            { foodId: 'pan_blanco', qty: 1, unit: 'rebanada', label: 'pan blanco de caja', shortLabel: 'pan blanco', role: 'energia', step: 1, min: 1, max: 3 },
+            { foodId: 'huevo', qty: 1, unit: 'pza', label: 'huevos blancos', labelSing: 'huevo blanco', shortLabel: 'huevo', role: 'proteina', step: 1, min: 1, max: 2 },
+            { foodId: 'canela', qty: 1, unit: 'pizca', label: 'canela molida', note: 'con 1 cda de agua tibia', role: 'fijo' },
+            { foodId: 'pera', qty: 0.5, unit: 'pza', label: 'pera madura pelada', role: 'volumen', step: 0.5, min: 0.5, max: 1 }
         ],
         steps: [
             'Pela la pera, retira el centro y cuécela con 3 cucharadas de agua durante 7 minutos. Machácala con tenedor hasta obtener una papilla tibia.',
@@ -267,6 +333,13 @@ const RECETAS_DETALLE = {
             '1 rebanada de pan blanco de caja',
             '1 rajita de canela'
         ],
+        items: [
+            { foodId: 'avena', qty: 0.5, unit: 'taza', label: 'avena molida', shortLabel: 'avena', role: 'energia', step: 0.25, min: 0.25, max: 1 },
+            { foodId: 'agua', qty: 1.25, unit: 'taza', label: 'agua natural', role: 'fijo' },
+            { foodId: 'platano', qty: 0.5, unit: 'pza', label: 'plátano maduro', shortLabel: 'plátano', role: 'energia', step: 0.5, min: 0.5, max: 1 },
+            { foodId: 'pan_blanco', qty: 1, unit: 'rebanada', label: 'pan blanco de caja', shortLabel: 'pan blanco', role: 'energia', step: 1, min: 1, max: 3 },
+            { foodId: 'canela', qty: 1, unit: 'pza', label: 'rajita de canela', role: 'fijo' }
+        ],
         steps: [
             'Si usas hojuelas, licúalas 10 segundos en seco para hacerla fina tipo papilla.',
             'Hierve el agua con la canela, añade la avena molida y cocina a fuego lento removiendo sin parar durante 5–6 minutos hasta obtener textura de papilla sedosa.',
@@ -292,6 +365,12 @@ const RECETAS_DETALLE = {
             '1 taza de flor de calabaza limpia',
             '1 sobre de té de hierbabuena'
         ],
+        items: [
+            { foodId: 'pan_blanco', qty: 2, unit: 'rebanada', label: 'pan blanco de caja', shortLabel: 'pan blanco', role: 'energia', step: 1, min: 1, max: 3 },
+            { foodId: 'panela', qty: 60, unit: 'g', label: 'queso panela en láminas', shortLabel: 'queso panela', role: 'proteina', step: 20, min: 40, max: 100 },
+            { foodId: 'flor_calabaza', qty: 1, unit: 'taza', label: 'flor de calabaza limpia', role: 'volumen', step: 0.5, min: 0.5, max: 1.5 },
+            { foodId: 'te_hierbabuena', qty: 1, unit: 'sobre', label: 'té de hierbabuena', role: 'fijo' }
+        ],
         steps: [
             'Limpia y enjuaga suavemente las flores de calabaza (sin tallo ni pistilo) y cuécelas al vapor 2–3 minutos con una pizca mínima de sal.',
             'Tuesta las dos rebanadas de pan blanco en el tostador o comal seco.',
@@ -310,6 +389,11 @@ const RECETAS_DETALLE = {
             '1 manzana (golden o gala)',
             '½ taza de agua',
             '1 trocito pequeño de canela en raja'
+        ],
+        items: [
+            { foodId: 'manzana', qty: 1, unit: 'pza', label: 'manzanas', labelSing: 'manzana (golden o gala)', role: 'volumen', step: 0.5, min: 0.5, max: 1.5 },
+            { foodId: 'agua', qty: 0.5, unit: 'taza', label: 'agua natural', role: 'fijo' },
+            { foodId: 'canela', qty: 1, unit: 'pza', label: 'trocito de canela en raja', role: 'fijo' }
         ],
         steps: [
             'Pela completamente la manzana, quita el corazón y las semillas, y córtala en cubos pequeños.',
@@ -333,6 +417,10 @@ const RECETAS_DETALLE = {
             '1 porción (½ taza) de gelatina de agua preparada (manzana o uva)',
             '4 galletas tipo María sencillas sin relleno'
         ],
+        items: [
+            { foodId: 'gelatina', qty: 1, unit: 'porcion', label: 'gelatina de agua preparada', note: '(½ taza)', role: 'energia', step: 0.5, min: 1, max: 2 },
+            { foodId: 'galletas_maria', qty: 4, unit: 'pza', label: 'galletas tipo María sencillas', shortLabel: 'galletas María', role: 'energia', step: 2, min: 2, max: 8 }
+        ],
         steps: [
             'Si preparas la gelatina desde sobre, disuélvela en agua caliente según instrucciones y refrigera con anticipación en recipientes individuales.',
             'Saca tu porción 10 minutos antes de comerla para que no esté demasiado fría al entrar al estómago.',
@@ -355,6 +443,11 @@ const RECETAS_DETALLE = {
             '2 láminas delgadas de queso panela (40 g)',
             '1 vaso de agua natural tibia'
         ],
+        items: [
+            { foodId: 'pan_blanco', qty: 1, unit: 'rebanada', label: 'pan blanco de caja', shortLabel: 'pan blanco', role: 'energia', step: 1, min: 1, max: 3 },
+            { foodId: 'panela', qty: 40, unit: 'g', label: 'queso panela en láminas', shortLabel: 'queso panela', role: 'proteina', step: 20, min: 20, max: 80 },
+            { foodId: 'agua', qty: 1, unit: 'taza', label: 'vaso de agua natural tibia', role: 'fijo' }
+        ],
         steps: [
             'Tuesta el pan blanco en tostador o comal seco hasta que quede crujiente.',
             'Coloca las láminas de queso panela sobre el pan tibio para que el queso pierda el frío del refrigerador.',
@@ -368,6 +461,11 @@ const RECETAS_DETALLE = {
             '2 zanahorias medianas (aprox. 1 taza)',
             '1 pizca mínima de sal',
             '1 sobre de té de hierbabuena y 1 taza de agua'
+        ],
+        items: [
+            { foodId: 'zanahoria', qty: 2, unit: 'pza', label: 'zanahorias medianas', labelSing: 'zanahoria mediana', note: '(aprox. 1 taza)', role: 'volumen', step: 0.5, min: 1, max: 3 },
+            { foodId: 'sal', qty: 1, unit: 'pizca', label: 'sal mínima', role: 'fijo' },
+            { foodId: 'te_hierbabuena', qty: 1, unit: 'sobre', label: 'té de hierbabuena', note: 'en 1 taza de agua', role: 'fijo' }
         ],
         steps: [
             'Pela las zanahorias, corta los extremos y pártelas en bastones delgados.',
@@ -390,6 +488,10 @@ const RECETAS_DETALLE = {
             '½ plátano tabasco maduro (amarillo sin puntas verdes)',
             '3 galletas tipo María sencillas'
         ],
+        items: [
+            { foodId: 'platano', qty: 0.5, unit: 'pza', label: 'plátano tabasco maduro', shortLabel: 'plátano', role: 'energia', step: 0.5, min: 0.5, max: 1.5 },
+            { foodId: 'galletas_maria', qty: 3, unit: 'pza', label: 'galletas tipo María sencillas', shortLabel: 'galletas María', role: 'energia', step: 2, min: 2, max: 7 }
+        ],
         steps: [
             'Pela el medio plátano, colócalo en un bowl pequeño y machácalo con un tenedor hasta que quede una pasta cremosa y sin grumos.',
             'Trocea las 3 galletas María encima o úsalas para tomar porciones pequeñas del puré.',
@@ -411,6 +513,11 @@ const RECETAS_DETALLE = {
             '1 pera madura',
             '½ taza de agua',
             '1 trocito de canela en raja'
+        ],
+        items: [
+            { foodId: 'pera', qty: 1, unit: 'pza', label: 'peras maduras', labelSing: 'pera madura', role: 'volumen', step: 0.5, min: 0.5, max: 1.5 },
+            { foodId: 'agua', qty: 0.5, unit: 'taza', label: 'agua natural', role: 'fijo' },
+            { foodId: 'canela', qty: 1, unit: 'pza', label: 'trocito de canela en raja', role: 'fijo' }
         ],
         steps: [
             'Pela la pera, pártela en cuartos y retira con cuidado el centro y las semillas.',
@@ -435,6 +542,12 @@ const RECETAS_DETALLE = {
             '1 trocito de canela en raja',
             '½ cucharadita de miel o azúcar (opcional)'
         ],
+        items: [
+            { foodId: 'agua', qty: 1, unit: 'taza', label: 'agua natural', role: 'fijo' },
+            { foodId: 'maicena', qty: 1, unit: 'cda', label: 'fécula de maíz (maicena natural)', shortLabel: 'maicena', role: 'energia', step: 0.5, min: 1, max: 2 },
+            { foodId: 'canela', qty: 1, unit: 'pza', label: 'trocito de canela en raja', role: 'fijo' },
+            { foodId: 'azucar', qty: 0.5, unit: 'cdita', label: 'miel o azúcar', note: '(opcional)', role: 'fijo' }
+        ],
         steps: [
             'Separa 3 cucharadas de agua fría en un vasito y disuelve ahí la maicena hasta que no queden grumos.',
             'Pon a hervir el resto del agua en una olla pequeña junto con la canela.',
@@ -458,6 +571,11 @@ const RECETAS_DETALLE = {
             '1 pizca mínima de sal',
             '3 hojitas de perejil fresco finamente picadas'
         ],
+        items: [
+            { foodId: 'chayote', qty: 1, unit: 'taza', label: 'chayote tierno en cubitos', note: '(½ chayote)', role: 'volumen', step: 0.25, min: 0.5, max: 1.5 },
+            { foodId: 'sal', qty: 1, unit: 'pizca', label: 'sal mínima', role: 'fijo' },
+            { foodId: 'perejil', qty: 3, unit: 'hoja', label: 'hojitas de perejil fresco', role: 'fijo' }
+        ],
         steps: [
             'Pela el chayote bajo el chorro de agua, pártelo por la mitad y retira el corazón/semilla central.',
             'Córtalo en cubitos pequeños y hiérvelo (o cuece al vapor) durante 10–12 minutos hasta que quede completamente tierno.',
@@ -480,6 +598,10 @@ const RECETAS_DETALLE = {
             '1 sobre de té de manzanilla',
             '1 taza de agua caliente'
         ],
+        items: [
+            { foodId: 'galletas_avena', qty: 3, unit: 'pza', label: 'galletas suaves de avena sencillas', shortLabel: 'galletas de avena', role: 'energia', step: 1, min: 2, max: 5 },
+            { foodId: 'te_manzanilla', qty: 1, unit: 'sobre', label: 'té de manzanilla', note: 'en 1 taza de agua', role: 'fijo' }
+        ],
         steps: [
             'Calienta el agua y prepara tu taza de té de manzanilla dejando reposar el sobre 3 minutos.',
             'Disfruta las 3 galletas de avena masticando despacio y alternando con sorbos de té tibio para facilitar la hidratación de la fibra soluble.'
@@ -493,6 +615,12 @@ const RECETAS_DETALLE = {
             '½ manzana (golden o gala)',
             '½ taza de agua',
             '1 pizca de canela'
+        ],
+        items: [
+            { foodId: 'camote', qty: 0.5, unit: 'pza', label: 'camote pequeño', shortLabel: 'camote', role: 'energia', step: 0.5, min: 0.5, max: 1.5 },
+            { foodId: 'manzana', qty: 0.5, unit: 'pza', label: 'manzana', role: 'volumen', step: 0.5, min: 0.5, max: 1 },
+            { foodId: 'agua', qty: 0.5, unit: 'taza', label: 'agua natural', role: 'fijo' },
+            { foodId: 'canela', qty: 1, unit: 'pizca', label: 'pizca de canela', role: 'fijo' }
         ],
         steps: [
             'Pela el camote y la manzana (sin semillas), y córtalos en cubitos del mismo tamaño para que se cuezan parejo.',
@@ -517,6 +645,11 @@ const RECETAS_DETALLE = {
             '2 láminas delgadas de queso panela (40 g)',
             '1 vaso de agua tibia'
         ],
+        items: [
+            { foodId: 'tortilla', qty: 1, unit: 'pza', label: 'tortillas de maíz', labelSing: 'tortilla de maíz', shortLabel: 'tortilla', role: 'energia', step: 1, min: 1, max: 3 },
+            { foodId: 'panela', qty: 40, unit: 'g', label: 'queso panela en láminas', shortLabel: 'queso panela', role: 'proteina', step: 20, min: 20, max: 80 },
+            { foodId: 'agua', qty: 1, unit: 'taza', label: 'vaso de agua tibia', role: 'fijo' }
+        ],
         steps: [
             'Calienta un comal o sartén antiadherente seco a fuego bajo.',
             'Calienta la tortilla por ambos lados, coloca las láminas de queso panela en el centro y dóblala.',
@@ -530,6 +663,11 @@ const RECETAS_DETALLE = {
             '1 rebanada de pan blanco de caja',
             '½ plátano maduro',
             '1 cucharadita de agua tibia y pizca de canela'
+        ],
+        items: [
+            { foodId: 'pan_blanco', qty: 1, unit: 'rebanada', label: 'pan blanco de caja', shortLabel: 'pan blanco', role: 'energia', step: 1, min: 1, max: 2 },
+            { foodId: 'platano', qty: 0.5, unit: 'pza', label: 'plátano maduro', shortLabel: 'plátano', role: 'energia', step: 0.5, min: 0.5, max: 1 },
+            { foodId: 'canela', qty: 1, unit: 'pizca', label: 'pizca de canela y agua tibia', role: 'fijo' }
         ],
         steps: [
             'Tuesta la rebanada de pan blanco hasta que esté bien dorada y crujiente.',
@@ -559,6 +697,13 @@ const RECETAS_DETALLE = {
             '½ calabacita pelada sin semillas en cubitos',
             '1 ramita de perejil fresco, 4 tazas de agua y sal al gusto (sin ajo ni cebolla)'
         ],
+        items: [
+            { foodId: 'pollo', qty: 150, unit: 'g', label: 'pechuga de pollo sin piel', shortLabel: 'pollo', role: 'proteina', step: 20, min: 100, max: 190 },
+            { foodId: 'arroz', qty: 0.33, unit: 'taza_crudo', label: 'arroz blanco enjuagado', shortLabel: 'arroz', role: 'energia', step: 0.25, min: 0.25, max: 0.75 },
+            { foodId: 'zanahoria', qty: 1, unit: 'pza', label: 'zanahoria pelada en cubitos', role: 'volumen', step: 0.5, min: 0.5, max: 1.5 },
+            { foodId: 'calabacita', qty: 0.5, unit: 'pza', label: 'calabacita pelada sin semillas', role: 'volumen', step: 0.5, min: 0.5, max: 1 },
+            { foodId: 'perejil', qty: 1, unit: 'rama', label: 'perejil fresco', note: '4 tazas de agua y sal', role: 'fijo' }
+        ],
         steps: [
             'Coloca la pechuga de pollo en una olla mediana con el agua, el perejil y un poco de sal. Lleva a hervor y retira toda la espuma/grasa superficial con espumadera.',
             'Baja a fuego medio-bajo y cocina 15 minutos. Saca la pechuga para deshebrarla en tiritas delgadas.',
@@ -584,6 +729,12 @@ const RECETAS_DETALLE = {
             '1 papa blanca mediana pelada',
             '1 zanahoria pelada en rodajas',
             '1 ramita de perejil fresco y sal mínima'
+        ],
+        items: [
+            { foodId: 'pescado', qty: 150, unit: 'g', label: 'filete de pescado blanco', shortLabel: 'pescado', note: '(tilapia o basa)', role: 'proteina', step: 25, min: 120, max: 220 },
+            { foodId: 'papa', qty: 1, unit: 'pza', label: 'papas blancas medianas peladas', labelSing: 'papa blanca mediana pelada', shortLabel: 'papa', role: 'energia', step: 0.5, min: 0.5, max: 2 },
+            { foodId: 'zanahoria', qty: 1, unit: 'pza', label: 'zanahoria pelada en rodajas', role: 'volumen', step: 0.5, min: 0.5, max: 1.5 },
+            { foodId: 'perejil', qty: 1, unit: 'rama', label: 'perejil fresco y sal mínima', role: 'fijo' }
         ],
         steps: [
             'Corta la papa en cubos y hiérvela en una olla mediana con agua y una pizca de sal durante 15 minutos hasta que esté muy blanda.',
@@ -611,6 +762,13 @@ const RECETAS_DETALLE = {
             '½ calabacita pelada sin semillas en cubitos',
             '1 pizca de sal y 2 gotas de aceite de oliva'
         ],
+        items: [
+            { foodId: 'pollo', qty: 140, unit: 'g', label: 'pechuga de pollo en tiras', shortLabel: 'pollo', role: 'proteina', step: 20, min: 100, max: 180 },
+            { foodId: 'pasta', qty: 0.33, unit: 'paq', label: 'fideo blanco fino', shortLabel: 'fideo', note: '(≈65 g)', role: 'energia', step: 0.1667, min: 0.25, max: 0.667 },
+            { foodId: 'caldo_pollo', qty: 2.5, unit: 'taza', label: 'caldo de pollo desgrasado', role: 'fijo' },
+            { foodId: 'calabacita', qty: 0.5, unit: 'pza', label: 'calabacita pelada sin semillas', role: 'volumen', step: 0.5, min: 0.5, max: 1 },
+            { foodId: 'aceite_oliva', qty: 2, unit: 'gota', label: 'aceite de oliva y sal', role: 'fijo' }
+        ],
         steps: [
             'Pon a hervir el caldo desgrasado en una olla mediana. Agrega el fideo directo sin freír ni dorar en aceite y cuece 8 minutos hasta que esté muy blando.',
             'En los últimos 5 minutos añade los cubitos de calabacita a la sopa para que se ablanden.',
@@ -636,6 +794,14 @@ const RECETAS_DETALLE = {
             '½ calabacita pelada sin semillas en cubitos',
             '1¼ tazas de agua o caldo claro y ½ cucharadita de aceite de oliva'
         ],
+        items: [
+            { foodId: 'arroz', qty: 0.5, unit: 'taza_crudo', label: 'arroz blanco enjuagado', shortLabel: 'arroz', role: 'energia', step: 0.25, min: 0.25, max: 1 },
+            { foodId: 'pollo', qty: 140, unit: 'g', label: 'pechuga de pollo en cubitos', shortLabel: 'pollo', role: 'proteina', step: 20, min: 100, max: 180 },
+            { foodId: 'zanahoria', qty: 0.5, unit: 'pza', label: 'zanahoria pelada en cubitos', role: 'volumen', step: 0.5, min: 0.5, max: 1 },
+            { foodId: 'calabacita', qty: 0.5, unit: 'pza', label: 'calabacita pelada sin semillas', role: 'volumen', step: 0.5, min: 0.5, max: 1 },
+            { foodId: 'caldo_pollo', qty: 1.25, unit: 'taza', label: 'caldo claro o agua', role: 'fijo' },
+            { foodId: 'aceite_oliva', qty: 0.5, unit: 'cdita', label: 'aceite de oliva', role: 'energia', step: 0.5, min: 0.5, max: 2 }
+        ],
         steps: [
             'Enjuaga el arroz hasta que el agua salga clara. Ponlo en una olla con el agua/caldo, pizca de sal y los cubitos de zanahoria.',
             'Cuando hierva, tapa y cocina a fuego mínimo 12 minutos. Agrega la calabacita encima, vuelve a tapar y cocina 5 minutos más hasta absorber el líquido.',
@@ -660,6 +826,12 @@ const RECETAS_DETALLE = {
             '1 zanahoria grande pelada',
             '½ cucharadita de aceite de oliva y pizca de sal'
         ],
+        items: [
+            { foodId: 'pescado', qty: 140, unit: 'g', label: 'filete de pescado blanco', shortLabel: 'pescado', role: 'proteina', step: 25, min: 120, max: 220 },
+            { foodId: 'pasta', qty: 1, unit: 'taza_cocido', label: 'pasta blanca cocida', shortLabel: 'pasta cocida', note: '(codito o espagueti)', role: 'energia', step: 0.5, min: 0.5, max: 2 },
+            { foodId: 'zanahoria', qty: 1.25, unit: 'pza', label: 'zanahoria grande pelada', role: 'volumen', step: 0.5, min: 0.5, max: 1.5 },
+            { foodId: 'aceite_oliva', qty: 0.5, unit: 'cdita', label: 'aceite de oliva y sal', role: 'energia', step: 0.5, min: 0.5, max: 2 }
+        ],
         steps: [
             'Cuece la pasta en agua hirviendo con sal 2 minutos más de lo que indica el paquete para que quede muy blanda (no al dente); escúrrela bien y mézclala con unas gotas de aceite de oliva.',
             'Cuece la zanahoria en rodajas durante 12 minutos hasta que esté muy tierna y machácala con 2 cucharadas de agua tibia para hacer un puré suave.',
@@ -683,6 +855,13 @@ const RECETAS_DETALLE = {
             '2 cucharadas de arroz blanco ya cocido',
             '1 zanahoria y ½ chayote pelados en cubitos',
             '3 tazas de agua o caldo claro, 1 ramita de perejil y sal mínima'
+        ],
+        items: [
+            { foodId: 'carne_pavo', qty: 140, unit: 'g', label: 'carne molida magra de pavo', shortLabel: 'carne de pavo', role: 'proteina', step: 20, min: 100, max: 200 },
+            { foodId: 'arroz', qty: 2, unit: 'cda', label: 'arroz blanco cocido', shortLabel: 'arroz', role: 'energia', step: 2, min: 2, max: 8 },
+            { foodId: 'zanahoria', qty: 1, unit: 'pza', label: 'zanahoria pelada en cubitos', role: 'volumen', step: 0.5, min: 0.5, max: 1.5 },
+            { foodId: 'chayote', qty: 0.5, unit: 'pza', label: 'chayote pelado en cubitos', role: 'volumen', step: 0.5, min: 0.5, max: 1 },
+            { foodId: 'perejil', qty: 1, unit: 'rama', label: 'perejil, 3 tazas de caldo y sal', role: 'fijo' }
         ],
         steps: [
             'Mezcla en un bowl la carne molida con el arroz cocido y una pizca de sal; forma 5 o 6 bolitas pequeñas y suaves.',
@@ -709,6 +888,12 @@ const RECETAS_DETALLE = {
             '½ calabacita pelada sin semillas',
             'Pizca mínima de sal'
         ],
+        items: [
+            { foodId: 'pollo', qty: 135, unit: 'g', label: 'pechuga de pollo en medallón', shortLabel: 'pollo', role: 'proteina', step: 20, min: 100, max: 180 },
+            { foodId: 'camote', qty: 1, unit: 'pza', label: 'camotes pequeños pelados', labelSing: 'camote pequeño pelado', shortLabel: 'camote', role: 'energia', step: 0.5, min: 0.5, max: 2 },
+            { foodId: 'calabacita', qty: 0.5, unit: 'pza', label: 'calabacita pelada sin semillas', role: 'volumen', step: 0.5, min: 0.5, max: 1 },
+            { foodId: 'sal', qty: 1, unit: 'pizca', label: 'sal mínima', role: 'fijo' }
+        ],
         steps: [
             'Corta el camote pelado en cubos y hiérvelo en olla mediana con agua por 15 minutos hasta que esté muy suave.',
             'Escurre el camote guardando 3 cucharadas de su agua de cocción y machácalo hasta lograr un puré cremoso y aterciopelado.',
@@ -734,6 +919,13 @@ const RECETAS_DETALLE = {
             '1 zanahoria pelada en cuadritos finos',
             '1¾ tazas de agua o caldo claro y ½ cucharadita de aceite de oliva'
         ],
+        items: [
+            { foodId: 'arroz', qty: 0.5, unit: 'taza_crudo', label: 'arroz blanco enjuagado', shortLabel: 'arroz', role: 'energia', step: 0.25, min: 0.25, max: 1 },
+            { foodId: 'atun', qty: 1, unit: 'lata', label: 'atún en agua escurrido', shortLabel: 'atún', role: 'proteina', step: 0.25, min: 0.5, max: 1.5 },
+            { foodId: 'zanahoria', qty: 1, unit: 'pza', label: 'zanahoria pelada en cuadritos', role: 'volumen', step: 0.5, min: 0.5, max: 1.5 },
+            { foodId: 'caldo_pollo', qty: 1.75, unit: 'taza', label: 'agua o caldo claro', role: 'fijo' },
+            { foodId: 'aceite_oliva', qty: 0.5, unit: 'cdita', label: 'aceite de oliva', role: 'energia', step: 0.5, min: 0.5, max: 2 }
+        ],
         steps: [
             'Cuece el arroz enjuagado con el agua/caldo, la zanahoria en cuadritos y pizca de sal durante 15 minutos a fuego bajo hasta que quede ligeramente caldoso y muy suave.',
             'Escurre perfectamente el atún en agua usando un colador y desmenúzalo con tenedor.',
@@ -758,6 +950,13 @@ const RECETAS_DETALLE = {
             '1 papa pequeña y ½ chayote pelados en cubitos',
             '3 cucharadas de caldo de pollo desgrasado'
         ],
+        items: [
+            { foodId: 'tortilla', qty: 2, unit: 'pza', label: 'tortillas de maíz', labelSing: 'tortilla de maíz', shortLabel: 'tortilla', role: 'energia', step: 1, min: 1, max: 5 },
+            { foodId: 'pollo', qty: 120, unit: 'g', label: 'pechuga de pollo deshebrada', shortLabel: 'pollo', role: 'proteina', step: 20, min: 80, max: 160 },
+            { foodId: 'papa', qty: 1, unit: 'pza', label: 'papas pequeñas peladas', labelSing: 'papa pequeña pelada', shortLabel: 'papa', role: 'energia', step: 0.5, min: 0.5, max: 2 },
+            { foodId: 'chayote', qty: 0.5, unit: 'pza', label: 'chayote pelado en cubitos', role: 'volumen', step: 0.5, min: 0.5, max: 1 },
+            { foodId: 'caldo_pollo', qty: 3, unit: 'cda', label: 'caldo de pollo desgrasado', role: 'fijo' }
+        ],
         steps: [
             'Cuece los cubitos de papa y chayote al vapor (o hervidos) durante 12–14 minutos hasta que estén muy suaves; escurre y agrega pizca mínima de sal.',
             'Calienta la pechuga deshebrada en una olla pequeña con las 3 cucharadas de caldo para que esté tibia y jugosa.',
@@ -781,6 +980,13 @@ const RECETAS_DETALLE = {
             '½ papa blanca pelada en láminas muy delgadas',
             '½ calabacita pelada sin semillas en rodajas finas',
             '1 ramita de perejil fresco, pizca de sal y 1 cuadro de papel aluminio'
+        ],
+        items: [
+            { foodId: 'pescado', qty: 150, unit: 'g', label: 'filete de pescado blanco', shortLabel: 'pescado', role: 'proteina', step: 25, min: 120, max: 220 },
+            { foodId: 'papa', qty: 0.5, unit: 'pza', label: 'papa blanca en láminas', shortLabel: 'papa', role: 'energia', step: 0.5, min: 0.5, max: 2 },
+            { foodId: 'calabacita', qty: 0.5, unit: 'pza', label: 'calabacita pelada en rodajas', role: 'volumen', step: 0.5, min: 0.5, max: 1 },
+            { foodId: 'perejil', qty: 1, unit: 'rama', label: 'perejil fresco y sal', role: 'fijo' },
+            { foodId: 'papel_aluminio', qty: 1, unit: 'cuadro', label: 'papel aluminio', role: 'fijo' }
         ],
         steps: [
             'Extiende el papel aluminio y coloca al centro una cama con las láminas delgadas de papa (cortarlas muy finas asegura que se cuezan rápido).',
@@ -807,6 +1013,13 @@ const RECETAS_DETALLE = {
             '1 cucharadita de mayonesa ligera o con aceite de oliva',
             '2 rebanadas de pan blanco de caja (para tostar)'
         ],
+        items: [
+            { foodId: 'atun', qty: 1, unit: 'lata', label: 'atún en agua bien escurrido', shortLabel: 'atún', note: '(140 g)', role: 'proteina', step: 0.25, min: 0.75, max: 1.5 },
+            { foodId: 'papa', qty: 1, unit: 'pza', label: 'papas pequeñas peladas', labelSing: 'papa pequeña pelada', shortLabel: 'papa', role: 'energia', step: 0.5, min: 0.5, max: 2 },
+            { foodId: 'zanahoria', qty: 0.5, unit: 'pza', label: 'zanahoria pelada en cubitos', role: 'volumen', step: 0.5, min: 0.5, max: 1 },
+            { foodId: 'mayonesa', qty: 1, unit: 'cdita', label: 'mayonesa ligera o con oliva', shortLabel: 'mayonesa', role: 'energia', step: 0.5, min: 0.5, max: 2 },
+            { foodId: 'pan_blanco', qty: 2, unit: 'rebanada', label: 'pan blanco de caja (tostado)', shortLabel: 'pan blanco', role: 'energia', step: 1, min: 1, max: 3 }
+        ],
         steps: [
             'Cuece la papa y la zanahoria en cubitos en agua hirviendo con pizca de sal durante 12–14 minutos hasta que estén muy suaves; escúrrelas y deja entibiar.',
             'Escurre perfectamente el atún en agua con un colador.',
@@ -832,6 +1045,13 @@ const RECETAS_DETALLE = {
             '50 g de queso panela en rebanadas delgadas',
             '½ taza de caldo de pollo desgrasado (opcional para acompañar)'
         ],
+        items: [
+            { foodId: 'tortilla', qty: 2, unit: 'pza', label: 'tortillas de maíz', labelSing: 'tortilla de maíz', shortLabel: 'tortilla', role: 'energia', step: 1, min: 1, max: 5 },
+            { foodId: 'pollo', qty: 90, unit: 'g', label: 'pechuga de pollo deshebrada', shortLabel: 'pollo', role: 'proteina', step: 20, min: 60, max: 140 },
+            { foodId: 'flor_calabaza', qty: 1, unit: 'taza', label: 'flor de calabaza limpia', role: 'volumen', step: 0.5, min: 0.5, max: 1.5 },
+            { foodId: 'panela', qty: 50, unit: 'g', label: 'queso panela en rebanadas', shortLabel: 'queso panela', role: 'proteina', step: 20, min: 30, max: 90 },
+            { foodId: 'caldo_pollo', qty: 0.5, unit: 'taza', label: 'caldo de pollo desgrasado', note: '(opcional)', role: 'fijo' }
+        ],
         steps: [
             'Limpia la flor de calabaza (sin tallos ni pistilo) y cuécela al vapor 2–3 minutos hasta suavizar.',
             'Entibia el pollo deshebrado con 1 cucharada de caldo para que no esté seco.',
@@ -855,6 +1075,12 @@ const RECETAS_DETALLE = {
             '1 camote mediano pelado en cubos',
             '½ calabacita pelada sin semillas',
             '3 cucharadas de caldo claro desgrasado o agua de cocción'
+        ],
+        items: [
+            { foodId: 'pescado', qty: 150, unit: 'g', label: 'filete de pescado blanco', shortLabel: 'pescado', role: 'proteina', step: 25, min: 120, max: 220 },
+            { foodId: 'camote', qty: 1, unit: 'pza', label: 'camotes medianos pelados', labelSing: 'camote mediano pelado', shortLabel: 'camote', role: 'energia', step: 0.5, min: 0.5, max: 2 },
+            { foodId: 'calabacita', qty: 0.5, unit: 'pza', label: 'calabacita pelada sin semillas', role: 'volumen', step: 0.5, min: 0.5, max: 1 },
+            { foodId: 'caldo_pollo', qty: 3, unit: 'cda', label: 'caldo claro o agua de cocción', role: 'fijo' }
         ],
         steps: [
             'Hierve los cubos de camote en agua durante 15 minutos hasta que estén completamente tiernos.',
@@ -881,6 +1107,13 @@ const RECETAS_DETALLE = {
             '1 taza de flor de calabaza limpia picada',
             '½ chayote pelado en cubitos pequeños'
         ],
+        items: [
+            { foodId: 'pasta', qty: 0.33, unit: 'paq', label: 'fideo blanco fino', shortLabel: 'fideo', role: 'energia', step: 0.1667, min: 0.25, max: 0.667 },
+            { foodId: 'caldo_pollo', qty: 3, unit: 'taza', label: 'caldo de pollo desgrasado', role: 'fijo' },
+            { foodId: 'pollo', qty: 100, unit: 'g', label: 'pechuga de pollo en tiritas', shortLabel: 'pollo', role: 'proteina', step: 20, min: 80, max: 160 },
+            { foodId: 'flor_calabaza', qty: 1, unit: 'taza', label: 'flor de calabaza picada', role: 'volumen', step: 0.5, min: 0.5, max: 1.5 },
+            { foodId: 'chayote', qty: 0.5, unit: 'pza', label: 'chayote pelado en cubitos', role: 'volumen', step: 0.5, min: 0.5, max: 1 }
+        ],
         steps: [
             'Pon a hervir el caldo desgrasado en una olla mediana junto con los cubitos de chayote durante 6 minutos.',
             'Añade el fideo directo (sin freír en aceite) y cuece 8 minutos a fuego medio hasta que quede muy blando.',
@@ -905,6 +1138,13 @@ const RECETAS_DETALLE = {
             '1 taza de flor de calabaza limpia',
             '½ taza de arroz blanco cocido para acompañar',
             '2 gotas de aceite de oliva'
+        ],
+        items: [
+            { foodId: 'tortilla', qty: 2, unit: 'pza', label: 'tortillas de maíz', labelSing: 'tortilla de maíz', shortLabel: 'tortilla', role: 'energia', step: 1, min: 1, max: 4 },
+            { foodId: 'atun', qty: 1, unit: 'lata', label: 'atún en agua escurrido', shortLabel: 'atún', role: 'proteina', step: 0.25, min: 0.75, max: 1.5 },
+            { foodId: 'flor_calabaza', qty: 1, unit: 'taza', label: 'flor de calabaza limpia', role: 'volumen', step: 0.5, min: 0.5, max: 1.5 },
+            { foodId: 'arroz', qty: 0.5, unit: 'taza_cocido', label: 'arroz blanco cocido', shortLabel: 'arroz cocido', role: 'energia', step: 0.25, min: 0.5, max: 1.5 },
+            { foodId: 'aceite_oliva', qty: 2, unit: 'gota', label: 'aceite de oliva', role: 'fijo' }
         ],
         steps: [
             'Limpia la flor de calabaza y saltea suavemente en sartén antiadherente con 2 gotas de aceite y 1 cucharada de agua durante 2 minutos hasta que se ablande.',
@@ -932,6 +1172,10 @@ const RECETAS_DETALLE = {
             '1 paquetito (4 a 6 piezas) de galletas saladas sencillas sin mantequilla',
             '1 sobre de té de manzanilla y 1 taza de agua'
         ],
+        items: [
+            { foodId: 'galletas_saladas', qty: 1, unit: 'paquetito', label: 'galletas saladas sencillas', shortLabel: 'galletas saladas', note: '(4 a 6 piezas)', role: 'energia', step: 0.5, min: 1, max: 2 },
+            { foodId: 'te_manzanilla', qty: 1, unit: 'sobre', label: 'té de manzanilla', note: 'en 1 taza de agua', role: 'fijo' }
+        ],
         steps: [
             'Calienta el agua y prepara el té de manzanilla dejando reposar el sobre 3 minutos.',
             'Come las galletas saladas lentamente alternando con sorbos de té tibio para calmar espasmos de la tarde.'
@@ -944,6 +1188,11 @@ const RECETAS_DETALLE = {
             '1 manzana (golden o gala)',
             '2 cucharadas de agua',
             '1 pizquita de canela molida o en raja'
+        ],
+        items: [
+            { foodId: 'manzana', qty: 1, unit: 'pza', label: 'manzanas', labelSing: 'manzana (golden o gala)', role: 'volumen', step: 0.5, min: 0.5, max: 1.5 },
+            { foodId: 'agua', qty: 2, unit: 'cda', label: 'agua natural', role: 'fijo' },
+            { foodId: 'canela', qty: 1, unit: 'pizca', label: 'canela molida o en raja', role: 'fijo' }
         ],
         steps: [
             'Pela la manzana, córtala por la mitad y retira el corazón y semillas con una cucharita.',
@@ -967,6 +1216,10 @@ const RECETAS_DETALLE = {
             '½ taza de yogur natural deslactosado sin azúcar',
             '3 galletas tipo María sencillas'
         ],
+        items: [
+            { foodId: 'yogur', qty: 0.5, unit: 'taza', label: 'yogur natural deslactosado', shortLabel: 'yogur', role: 'proteina', step: 0.25, min: 0.5, max: 1 },
+            { foodId: 'galletas_maria', qty: 3, unit: 'pza', label: 'galletas tipo María sencillas', shortLabel: 'galletas María', role: 'energia', step: 2, min: 2, max: 7 }
+        ],
         steps: [
             'Saca el yogur del refrigerador 10 minutos antes para comerlo a temperatura ambiente.',
             'Trocea las 3 galletas María dentro del bowl, mezcla suavemente y disfruta despacio.'
@@ -979,6 +1232,11 @@ const RECETAS_DETALLE = {
             '1 papa blanca pequeña (aprox. ½ taza cocida)',
             '2 a 3 cucharadas de agua tibia de cocción',
             '1 pizca mínima de sal'
+        ],
+        items: [
+            { foodId: 'papa', qty: 1, unit: 'pza', label: 'papas blancas pequeñas', labelSing: 'papa blanca pequeña', shortLabel: 'papa', role: 'energia', step: 0.5, min: 0.5, max: 2 },
+            { foodId: 'agua', qty: 3, unit: 'cda', label: 'agua tibia de cocción', role: 'fijo' },
+            { foodId: 'sal', qty: 1, unit: 'pizca', label: 'sal mínima', role: 'fijo' }
         ],
         steps: [
             'Pela la papa, córtala en cubos pequeños y hiérvela en agua durante 12–14 minutos hasta que esté completamente suave.',
@@ -1002,6 +1260,11 @@ const RECETAS_DETALLE = {
             '2 cucharadas de agua tibia de cocción',
             '1 pizca suave de canela'
         ],
+        items: [
+            { foodId: 'camote', qty: 0.75, unit: 'pza', label: 'camote mediano pelado', shortLabel: 'camote', role: 'energia', step: 0.5, min: 0.5, max: 1.5 },
+            { foodId: 'agua', qty: 2, unit: 'cda', label: 'agua tibia de cocción', role: 'fijo' },
+            { foodId: 'canela', qty: 1, unit: 'pizca', label: 'pizca suave de canela', role: 'fijo' }
+        ],
         steps: [
             'Pela el camote, pártelo en cubitos y hiérvelo 12–14 minutos hasta que esté muy blando.',
             'Escurre y machaca finamente con 2 cucharadas de su agua tibia hasta lograr un puré cremoso.',
@@ -1024,6 +1287,11 @@ const RECETAS_DETALLE = {
             '4 galletas saladas sencillas sin mantequilla',
             '1 sobre de té de tila y 1 taza de agua'
         ],
+        items: [
+            { foodId: 'jamon_pavo', qty: 2, unit: 'rebanada', label: 'pechuga de pavo natural', shortLabel: 'pavo', role: 'proteina', step: 1, min: 1, max: 4 },
+            { foodId: 'galletas_saladas', qty: 4, unit: 'pza', label: 'galletas saladas sencillas', shortLabel: 'galletas saladas', role: 'energia', step: 2, min: 2, max: 8 },
+            { foodId: 'te_tila', qty: 1, unit: 'sobre', label: 'té de tila', note: 'en 1 taza de agua', role: 'fijo' }
+        ],
         steps: [
             'Prepara una taza de té de tila tibio dejando infusionar 3 minutos.',
             'Enrolla las 2 rebanadas de pechuga de pavo (puedes entibiarlas 15 segundos en el comal si prefieres evitar alimentos fríos).',
@@ -1037,6 +1305,10 @@ const RECETAS_DETALLE = {
             '1 rebanada de pan blanco de caja',
             '½ plátano tabasco maduro'
         ],
+        items: [
+            { foodId: 'pan_blanco', qty: 1, unit: 'rebanada', label: 'pan blanco de caja', shortLabel: 'pan blanco', role: 'energia', step: 1, min: 1, max: 2 },
+            { foodId: 'platano', qty: 0.5, unit: 'pza', label: 'plátano tabasco maduro', shortLabel: 'plátano', role: 'energia', step: 0.5, min: 0.5, max: 1 }
+        ],
         steps: [
             'Tuesta el pan blanco hasta que quede crujiente y tibio.',
             'Machaca el medio plátano con un tenedor hasta que quede cremoso.',
@@ -1049,6 +1321,10 @@ const RECETAS_DETALLE = {
         ingredients: [
             '1 porción (½ taza) de gelatina de agua (manzana o uva)',
             '½ pera madura pelada'
+        ],
+        items: [
+            { foodId: 'gelatina', qty: 1, unit: 'porcion', label: 'gelatina de agua', note: '(½ taza)', role: 'energia', step: 0.5, min: 1, max: 2 },
+            { foodId: 'pera', qty: 0.5, unit: 'pza', label: 'pera madura pelada', role: 'volumen', step: 0.5, min: 0.5, max: 1 }
         ],
         steps: [
             'Pela la media pera, quita semillas y córtala en cubitos pequeños. Cuécela 6 minutos con 3 cucharadas de agua hasta que quede tierna y deja enfriar a temperatura ambiente.',
@@ -1070,6 +1346,11 @@ const RECETAS_DETALLE = {
             '3 galletas suaves de avena sencillas',
             '½ pera madura pelada',
             '1 sobre de té de manzanilla y pizca de canela'
+        ],
+        items: [
+            { foodId: 'galletas_avena', qty: 3, unit: 'pza', label: 'galletas suaves de avena sencillas', shortLabel: 'galletas de avena', role: 'energia', step: 1, min: 2, max: 5 },
+            { foodId: 'pera', qty: 0.5, unit: 'pza', label: 'pera madura pelada', role: 'volumen', step: 0.5, min: 0.5, max: 1 },
+            { foodId: 'te_manzanilla', qty: 1, unit: 'sobre', label: 'té de manzanilla y canela', role: 'fijo' }
         ],
         steps: [
             'Pela la media pera, quita el centro y cuécela en olla pequeña con 3 cucharadas de agua por 7 minutos.',
@@ -1093,6 +1374,11 @@ const RECETAS_DETALLE = {
             '1 rebanada de pan blanco de caja',
             '2 cucharadas de agua tibia y pizca de canela'
         ],
+        items: [
+            { foodId: 'camote', qty: 0.5, unit: 'pza', label: 'camote pelado en cubos', shortLabel: 'camote', role: 'energia', step: 0.5, min: 0.5, max: 1.5 },
+            { foodId: 'pan_blanco', qty: 1, unit: 'rebanada', label: 'pan blanco de caja', shortLabel: 'pan blanco', role: 'energia', step: 1, min: 1, max: 2 },
+            { foodId: 'canela', qty: 1, unit: 'pizca', label: 'pizca de canela y agua tibia', role: 'fijo' }
+        ],
         steps: [
             'Hierve el camote en cubitos durante 12–14 minutos hasta que se deshaga con facilidad.',
             'Machaca muy fino (o licúa) con 2 cucharadas de su agua de cocción y una pizca de canela hasta lograr textura de papilla caliente.',
@@ -1114,6 +1400,11 @@ const RECETAS_DETALLE = {
             '1 tortilla de maíz',
             '½ taza de flor de calabaza limpia',
             '1 pizca mínima de sal'
+        ],
+        items: [
+            { foodId: 'tortilla', qty: 1, unit: 'pza', label: 'tortillas de maíz', labelSing: 'tortilla de maíz', shortLabel: 'tortilla', role: 'energia', step: 1, min: 1, max: 3 },
+            { foodId: 'flor_calabaza', qty: 0.5, unit: 'taza', label: 'flor de calabaza limpia', role: 'volumen', step: 0.5, min: 0.5, max: 1 },
+            { foodId: 'sal', qty: 1, unit: 'pizca', label: 'sal mínima', role: 'fijo' }
         ],
         steps: [
             'Limpia la flor de calabaza (sin tallo ni pistilo) y cuécela al vapor 2–3 minutos con una pizca mínima de sal.',
@@ -1137,6 +1428,11 @@ const RECETAS_DETALLE = {
             '2 rebanadas delgadas de queso panela (40 g)',
             '1 sobre de té de hierbabuena y 1 taza de agua'
         ],
+        items: [
+            { foodId: 'pan_blanco', qty: 1, unit: 'rebanada', label: 'pan blanco de caja', shortLabel: 'pan blanco', role: 'energia', step: 1, min: 1, max: 2 },
+            { foodId: 'panela', qty: 40, unit: 'g', label: 'queso panela en rebanadas', shortLabel: 'queso panela', role: 'proteina', step: 20, min: 20, max: 80 },
+            { foodId: 'te_hierbabuena', qty: 1, unit: 'sobre', label: 'té de hierbabuena', note: 'en 1 taza de agua', role: 'fijo' }
+        ],
         steps: [
             'Prepara tu té de hierbabuena tibio.',
             'Tuesta la rebanada de pan blanco y coloca encima las láminas de queso panela (puedes entibiar el queso 30 segundos en el comal seco).',
@@ -1156,6 +1452,12 @@ const RECETAS_DETALLE = {
             '1 rebanada de pechuga de pavo natural baja en sodio',
             '1 sobre de té de manzanilla y 1 taza de agua'
         ],
+        items: [
+            { foodId: 'pan_blanco', qty: 2, unit: 'rebanada', label: 'pan blanco de caja', shortLabel: 'pan blanco', role: 'energia', step: 1, min: 1, max: 3 },
+            { foodId: 'panela', qty: 50, unit: 'g', label: 'queso panela en láminas', shortLabel: 'queso panela', role: 'proteina', step: 20, min: 40, max: 90 },
+            { foodId: 'jamon_pavo', qty: 1, unit: 'rebanada', label: 'pechuga de pavo natural', shortLabel: 'pavo', role: 'proteina', step: 1, min: 1, max: 3 },
+            { foodId: 'te_manzanilla', qty: 1, unit: 'sobre', label: 'té de manzanilla', note: 'en 1 taza de agua', role: 'fijo' }
+        ],
         steps: [
             'Tuesta ligeramente las 2 rebanadas de pan blanco en el tostador o comal seco.',
             'Entibia el queso panela y la rebanada de pavo 30 segundos en el comal seco para que el sándwich quede tibio y reconfortante.',
@@ -1170,6 +1472,12 @@ const RECETAS_DETALLE = {
             '80 g de pechuga de pollo cocida y deshebrada',
             '½ zanahoria pelada en cubitos pequeños',
             '2½ tazas de caldo de pollo desgrasado ligero'
+        ],
+        items: [
+            { foodId: 'arroz', qty: 0.33, unit: 'taza_crudo', label: 'arroz blanco enjuagado', shortLabel: 'arroz', role: 'energia', step: 0.25, min: 0.25, max: 0.75 },
+            { foodId: 'pollo', qty: 80, unit: 'g', label: 'pechuga de pollo deshebrada', shortLabel: 'pollo', role: 'proteina', step: 20, min: 60, max: 140 },
+            { foodId: 'zanahoria', qty: 0.5, unit: 'pza', label: 'zanahoria pelada en cubitos', role: 'volumen', step: 0.5, min: 0.5, max: 1 },
+            { foodId: 'caldo_pollo', qty: 2.5, unit: 'taza', label: 'caldo de pollo desgrasado', role: 'fijo' }
         ],
         steps: [
             'Pon a hervir el caldo desgrasado con la zanahoria en cubitos y el arroz blanco enjuagado.',
@@ -1195,6 +1503,12 @@ const RECETAS_DETALLE = {
             '½ calabacita pelada sin semillas',
             '1 pizca mínima de sal'
         ],
+        items: [
+            { foodId: 'papa', qty: 1, unit: 'pza', label: 'papas blancas pequeñas peladas', labelSing: 'papa blanca pequeña pelada', shortLabel: 'papa', role: 'energia', step: 0.5, min: 0.5, max: 2 },
+            { foodId: 'huevo', qty: 1, unit: 'pza', label: 'huevos blancos', labelSing: 'huevo blanco', shortLabel: 'huevo', role: 'proteina', step: 1, min: 1, max: 2 },
+            { foodId: 'calabacita', qty: 0.5, unit: 'pza', label: 'calabacita pelada sin semillas', role: 'volumen', step: 0.5, min: 0.5, max: 1 },
+            { foodId: 'sal', qty: 1, unit: 'pizca', label: 'sal mínima', role: 'fijo' }
+        ],
         steps: [
             'Hierve la papa en cubos durante 13–14 minutos hasta que quede muy blanda; machácala con 2 cucharadas de su agua de cocción y una pizca de sal.',
             'En otra olla pequeña, cuece el huevo en agua hirviendo durante 9 minutos, pélalo bajo agua tibia y córtalo en cuartos.',
@@ -1218,6 +1532,12 @@ const RECETAS_DETALLE = {
             '1 papa pequeña pelada en cubos',
             '1½ tazas de caldo de pollo desgrasado',
             '1 rebanada de pan blanco tostado en cuadritos'
+        ],
+        items: [
+            { foodId: 'zanahoria', qty: 1, unit: 'pza', label: 'zanahoria mediana pelada', role: 'volumen', step: 0.5, min: 0.5, max: 1.5 },
+            { foodId: 'papa', qty: 1, unit: 'pza', label: 'papas pequeñas peladas', labelSing: 'papa pequeña pelada', shortLabel: 'papa', role: 'energia', step: 0.5, min: 0.5, max: 2 },
+            { foodId: 'caldo_pollo', qty: 1.5, unit: 'taza', label: 'caldo de pollo desgrasado', role: 'fijo' },
+            { foodId: 'pan_blanco', qty: 1, unit: 'rebanada', label: 'pan blanco tostado', shortLabel: 'pan tostado', role: 'energia', step: 1, min: 1, max: 3 }
         ],
         steps: [
             'Hierve la zanahoria y la papa en el caldo de pollo desgrasado durante 15 minutos hasta que estén completamente suaves.',
@@ -1243,6 +1563,12 @@ const RECETAS_DETALLE = {
             '1½ tazas de caldo de pollo desgrasado',
             '1 rebanada de pan blanco tostado en cuadritos'
         ],
+        items: [
+            { foodId: 'calabacita', qty: 1, unit: 'pza', label: 'calabacita mediana pelada', role: 'volumen', step: 0.5, min: 0.5, max: 1.5 },
+            { foodId: 'chayote', qty: 0.5, unit: 'pza', label: 'chayote pelado sin corazón', role: 'volumen', step: 0.5, min: 0.5, max: 1 },
+            { foodId: 'caldo_pollo', qty: 1.5, unit: 'taza', label: 'caldo de pollo desgrasado', role: 'fijo' },
+            { foodId: 'pan_blanco', qty: 1, unit: 'rebanada', label: 'pan blanco tostado', shortLabel: 'pan tostado', role: 'energia', step: 1, min: 1, max: 3 }
+        ],
         steps: [
             'Corta la calabacita y el chayote en cubos y hiérvelos en el caldo desgrasado durante 12–14 minutos hasta que estén muy blandos.',
             'Licúa todo hasta obtener una crema verde suave y uniforme (si queda espesa, añade un chorrito de agua tibia).',
@@ -1265,6 +1591,12 @@ const RECETAS_DETALLE = {
             '2½ tazas de caldo de pollo desgrasado (sin jitomate)',
             '1 huevo blanco',
             '½ zanahoria pelada en cuadritos diminutos'
+        ],
+        items: [
+            { foodId: 'pasta', qty: 0.33, unit: 'taza_crudo', label: 'pasta blanca pequeña', shortLabel: 'pasta', note: '(letras o estrellitas)', role: 'energia', step: 0.25, min: 0.25, max: 0.75 },
+            { foodId: 'caldo_pollo', qty: 2.5, unit: 'taza', label: 'caldo de pollo desgrasado', role: 'fijo' },
+            { foodId: 'huevo', qty: 1, unit: 'pza', label: 'huevos blancos', labelSing: 'huevo blanco', shortLabel: 'huevo', role: 'proteina', step: 1, min: 1, max: 2 },
+            { foodId: 'zanahoria', qty: 0.5, unit: 'pza', label: 'zanahoria en cuadritos diminutos', role: 'volumen', step: 0.5, min: 0.5, max: 1 }
         ],
         steps: [
             'Pon a hervir el caldo desgrasado con los cuadritos de zanahoria durante 5 minutos.',
@@ -1290,6 +1622,12 @@ const RECETAS_DETALLE = {
             '½ cucharadita de aceite de oliva',
             '1 sobre de té de tila'
         ],
+        items: [
+            { foodId: 'pescado', qty: 100, unit: 'g', label: 'filete de pescado blanco', shortLabel: 'pescado', role: 'proteina', step: 25, min: 100, max: 175 },
+            { foodId: 'arroz', qty: 0.5, unit: 'taza_cocido', label: 'arroz blanco caldoso cocido', shortLabel: 'arroz cocido', role: 'energia', step: 0.25, min: 0.5, max: 1.5 },
+            { foodId: 'aceite_oliva', qty: 0.5, unit: 'cdita', label: 'aceite de oliva', role: 'energia', step: 0.5, min: 0.5, max: 1.5 },
+            { foodId: 'te_tila', qty: 1, unit: 'sobre', label: 'té de tila', role: 'fijo' }
+        ],
         steps: [
             'Cuece el filete de pescado al vapor durante 8–10 minutos con una pizca mínima de sal hasta que se desmenuce con facilidad.',
             'Calienta el arroz blanco con un chorrito de agua o caldo claro para que quede caldosito y suave.',
@@ -1312,6 +1650,12 @@ const RECETAS_DETALLE = {
             '2 rebanadas de pan blanco de caja',
             '1 papa pequeña pelada (para puré ligero)',
             '1 sobre de té de manzanilla'
+        ],
+        items: [
+            { foodId: 'atun', qty: 0.65, unit: 'lata', label: 'atún en agua bien escurrido', shortLabel: 'atún', role: 'proteina', step: 0.25, min: 0.5, max: 1.25 },
+            { foodId: 'pan_blanco', qty: 2, unit: 'rebanada', label: 'pan blanco de caja', shortLabel: 'pan blanco', role: 'energia', step: 1, min: 1, max: 3 },
+            { foodId: 'papa', qty: 1, unit: 'pza', label: 'papas pequeñas peladas', labelSing: 'papa pequeña pelada', shortLabel: 'papa', role: 'energia', step: 0.5, min: 0.5, max: 1.5 },
+            { foodId: 'te_manzanilla', qty: 1, unit: 'sobre', label: 'té de manzanilla', role: 'fijo' }
         ],
         steps: [
             'Hierve la papa en cubitos durante 13 minutos y machácala con 2 cucharadas de agua tibia de cocción y pizca mínima de sal.',
@@ -1337,6 +1681,12 @@ const RECETAS_DETALLE = {
             '1 taza de flor de calabaza limpia',
             '1 sobre de té de tila o manzanilla'
         ],
+        items: [
+            { foodId: 'tortilla', qty: 2, unit: 'pza', label: 'tortillas de maíz', labelSing: 'tortilla de maíz', shortLabel: 'tortilla', role: 'energia', step: 1, min: 1, max: 4 },
+            { foodId: 'panela', qty: 60, unit: 'g', label: 'queso panela en láminas', shortLabel: 'queso panela', role: 'proteina', step: 20, min: 40, max: 100 },
+            { foodId: 'flor_calabaza', qty: 1, unit: 'taza', label: 'flor de calabaza limpia', role: 'volumen', step: 0.5, min: 0.5, max: 1.5 },
+            { foodId: 'te_tila', qty: 1, unit: 'sobre', label: 'té de tila o manzanilla', role: 'fijo' }
+        ],
         steps: [
             'Limpia la flor de calabaza retirando tallos y pistilo; cuécela al vapor 2–3 minutos con una pizca mínima de sal.',
             'Calienta las tortillas de maíz en un comal seco a fuego bajo.',
@@ -1361,6 +1711,12 @@ const RECETAS_DETALLE = {
             '1 cucharadita de mayonesa ligera o con aceite de oliva',
             '1 sobre de té de manzanilla'
         ],
+        items: [
+            { foodId: 'pan_blanco', qty: 2, unit: 'rebanada', label: 'pan blanco de caja', shortLabel: 'pan blanco', role: 'energia', step: 1, min: 1, max: 3 },
+            { foodId: 'atun', qty: 0.75, unit: 'lata', label: 'atún en agua bien escurrido', shortLabel: 'atún', role: 'proteina', step: 0.25, min: 0.5, max: 1.25 },
+            { foodId: 'mayonesa', qty: 1, unit: 'cdita', label: 'mayonesa ligera o con oliva', shortLabel: 'mayonesa', role: 'energia', step: 0.5, min: 0.5, max: 2 },
+            { foodId: 'te_manzanilla', qty: 1, unit: 'sobre', label: 'té de manzanilla', role: 'fijo' }
+        ],
         steps: [
             'Tuesta las dos rebanadas de pan blanco en tostador o comal seco.',
             'Escurre el atún perfectamente en un colador y mézclalo con la cucharadita de mayonesa ligera para darle suavidad.',
@@ -1375,6 +1731,13 @@ const RECETAS_DETALLE = {
             '80 g de pechuga de pollo cocida y deshebrada fina',
             '1½ tazas de caldo de pollo desgrasado',
             '1 rebanada de pan blanco tostado en cuadritos'
+        ],
+        items: [
+            { foodId: 'papa', qty: 1, unit: 'pza', label: 'papas pequeñas peladas', labelSing: 'papa pequeña pelada', shortLabel: 'papa', role: 'energia', step: 0.5, min: 0.5, max: 2 },
+            { foodId: 'zanahoria', qty: 1, unit: 'pza', label: 'zanahoria pelada en cubos', role: 'volumen', step: 0.5, min: 0.5, max: 1.5 },
+            { foodId: 'pollo', qty: 80, unit: 'g', label: 'pechuga de pollo deshebrada', shortLabel: 'pollo', role: 'proteina', step: 20, min: 60, max: 140 },
+            { foodId: 'caldo_pollo', qty: 1.5, unit: 'taza', label: 'caldo de pollo desgrasado', role: 'fijo' },
+            { foodId: 'pan_blanco', qty: 1, unit: 'rebanada', label: 'pan blanco tostado', shortLabel: 'pan tostado', role: 'energia', step: 1, min: 1, max: 3 }
         ],
         steps: [
             'Hierve la papa y la zanahoria en el caldo de pollo desgrasado durante 15 minutos hasta que estén completamente suaves.',
@@ -1398,6 +1761,12 @@ const RECETAS_DETALLE = {
             '1 huevo blanco',
             '½ calabacita pelada sin semillas',
             '1 pizca suave de canela y sal mínima'
+        ],
+        items: [
+            { foodId: 'camote', qty: 0.75, unit: 'pza', label: 'camote mediano pelado', shortLabel: 'camote', role: 'energia', step: 0.5, min: 0.5, max: 1.5 },
+            { foodId: 'huevo', qty: 1, unit: 'pza', label: 'huevos blancos', labelSing: 'huevo blanco', shortLabel: 'huevo', role: 'proteina', step: 1, min: 1, max: 2 },
+            { foodId: 'calabacita', qty: 0.5, unit: 'pza', label: 'calabacita pelada sin semillas', role: 'volumen', step: 0.5, min: 0.5, max: 1 },
+            { foodId: 'canela', qty: 1, unit: 'pizca', label: 'canela y sal mínima', role: 'fijo' }
         ],
         steps: [
             'Hierve el camote en cubitos durante 14 minutos y machácalo con 2 cucharadas de su agua de cocción y una pizca de canela hasta hacer papilla tibia.',
@@ -1423,6 +1792,13 @@ const RECETAS_DETALLE = {
             '1 rebanada de pechuga de pavo natural baja en sodio',
             '¾ taza de flor de calabaza limpia',
             '1 sobre de té de hierbabuena'
+        ],
+        items: [
+            { foodId: 'tortilla', qty: 2, unit: 'pza', label: 'tortillas de maíz', labelSing: 'tortilla de maíz', shortLabel: 'tortilla', role: 'energia', step: 1, min: 1, max: 4 },
+            { foodId: 'panela', qty: 50, unit: 'g', label: 'queso panela en rebanadas', shortLabel: 'queso panela', role: 'proteina', step: 20, min: 40, max: 90 },
+            { foodId: 'jamon_pavo', qty: 1, unit: 'rebanada', label: 'pechuga de pavo natural', shortLabel: 'pavo', role: 'proteina', step: 1, min: 1, max: 3 },
+            { foodId: 'flor_calabaza', qty: 0.75, unit: 'taza', label: 'flor de calabaza limpia', role: 'volumen', step: 0.25, min: 0.5, max: 1.25 },
+            { foodId: 'te_hierbabuena', qty: 1, unit: 'sobre', label: 'té de hierbabuena', role: 'fijo' }
         ],
         steps: [
             'Limpia y cuece al vapor la flor de calabaza durante 2–3 minutos con una pizca mínima de sal.',
@@ -1453,6 +1829,13 @@ const RECETAS_DETALLE = {
             '1 cucharadita de aceite de oliva (opcional) y pizca de sal',
             '1 sobre de té de manzanilla y 1 taza de agua'
         ],
+        items: [
+            { foodId: 'pan_integral', qty: 1, unit: 'rebanada', label: 'pan integral suave', shortLabel: 'pan integral', note: '(sin semillas enteras)', role: 'energia', step: 1, min: 1, max: 3 },
+            { foodId: 'aguacate', qty: 0.25, unit: 'pza', label: 'aguacate Hass maduro', shortLabel: 'aguacate', note: '(≈40 g)', role: 'energia', step: 0.25, min: 0.25, max: 0.75 },
+            { foodId: 'huevo', qty: 1, unit: 'pza', label: 'huevos blancos', labelSing: 'huevo blanco', shortLabel: 'huevo', role: 'proteina', step: 1, min: 1, max: 3 },
+            { foodId: 'aceite_oliva', qty: 1, unit: 'cdita', label: 'aceite de oliva', note: '(opcional) y pizca de sal', role: 'energia', step: 0.5, min: 0, max: 2 },
+            { foodId: 'te_manzanilla', qty: 1, unit: 'sobre', label: 'té de manzanilla', note: 'en 1 taza de agua', role: 'fijo' }
+        ],
         steps: [
             'Tuesta la rebanada de pan integral en el tostador o comal hasta que quede crujiente y ligera.',
             'Pon a hervir agua en una olla pequeña con una pizca de sal. Baja el fuego a hervor suave, casca el huevo en una taza y deslízalo con cuidado al agua por 3–4 minutos hasta que la clara cuaje y la yema quede cremosa (o cuece 8 minutos si prefieres yema firme).',
@@ -1477,6 +1860,14 @@ const RECETAS_DETALLE = {
             '½ taza de champiñones frescos rebanados fino',
             '40 g de queso panela en cubitos',
             '1 tortilla de maíz tibia y ½ cucharadita de aceite de oliva'
+        ],
+        items: [
+            { foodId: 'huevo', qty: 2, unit: 'pza', label: 'huevos blancos', labelSing: 'huevo blanco', shortLabel: 'huevo', role: 'proteina', step: 1, min: 1, max: 3 },
+            { foodId: 'espinaca', qty: 1, unit: 'taza', label: 'espinaca baby limpia', role: 'volumen', step: 0.5, min: 0.5, max: 1.5 },
+            { foodId: 'champinones', qty: 0.5, unit: 'taza', label: 'champiñones rebanados', role: 'volumen', step: 0.25, min: 0.5, max: 1 },
+            { foodId: 'panela', qty: 40, unit: 'g', label: 'queso panela en cubitos', shortLabel: 'queso panela', role: 'proteina', step: 20, min: 20, max: 80 },
+            { foodId: 'tortilla', qty: 1, unit: 'pza', label: 'tortillas de maíz', labelSing: 'tortilla de maíz tibia', shortLabel: 'tortilla', role: 'energia', step: 1, min: 1, max: 3 },
+            { foodId: 'aceite_oliva', qty: 0.5, unit: 'cdita', label: 'aceite de oliva', role: 'energia', step: 0.5, min: 0.5, max: 1.5 }
         ],
         steps: [
             'En un sartén antiadherente a fuego medio-bajo, saltea los champiñones con ½ cucharadita de aceite de oliva y 1 cucharada de agua durante 4 minutos hasta que queden bien tiernos.',
@@ -1503,6 +1894,14 @@ const RECETAS_DETALLE = {
             '2 cucharadas de agua tibia y 1 pizca de canela',
             '1 cucharadita de miel natural de abeja'
         ],
+        items: [
+            { foodId: 'avena', qty: 0.5, unit: 'taza', label: 'avena en hojuelas', shortLabel: 'avena', role: 'energia', step: 0.25, min: 0.25, max: 1, batch: true },
+            { foodId: 'platano', qty: 0.5, unit: 'pza', label: 'plátano tabasco maduro', shortLabel: 'plátano', role: 'energia', step: 0.5, min: 0.5, max: 1.5, batch: true },
+            { foodId: 'huevo', qty: 1, unit: 'pza', label: 'huevos blancos', labelSing: 'huevo blanco', shortLabel: 'huevo', role: 'proteina', step: 1, min: 1, max: 2, batch: true },
+            { foodId: 'agua', qty: 2, unit: 'cda', label: 'agua tibia y pizca de canela', role: 'fijo', batch: true },
+            { foodId: 'miel', qty: 1, unit: 'cdita', label: 'miel natural de abeja', shortLabel: 'miel', role: 'energia', step: 0.5, min: 0.5, max: 2 }
+        ],
+        scaleMode: 'batch',
         steps: [
             'Licúa la avena, el plátano maduro, el huevo, el agua y la canela durante 20 segundos hasta obtener una mezcla homogénea y cremosa.',
             'Calienta un sartén antiadherente a fuego bajo y vierte dos porciones pequeñas de mezcla.',
@@ -1528,6 +1927,13 @@ const RECETAS_DETALLE = {
             '2 tortillas de maíz',
             '½ cucharadita de aceite de oliva y pizca de sal'
         ],
+        items: [
+            { foodId: 'huevo', qty: 2, unit: 'pza', label: 'huevos blancos', labelSing: 'huevo blanco', shortLabel: 'huevo', role: 'proteina', step: 1, min: 1, max: 3 },
+            { foodId: 'jitomate', qty: 1, unit: 'pza', label: 'jitomate saladet maduro', role: 'volumen', step: 0.5, min: 0.5, max: 1.5 },
+            { foodId: 'cilantro', qty: 1, unit: 'cda', label: 'cilantro fresco picado', role: 'fijo' },
+            { foodId: 'tortilla', qty: 2, unit: 'pza', label: 'tortillas de maíz', labelSing: 'tortilla de maíz', shortLabel: 'tortilla', role: 'energia', step: 1, min: 1, max: 4 },
+            { foodId: 'aceite_oliva', qty: 0.5, unit: 'cdita', label: 'aceite de oliva', note: 'y pizca de sal', role: 'energia', step: 0.5, min: 0.5, max: 1.5 }
+        ],
         steps: [
             'Haz un corte en cruz en la base del jitomate y sumérgelo 1 minuto en agua hirviendo; pélalo, pártelo, retira todas las semillas y pícalo en cubitos.',
             'En un sartén antiadherente con ½ cucharadita de aceite de oliva, cocina el jitomate picado 3 minutos a fuego suave hasta que suelte su jugo.',
@@ -1552,6 +1958,12 @@ const RECETAS_DETALLE = {
             '2 cucharadas de avena cocida tibia o remojada',
             '½ cucharadita de miel natural'
         ],
+        items: [
+            { foodId: 'papaya', qty: 1, unit: 'taza', label: 'papaya madura en cubos', role: 'volumen', step: 0.25, min: 0.5, max: 1.5 },
+            { foodId: 'yogur', qty: 0.5, unit: 'taza', label: 'yogur natural deslactosado', shortLabel: 'yogur', role: 'proteina', step: 0.25, min: 0.5, max: 1 },
+            { foodId: 'avena', qty: 2, unit: 'cda', label: 'avena cocida o remojada', shortLabel: 'avena', role: 'energia', step: 2, min: 2, max: 6 },
+            { foodId: 'miel', qty: 0.5, unit: 'cdita', label: 'miel natural', shortLabel: 'miel', role: 'energia', step: 0.5, min: 0.5, max: 1.5 }
+        ],
         steps: [
             'Saca el yogur del refrigerador 10 minutos antes para evitar tomarlo demasiado frío.',
             'Sirve los cubos de papaya madura a temperatura ambiente en un bowl.',
@@ -1567,6 +1979,12 @@ const RECETAS_DETALLE = {
             '45 g de queso Oaxaca reducido en grasa deshebrado',
             '½ taza de champiñones rebanados',
             '2 hojitas de epazote o cilantro picado y pizca de sal'
+        ],
+        items: [
+            { foodId: 'tortilla', qty: 2, unit: 'pza', label: 'tortillas de maíz', labelSing: 'tortilla de maíz', shortLabel: 'tortilla', role: 'energia', step: 1, min: 1, max: 4 },
+            { foodId: 'queso_oaxaca', qty: 45, unit: 'g', label: 'queso Oaxaca reducido en grasa', shortLabel: 'queso Oaxaca', role: 'proteina', step: 15, min: 30, max: 75 },
+            { foodId: 'champinones', qty: 0.5, unit: 'taza', label: 'champiñones rebanados', role: 'volumen', step: 0.25, min: 0.5, max: 1 },
+            { foodId: 'cilantro', qty: 2, unit: 'hoja', label: 'epazote o cilantro picado', note: 'y pizca de sal', role: 'fijo' }
         ],
         steps: [
             'Cuece los champiñones rebanados en sartén tapado con 1 cucharada de agua y una pizca de sal durante 4 minutos hasta ablandar.',
@@ -1594,6 +2012,10 @@ const RECETAS_DETALLE = {
             '1 taza de papaya madura fresca (140 g)',
             '½ cucharadita de miel de abeja natural'
         ],
+        items: [
+            { foodId: 'papaya', qty: 1, unit: 'taza', label: 'papaya madura fresca', note: '(≈145 g)', role: 'volumen', step: 0.5, min: 1, max: 1.5 },
+            { foodId: 'miel', qty: 0.5, unit: 'cdita', label: 'miel de abeja natural', shortLabel: 'miel', role: 'energia', step: 0.5, min: 0.5, max: 1.5 }
+        ],
         steps: [
             'Retira todas las semillas y la cáscara de la papaya y córtala en cubitos tiernos.',
             'Sirve a temperatura ambiente con ½ cucharadita de miel natural encima.',
@@ -1605,6 +2027,9 @@ const RECETAS_DETALLE = {
         difficulty: 'Muy fácil',
         ingredients: [
             '1 taza de melón chino maduro (150 g)'
+        ],
+        items: [
+            { foodId: 'melon', qty: 1, unit: 'taza', label: 'melón chino maduro', note: '(≈155 g)', role: 'volumen', step: 0.5, min: 1, max: 2 }
         ],
         steps: [
             'Quita las semillas y la cáscara del melón y córtalo en cubitos pequeños.',
@@ -1620,6 +2045,11 @@ const RECETAS_DETALLE = {
             '1 cucharadita rasa de crema de cacahuate natural lisa (sin trocitos)',
             '½ plátano tabasco maduro en rodajas'
         ],
+        items: [
+            { foodId: 'pan_integral', qty: 1, unit: 'rebanada', label: 'pan integral suave', shortLabel: 'pan integral', role: 'energia', step: 1, min: 1, max: 2 },
+            { foodId: 'crema_cacahuate', qty: 1, unit: 'cdita', label: 'crema de cacahuate natural lisa', shortLabel: 'crema de cacahuate', role: 'energia', step: 1, min: 1, max: 3 },
+            { foodId: 'platano', qty: 0.5, unit: 'pza', label: 'plátano tabasco maduro', shortLabel: 'plátano', role: 'energia', step: 0.5, min: 0.5, max: 1 }
+        ],
         steps: [
             'Tuesta ligeramente la rebanada de pan integral en el tostador o comal seco.',
             'Unta 1 cucharadita rasa de crema de cacahuate lisa de manera uniforme.',
@@ -1634,6 +2064,11 @@ const RECETAS_DETALLE = {
             '4 fresas maduras bien lavadas y desinfectadas',
             '½ cucharadita de miel natural'
         ],
+        items: [
+            { foodId: 'yogur', qty: 0.5, unit: 'taza', label: 'yogur natural deslactosado', shortLabel: 'yogur', role: 'proteina', step: 0.25, min: 0.5, max: 1 },
+            { foodId: 'fresas', qty: 4, unit: 'pza', label: 'fresas maduras', labelSing: 'fresa madura', role: 'volumen', step: 2, min: 2, max: 6 },
+            { foodId: 'miel', qty: 0.5, unit: 'cdita', label: 'miel natural', shortLabel: 'miel', role: 'energia', step: 0.5, min: 0.5, max: 1.5 }
+        ],
         steps: [
             'Lava, desinfecta y retira las hojas de las fresas; pícalas en cuadritos pequeños.',
             'Sirve el yogur deslactosado a temperatura fresca (no helado), mezcla las fresas y añade ½ cucharadita de miel.',
@@ -1647,6 +2082,11 @@ const RECETAS_DETALLE = {
             '1 tostada de maíz horneada',
             '2 cucharadas de aguacate Hass maduro (30 g)',
             '1 lámina de queso panela fresco (30 g) y pizca de sal'
+        ],
+        items: [
+            { foodId: 'tostadas_horneadas', qty: 1, unit: 'pza', label: 'tostadas de maíz horneadas', labelSing: 'tostada de maíz horneada', shortLabel: 'tostada', role: 'energia', step: 1, min: 1, max: 3 },
+            { foodId: 'aguacate', qty: 30, unit: 'g', label: 'aguacate Hass maduro', shortLabel: 'aguacate', note: '(2 cdas)', role: 'energia', step: 15, min: 20, max: 60 },
+            { foodId: 'panela', qty: 30, unit: 'g', label: 'queso panela fresco', shortLabel: 'queso panela', role: 'proteina', step: 15, min: 20, max: 60 }
         ],
         steps: [
             'Machaca el aguacate con un tenedor y una pizca mínima de sal.',
@@ -1666,6 +2106,12 @@ const RECETAS_DETALLE = {
             '½ taza de arroz blanco cocido (aprox. 1 taza cocida)',
             '1 taza de ejotes verdes tiernos sin puntas',
             '½ cucharadita de aceite de oliva y pizca de sal'
+        ],
+        items: [
+            { foodId: 'salmon', qty: 140, unit: 'g', label: 'filete de salmón', shortLabel: 'salmón', role: 'proteina', step: 20, min: 100, max: 180 },
+            { foodId: 'arroz', qty: 1, unit: 'taza_cocido', label: 'arroz blanco cocido', shortLabel: 'arroz cocido', note: '(½ taza crudo)', role: 'energia', step: 0.25, min: 0.5, max: 1.75 },
+            { foodId: 'ejotes', qty: 1, unit: 'taza', label: 'ejotes tiernos sin puntas', role: 'volumen', step: 0.25, min: 0.5, max: 1.5 },
+            { foodId: 'aceite_oliva', qty: 0.5, unit: 'cdita', label: 'aceite de oliva y sal', role: 'energia', step: 0.5, min: 0.5, max: 1.5 }
         ],
         steps: [
             'Corta los ejotes en trozos pequeños y cuécelos al vapor o en agua hirviendo 8–10 minutos hasta que queden muy tiernos.',
@@ -1692,6 +2138,14 @@ const RECETAS_DETALLE = {
             '½ taza de arroz blanco cocido (aprox. 1 taza cocida)',
             '1 ramita de cilantro fresco y 1 taza de caldo ligero de pollo'
         ],
+        items: [
+            { foodId: 'pollo', qty: 120, unit: 'g', label: 'pechuga de pollo deshebrada', shortLabel: 'pollo', role: 'proteina', step: 20, min: 80, max: 160 },
+            { foodId: 'jitomate', qty: 2, unit: 'pza', label: 'jitomates saladet maduros', labelSing: 'jitomate saladet maduro', role: 'volumen', step: 0.5, min: 1, max: 3 },
+            { foodId: 'zanahoria', qty: 0.75, unit: 'pza', label: 'zanahoria pequeña en cubitos', role: 'volumen', step: 0.5, min: 0.5, max: 1.5 },
+            { foodId: 'arroz', qty: 1, unit: 'taza_cocido', label: 'arroz blanco cocido', shortLabel: 'arroz cocido', note: '(½ taza crudo)', role: 'energia', step: 0.25, min: 0.5, max: 1.75 },
+            { foodId: 'cilantro', qty: 1, unit: 'rama', label: 'cilantro fresco', role: 'fijo' },
+            { foodId: 'caldo_pollo', qty: 1, unit: 'taza', label: 'caldo ligero de pollo', role: 'fijo' }
+        ],
         steps: [
             'Hierve los jitomates 3 minutos, pélalos, retira las semillas y licúalos con ½ taza de caldo de pollo; cuela si queda algún resto.',
             'Vierte el caldillo en una olla mediana, agrega la zanahoria y cocina 8 minutos.',
@@ -1717,6 +2171,14 @@ const RECETAS_DETALLE = {
             '1½ jitomates maduros pelados y sin semillas',
             '2 tortillas de maíz'
         ],
+        items: [
+            { foodId: 'res_magra', qty: 110, unit: 'g', label: 'carne molida magra de res (95/5)', shortLabel: 'res magra', role: 'proteina', step: 20, min: 80, max: 160 },
+            { foodId: 'papa', qty: 1, unit: 'pza', label: 'papas pequeñas en cubitos', labelSing: 'papa pequeña en cubitos', shortLabel: 'papa', role: 'energia', step: 0.5, min: 0.5, max: 2 },
+            { foodId: 'zanahoria', qty: 1, unit: 'pza', label: 'zanahoria mediana en cubitos', role: 'volumen', step: 0.5, min: 0.5, max: 1.5 },
+            { foodId: 'ejotes', qty: 0.5, unit: 'taza', label: 'ejotes tiernos picados', role: 'volumen', step: 0.25, min: 0.25, max: 1 },
+            { foodId: 'jitomate', qty: 1.5, unit: 'pza', label: 'jitomates maduros pelados', role: 'volumen', step: 0.5, min: 1, max: 2 },
+            { foodId: 'tortilla', qty: 2, unit: 'pza', label: 'tortillas de maíz', labelSing: 'tortilla de maíz', shortLabel: 'tortilla', role: 'energia', step: 1, min: 1, max: 5 }
+        ],
         steps: [
             'Licúa los jitomates pelados y sin semillas con ½ taza de agua y una pizca de sal.',
             'En un sartén antiadherente sin aceite extra, cuece la carne molida magra moviendo hasta que cambie de color.',
@@ -1740,6 +2202,13 @@ const RECETAS_DETALLE = {
             '100 g de pechuga de pollo en tiras a la plancha',
             '2 jitomates maduros pelados y sin semillas',
             '1 taza de espinaca baby limpia y ½ cucharadita de aceite de oliva'
+        ],
+        items: [
+            { foodId: 'pasta', qty: 70, unit: 'g', label: 'pasta seca (espagueti o penne)', shortLabel: 'pasta', note: '(≈1 taza cocida)', role: 'energia', step: 20, min: 50, max: 120 },
+            { foodId: 'pollo', qty: 100, unit: 'g', label: 'pechuga de pollo en tiras', shortLabel: 'pollo', role: 'proteina', step: 20, min: 80, max: 160 },
+            { foodId: 'jitomate', qty: 2, unit: 'pza', label: 'jitomates maduros pelados', labelSing: 'jitomate maduro pelado', role: 'volumen', step: 0.5, min: 1, max: 3 },
+            { foodId: 'espinaca', qty: 1, unit: 'taza', label: 'espinaca baby limpia', role: 'volumen', step: 0.5, min: 0.5, max: 1.5 },
+            { foodId: 'aceite_oliva', qty: 0.5, unit: 'cdita', label: 'aceite de oliva', role: 'energia', step: 0.5, min: 0.5, max: 2 }
         ],
         steps: [
             'Cuece la pasta en agua hirviendo con sal hasta que quede bien suave (no dura); escúrrela.',
@@ -1765,6 +2234,12 @@ const RECETAS_DETALLE = {
             '1½ jitomates maduros pelados y sin semillas',
             '¼ de aguacate Hass en rebanadas delgadas y pizca de sal'
         ],
+        items: [
+            { foodId: 'tostadas_horneadas', qty: 3, unit: 'pza', label: 'tostadas de maíz horneadas', labelSing: 'tostada de maíz horneada', shortLabel: 'tostadas', role: 'energia', step: 1, min: 2, max: 5 },
+            { foodId: 'pollo', qty: 110, unit: 'g', label: 'pechuga de pollo deshebrada', shortLabel: 'pollo', role: 'proteina', step: 20, min: 80, max: 160 },
+            { foodId: 'jitomate', qty: 1.5, unit: 'pza', label: 'jitomates maduros pelados', role: 'volumen', step: 0.5, min: 1, max: 2 },
+            { foodId: 'aguacate', qty: 0.25, unit: 'pza', label: 'aguacate Hass en rebanadas', shortLabel: 'aguacate', role: 'energia', step: 0.25, min: 0.25, max: 0.75 }
+        ],
         steps: [
             'Licúa los jitomates pelados y sin semillas con ¼ taza de caldo de pollo (sin chile ni cebolla cruda).',
             'Hierve el caldillo 4 minutos en sartén y mezcla el pollo deshebrado para que absorba el sabor suave.',
@@ -1787,6 +2262,13 @@ const RECETAS_DETALLE = {
             '1 taza de nopalitos limpios en tiras',
             '1 camote pequeño pelado (aprox. 150 g)',
             '2 tortillas de maíz y ½ cucharadita de aceite de oliva'
+        ],
+        items: [
+            { foodId: 'res_magra', qty: 110, unit: 'g', label: 'bistec magro de res en tiritas', shortLabel: 'res magra', role: 'proteina', step: 20, min: 80, max: 160 },
+            { foodId: 'nopales', qty: 1, unit: 'taza', label: 'nopalitos limpios en tiras', role: 'volumen', step: 0.25, min: 0.5, max: 1.5 },
+            { foodId: 'camote', qty: 150, unit: 'g', label: 'camote pequeño pelado', shortLabel: 'camote', role: 'energia', step: 40, min: 100, max: 250 },
+            { foodId: 'tortilla', qty: 2, unit: 'pza', label: 'tortillas de maíz', labelSing: 'tortilla de maíz', shortLabel: 'tortilla', role: 'energia', step: 1, min: 1, max: 5 },
+            { foodId: 'aceite_oliva', qty: 0.5, unit: 'cdita', label: 'aceite de oliva', role: 'energia', step: 0.5, min: 0.5, max: 2 }
         ],
         steps: [
             'Hierve el camote en cubos 12–14 minutos y machácalo con un chorrito de agua tibia hasta formar un puré suave.',
@@ -1812,6 +2294,13 @@ const RECETAS_DETALLE = {
             '1 zanahoria pequeña pelada en cubitos',
             '1 jitomate pelado sin semillas picado y 1 ramita de cilantro'
         ],
+        items: [
+            { foodId: 'lentejas', qty: 0.33, unit: 'taza_crudo', label: 'lentejas secas remojadas', shortLabel: 'lentejas', role: 'energia', step: 0.125, min: 0.25, max: 0.625 },
+            { foodId: 'pollo', qty: 80, unit: 'g', label: 'pechuga de pollo deshebrada', shortLabel: 'pollo', role: 'proteina', step: 20, min: 60, max: 140 },
+            { foodId: 'zanahoria', qty: 0.75, unit: 'pza', label: 'zanahoria pequeña en cubitos', role: 'volumen', step: 0.5, min: 0.5, max: 1.5 },
+            { foodId: 'jitomate', qty: 1, unit: 'pza', label: 'jitomate pelado sin semillas', role: 'volumen', step: 0.5, min: 0.5, max: 1.5 },
+            { foodId: 'cilantro', qty: 1, unit: 'rama', label: 'cilantro fresco', role: 'fijo' }
+        ],
         steps: [
             'Escurre y enjuaga las lentejas remojadas; ponlas a cocer en 2½ tazas de agua con la zanahoria y el jitomate durante 22–25 minutos hasta que queden muy suaves y casi se deshagan.',
             'Agrega la pechuga deshebrada, la ramita de cilantro y una pizca de sal; cocina 3 minutos más.',
@@ -1834,6 +2323,13 @@ const RECETAS_DETALLE = {
             '½ taza de arroz blanco cocido (aprox. 1 taza cocida)',
             '½ calabacita pelada al vapor en cubitos',
             '¼ de aguacate Hass en láminas y ½ cucharadita de jugo de limón suave'
+        ],
+        items: [
+            { foodId: 'salmon', qty: 130, unit: 'g', label: 'salmón en cubos a la plancha', shortLabel: 'salmón', role: 'proteina', step: 20, min: 100, max: 180 },
+            { foodId: 'arroz', qty: 1, unit: 'taza_cocido', label: 'arroz blanco cocido', shortLabel: 'arroz cocido', note: '(½ taza crudo)', role: 'energia', step: 0.25, min: 0.5, max: 1.75 },
+            { foodId: 'calabacita', qty: 0.5, unit: 'pza', label: 'calabacita al vapor en cubitos', role: 'volumen', step: 0.5, min: 0.5, max: 1 },
+            { foodId: 'aguacate', qty: 0.25, unit: 'pza', label: 'aguacate Hass en láminas', shortLabel: 'aguacate', role: 'energia', step: 0.25, min: 0.25, max: 0.75 },
+            { foodId: 'limon', qty: 0.5, unit: 'cdita', label: 'jugo de limón suave', role: 'fijo' }
         ],
         steps: [
             'Cocina los cubos de salmón en sartén antiadherente a fuego medio-bajo 4–5 minutos con pizca de sal.',
@@ -1860,6 +2356,10 @@ const RECETAS_DETALLE = {
             '1 manzana fresca (golden o gala)',
             '1 cucharadita rasa de crema de cacahuate natural lisa'
         ],
+        items: [
+            { foodId: 'manzana', qty: 1, unit: 'pza', label: 'manzanas frescas', labelSing: 'manzana fresca (golden o gala)', role: 'volumen', step: 0.5, min: 0.5, max: 1.5 },
+            { foodId: 'crema_cacahuate', qty: 1, unit: 'cdita', label: 'crema de cacahuate natural lisa', shortLabel: 'crema de cacahuate', role: 'energia', step: 1, min: 1, max: 3 }
+        ],
         steps: [
             'Pela completamente la manzana, quita el centro y córtala en gajos delgados.',
             'Sirve junto a 1 cucharadita de crema de cacahuate para untar suavemente en cada gajo.',
@@ -1874,6 +2374,11 @@ const RECETAS_DETALLE = {
             '2 cucharadas de requesón o cottage deslactosado',
             '2 cucharadas de aguacate maduro (30 g) y pizca de sal'
         ],
+        items: [
+            { foodId: 'tostadas_horneadas', qty: 1, unit: 'pza', label: 'tostadas horneadas de maíz', labelSing: 'tostada horneada de maíz', shortLabel: 'tostada', role: 'energia', step: 1, min: 1, max: 3 },
+            { foodId: 'requeson', qty: 2, unit: 'cda', label: 'requesón o cottage deslactosado', shortLabel: 'requesón', role: 'proteina', step: 1, min: 1, max: 4 },
+            { foodId: 'aguacate', qty: 30, unit: 'g', label: 'aguacate Hass maduro', shortLabel: 'aguacate', note: '(2 cdas)', role: 'energia', step: 15, min: 20, max: 60 }
+        ],
         steps: [
             'Unta el requesón sobre la tostada horneada.',
             'Coloca encima el aguacate en rebanadas delgadas o machacado y espolvorea una pizca mínima de sal.'
@@ -1887,6 +2392,12 @@ const RECETAS_DETALLE = {
             '½ plátano tabasco maduro',
             '3 fresas maduras lavadas y desinfectadas',
             '¼ taza de agua natural (a temperatura ambiente)'
+        ],
+        items: [
+            { foodId: 'yogur', qty: 0.5, unit: 'taza', label: 'yogur natural deslactosado', shortLabel: 'yogur', role: 'proteina', step: 0.25, min: 0.5, max: 1 },
+            { foodId: 'platano', qty: 0.5, unit: 'pza', label: 'plátano tabasco maduro', shortLabel: 'plátano', role: 'energia', step: 0.5, min: 0.5, max: 1 },
+            { foodId: 'fresas', qty: 3, unit: 'pza', label: 'fresas maduras', labelSing: 'fresa madura', role: 'volumen', step: 2, min: 2, max: 6 },
+            { foodId: 'agua', qty: 0.25, unit: 'taza', label: 'agua natural', role: 'fijo' }
         ],
         steps: [
             'Coloca en la licuadora el yogur, el plátano, las fresas sin tallo y el chorrito de agua.',
@@ -1910,6 +2421,11 @@ const RECETAS_DETALLE = {
             '¼ de aguacate Hass en tiritas',
             '2 galletas de avena sencillas'
         ],
+        items: [
+            { foodId: 'jamon_pavo', qty: 2, unit: 'rebanada', label: 'pechuga de pavo natural', shortLabel: 'pavo', role: 'proteina', step: 1, min: 1, max: 4 },
+            { foodId: 'aguacate', qty: 0.25, unit: 'pza', label: 'aguacate Hass en tiritas', shortLabel: 'aguacate', role: 'energia', step: 0.25, min: 0.25, max: 0.5 },
+            { foodId: 'galletas_avena', qty: 2, unit: 'pza', label: 'galletas de avena sencillas', shortLabel: 'galletas de avena', role: 'energia', step: 1, min: 2, max: 4 }
+        ],
         steps: [
             'Coloca tiritas de aguacate dentro de cada rebanada de pechuga de pavo y enróllalas.',
             'Acompaña con las 2 galletas de avena como merienda equilibrada.'
@@ -1922,6 +2438,11 @@ const RECETAS_DETALLE = {
             '½ taza de melón maduro en cubitos',
             '½ taza de papaya madura en cubitos',
             '2 galletas de avena sencillas'
+        ],
+        items: [
+            { foodId: 'melon', qty: 0.5, unit: 'taza', label: 'melón maduro en cubitos', role: 'volumen', step: 0.25, min: 0.5, max: 1 },
+            { foodId: 'papaya', qty: 0.5, unit: 'taza', label: 'papaya madura en cubitos', role: 'volumen', step: 0.25, min: 0.5, max: 1 },
+            { foodId: 'galletas_avena', qty: 2, unit: 'pza', label: 'galletas de avena sencillas', shortLabel: 'galletas de avena', role: 'energia', step: 1, min: 2, max: 4 }
         ],
         steps: [
             'Mezcla el melón y la papaya en cubos pequeños en un tazón (a temperatura ambiente).',
@@ -1940,6 +2461,12 @@ const RECETAS_DETALLE = {
             '90 g de pechuga de pollo cocida y deshebrada',
             '1 taza de espinaca baby cocida suavemente en sartén',
             '¼ de aguacate Hass en rebanadas'
+        ],
+        items: [
+            { foodId: 'tortilla_harina_integral', qty: 1, unit: 'pza', label: 'tortillas de harina integral', labelSing: 'tortilla de harina integral suave', shortLabel: 'tortilla integral', role: 'energia', step: 1, min: 1, max: 2 },
+            { foodId: 'pollo', qty: 90, unit: 'g', label: 'pechuga de pollo deshebrada', shortLabel: 'pollo', role: 'proteina', step: 20, min: 60, max: 140 },
+            { foodId: 'espinaca', qty: 1, unit: 'taza', label: 'espinaca baby cocida', role: 'volumen', step: 0.5, min: 0.5, max: 1.5 },
+            { foodId: 'aguacate', qty: 0.25, unit: 'pza', label: 'aguacate Hass en rebanadas', shortLabel: 'aguacate', role: 'energia', step: 0.25, min: 0.25, max: 0.75 }
         ],
         steps: [
             'Saltea la espinaca en sartén tapado con 1 cucharada de agua durante 2 minutos hasta que quede tierna.',
@@ -1964,6 +2491,13 @@ const RECETAS_DETALLE = {
             '2 jitomates maduros pelados y sin semillas',
             '45 g de queso panela desmoronado y ¼ taza de caldo de pollo'
         ],
+        items: [
+            { foodId: 'tortilla', qty: 2, unit: 'pza', label: 'tortillas de maíz', labelSing: 'tortilla de maíz', shortLabel: 'tortilla', role: 'energia', step: 1, min: 1, max: 4 },
+            { foodId: 'pollo', qty: 90, unit: 'g', label: 'pechuga de pollo deshebrada', shortLabel: 'pollo', role: 'proteina', step: 20, min: 60, max: 140 },
+            { foodId: 'jitomate', qty: 2, unit: 'pza', label: 'jitomates pelados sin semillas', labelSing: 'jitomate pelado sin semillas', role: 'volumen', step: 0.5, min: 1, max: 2.5 },
+            { foodId: 'panela', qty: 45, unit: 'g', label: 'queso panela desmoronado', shortLabel: 'queso panela', role: 'proteina', step: 15, min: 30, max: 75 },
+            { foodId: 'caldo_pollo', qty: 0.25, unit: 'taza', label: 'caldo de pollo', role: 'fijo' }
+        ],
         steps: [
             'Licúa los jitomates pelados y sin semillas con el caldo de pollo y una pizca de sal; cocina la salsa 4 minutos en olla pequeña.',
             'Calienta las tortillas en el comal seco (sin freír), rellénalas con el pollo deshebrado y dóblalas.',
@@ -1987,6 +2521,12 @@ const RECETAS_DETALLE = {
             '¼ de aguacate Hass maduro',
             '½ taza de espinaca cocida o tierna sin tallos'
         ],
+        items: [
+            { foodId: 'pan_integral', qty: 2, unit: 'rebanada', label: 'pan integral suave', shortLabel: 'pan integral', role: 'energia', step: 1, min: 1, max: 3 },
+            { foodId: 'atun', qty: 0.7, unit: 'lata', label: 'atún en agua bien escurrido', shortLabel: 'atún', note: '(70 g)', role: 'proteina', step: 0.25, min: 0.5, max: 1.25 },
+            { foodId: 'aguacate', qty: 0.25, unit: 'pza', label: 'aguacate Hass maduro', shortLabel: 'aguacate', role: 'energia', step: 0.25, min: 0.25, max: 0.75 },
+            { foodId: 'espinaca', qty: 0.5, unit: 'taza', label: 'espinaca cocida o tierna', role: 'volumen', step: 0.5, min: 0.5, max: 1 }
+        ],
         steps: [
             'Tuesta ligeramente las rebanadas de pan integral en el tostador o comal.',
             'Machaca el aguacate y mézclalo con el atún bien escurrido y una pizca de sal (sustituyendo la mayonesa).',
@@ -2001,6 +2541,12 @@ const RECETAS_DETALLE = {
             '40 g de queso Oaxaca reducido en grasa deshebrado',
             '½ taza de champiñones rebanados cocidos',
             '¾ taza de flor de calabaza limpia al vapor'
+        ],
+        items: [
+            { foodId: 'tortilla', qty: 2, unit: 'pza', label: 'tortillas de maíz', labelSing: 'tortilla de maíz', shortLabel: 'tortilla', role: 'energia', step: 1, min: 1, max: 4 },
+            { foodId: 'queso_oaxaca', qty: 40, unit: 'g', label: 'queso Oaxaca reducido en grasa', shortLabel: 'queso Oaxaca', role: 'proteina', step: 15, min: 30, max: 70 },
+            { foodId: 'champinones', qty: 0.5, unit: 'taza', label: 'champiñones rebanados', role: 'volumen', step: 0.25, min: 0.5, max: 1 },
+            { foodId: 'flor_calabaza', qty: 0.75, unit: 'taza', label: 'flor de calabaza al vapor', role: 'volumen', step: 0.25, min: 0.5, max: 1.25 }
         ],
         steps: [
             'Cuece los champiñones con la flor de calabaza en sartén tapado y 1 cucharada de agua durante 3–4 minutos hasta ablandar; escurre el exceso de líquido.',
@@ -2025,6 +2571,13 @@ const RECETAS_DETALLE = {
             '1½ tazas de caldo de pollo desgrasado',
             '1 rebanada de pan integral tostado en cuadritos y ½ cdita de aceite de oliva'
         ],
+        items: [
+            { foodId: 'jitomate', qty: 2, unit: 'pza', label: 'jitomates maduros asados', labelSing: 'jitomate maduro asado', role: 'volumen', step: 0.5, min: 1, max: 3 },
+            { foodId: 'pollo', qty: 80, unit: 'g', label: 'pechuga de pollo deshebrada', shortLabel: 'pollo', role: 'proteina', step: 20, min: 60, max: 140 },
+            { foodId: 'caldo_pollo', qty: 1.5, unit: 'taza', label: 'caldo de pollo desgrasado', role: 'fijo' },
+            { foodId: 'pan_integral', qty: 1, unit: 'rebanada', label: 'pan integral tostado', shortLabel: 'pan integral', role: 'energia', step: 1, min: 1, max: 3 },
+            { foodId: 'aceite_oliva', qty: 0.5, unit: 'cdita', label: 'aceite de oliva', role: 'energia', step: 0.5, min: 0.5, max: 1.5 }
+        ],
         steps: [
             'Asa o hierve los jitomates, retira toda la piel y las semillas, y licúalos con el caldo de pollo hasta obtener una crema tersa.',
             'Calienta la crema en olla mediana con ½ cucharadita de aceite de oliva y pizca de sal durante 4 minutos.',
@@ -2047,6 +2600,13 @@ const RECETAS_DETALLE = {
             '¾ taza de nopalitos tiernos cocidos en tiras',
             '45 g de queso panela asado en tiras',
             '¼ de aguacate Hass en cubitos y pizca de cilantro fino'
+        ],
+        items: [
+            { foodId: 'tortilla', qty: 2, unit: 'pza', label: 'tortillas de maíz', labelSing: 'tortilla de maíz', shortLabel: 'tortilla', role: 'energia', step: 1, min: 1, max: 4 },
+            { foodId: 'nopales', qty: 0.75, unit: 'taza', label: 'nopalitos tiernos en tiras', role: 'volumen', step: 0.25, min: 0.5, max: 1.25 },
+            { foodId: 'panela', qty: 45, unit: 'g', label: 'queso panela asado', shortLabel: 'queso panela', role: 'proteina', step: 15, min: 30, max: 75 },
+            { foodId: 'aguacate', qty: 0.25, unit: 'pza', label: 'aguacate Hass en cubitos', shortLabel: 'aguacate', role: 'energia', step: 0.25, min: 0.25, max: 0.75 },
+            { foodId: 'cilantro', qty: 1, unit: 'pizca', label: 'cilantro fino', role: 'fijo' }
         ],
         steps: [
             'Cuece los nopalitos en agua hirviendo 8–10 minutos, escúrrelos y enjuágalos con agua tibia.',
@@ -2076,6 +2636,15 @@ const RECETAS_DETALLE = {
             '½ cucharadita de polvo para hornear y ½ cdita de vainilla',
             '⅓ taza de moras azules frescas (50 g) y 1 cdita de miel de maple pura'
         ],
+        items: [
+            { foodId: 'avena', qty: 0.5, unit: 'taza', label: 'harina de avena', shortLabel: 'avena', role: 'energia', step: 0.25, min: 0.25, max: 1, batch: true },
+            { foodId: 'huevo', qty: 1, unit: 'pza', label: 'huevos blancos', labelSing: 'huevo blanco', shortLabel: 'huevo', role: 'proteina', step: 1, min: 1, max: 2, batch: true },
+            { foodId: 'bebida_avena', qty: 80, unit: 'ml', label: 'bebida de avena sin azúcar', shortLabel: 'bebida de avena', note: '(⅓ taza)', role: 'energia', step: 40, min: 60, max: 160, batch: true },
+            { foodId: 'polvo_hornear', qty: 0.5, unit: 'cdita', label: 'polvo para hornear y vainilla', role: 'fijo', batch: true },
+            { foodId: 'moras_azules', qty: 0.33, unit: 'taza', label: 'moras azules frescas', note: '(≈50 g)', role: 'volumen', step: 0.25, min: 0.25, max: 0.75 },
+            { foodId: 'miel_maple', qty: 1, unit: 'cdita', label: 'miel de maple pura', shortLabel: 'miel de maple', role: 'energia', step: 0.5, min: 0.5, max: 2 }
+        ],
+        scaleMode: 'batch',
         steps: [
             'Si partes de hojuelas, muélelas en licuadora seca hasta obtener harina de avena fina.',
             'Bate el huevo con la bebida de avena, la vainilla, el polvo para hornear y la harina de avena hasta formar una masa tersa; deja reposar 3 minutos.',
@@ -2102,6 +2671,16 @@ const RECETAS_DETALLE = {
             '½ cucharadita de polvo para hornear y ½ cdita de vainilla',
             '¼ taza de yogur natural deslactosado, 4 fresas maduras picadas y 1 cdita de miel de maple pura'
         ],
+        items: [
+            { foodId: 'avena', qty: 0.5, unit: 'taza', label: 'harina de avena', shortLabel: 'avena', role: 'energia', step: 0.25, min: 0.25, max: 1, batch: true },
+            { foodId: 'huevo', qty: 1, unit: 'pza', label: 'huevos blancos', labelSing: 'huevo blanco', shortLabel: 'huevo', role: 'proteina', step: 1, min: 1, max: 2, batch: true },
+            { foodId: 'bebida_avena', qty: 80, unit: 'ml', label: 'bebida de avena sin azúcar', shortLabel: 'bebida de avena', note: '(⅓ taza)', role: 'energia', step: 40, min: 60, max: 160, batch: true },
+            { foodId: 'polvo_hornear', qty: 0.5, unit: 'cdita', label: 'polvo para hornear y vainilla', role: 'fijo', batch: true },
+            { foodId: 'yogur', qty: 0.25, unit: 'taza', label: 'yogur natural deslactosado', shortLabel: 'yogur', role: 'proteina', step: 0.25, min: 0.25, max: 0.75 },
+            { foodId: 'fresas', qty: 4, unit: 'pza', label: 'fresas maduras picadas', labelSing: 'fresa madura', role: 'volumen', step: 2, min: 2, max: 6 },
+            { foodId: 'miel_maple', qty: 1, unit: 'cdita', label: 'miel de maple pura', shortLabel: 'miel de maple', role: 'energia', step: 0.5, min: 0.5, max: 2 }
+        ],
+        scaleMode: 'batch',
         steps: [
             'Mezcla la harina de avena, el polvo para hornear, el huevo, la bebida de avena y la vainilla en licuadora o bowl hasta tener una masa homogénea.',
             'Deja reposar la masa 3 minutos para que espese naturalmente.',
@@ -2128,6 +2707,15 @@ const RECETAS_DETALLE = {
             '½ cucharadita de polvo para hornear y pizca de canela',
             '½ plátano tabasco maduro en rodajas y 1 cdita rasa de crema de cacahuate lisa'
         ],
+        items: [
+            { foodId: 'avena', qty: 0.5, unit: 'taza', label: 'harina de avena', shortLabel: 'avena', role: 'energia', step: 0.25, min: 0.25, max: 1, batch: true },
+            { foodId: 'huevo', qty: 1, unit: 'pza', label: 'huevos blancos', labelSing: 'huevo blanco', shortLabel: 'huevo', role: 'proteina', step: 1, min: 1, max: 2, batch: true },
+            { foodId: 'bebida_avena', qty: 80, unit: 'ml', label: 'bebida de avena sin azúcar', shortLabel: 'bebida de avena', note: '(⅓ taza)', role: 'energia', step: 40, min: 60, max: 160, batch: true },
+            { foodId: 'polvo_hornear', qty: 0.5, unit: 'cdita', label: 'polvo para hornear y canela', role: 'fijo', batch: true },
+            { foodId: 'platano', qty: 0.5, unit: 'pza', label: 'plátano tabasco maduro', shortLabel: 'plátano', role: 'energia', step: 0.5, min: 0.5, max: 1 },
+            { foodId: 'crema_cacahuate', qty: 1, unit: 'cdita', label: 'crema de cacahuate lisa', shortLabel: 'crema de cacahuate', role: 'energia', step: 1, min: 1, max: 3 }
+        ],
+        scaleMode: 'batch',
         steps: [
             'Combina harina de avena, huevo, bebida de avena, polvo para hornear y canela hasta obtener una masa suave sin grumos.',
             'Cocina 2 hot cakes en sartén antiadherente a fuego bajo 2–3 minutos por lado.',
@@ -2154,6 +2742,15 @@ const RECETAS_DETALLE = {
             '½ cucharadita de polvo para hornear y pizca de canela',
             '½ manzana pelada en cubitos y 2 cucharadas de requesón deslactosado'
         ],
+        items: [
+            { foodId: 'avena', qty: 0.5, unit: 'taza', label: 'harina de avena', shortLabel: 'avena', role: 'energia', step: 0.25, min: 0.25, max: 1, batch: true },
+            { foodId: 'huevo', qty: 1, unit: 'pza', label: 'huevos blancos', labelSing: 'huevo blanco', shortLabel: 'huevo', role: 'proteina', step: 1, min: 1, max: 2, batch: true },
+            { foodId: 'bebida_avena', qty: 80, unit: 'ml', label: 'bebida de avena sin azúcar', shortLabel: 'bebida de avena', note: '(⅓ taza)', role: 'energia', step: 40, min: 60, max: 160, batch: true },
+            { foodId: 'polvo_hornear', qty: 0.5, unit: 'cdita', label: 'polvo para hornear y canela', role: 'fijo', batch: true },
+            { foodId: 'manzana', qty: 0.5, unit: 'pza', label: 'manzana pelada en cubitos', role: 'volumen', step: 0.5, min: 0.5, max: 1 },
+            { foodId: 'requeson', qty: 2, unit: 'cda', label: 'requesón deslactosado', shortLabel: 'requesón', role: 'proteina', step: 1, min: 2, max: 4 }
+        ],
+        scaleMode: 'batch',
         steps: [
             'Hierve la media manzana pelada en cubitos con 3 cucharadas de agua y canela por 7 minutos hasta que quede como compota tierna.',
             'Bate el huevo con la bebida de avena, la harina de avena y el polvo para hornear; deja reposar 3 minutos.',
@@ -2178,6 +2775,14 @@ const RECETAS_DETALLE = {
             '¼ taza de bebida de avena sin azúcar (60 ml)',
             '¼ taza de moras azules frescas y 2 cucharadas de yogur natural deslactosado'
         ],
+        items: [
+            { foodId: 'avena', qty: 0.35, unit: 'taza', label: 'harina de avena', shortLabel: 'avena', note: '(30 g)', role: 'energia', step: 0.25, min: 0.25, max: 0.75, batch: true },
+            { foodId: 'huevo', qty: 0.5, unit: 'pza', label: 'huevo batido', shortLabel: 'huevo', note: '(o 2 claras)', role: 'proteina', step: 0.5, min: 0.5, max: 1, batch: true },
+            { foodId: 'bebida_avena', qty: 60, unit: 'ml', label: 'bebida de avena sin azúcar', shortLabel: 'bebida de avena', note: '(¼ taza)', role: 'energia', step: 30, min: 60, max: 120, batch: true },
+            { foodId: 'moras_azules', qty: 0.25, unit: 'taza', label: 'moras azules frescas', role: 'volumen', step: 0.25, min: 0.25, max: 0.5 },
+            { foodId: 'yogur', qty: 2, unit: 'cda', label: 'yogur natural deslactosado', shortLabel: 'yogur', role: 'proteina', step: 1, min: 2, max: 4 }
+        ],
+        scaleMode: 'batch',
         steps: [
             'Mezcla la harina de avena con el huevo batido, la bebida de avena y una pizca de polvo para hornear.',
             'En sartén antiadherente a fuego bajo, forma 3 mini hot cakes usando 1 cucharada colmada de masa por pieza y coloca 3–4 moras en cada uno.',
@@ -2201,6 +2806,14 @@ const RECETAS_DETALLE = {
             '¼ taza de bebida de avena sin azúcar (60 ml)',
             '½ pera madura pelada, pizca de canela y 1 cdita de miel de maple pura'
         ],
+        items: [
+            { foodId: 'avena', qty: 0.35, unit: 'taza', label: 'harina de avena', shortLabel: 'avena', note: '(30 g)', role: 'energia', step: 0.25, min: 0.25, max: 0.75, batch: true },
+            { foodId: 'huevo', qty: 0.5, unit: 'pza', label: 'huevo batido', shortLabel: 'huevo', note: '(o 2 claras)', role: 'proteina', step: 0.5, min: 0.5, max: 1, batch: true },
+            { foodId: 'bebida_avena', qty: 60, unit: 'ml', label: 'bebida de avena sin azúcar', shortLabel: 'bebida de avena', note: '(¼ taza)', role: 'energia', step: 30, min: 60, max: 120, batch: true },
+            { foodId: 'pera', qty: 0.5, unit: 'pza', label: 'pera madura pelada', note: 'y canela', role: 'volumen', step: 0.5, min: 0.5, max: 1 },
+            { foodId: 'miel_maple', qty: 1, unit: 'cdita', label: 'miel de maple pura', shortLabel: 'miel de maple', role: 'energia', step: 0.5, min: 0.5, max: 2 }
+        ],
+        scaleMode: 'batch',
         steps: [
             'Cuece la media pera pelada en cubitos con 3 cucharadas de agua y canela por 6 minutos hasta que quede bien suave.',
             'Mezcla la harina de avena con el huevo batido, la bebida de avena y una pizca de polvo para hornear.',
@@ -2228,6 +2841,14 @@ const RECETAS_DETALLE = {
             '⅓ taza de moras azules frescas (50 g)',
             '1 cucharadita rasa de crema de cacahuate natural lisa y rajita de canela'
         ],
+        items: [
+            { foodId: 'avena', qty: 0.5, unit: 'taza', label: 'avena en hojuelas', shortLabel: 'avena', role: 'energia', step: 0.25, min: 0.25, max: 1 },
+            { foodId: 'bebida_avena', qty: 250, unit: 'ml', label: 'bebida de avena sin azúcar', shortLabel: 'bebida de avena', note: '(1 taza)', role: 'energia', step: 50, min: 200, max: 350 },
+            { foodId: 'agua', qty: 0.25, unit: 'taza', label: 'agua natural', role: 'fijo' },
+            { foodId: 'moras_azules', qty: 0.33, unit: 'taza', label: 'moras azules frescas', note: '(≈50 g)', role: 'volumen', step: 0.25, min: 0.25, max: 0.75 },
+            { foodId: 'crema_cacahuate', qty: 1, unit: 'cdita', label: 'crema de cacahuate lisa', shortLabel: 'crema de cacahuate', role: 'energia', step: 1, min: 1, max: 3 },
+            { foodId: 'canela', qty: 1, unit: 'pza', label: 'rajita de canela', role: 'fijo' }
+        ],
         steps: [
             'Hierve la bebida de avena y el agua en una olla pequeña junto con la canela.',
             'Añade la avena y cocina a fuego lento 7 minutos moviendo seguido hasta que quede cremosa.',
@@ -2252,6 +2873,15 @@ const RECETAS_DETALLE = {
             '½ taza de bebida de avena sin azúcar (125 ml)',
             '½ plátano maduro, ¼ taza de yogur natural deslactosado y ½ cdita de miel de maple'
         ],
+        items: [
+            { foodId: 'avena', qty: 0.5, unit: 'taza', label: 'harina de avena', shortLabel: 'avena', role: 'energia', step: 0.25, min: 0.25, max: 1, batch: true },
+            { foodId: 'huevo', qty: 1, unit: 'pza', label: 'huevos blancos', labelSing: 'huevo blanco', shortLabel: 'huevo', role: 'proteina', step: 1, min: 1, max: 2, batch: true },
+            { foodId: 'bebida_avena', qty: 125, unit: 'ml', label: 'bebida de avena sin azúcar', shortLabel: 'bebida de avena', note: '(½ taza)', role: 'energia', step: 50, min: 100, max: 250, batch: true },
+            { foodId: 'platano', qty: 0.5, unit: 'pza', label: 'plátano maduro', shortLabel: 'plátano', role: 'energia', step: 0.5, min: 0.5, max: 1 },
+            { foodId: 'yogur', qty: 0.25, unit: 'taza', label: 'yogur natural deslactosado', shortLabel: 'yogur', role: 'proteina', step: 0.25, min: 0.25, max: 0.75 },
+            { foodId: 'miel_maple', qty: 0.5, unit: 'cdita', label: 'miel de maple pura', shortLabel: 'miel de maple', role: 'energia', step: 0.5, min: 0.5, max: 2 }
+        ],
+        scaleMode: 'batch',
         steps: [
             'Licúa la avena (si está en hojuelas) hasta hacerla harina, luego mezcla con el huevo y la bebida de avena hasta lograr una masa fluida tipo crepa; reposa 3 minutos.',
             'En sartén antiadherente a fuego medio-bajo, vierte la mitad de la mezcla inclinándolo para formar una crepa delgada; cocina 90 seg por lado. Repite con la otra.',
@@ -2275,6 +2905,12 @@ const RECETAS_DETALLE = {
             '¾ taza de bebida de avena sin azúcar (a temperatura ambiente)',
             '½ cucharadita de miel de abeja natural'
         ],
+        items: [
+            { foodId: 'moras_azules', qty: 0.5, unit: 'taza', label: 'moras azules frescas', note: '(≈70 g)', role: 'volumen', step: 0.25, min: 0.25, max: 0.75 },
+            { foodId: 'avena', qty: 2, unit: 'cda', label: 'avena en hojuelas', shortLabel: 'avena', role: 'energia', step: 1, min: 2, max: 5 },
+            { foodId: 'bebida_avena', qty: 0.75, unit: 'taza', label: 'bebida de avena sin azúcar', shortLabel: 'bebida de avena', role: 'energia', step: 0.25, min: 0.5, max: 1.5 },
+            { foodId: 'miel', qty: 0.5, unit: 'cdita', label: 'miel de abeja natural', shortLabel: 'miel', role: 'energia', step: 0.5, min: 0.5, max: 1.5 }
+        ],
         steps: [
             'Coloca la avena en la licuadora y tritúrala unos segundos en seco (o remójala 5 min en la bebida de avena).',
             'Agrega las moras azules, la bebida de avena y ½ cucharadita de miel.',
@@ -2296,6 +2932,11 @@ const RECETAS_DETALLE = {
             '1 manzana pelada en cubitos (golden o gala)',
             '3 cucharadas de requesón o cottage deslactosado (45 g)',
             '3 cucharadas de agua, pizca de canela y ½ cdita de miel natural'
+        ],
+        items: [
+            { foodId: 'manzana', qty: 1, unit: 'pza', label: 'manzanas peladas en cubitos', labelSing: 'manzana pelada en cubitos', role: 'volumen', step: 0.5, min: 0.5, max: 1.5 },
+            { foodId: 'requeson', qty: 45, unit: 'g', label: 'requesón o cottage deslactosado', shortLabel: 'requesón', note: '(3 cdas)', role: 'proteina', step: 15, min: 30, max: 75 },
+            { foodId: 'miel', qty: 0.5, unit: 'cdita', label: 'miel natural', shortLabel: 'miel', note: 'y pizca de canela', role: 'energia', step: 0.5, min: 0.5, max: 1.5 }
         ],
         steps: [
             'Cuece la manzana pelada con el agua y la canela en olla pequeña por 7 minutos hasta que quede muy blanda; deja entibiar.',
@@ -2319,6 +2960,14 @@ const RECETAS_DETALLE = {
             '110 g de pechuga de pollo en tiritas o cubitos',
             '½ taza de champiñones rebanados y 1 taza de espinaca baby',
             '1¾ tazas de caldo de pollo desgrasado y ½ cdita de aceite de oliva'
+        ],
+        items: [
+            { foodId: 'arroz', qty: 0.5, unit: 'taza_crudo', label: 'arroz blanco', shortLabel: 'arroz', note: '(sin enjuagar)', role: 'energia', step: 0.25, min: 0.25, max: 1 },
+            { foodId: 'pollo', qty: 110, unit: 'g', label: 'pechuga de pollo en tiritas', shortLabel: 'pollo', role: 'proteina', step: 20, min: 80, max: 160 },
+            { foodId: 'champinones', qty: 0.5, unit: 'taza', label: 'champiñones rebanados', role: 'volumen', step: 0.25, min: 0.25, max: 1 },
+            { foodId: 'espinaca', qty: 1, unit: 'taza', label: 'espinaca baby limpia', role: 'volumen', step: 0.5, min: 0.5, max: 1.5 },
+            { foodId: 'caldo_pollo', qty: 1.75, unit: 'taza', label: 'caldo de pollo desgrasado', role: 'fijo' },
+            { foodId: 'aceite_oliva', qty: 0.5, unit: 'cdita', label: 'aceite de oliva', role: 'energia', step: 0.5, min: 0.5, max: 2 }
         ],
         steps: [
             'En una olla mediana calienta ½ cucharadita de aceite de oliva y saltea ligeramente los champiñones y el pollo 3 minutos.',
@@ -2344,6 +2993,13 @@ const RECETAS_DETALLE = {
             '¾ taza de ejotes tiernos sin puntas en trozos',
             '½ cucharadita de aceite de oliva y pizca de sal'
         ],
+        items: [
+            { foodId: 'pescado', qty: 150, unit: 'g', label: 'filete de pescado blanco', shortLabel: 'pescado', note: '(tilapia o basa)', role: 'proteina', step: 25, min: 120, max: 220 },
+            { foodId: 'zanahoria', qty: 1.25, unit: 'pza', label: 'zanahoria grande pelada', role: 'volumen', step: 0.5, min: 0.5, max: 1.5 },
+            { foodId: 'papa', qty: 1, unit: 'pza', label: 'papas pequeñas en cubos', labelSing: 'papa pequeña en cubos', shortLabel: 'papa', role: 'energia', step: 0.5, min: 0.5, max: 2 },
+            { foodId: 'ejotes', qty: 0.75, unit: 'taza', label: 'ejotes tiernos en trozos', role: 'volumen', step: 0.25, min: 0.5, max: 1.25 },
+            { foodId: 'aceite_oliva', qty: 0.5, unit: 'cdita', label: 'aceite de oliva y sal', role: 'energia', step: 0.5, min: 0.5, max: 2 }
+        ],
         steps: [
             'Hierve la papa en agua con pizca de sal 14 minutos; machaca con 2 cucharadas de agua tibia para hacer puré ligero.',
             'Cuece la zanahoria 12 minutos en agua, escúrrela y licúala con 3 cucharadas de caldo o agua y ½ cucharadita de aceite de oliva hasta formar una salsa dorada tersa.',
@@ -2366,6 +3022,13 @@ const RECETAS_DETALLE = {
             '1½ tazas de bebida de avena sin azúcar (375 ml)',
             '½ manzana pelada en cubitos pequeños',
             '1 rajita de canela y 1 cucharadita de miel de maple pura'
+        ],
+        items: [
+            { foodId: 'arroz', qty: 0.33, unit: 'taza_crudo', label: 'arroz blanco enjuagado', shortLabel: 'arroz', role: 'energia', step: 0.1667, min: 0.25, max: 0.667 },
+            { foodId: 'bebida_avena', qty: 1.5, unit: 'taza', label: 'bebida de avena sin azúcar', shortLabel: 'bebida de avena', note: '(375 ml)', role: 'energia', step: 0.25, min: 1, max: 2 },
+            { foodId: 'manzana', qty: 0.5, unit: 'pza', label: 'manzana pelada en cubitos', role: 'volumen', step: 0.5, min: 0.5, max: 1 },
+            { foodId: 'canela', qty: 1, unit: 'pza', label: 'rajita de canela', role: 'fijo' },
+            { foodId: 'miel_maple', qty: 1, unit: 'cdita', label: 'miel de maple pura', shortLabel: 'miel de maple', role: 'energia', step: 0.5, min: 0.5, max: 2 }
         ],
         steps: [
             'Cuece el arroz en ½ taza de agua durante 8 minutos hasta que absorba casi todo el líquido.',
@@ -2390,6 +3053,12 @@ const RECETAS_DETALLE = {
             '2 tostadas horneadas de maíz',
             '4 gotas de limón suave y pizca mínima de sal'
         ],
+        items: [
+            { foodId: 'aguacate', qty: 0.25, unit: 'pza', label: 'aguacate Hass maduro', shortLabel: 'aguacate', note: '(≈40 g)', role: 'energia', step: 0.25, min: 0.25, max: 0.5 },
+            { foodId: 'requeson', qty: 2, unit: 'cda', label: 'requesón o cottage deslactosado', shortLabel: 'requesón', role: 'proteina', step: 1, min: 2, max: 4 },
+            { foodId: 'tostadas_horneadas', qty: 2, unit: 'pza', label: 'tostadas horneadas de maíz', labelSing: 'tostada horneada de maíz', shortLabel: 'tostadas', role: 'energia', step: 1, min: 1, max: 4 },
+            { foodId: 'limon', qty: 4, unit: 'gota', label: 'limón suave y sal mínima', role: 'fijo' }
+        ],
         steps: [
             'Machaca el aguacate con un tenedor y bátelo junto con el requesón deslactosado, las gotas de limón y una pizca mínima de sal hasta lograr una crema homogénea.',
             'Unta o acompaña con las 2 tostadas horneadas de maíz.'
@@ -2411,6 +3080,14 @@ const RECETAS_DETALLE = {
             '1 papa blanca pequeña pelada en cubos',
             '80 g de pechuga de pollo cocida y deshebrada',
             '1½ tazas de caldo de pollo desgrasado, ½ cdita de aceite de oliva y 1 pan integral tostado'
+        ],
+        items: [
+            { foodId: 'champinones', qty: 1, unit: 'taza', label: 'champiñones frescos rebanados', role: 'volumen', step: 0.25, min: 0.5, max: 1.5 },
+            { foodId: 'papa', qty: 1, unit: 'pza', label: 'papas blancas pequeñas', labelSing: 'papa blanca pequeña', shortLabel: 'papa', role: 'energia', step: 0.5, min: 0.5, max: 2 },
+            { foodId: 'pollo', qty: 80, unit: 'g', label: 'pechuga de pollo deshebrada', shortLabel: 'pollo', role: 'proteina', step: 20, min: 60, max: 140 },
+            { foodId: 'caldo_pollo', qty: 1.5, unit: 'taza', label: 'caldo de pollo desgrasado', role: 'fijo' },
+            { foodId: 'aceite_oliva', qty: 0.5, unit: 'cdita', label: 'aceite de oliva', role: 'energia', step: 0.5, min: 0.5, max: 1.5 },
+            { foodId: 'pan_integral', qty: 1, unit: 'rebanada', label: 'pan integral tostado', shortLabel: 'pan integral', role: 'energia', step: 1, min: 1, max: 3 }
         ],
         steps: [
             'Hierve la papa y los champiñones en el caldo de pollo desgrasado por 14 minutos hasta que queden muy tiernos.',
@@ -2434,6 +3111,13 @@ const RECETAS_DETALLE = {
             '1 zanahoria mediana pelada en rodajas',
             '1 huevo blanco',
             '1½ tazas de caldo claro desgrasado y ½ cucharadita de aceite de oliva'
+        ],
+        items: [
+            { foodId: 'camote', qty: 1, unit: 'pza', label: 'camotes pequeños pelados', labelSing: 'camote pequeño pelado', shortLabel: 'camote', role: 'energia', step: 0.5, min: 0.5, max: 2 },
+            { foodId: 'zanahoria', qty: 1, unit: 'pza', label: 'zanahoria mediana pelada', role: 'volumen', step: 0.5, min: 0.5, max: 1.5 },
+            { foodId: 'huevo', qty: 1, unit: 'pza', label: 'huevos blancos', labelSing: 'huevo blanco', shortLabel: 'huevo', role: 'proteina', step: 1, min: 1, max: 2 },
+            { foodId: 'caldo_pollo', qty: 1.5, unit: 'taza', label: 'caldo claro desgrasado', role: 'fijo' },
+            { foodId: 'aceite_oliva', qty: 0.5, unit: 'cdita', label: 'aceite de oliva', role: 'energia', step: 0.5, min: 0.5, max: 1.5 }
         ],
         steps: [
             'Cuece el camote y la zanahoria en el caldo claro durante 15 minutos hasta que estén muy suaves; licúa con ½ cucharadita de aceite de oliva hasta formar una crema aterciopelada.',

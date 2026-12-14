@@ -1,5 +1,5 @@
 // Service Worker básico para Plan de Carito (PWA)
-const CACHE_NAME = 'plan-carito-v17';
+const CACHE_NAME = 'plan-carito-v18';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -9,6 +9,7 @@ const ASSETS_TO_CACHE = [
   './js/storage.js',
   './js/requerimientos.js',
   './js/perfil.js',
+  './js/alimentos.js',
   './js/recetas.js',
   './js/nutricion-recetas.js',
   './js/plan-comidas.js',

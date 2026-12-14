@@ -19,6 +19,8 @@
     <ul id="log"></ul>
 
     <script src="../js/storage.js"></script>
+    <script src="../js/requerimientos.js"></script>
+    <script src="../js/alimentos.js"></script>
     <script src="../js/recetas.js"></script>
     <script src="../js/nutricion-recetas.js"></script>
     <script src="../js/plan-comidas.js"></script>
@@ -49,6 +51,24 @@
             const det = RECETAS_DETALLE[id];
             if (!det || !Array.isArray(det.ingredients) || det.ingredients.length === 0 || !Array.isArray(det.steps) || det.steps.length === 0) {
                 errors.push(`${id}: falta receta paso a paso o ingredientes en RECETAS_DETALLE.`);
+            }
+            if (!det || !Array.isArray(det.items) || det.items.length === 0) {
+                errors.push(`${id}: falta lista estructurada 'items' en RECETAS_DETALLE.`);
+            } else {
+                det.items.forEach((item, idx) => {
+                    const food = Alimentos.CATALOGO[item.foodId];
+                    if (!food) {
+                        errors.push(`${id}.items[${idx}]: foodId '${item.foodId}' no existe en Alimentos.CATALOGO.`);
+                    } else if (!food.unidades || food.unidades[item.unit] === undefined) {
+                        errors.push(`${id}.items[${idx}]: unidad '${item.unit}' no soportada para '${item.foodId}'.`);
+                    }
+                    if (typeof item.qty !== 'number' || item.qty <= 0) {
+                        errors.push(`${id}.items[${idx}]: qty inválida (${item.qty}).`);
+                    }
+                    if (item.role && !['energia', 'proteina', 'volumen', 'fijo'].includes(item.role)) {
+                        errors.push(`${id}.items[${idx}]: rol inválido '${item.role}'.`);
+                    }
+                });
             }
             if (det && det.thermomix) {
                 tm6Count++;
@@ -182,13 +202,53 @@
             errors.push('getSharedStageIngredientIds() devolvió un conjunto vacío.');
         }
 
+        // Verificar que los 60 ingredientes de SHOPPING_LIST existan en Alimentos.CATALOGO
+        shoppingIds.forEach(sId => {
+            if (!Alimentos.CATALOGO[sId]) {
+                errors.push(`SHOPPING_LIST: '${sId}' no existe en Alimentos.CATALOGO.`);
+            }
+        });
+
+        // Simular ajuste de porciones para meta ~1,950 kcal / 70 g proteína (caso recuperación/remisión)
+        const perfilSim = {
+            sexo: 'mujer', edad: 32, pesoKg: 58, alturaCm: 162,
+            actividad: 'activo', fase: 'recuperacion', objetivo: 'mantener'
+        };
+        const calcSim = Requerimientos.calcular(perfilSim, []);
+        const daySample = PlanComidas.DEFAULT_TWO_WEEK_PLAN[0];
+        const sampleMeals = PlanComidas.MEAL_SLOTS.map(slot => {
+            const m = PlanComidas.MEAL_OPTIONS[slot.key].find(o => o.id === daySample[slot.key]);
+            return { slot, meal: m, detail: RECETAS_DETALLE[m.id], baseNutrition: NUTRICION_RECETAS[m.id] };
+        });
+        const adjSim = Alimentos.ajustarDia(sampleMeals, calcSim, perfilSim, { enabled: true, diarrheaMode: false, stage: 'blanda', activeBoosters: [] });
+        if (adjSim.finalTotals.kcal - adjSim.baseTotals.kcal < 400) {
+            errors.push(`Ajuste de porciones elevó poco las kcal (${adjSim.baseTotals.kcal} -> ${adjSim.finalTotals.kcal}).`);
+        }
+        adjSim.meals.forEach(m => {
+            m.adjustedItems.forEach(ai => {
+                if (ai.role === 'fijo' && Math.abs(ai.effectiveQty - ai.baseQty) > 0.001) {
+                    errors.push(`${m.meal.id}: ingrediente fijo '${ai.item.foodId}' fue escalado.`);
+                }
+            });
+        });
+
+        // Simular fase brote + modo diarrea: no debe sugerir lácteos ni transición
+        const perfilBrote = { sexo: 'mujer', edad: 32, pesoKg: 58, alturaCm: 162, actividad: 'sedentario', fase: 'brote', objetivo: 'mantener' };
+        const calcBrote = Requerimientos.calcular(perfilBrote, []);
+        const adjBrote = Alimentos.ajustarDia(sampleMeals, calcBrote, perfilBrote, { enabled: true, diarrheaMode: true, stage: 'blanda', activeBoosters: [] });
+        adjBrote.suggestedBoosters.forEach(b => {
+            if (b.hasDairy || b.stage === 'transicion') {
+                errors.push(`Booster '${b.id}' no debería sugerirse en brote/diarrea.`);
+            }
+        });
+
         summaryEl.className = 'summary ' + (errors.length === 0 ? 'ok' : 'err');
         summaryEl.textContent = errors.length === 0
-            ? `✅ Verificación exitosa: 110/110 recetas válidas (${tm6Count} con guía Thermomix TM6) y 60/60 ingredientes.`
+            ? `✅ Verificación exitosa: 110/110 recetas válidas (${tm6Count} con guía Thermomix TM6), 60/60 ingredientes y motor de ajuste OK.`
             : `❌ Se encontraron ${errors.length} problema(s):`;
 
         if (errors.length === 0) {
-            logEl.innerHTML = `<li>110/110 IDs presentes en MEAL_OPTIONS, RECETAS_DETALLE, NUTRICION_RECETAS y MEAL_INGREDIENTS.</li><li>60 ingredientes en SHOPPING_LIST sin referencias rotas e índices base preservados.</li><li>Listas del Súper separadas: Dieta Blanda (${blandaShopIds.size}), Transición (${transShopIds.size}) y ${sharedStageIds.size} compartidos en Alacena.</li><li>Plan activo (${activePlanIngIds.size} ing.) y Kit Hot Cakes (${hotcakeIngIds.size} ing.) validados.</li><li>${tm6Count} recetas con guía Thermomix TM6 válida (meta ≥ 64).</li><li>Coherencia de macronutrientes (4P+4C+9G ±16 %) verificada en todas las recetas.</li><li>Fallbacks de Modo Diarrea y planes de 14 días (Semanas 1–2 y Semanas 3–4) verificados.</li>`;
+            logEl.innerHTML = `<li>110/110 IDs presentes en MEAL_OPTIONS, RECETAS_DETALLE (con <code>items</code>), NUTRICION_RECETAS y MEAL_INGREDIENTS.</li><li>60 ingredientes en SHOPPING_LIST mapeados en <code>Alimentos.CATALOGO</code> sin referencias rotas e índices base preservados.</li><li>Listas del Súper separadas: Dieta Blanda (${blandaShopIds.size}), Transición (${transShopIds.size}) y ${sharedStageIds.size} compartidos en Alacena.</li><li>Plan activo (${activePlanIngIds.size} ing.) y Kit Hot Cakes (${hotcakeIngIds.size} ing.) validados.</li><li>${tm6Count} recetas con guía Thermomix TM6 válida (meta ≥ 64).</li><li>Coherencia de macronutrientes (4P+4C+9G ±16 %) verificada en las 110 recetas derivadas.</li><li>Simulación de ajuste: día base ${adjSim.baseTotals.kcal} kcal → ${adjSim.finalTotals.kcal} kcal (objetivo ${calcSim.energia.rango[0]} kcal) sin escalar ítems fijos y respetando fase brote/diarrea.</li>`;
         } else {
             logEl.innerHTML = errors.map(e => `<li>${e}</li>`).join('');
         }

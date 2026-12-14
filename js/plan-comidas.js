@@ -1471,6 +1471,9 @@ const PlanComidas = {
     checkedShoppingItems: {},
     checkedShoppingItemsTransition: {},
     pantryItems: {},
+    autoAdjustPortions: true,
+    dayBoosters: {},
+    portionOverrides: {},
     _ingredientIndexCache: null,
 
     init() {
@@ -1536,6 +1539,9 @@ const PlanComidas = {
         this.pantryMode = Storage.get('dieta_blanda_pantry_mode_v1', false);
         this.diarrheaMode = Storage.get('dieta_blanda_diarrhea_v1', false);
         this.shoppingWeeks = Storage.get('dieta_blanda_shopping_weeks_v1', 1);
+        this.autoAdjustPortions = Storage.get('dieta_blanda_auto_portions_v1', true);
+        this.dayBoosters = Storage.get('dieta_blanda_day_boosters_v1', {}) || {};
+        this.portionOverrides = Storage.get('dieta_blanda_portion_overrides_v1', {}) || {};
     },
 
     saveState() {
@@ -1549,6 +1555,9 @@ const PlanComidas = {
         Storage.set('dieta_blanda_pantry_mode_v1', this.pantryMode);
         Storage.set('dieta_blanda_diarrhea_v1', this.diarrheaMode);
         Storage.set('dieta_blanda_shopping_weeks_v1', this.shoppingWeeks);
+        Storage.set('dieta_blanda_auto_portions_v1', this.autoAdjustPortions);
+        Storage.set('dieta_blanda_day_boosters_v1', this.dayBoosters);
+        Storage.set('dieta_blanda_portion_overrides_v1', this.portionOverrides);
     },
 
     SUBTAB_META: {
@@ -1837,35 +1846,196 @@ const PlanComidas = {
         return (window.NUTRICION_RECETAS && window.NUTRICION_RECETAS[mealId]) || null;
     },
 
-    getTodayActiveMeals() {
+    getDayStorageKey() {
+        return `${this.planStage}_${this.getActivePlanIndex()}`;
+    },
+
+    getOverrideKey(slotKey, mealId) {
+        return `${this.getDayStorageKey()}_${slotKey}_${mealId}`;
+    },
+
+    toggleAutoAdjustPortions() {
+        this.autoAdjustPortions = !this.autoAdjustPortions;
+        this.saveState();
+        this.renderDailyMeals();
+        if (window.Recomendaciones) Recomendaciones.render();
+        if (window.App) {
+            App.showToast(
+                this.autoAdjustPortions ? 'Porciones ajustadas a tus metas' : 'Mostrando porciones base del recetario',
+                this.autoAdjustPortions ? '⚖️' : '📏'
+            );
+        }
+    },
+
+    toggleDayBooster(boosterId) {
+        const dayKey = this.getDayStorageKey();
+        const current = Array.isArray(this.dayBoosters[dayKey]) ? [...this.dayBoosters[dayKey]] : [];
+        const idx = current.indexOf(boosterId);
+        let added = false;
+        if (idx >= 0) {
+            current.splice(idx, 1);
+        } else {
+            current.push(boosterId);
+            added = true;
+        }
+        this.dayBoosters[dayKey] = current;
+        this.saveState();
+        this.renderDailyMeals();
+        if (window.App && window.Alimentos) {
+            const b = Alimentos.getBooster(boosterId);
+            if (b) {
+                App.showToast(added ? `Refuerzo agregado: ${b.label}` : `Refuerzo quitado: ${b.label}`, added ? '➕' : '✓');
+            }
+        }
+    },
+
+    stepIngredientQty(slotKey, mealId, itemIdx, delta) {
+        if (!window.Alimentos) return;
+        const dayCtx = this.getDayNutritionContext();
+        const mealEntry = dayCtx.meals.find(m => m.slot.key === slotKey && m.meal.id === mealId);
+        if (!mealEntry || !mealEntry.adjustedItems || !mealEntry.adjustedItems[itemIdx]) return;
+
+        const adjItem = mealEntry.adjustedItems[itemIdx];
+        if (adjItem.role === 'fijo') return;
+
+        const minLimit = adjItem.minQty;
+        const maxLimit = Math.max(adjItem.maxQty * 1.5, adjItem.baseQty * 3, adjItem.step * 2);
+        const rawNext = Alimentos.roundStep(adjItem.effectiveQty + delta * adjItem.step, adjItem.step);
+        const nextQty = Math.max(minLimit, Math.min(maxLimit, rawNext));
+        if (Math.abs(nextQty - adjItem.effectiveQty) < 0.001) return;
+
+        const key = this.getOverrideKey(slotKey, mealId);
+        if (!this.portionOverrides[key]) this.portionOverrides[key] = {};
+        this.portionOverrides[key][itemIdx] = nextQty;
+        this.saveState();
+        this.renderDailyMeals();
+
+        const modal = document.getElementById('recipe-modal');
+        const bodyEl = document.getElementById('recipe-modal-body');
+        if (modal && !modal.classList.contains('hidden')) {
+            const prevScroll = bodyEl ? bodyEl.scrollTop : 0;
+            this.openRecipeModal(slotKey, mealId, { fromDay: true });
+            if (bodyEl) bodyEl.scrollTop = prevScroll;
+        }
+    },
+
+    resetMealPortions(slotKey, mealId) {
+        const key = this.getOverrideKey(slotKey, mealId);
+        if (this.portionOverrides[key]) {
+            delete this.portionOverrides[key];
+            this.saveState();
+            this.renderDailyMeals();
+        }
+        const modal = document.getElementById('recipe-modal');
+        const bodyEl = document.getElementById('recipe-modal-body');
+        if (modal && !modal.classList.contains('hidden')) {
+            const prevScroll = bodyEl ? bodyEl.scrollTop : 0;
+            this.openRecipeModal(slotKey, mealId, { fromDay: true });
+            if (bodyEl) bodyEl.scrollTop = prevScroll;
+        }
+        if (window.App) App.showToast('Porciones restauradas', '↺');
+    },
+
+    getBaseTodayMeals() {
         const planIdx = this.getActivePlanIndex();
         const activePlan = this.getActivePlan();
         const dayPlan = activePlan[planIdx] || (this.planStage === 'transicion' ? this.DEFAULT_TRANSITION_PLAN[0] : this.DEFAULT_TWO_WEEK_PLAN[0]);
         return this.MEAL_SLOTS.map(slot => {
             let meal = this.MEAL_OPTIONS[slot.key].find(m => m.id === dayPlan[slot.key]) || this.MEAL_OPTIONS[slot.key][0];
+            let swappedByDiarrhea = false;
             if (this.diarrheaMode && (meal.hasDairy || meal.stage === 'transicion') && meal.fallbackId) {
                 const fallback = this.MEAL_OPTIONS[slot.key].find(m => m.id === meal.fallbackId);
-                if (fallback) meal = fallback;
+                if (fallback) {
+                    meal = fallback;
+                    swappedByDiarrhea = true;
+                }
             }
-            return { slot, meal, nutrition: this.getMealNutrition(meal.id) };
+            const detail = (window.RECETAS_DETALLE && window.RECETAS_DETALLE[meal.id]) || null;
+            return {
+                slot,
+                meal,
+                detail,
+                swappedByDiarrhea,
+                baseNutrition: this.getMealNutrition(meal.id)
+            };
         });
     },
 
-    renderDailyNutritionSummary(activeMeals) {
+    getDayNutritionContext() {
+        const baseMeals = this.getBaseTodayMeals();
+        const perfil = window.Perfil ? Perfil.get() : null;
+        const calculo = window.Perfil ? Perfil.getCalculo() : null;
+        const dayKey = this.getDayStorageKey();
+        const activeBoosters = Array.isArray(this.dayBoosters[dayKey]) ? this.dayBoosters[dayKey] : [];
+        const overridesBySlot = {};
+        baseMeals.forEach(entry => {
+            const ov = this.portionOverrides[this.getOverrideKey(entry.slot.key, entry.meal.id)];
+            if (ov && typeof ov === 'object') {
+                overridesBySlot[entry.slot.key] = ov;
+            }
+        });
+
+        if (window.Alimentos && typeof Alimentos.ajustarDia === 'function') {
+            const ctx = Alimentos.ajustarDia(baseMeals, calculo, perfil, {
+                enabled: this.autoAdjustPortions,
+                diarrheaMode: this.diarrheaMode,
+                stage: this.planStage,
+                activeBoosters,
+                overridesBySlot
+            });
+            ctx.meals.forEach((m, idx) => {
+                m.swappedByDiarrhea = baseMeals[idx].swappedByDiarrhea;
+            });
+            return ctx;
+        }
+
+        // Respaldo si Alimentos no está cargado
+        const fallbackTotals = baseMeals.reduce((acc, item) => ({
+            kcal: acc.kcal + ((item.baseNutrition && item.baseNutrition.kcal) || 0),
+            proteinaG: acc.proteinaG + ((item.baseNutrition && item.baseNutrition.proteinaG) || 0),
+            carbohidratosG: acc.carbohidratosG + ((item.baseNutrition && item.baseNutrition.carbohidratosG) || 0),
+            grasaG: acc.grasaG + ((item.baseNutrition && item.baseNutrition.grasaG) || 0),
+            fibraG: Math.round((acc.fibraG + ((item.baseNutrition && item.baseNutrition.fibraG) || 0)) * 10) / 10
+        }), { kcal: 0, proteinaG: 0, carbohidratosG: 0, grasaG: 0, fibraG: 0 });
+
+        return {
+            enabled: false,
+            meals: baseMeals.map(m => ({
+                ...m,
+                nutrition: m.baseNutrition,
+                adjustedItems: [],
+                changesSummary: [],
+                hasManualOverride: false,
+                hasAutoAdjustment: false
+            })),
+            baseTotals: fallbackTotals,
+            adjustedTotals: fallbackTotals,
+            boosterTotals: { kcal: 0, proteinaG: 0, carbohidratosG: 0, grasaG: 0, fibraG: 0 },
+            finalTotals: fallbackTotals,
+            activeBoosters: [],
+            suggestedBoosters: [],
+            remainingKcal: 0,
+            remainingProt: 0,
+            phaseLimited: false
+        };
+    },
+
+    getTodayActiveMeals() {
+        return this.getDayNutritionContext().meals;
+    },
+
+    renderDailyNutritionSummary(dayCtxOrMeals) {
         const container = document.getElementById('daily-nutrition-summary');
         if (!container) return;
 
-        let totalKcal = 0;
-        let totalProt = 0;
-        let counted = 0;
-        activeMeals.forEach(item => {
-            if (item.nutrition) {
-                totalKcal += item.nutrition.kcal || 0;
-                totalProt += item.nutrition.proteinaG || 0;
-                counted++;
-            }
-        });
-        if (counted === 0) {
+        const dayCtx = Array.isArray(dayCtxOrMeals)
+            ? this.getDayNutritionContext()
+            : (dayCtxOrMeals || this.getDayNutritionContext());
+
+        const activeMeals = dayCtx.meals || [];
+        const totalKcal = dayCtx.finalTotals.kcal || 0;
+        const totalProt = dayCtx.finalTotals.proteinaG || 0;
+        if (activeMeals.length === 0) {
             container.innerHTML = '';
             return;
         }
@@ -1882,7 +2052,9 @@ const PlanComidas = {
                         <span class="bg-amber-50 text-amber-800 border border-amber-200/70 px-2.5 py-0.5 rounded-full font-semibold">🔥 ${totalKcal.toLocaleString('es-MX')} kcal</span>
                         <span class="bg-teal-50 text-teal-800 border border-teal-200/70 px-2.5 py-0.5 rounded-full font-semibold">💪 ${totalProt} g proteína</span>
                     </div>
-                    <span class="text-[11px] text-slate-500">Valores aproximados</span>
+                    <button type="button" onclick="Perfil.goToProfile()" class="text-[11px] font-semibold text-sage-700 hover:underline">
+                        Configurar metas para ajustar porciones →
+                    </button>
                 </div>
             `;
             return;
@@ -1894,6 +2066,7 @@ const PlanComidas = {
             ? (kcalMetaMin === kcalMetaMax ? `${kcalMetaMin.toLocaleString('es-MX')} kcal` : `${kcalMetaMin.toLocaleString('es-MX')}–${kcalMetaMax.toLocaleString('es-MX')} kcal`)
             : null;
         const kcalPct = kcalMetaMin ? Math.min(100, Math.round((totalKcal / kcalMetaMin) * 100)) : 0;
+        const kcalOk = kcalMetaMin ? (totalKcal >= kcalMetaMin * 0.85 && (!kcalMetaMax || totalKcal <= kcalMetaMax * 1.15)) : false;
 
         const protMetaMin = calculo.proteina ? calculo.proteina.gramos[0] : null;
         const protMetaMax = calculo.proteina ? calculo.proteina.gramos[1] : null;
@@ -1901,31 +2074,87 @@ const PlanComidas = {
             ? (protMetaMin === protMetaMax ? `${protMetaMin} g` : `${protMetaMin}–${protMetaMax} g`)
             : null;
         const protPct = protMetaMin ? Math.min(100, Math.round((totalProt / protMetaMin) * 100)) : 0;
+        const protOk = protMetaMin ? totalProt >= protMetaMin * 0.85 : false;
 
-        // Si falta proteína respecto a la meta mínima, sugerir una colación más alta en proteína compatible con la fase
+        // Línea comparativa entre menú base y porciones ajustadas / refuerzos
+        const deltaTotal = totalKcal - (dayCtx.baseTotals.kcal || 0);
+        let diffLineHtml = '';
+        if (Math.abs(deltaTotal) >= 10 || dayCtx.boosterTotals.kcal > 0) {
+            const sign = deltaTotal >= 0 ? '+' : '';
+            const boosterNote = dayCtx.boosterTotals.kcal > 0 ? ` · incluye +${dayCtx.boosterTotals.kcal} kcal en refuerzos` : '';
+            diffLineHtml = `
+                <p class="text-[11px] text-slate-600 flex flex-wrap items-center gap-1.5">
+                    <span>📐 <strong>Porciones base:</strong> ${dayCtx.baseTotals.kcal.toLocaleString('es-MX')} kcal</span>
+                    <span>→</span>
+                    <span class="font-semibold text-emerald-800">Hoy: ${totalKcal.toLocaleString('es-MX')} kcal (${sign}${deltaTotal.toLocaleString('es-MX')} kcal${boosterNote})</span>
+                </p>
+            `;
+        }
+
+        // Chips de refuerzos activos hoy
+        const activeBoostersHtml = dayCtx.activeBoosters && dayCtx.activeBoosters.length > 0 ? `
+            <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+                <span class="text-[11px] font-semibold text-slate-600">✨ Refuerzos activos hoy:</span>
+                ${dayCtx.activeBoosters.map(b => `
+                    <button type="button" onclick="PlanComidas.toggleDayBooster('${b.id}')"
+                        class="inline-flex items-center gap-1 text-[11px] font-semibold bg-emerald-50 hover:bg-rose-50 text-emerald-800 hover:text-rose-800 border border-emerald-200 hover:border-rose-200 px-2.5 py-1 rounded-full transition"
+                        title="Quitar refuerzo">
+                        <span>${b.icon} ${b.label} (+${b.kcal} kcal)</span>
+                        <span aria-hidden="true">✕</span>
+                    </button>
+                `).join('')}
+            </div>
+        ` : '';
+
+        // Sugerencia unificada (cambio de colación + refuerzos suaves de 1 toque) cuando falta energía o proteína
+        const faltanKcal = kcalMetaMin ? (kcalMetaMin - totalKcal) : 0;
+        const faltanProt = protMetaMin ? (protMetaMin - totalProt) : 0;
         let sugerenciaHtml = '';
-        if (protMetaMin && totalProt < protMetaMin - 4) {
+
+        if (faltanKcal > 100 || faltanProt > 4) {
             const fase = perfil ? perfil.fase : 'recuperacion';
             const currentIds = activeMeals.map(a => a.meal.id);
             const snackSlots = ['colacion1', 'colacion2'];
+            const needEnergyFocus = faltanKcal > 150 && faltanProt <= 4;
             let bestSnack = null;
+
             snackSlots.forEach(sKey => {
+                const currentEntry = activeMeals.find(a => a.slot.key === sKey);
+                const curKcal = (currentEntry && currentEntry.nutrition && currentEntry.nutrition.kcal) || 0;
+                const curProt = (currentEntry && currentEntry.nutrition && currentEntry.nutrition.proteinaG) || 0;
+
                 (this.MEAL_OPTIONS[sKey] || []).forEach(opt => {
                     if (currentIds.includes(opt.id)) return;
                     if (!this.isMealAllowedInCurrentMode(opt)) return;
                     const nut = this.getMealNutrition(opt.id);
                     if (!nut || !nut.impacto || !nut.impacto.mejorEn.includes(fase)) return;
-                    if (!bestSnack || nut.proteinaG > bestSnack.nut.proteinaG) {
-                        bestSnack = { slotKey: sKey, opt, nut };
+
+                    const gainKcal = (nut.kcal || 0) - curKcal;
+                    const gainProt = (nut.proteinaG || 0) - curProt;
+                    const score = needEnergyFocus
+                        ? gainKcal
+                        : (faltanKcal > 150 ? (gainKcal + gainProt * 14) : gainProt * 20 + gainKcal * 0.1);
+
+                    if (score > 25 && (!bestSnack || score > bestSnack.score)) {
+                        bestSnack = { slotKey: sKey, opt, nut, gainKcal, gainProt, score };
                     }
                 });
             });
-            if (bestSnack && bestSnack.nut.proteinaG >= 6) {
+
+            const snackRecHtml = bestSnack ? (() => {
                 const slotLabel = bestSnack.slotKey === 'colacion1' ? 'Colación Matutina' : 'Colación Vespertina';
-                sugerenciaHtml = `
-                    <div class="bg-teal-50/80 border border-teal-200/80 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs text-teal-950">
+                const objetivoTxt = (faltanKcal > 150 && faltanProt > 4)
+                    ? '⚡ Para acercarte a tus metas de energía y proteína:'
+                    : (needEnergyFocus ? '🔥 Para sumar energía suave:' : '💪 Para acercarte a tu meta de proteína:');
+                const parts = [];
+                if (bestSnack.gainKcal > 0) parts.push(`+${bestSnack.gainKcal} kcal`);
+                if (bestSnack.gainProt > 0) parts.push(`+${bestSnack.gainProt} g prot`);
+                const deltaText = parts.length > 0 ? parts.join(' · ') : `${bestSnack.nut.kcal} kcal · ${bestSnack.nut.proteinaG} g prot`;
+
+                return `
+                    <div class="flex flex-wrap items-center justify-between gap-2">
                         <span>
-                            💪 <strong>Para acercarte a tu meta de proteína:</strong> prueba cambiar tu ${slotLabel} por <strong>${bestSnack.opt.title}</strong> (+${bestSnack.nut.proteinaG} g).
+                            <strong>${objetivoTxt}</strong> prueba cambiar tu ${slotLabel} por <strong>${bestSnack.opt.title}</strong> (${deltaText}).
                         </span>
                         <button type="button" onclick="PlanComidas.assignOptionToDay('${bestSnack.slotKey}', '${bestSnack.opt.id}')"
                             class="shrink-0 px-3 py-1.5 min-h-[36px] rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs transition">
@@ -1933,14 +2162,59 @@ const PlanComidas = {
                         </button>
                     </div>
                 `;
+            })() : '';
+
+            const boostersBtnsHtml = dayCtx.suggestedBoosters && dayCtx.suggestedBoosters.length > 0 ? `
+                <div class="space-y-1.5 ${snackRecHtml ? 'pt-2 border-t border-teal-200/70' : ''}">
+                    <p class="text-[11px] font-semibold text-teal-900">
+                        ➕ Refuerzos suaves sin llenar el estómago (toca para sumar hoy):
+                    </p>
+                    <div class="flex flex-wrap gap-1.5">
+                        ${dayCtx.suggestedBoosters.map(b => `
+                            <button type="button" onclick="PlanComidas.toggleDayBooster('${b.id}')"
+                                class="inline-flex items-center gap-1 text-[11px] font-semibold bg-white hover:bg-emerald-50 text-teal-900 border border-teal-200/90 px-2.5 py-1.5 rounded-xl shadow-sm transition"
+                                title="${b.desc}">
+                                <span>${b.icon} ${b.label}</span>
+                                <span class="text-amber-700 font-bold">+${b.kcal}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            ` : '';
+
+            const phaseNoteHtml = dayCtx.phaseLimited ? `
+                <p class="text-[11px] text-amber-900 bg-amber-50/90 border border-amber-200/80 rounded-xl px-2.5 py-1.5">
+                    🩹 En días de brote o diarrea cuidamos el volumen de cada plato; sube las calorías poco a poco según tu tolerancia.
+                </p>
+            ` : '';
+
+            if (snackRecHtml || boostersBtnsHtml || phaseNoteHtml) {
+                sugerenciaHtml = `
+                    <div class="bg-teal-50/80 border border-teal-200/80 rounded-2xl p-3 space-y-2 text-xs text-teal-950">
+                        ${snackRecHtml}
+                        ${boostersBtnsHtml}
+                        ${phaseNoteHtml}
+                    </div>
+                `;
             }
         }
+
+        const toggleBtnClass = this.autoAdjustPortions
+            ? 'bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border-emerald-300'
+            : 'bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-300';
 
         container.innerHTML = `
             <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-sage-200/80 space-y-3">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                    <h4 class="text-xs sm:text-sm font-bold text-slate-900">📊 Aporte aproximado de este día frente a tus metas</h4>
-                    <span class="text-[11px] text-slate-500">Valores aproximados</span>
+                    <div>
+                        <h4 class="text-xs sm:text-sm font-bold text-slate-900">📊 Aporte aproximado de este día frente a tus metas</h4>
+                        <span class="text-[11px] text-slate-500">Valores aproximados según ingredientes</span>
+                    </div>
+                    <button type="button" onclick="PlanComidas.toggleAutoAdjustPortions()"
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-xl border text-xs font-bold transition ${toggleBtnClass}"
+                        title="${this.autoAdjustPortions ? 'Toca para ver porciones base del recetario' : 'Toca para ajustar porciones automáticamente a tus metas'}">
+                        <span>${this.autoAdjustPortions ? '⚖️ Ajustado a tus metas' : '📏 Porciones base'}</span>
+                    </button>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     ${calculo.energia ? `
@@ -1950,7 +2224,7 @@ const PlanComidas = {
                                 <span class="font-semibold text-amber-900">≈ ${totalKcal.toLocaleString('es-MX')} / ${kcalMetaLabel}</span>
                             </div>
                             <div class="w-full bg-amber-100 rounded-full h-2 overflow-hidden">
-                                <div class="bg-amber-500 h-2 rounded-full transition-all" style="width: ${kcalPct}%"></div>
+                                <div class="${kcalOk ? 'bg-emerald-500' : 'bg-amber-500'} h-2 rounded-full transition-all" style="width: ${kcalPct}%"></div>
                             </div>
                         </div>
                     ` : ''}
@@ -1961,11 +2235,13 @@ const PlanComidas = {
                                 <span class="font-semibold text-teal-900">≈ ${totalProt} g / ${protMetaLabel}</span>
                             </div>
                             <div class="w-full bg-teal-100 rounded-full h-2 overflow-hidden">
-                                <div class="bg-teal-600 h-2 rounded-full transition-all" style="width: ${protPct}%"></div>
+                                <div class="${protOk ? 'bg-emerald-500' : 'bg-teal-600'} h-2 rounded-full transition-all" style="width: ${protPct}%"></div>
                             </div>
                         </div>
                     ` : ''}
                 </div>
+                ${diffLineHtml}
+                ${activeBoostersHtml}
                 ${sugerenciaHtml}
             </div>
         `;
@@ -1982,27 +2258,15 @@ const PlanComidas = {
         const container = document.getElementById('daily-meals-container');
         if (!container) return;
 
-        const planIdx = this.getActivePlanIndex();
-        const activePlan = this.getActivePlan();
-        const dayPlan = activePlan[planIdx] || (this.planStage === 'transicion' ? this.DEFAULT_TRANSITION_PLAN[0] : this.DEFAULT_TWO_WEEK_PLAN[0]);
+        const dayCtx = this.getDayNutritionContext();
         const hasPantryItems = this.getPantryCount() > 0;
         const perfil = window.Perfil ? Perfil.get() : null;
-        const activeMeals = [];
 
-        container.innerHTML = this.MEAL_SLOTS.map((slot, index) => {
-            let meal = this.MEAL_OPTIONS[slot.key].find(m => m.id === dayPlan[slot.key]) || this.MEAL_OPTIONS[slot.key][0];
-            let swappedNotice = '';
-
-            if (this.diarrheaMode && (meal.hasDairy || meal.stage === 'transicion') && meal.fallbackId) {
-                const fallback = this.MEAL_OPTIONS[slot.key].find(m => m.id === meal.fallbackId);
-                if (fallback) {
-                    swappedNotice = `
-                        <span class="inline-flex items-center gap-1 text-xs font-medium bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full">
-                            🩹 Adaptado a dieta blanda sin lácteos
-                        </span>`;
-                    meal = fallback;
-                }
-            }
+        container.innerHTML = dayCtx.meals.map((mealEntry, index) => {
+            const { slot, meal, detail, nutrition: nut, swappedByDiarrhea, changesSummary, hasManualOverride } = mealEntry;
+            const swappedNotice = swappedByDiarrhea
+                ? `<span class="inline-flex items-center gap-1 text-xs font-medium bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full">🩹 Adaptado a dieta blanda sin lácteos</span>`
+                : '';
 
             const baseOpts = this.MEAL_OPTIONS[slot.key].filter(o => this.isMealAllowedInCurrentMode(o));
             let totalOpts = baseOpts.length;
@@ -2012,9 +2276,6 @@ const PlanComidas = {
             }
 
             const safeTitle = meal.title.replace(/'/g, "\\'");
-            const detail = (window.RECETAS_DETALLE && window.RECETAS_DETALLE[meal.id]) || null;
-            const nut = this.getMealNutrition(meal.id);
-            activeMeals.push({ slot, meal, nutrition: nut });
 
             const transitionBadge = meal.stage === 'transicion'
                 ? '<span class="inline-flex items-center gap-1 text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200/80 px-2.5 py-0.5 rounded-full">🌱 Transición</span>'
@@ -2034,10 +2295,17 @@ const PlanComidas = {
                 ? `<span class="inline-flex items-center gap-1 text-xs font-medium bg-amber-50 text-amber-800 border border-amber-200/80 px-2 py-0.5 rounded-full">🌿 Mejor para cuando te sientas mejor</span>`
                 : '';
 
+            const portionAdjustChip = (changesSummary && changesSummary.length > 0)
+                ? `<span class="inline-flex items-center gap-1 text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200/80 px-2.5 py-0.5 rounded-full">${hasManualOverride ? '✏️' : '⚖️'} ${hasManualOverride ? 'Personalizada' : 'Ajustado'}: ${changesSummary.join(' · ')}</span>`
+                : (hasManualOverride
+                    ? `<span class="inline-flex items-center gap-1 text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200/80 px-2.5 py-0.5 rounded-full">✏️ Porción personalizada</span>`
+                    : '');
+
             const nutritionChipsHtml = nut ? `
                 <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
                     <span class="text-xs font-semibold bg-amber-50/90 text-amber-800 border border-amber-200/70 px-2 py-0.5 rounded-full">🔥 ${nut.kcal} kcal</span>
                     <span class="text-xs font-semibold bg-teal-50/90 text-teal-800 border border-teal-200/70 px-2 py-0.5 rounded-full">💪 ${nut.proteinaG} g proteína</span>
+                    ${portionAdjustChip}
                     ${phaseCautionChip}
                 </div>
             ` : '';
@@ -2057,7 +2325,7 @@ const PlanComidas = {
                 <article class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border ${pantryStatus && pantryStatus.isReady && this.pantryMode ? 'border-emerald-300/90' : 'border-sage-200/80'} hover:border-sage-300 transition print-break">
                     <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                         <div class="flex items-start gap-3 sm:gap-3.5">
-                            <button type="button" onclick="PlanComidas.openRecipeModal('${slot.key}', '${meal.id}')"
+                            <button type="button" onclick="PlanComidas.openRecipeModal('${slot.key}', '${meal.id}', { fromDay: true })"
                                 class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-sage-50 hover:bg-sage-100 border border-sage-200/70 flex items-center justify-center text-xl sm:text-2xl shrink-0 transition cursor-pointer"
                                 title="Ver receta paso a paso">
                                 ${slot.icon}
@@ -2075,7 +2343,7 @@ const PlanComidas = {
                                     ${swappedNotice}
                                     ${pantryBadgeHtml}
                                 </div>
-                                <h4 onclick="PlanComidas.openRecipeModal('${slot.key}', '${meal.id}')"
+                                <h4 onclick="PlanComidas.openRecipeModal('${slot.key}', '${meal.id}', { fromDay: true })"
                                     class="text-base sm:text-lg font-bold text-slate-900 hover:text-sage-700 pt-0.5 cursor-pointer transition">
                                     ${meal.title}
                                 </h4>
@@ -2095,7 +2363,7 @@ const PlanComidas = {
                         </div>
 
                         <div class="grid grid-cols-3 sm:flex sm:flex-col items-stretch gap-2 mt-2 sm:mt-0 shrink-0">
-                            <button onclick="PlanComidas.openRecipeModal('${slot.key}', '${meal.id}')"
+                            <button onclick="PlanComidas.openRecipeModal('${slot.key}', '${meal.id}', { fromDay: true })"
                                 class="no-print px-3.5 py-2.5 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-xs font-bold shadow-sm transition flex items-center justify-center gap-1.5">
                                 <span>📖</span> Ver receta
                             </button>
@@ -2114,7 +2382,7 @@ const PlanComidas = {
             `;
         }).join('');
 
-        this.renderDailyNutritionSummary(activeMeals);
+        this.renderDailyNutritionSummary(dayCtx);
     },
 
     setCatalogStageFilter(stage) {
@@ -3562,11 +3830,12 @@ const PlanComidas = {
     // MODAL INTERACTIVO DE RECETA PASO A PASO
     // =========================================================================
 
-    openRecipeModal(slotKey, mealId) {
+    openRecipeModal(slotKey, mealId, opts = {}) {
         const slot = this.MEAL_SLOTS.find(s => s.key === slotKey);
         const meal = (this.MEAL_OPTIONS[slotKey] || []).find(m => m.id === mealId);
         if (!slot || !meal) return;
 
+        const fromDay = Boolean(opts && opts.fromDay);
         const detail = (window.RECETAS_DETALLE && window.RECETAS_DETALLE[mealId]) || null;
         const modal = document.getElementById('recipe-modal');
         const iconEl = document.getElementById('recipe-modal-icon');
@@ -3578,15 +3847,79 @@ const PlanComidas = {
         if (iconEl) iconEl.textContent = slot.icon;
         if (slotEl) slotEl.textContent = `${slot.label} · ${slot.time}`;
 
-        const ingredientsHtml = detail && detail.ingredients
-            ? detail.ingredients.map((ing, i) => `
+        let dayEntry = null;
+        if (fromDay) {
+            const dayCtx = this.getDayNutritionContext();
+            dayEntry = dayCtx.meals.find(m => m.slot.key === slotKey && m.meal.id === mealId) || null;
+        }
+
+        const effectiveNut = (dayEntry && dayEntry.nutrition) || this.getMealNutrition(meal.id);
+        const hasAdjusted = Boolean(dayEntry && ((dayEntry.changesSummary && dayEntry.changesSummary.length > 0) || dayEntry.hasManualOverride));
+        const hasManualOverride = Boolean(dayEntry && dayEntry.hasManualOverride);
+
+        let ingredientsHtml = `<p class="text-xs sm:text-sm text-slate-600">${meal.desc}</p>`;
+        if (detail && Array.isArray(detail.items) && detail.items.length > 0 && window.Alimentos) {
+            const rows = detail.items.map((item, i) => {
+                const adj = dayEntry && dayEntry.adjustedItems && dayEntry.adjustedItems[i] ? dayEntry.adjustedItems[i] : null;
+                const effQty = adj ? adj.effectiveQty : item.qty;
+                const changed = Boolean(adj && adj.changed);
+                const role = adj ? adj.role : (item.role || (Alimentos.CATALOGO[item.foodId] && Alimentos.CATALOGO[item.foodId].rolDefault) || 'fijo');
+                const macros = adj ? adj.macros : Alimentos.calcularItem(item, effQty);
+                const text = Alimentos.formatearItem(item, effQty);
+                const baseText = changed ? Alimentos.formatearCantidad(item.qty, item.unit) : '';
+                const itemKcal = Math.round(macros.kcal || 0);
+                const itemProt = Math.round((macros.proteinaG || 0) * 10) / 10;
+                const macroHint = itemKcal > 0
+                    ? `<span class="text-[11px] text-slate-500 font-medium">${itemKcal} kcal${itemProt >= 0.5 ? ` · ${itemProt} g prot` : ''}</span>`
+                    : '';
+                const stepControls = (fromDay && role !== 'fijo') ? `
+                    <div class="inline-flex items-center gap-1 shrink-0">
+                        <button type="button" onclick="event.stopPropagation(); PlanComidas.stepIngredientQty('${slotKey}', '${mealId}', ${i}, -1)"
+                            class="w-7 h-7 rounded-lg bg-white hover:bg-slate-100 border border-sage-300 text-slate-700 font-bold text-sm flex items-center justify-center transition"
+                            aria-label="Reducir cantidad">−</button>
+                        <button type="button" onclick="event.stopPropagation(); PlanComidas.stepIngredientQty('${slotKey}', '${mealId}', ${i}, 1)"
+                            class="w-7 h-7 rounded-lg bg-white hover:bg-emerald-50 border border-sage-300 text-emerald-800 font-bold text-sm flex items-center justify-center transition"
+                            aria-label="Aumentar cantidad">+</button>
+                    </div>
+                ` : '';
+
+                return `
+                    <div class="flex items-center justify-between gap-2 py-1.5">
+                        <label class="flex items-start gap-2.5 text-xs sm:text-sm ${changed ? 'text-emerald-950 font-semibold' : 'text-slate-700'} cursor-pointer select-none flex-1 min-w-0">
+                            <input type="checkbox" id="recipe-ing-${i}"
+                                class="mt-0.5 w-4 h-4 rounded border-sage-300 text-sage-600 focus:ring-sage-500 accent-sage-600 shrink-0">
+                            <span class="leading-snug">
+                                ${text}
+                                ${changed ? `<span class="inline-block ml-1 text-[11px] font-semibold bg-emerald-100 text-emerald-800 px-1.5 py-0.2 rounded-md">base: ${baseText}</span>` : ''}
+                                ${macroHint ? `<span class="block mt-0.5">${macroHint}</span>` : ''}
+                            </span>
+                        </label>
+                        ${stepControls}
+                    </div>
+                `;
+            });
+            ingredientsHtml = rows.join('');
+        } else if (detail && detail.ingredients) {
+            ingredientsHtml = detail.ingredients.map((ing, i) => `
                 <label class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 cursor-pointer select-none py-1">
                     <input type="checkbox" id="recipe-ing-${i}"
                         class="mt-0.5 w-4 h-4 rounded border-sage-300 text-sage-600 focus:ring-sage-500 accent-sage-600 shrink-0">
                     <span>${ing}</span>
                 </label>
-            `).join('')
-            : `<p class="text-xs sm:text-sm text-slate-600">${meal.desc}</p>`;
+            `).join('');
+        }
+
+        const ingredientsHeaderNote = hasAdjusted ? `
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-emerald-50/90 border border-emerald-200/80 rounded-xl px-3 py-2 text-[11px] text-emerald-900">
+                <span>⚖️ <strong>Cantidades ${hasManualOverride ? 'personalizadas' : 'ajustadas a tus metas'}:</strong> los pasos de preparación usan la misma técnica (ajusta el agua de cocción si aumentaste arroz/avena).</span>
+                ${hasManualOverride ? `
+                    <button type="button" onclick="PlanComidas.resetMealPortions('${slotKey}', '${mealId}')"
+                        class="shrink-0 px-2.5 py-1 rounded-lg bg-white hover:bg-emerald-100 border border-emerald-300 text-emerald-900 font-bold transition">
+                        ↺ Restaurar base
+                    </button>
+                ` : ''}
+            </div>
+        ` : '';
 
         const stepsHtml = detail && detail.steps
             ? detail.steps.map((step, i) => `
@@ -3661,8 +3994,9 @@ const PlanComidas = {
 
             <div class="bg-sage-50/80 border border-sage-200/70 rounded-2xl p-4 space-y-2">
                 <h4 class="text-xs sm:text-sm font-bold text-sage-900 flex items-center gap-1.5">
-                    <span>🛒</span> Ingredientes <span class="text-xs font-normal text-sage-600">(puedes ir marcando)</span>
+                    <span>🛒</span> Ingredientes <span class="text-xs font-normal text-sage-600">(puedes ir marcando${fromDay ? ' o ajustar con − / +' : ''})</span>
                 </h4>
+                ${ingredientsHeaderNote}
                 <div class="divide-y divide-sage-100/80">
                     ${ingredientsHtml}
                 </div>
@@ -3689,7 +4023,7 @@ const PlanComidas = {
             </div>
 
             ${(() => {
-                const nut = this.getMealNutrition(meal.id);
+                const nut = effectiveNut;
                 if (!nut || !nut.impacto) return '';
                 return `
                     <div class="bg-teal-50/70 border border-teal-200/80 rounded-2xl p-4 space-y-2.5">
