@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Plan de Carito — Transición a Dieta Regular y Bienestar</title>
+    <title>Plan de Carito — Bienestar digestivo</title>
 
     <!-- Meta PWA y Móvil -->
     <meta name="description"
@@ -110,8 +110,8 @@
                         <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight truncate">
                             Plan de Carito
                         </h1>
-                        <p class="text-xs text-slate-600 hidden sm:block truncate">
-                            Transición a dieta regular • 5 comidas • Cuidado digestivo
+                        <p id="header-stage-subtitle" class="text-xs text-slate-600 hidden sm:block truncate">
+                            Bienestar digestivo • 5 comidas • Colitis · Gastritis · SOP
                         </p>
                     </div>
                 </div>
@@ -251,7 +251,7 @@
                             <span class="w-9 h-9 rounded-xl bg-sage-100/80 flex items-center justify-center text-lg shrink-0">🍽️</span>
                             <div class="min-w-0">
                                 <span class="text-sm font-semibold block leading-tight">Catálogo</span>
-                                <span class="plan-subtab-desc text-xs text-slate-500 block truncate">110 recetas (64 blandas + 46 transición)</span>
+                                <span class="plan-subtab-desc text-xs text-slate-500 block truncate">133 recetas (nutrióloga + blandas + transición)</span>
                             </div>
                         </div>
                         <span id="plan-subtab-check-opciones" class="hidden text-sm font-bold shrink-0">✓</span>
@@ -330,24 +330,28 @@
             <!-- SUBVISTA 1.1: ROTACIÓN SEMANAL (2 SEMANAS / 14 DÍAS) -->
             <div id="plan-view-semanal" class="space-y-4">
                 <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-sage-200/80 space-y-4">
-                    <!-- Selector de Etapa (Transición a Regular vs Dieta Blanda) -->
+                    <!-- Selector de Etapa (Plan Actual vs Transición vs Dieta Blanda) -->
                     <div class="bg-teal-50/80 p-1.5 rounded-2xl border border-teal-200/80 flex flex-col sm:flex-row gap-1.5 no-print">
+                        <button type="button" id="stage-btn-nutriologa" onclick="PlanComidas.setPlanStage('nutriologa')"
+                            class="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition text-slate-700 hover:bg-white/70 text-center">
+                            🩺 Mi Plan Actual
+                        </button>
                         <button type="button" id="stage-btn-transicion" onclick="PlanComidas.setPlanStage('transicion')"
                             class="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition bg-teal-700 text-white shadow-sm text-center">
-                            🌱 Transición a Regular (Sem. 3–4)
+                            🌱 Transición (Sem. 3–4)
                         </button>
                         <button type="button" id="stage-btn-blanda" onclick="PlanComidas.setPlanStage('blanda')"
                             class="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition text-slate-700 hover:bg-white/70 text-center">
-                            🥣 Dieta Blanda Base (Sem. 1–2)
+                            🥣 Dieta Blanda (Sem. 1–2)
                         </button>
                     </div>
 
-                    <!-- Banner de celebración y guía de transición -->
+                    <!-- Guía de etapa de transición -->
                     <div id="transition-stage-banner"
                         class="bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-200/80 rounded-2xl px-3.5 py-3 text-xs text-emerald-950 flex items-start gap-2.5 no-print">
-                        <span class="text-lg shrink-0" aria-hidden="true">🎉</span>
+                        <span class="text-lg shrink-0" aria-hidden="true">🌱</span>
                         <p class="leading-relaxed">
-                            <strong>¡Completaste tus 2 semanas de dieta blanda y tu tratamiento!</strong> Ahora toca reintroducir alimentos poco a poco (1 novedad por comida) y anotar en el <strong>Diario</strong> cómo te sienta. Si algún día estás sensible, activa el <strong>Modo diarrea</strong> arriba para volver al instante a dieta blanda sin lácteos.
+                            <strong>Etapa de reintroducción gradual:</strong> suma alimentos nuevos poco a poco (1 novedad por comida) cuando tu médico lo indique y anota en el <strong>Diario</strong> cómo te sienta. Si estás con gastritis aguda, usa <strong>🩺 Mi Plan Actual</strong> con <strong>Dieta estricta</strong>.
                         </p>
                     </div>
 
@@ -412,6 +416,36 @@
                         </span>
                     </div>
 
+                    <!-- Barra de Dieta Estricta (Gastritis) -->
+                    <div class="bg-rose-50/70 border border-rose-200/80 rounded-2xl px-3.5 py-3 flex flex-wrap items-center justify-between gap-2.5 no-print">
+                        <div class="flex items-center gap-2.5">
+                            <button id="strict-diet-toggle" type="button" role="switch" aria-checked="false"
+                                aria-label="Activar o desactivar dieta estricta por gastritis"
+                                onclick="PlanComidas.toggleStrictDiet()"
+                                class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-rose-200 transition-colors duration-200 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-2">
+                                <span id="strict-diet-knob"
+                                    class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out translate-x-0"></span>
+                            </button>
+                            <div class="text-xs">
+                                <span class="font-bold text-rose-950">🩺 Dieta estricta (gastritis)</span>
+                                <span class="text-rose-800/85 hidden sm:inline"> · Pausa limón, jitomate, res, lentejas e irritantes</span>
+                            </div>
+                        </div>
+                        <button type="button" onclick="Perfil.goToProfile()"
+                            class="px-3 py-1.5 min-h-[38px] rounded-xl bg-white hover:bg-rose-100/60 text-rose-900 border border-rose-200 text-xs font-semibold transition">
+                            ⚙️ Configurar
+                        </button>
+                    </div>
+
+                    <!-- Banner cuando Dieta Estricta está activa -->
+                    <div id="strict-diet-banner"
+                        class="hidden bg-rose-100/80 border border-rose-300 text-rose-950 rounded-2xl px-3.5 py-2.5 text-xs flex items-start gap-2 no-print">
+                        <span class="text-base shrink-0">🩺</span>
+                        <p id="strict-diet-banner-text" class="leading-relaxed">
+                            <strong>Dieta estricta activa</strong> (indicación médica por gastritis). Pausamos limón, jitomate, res, lentejas y otros irritantes; comidas pequeñas cada 3 h.
+                        </p>
+                    </div>
+
                     <!-- Selector Semana 1 / Semana 2 -->
                     <div class="bg-sage-50 p-1 rounded-2xl border border-sage-200/70 flex gap-1 no-print">
                         <button id="week-btn-0" onclick="PlanComidas.selectWeek(0)"
@@ -438,9 +472,12 @@
                     </div>
                     <div class="flex flex-wrap gap-2 text-xs">
                         <span class="bg-white/15 backdrop-blur-sm px-3 py-1.5 rounded-xl">⏱️ 5 tomas cada 3–4 hrs</span>
-                        <span class="bg-white/15 backdrop-blur-sm px-3 py-1.5 rounded-xl">💧 2L líquidos tibios</span>
+                        <span id="selected-day-water-chip" class="bg-white/15 backdrop-blur-sm px-3 py-1.5 rounded-xl">💧 1.59–2 L agua simple</span>
                     </div>
                 </div>
+
+                <!-- Tarjeta compacta de Tomas de Hoy (Mi Tratamiento) -->
+                <div id="tratamiento-hoy-container" class="no-print"></div>
 
                 <!-- Resumen Nutricional del Día vs Metas -->
                 <div id="daily-nutrition-summary" class="no-print"></div>
@@ -452,14 +489,15 @@
             <!-- SUBVISTA 1.1b: MIS METAS Y RECOMENDACIONES -->
             <div id="plan-view-metas" class="hidden space-y-4">
                 <div id="metas-hoy-container" class="space-y-3.5 no-print"></div>
+                <div id="composicion-corporal-container" class="no-print"></div>
             </div>
 
             <!-- SUBVISTA 1.2: CATÁLOGO DE OPCIONES -->
             <div id="plan-view-opciones" class="hidden space-y-4">
                 <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-sage-200/80">
-                    <h2 class="text-base sm:text-lg font-bold text-slate-900">Catálogo de Platillos (110 Recetas)</h2>
+                    <h2 class="text-base sm:text-lg font-bold text-slate-900">Catálogo de Platillos (133 Recetas)</h2>
                     <p class="text-xs sm:text-sm text-slate-500 mt-1">
-                        Explora las 46 recetas nuevas de transición gradual a dieta regular (incluyendo hot cakes, crepas y platillos para tu Thermomix TM6), además de las 64 opciones de dieta blanda.
+                        Incluye las 23 recetas adaptadas de tu nutrióloga (gastritis · colitis · SOP), las 64 opciones de dieta blanda y las 46 de transición gradual con guías para Thermomix TM6.
                     </p>
                     <div id="catalog-stage-filters" class="flex flex-wrap gap-2 mt-3.5"></div>
                     <div id="meal-filter-buttons" class="flex flex-wrap gap-2 mt-2.5"></div>
@@ -502,11 +540,11 @@
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div class="bg-emerald-50 border border-emerald-200/70 rounded-2xl p-3">
                             <span class="text-xs text-emerald-800 font-medium block">Ingredientes en casa</span>
-                            <span id="pantry-stat-items" class="text-lg font-bold text-emerald-950">0 / 60</span>
+                            <span id="pantry-stat-items" class="text-lg font-bold text-emerald-950">0 / 67</span>
                         </div>
                         <div class="bg-sage-50 border border-sage-200/70 rounded-2xl p-3">
                             <span class="text-xs text-sage-800 font-medium block">Platillos 100% listos</span>
-                            <span id="pantry-stat-ready" class="text-lg font-bold text-sage-950">0 de 110</span>
+                            <span id="pantry-stat-ready" class="text-lg font-bold text-sage-950">0 de 133</span>
                         </div>
                         <div class="bg-amber-50 border border-amber-200/70 rounded-2xl p-3">
                             <span class="text-xs text-amber-800 font-medium block">Casi listos (falta 1)</span>
@@ -600,8 +638,12 @@
                         </div>
                     </div>
 
-                    <!-- Selector de Etapa de Lista del Súper (Transición vs Dieta Blanda) -->
-                    <div class="bg-teal-50/80 p-1.5 rounded-2xl border border-teal-200/80 flex gap-1.5">
+                    <!-- Selector de Etapa de Lista del Súper (Plan Actual vs Transición vs Dieta Blanda) -->
+                    <div class="bg-teal-50/80 p-1.5 rounded-2xl border border-teal-200/80 flex flex-col sm:flex-row gap-1.5">
+                        <button type="button" id="shopping-stage-btn-nutriologa" onclick="PlanComidas.setShoppingStage('nutriologa')"
+                            class="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition text-slate-700 hover:bg-white/70 text-center">
+                            🩺 Lista Plan Actual
+                        </button>
                         <button type="button" id="shopping-stage-btn-transicion" onclick="PlanComidas.setShoppingStage('transicion')"
                             class="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition bg-teal-700 text-white shadow-sm text-center">
                             🌱 Lista Transición (Sem. 3–4)
@@ -902,76 +944,105 @@
                 <div id="utensils-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
             </div>
 
-            <!-- SUBVISTA 1.5: REGLAS Y CONSEJOS -->
+            <!-- SUBVISTA 1.5: REGLAS Y CONSEJOS (COLITIS + GASTRITIS + SOP) -->
             <div id="plan-view-guia" class="hidden space-y-4">
-                <!-- Guía de Transición a Dieta Regular -->
-                <div class="bg-gradient-to-br from-emerald-50 to-teal-50 rounded-3xl p-5 shadow-sm border border-emerald-200/80 space-y-3">
+                <!-- 1. Tu plan actual en 1 minuto -->
+                <div class="bg-gradient-to-br from-teal-50 to-emerald-50 rounded-3xl p-5 shadow-sm border border-teal-200/80 space-y-3">
                     <div class="flex items-center gap-2.5">
-                        <span class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-lg">🌱</span>
+                        <span class="w-9 h-9 rounded-xl bg-teal-700 text-white flex items-center justify-center text-lg">🩺</span>
                         <div>
-                            <h3 class="text-base font-bold text-slate-900">Guía de Transición a Dieta Regular (Post-tratamiento)</h3>
-                            <p class="text-xs text-emerald-900">Después de 2 semanas de dieta blanda exitosa y concluir medicinas</p>
+                            <h3 class="text-base font-bold text-slate-900">Tu plan actual en 1 minuto</h3>
+                            <p class="text-xs text-teal-900">Equilibrio para Colitis 🌿 · Gastritis 🔥 · SOP 🌸</p>
                         </div>
                     </div>
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
-                        <div class="bg-white/90 rounded-2xl p-3.5 border border-emerald-200/70 space-y-1.5">
-                            <p class="font-bold text-emerald-900">1. Semana 3 · Primeros pasos</p>
-                            <p class="text-slate-700 leading-relaxed">Prueba 1 alimento nuevo por comida: harina de avena (hot cakes), moras azules, miel de maple pura, aguacate, papaya, melón, salmón, espinaca o champiñones bien cocidos, jitomate pelado sin semillas y pan integral suave.</p>
-                        </div>
-                        <div class="bg-white/90 rounded-2xl p-3.5 border border-emerald-200/70 space-y-1.5">
-                            <p class="font-bold text-emerald-900">2. Semana 4 · Hacia regular</p>
-                            <p class="text-slate-700 leading-relaxed">Suma res magra (95/5), nopales tiernos, ejotes, fresas maduras y lentejas bien cocidas. Anota en el <strong>Diario</strong> si alguno te inflama.</p>
-                        </div>
-                        <div class="bg-white/90 rounded-2xl p-3.5 border border-emerald-200/70 space-y-1.5">
-                            <p class="font-bold text-emerald-900">3. Dejar para después</p>
-                            <p class="text-slate-700 leading-relaxed">Espera 2 semanas más antes de picante fuerte, frituras, café cargado, alcohol, embutidos, col/brócoli crudos y frijoles enteros con cáscara.</p>
-                        </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
+                        <div class="bg-white/90 rounded-2xl p-3 border border-teal-200/70"><strong>🍽️ 5 comidas fijas:</strong> cada ~3 h (sin ayunos &gt; 4 h).</div>
+                        <div class="bg-white/90 rounded-2xl p-3 border border-teal-200/70"><strong>🔥 1,300 kcal:</strong> respetando porciones del plan.</div>
+                        <div class="bg-white/90 rounded-2xl p-3 border border-teal-200/70"><strong>💧 7 vasos (1.59 L):</strong> de agua simple a sorbos entre comidas.</div>
+                        <div class="bg-white/90 rounded-2xl p-3 border border-teal-200/70"><strong>💪 Proteína siempre:</strong> en cada comida para cuidar músculo.</div>
+                        <div class="bg-white/90 rounded-2xl p-3 border border-teal-200/70"><strong>🏋️ Fuerza ≥ 2×/sem:</strong> + 30 min diarios cuando no haya dolor.</div>
+                        <div class="bg-white/90 rounded-2xl p-3 border border-teal-200/70"><strong>🌙 Dormir 7–8 h:</strong> cenando 2–3 h antes de acostarte.</div>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div class="bg-white rounded-3xl p-5 shadow-sm border border-sage-200/80 space-y-3">
+                <!-- 2. Matriz unificada Disminuir / Evitar / Eliminar -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-amber-200/80 space-y-2.5">
                         <div class="flex items-center gap-2">
-                            <span
-                                class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg">✅</span>
-                            <h3 class="text-base font-bold text-slate-900">Reglas de Oro</h3>
+                            <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-base">⚠️</span>
+                            <h3 class="text-sm sm:text-base font-bold text-slate-900">Disminuir</h3>
                         </div>
-                        <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700">
-                            <li><strong>• Sin exceso de fibra dura:</strong> Pela jitomate (y quita semillas), manzana y pera al iniciar.</li>
-                            <li><strong>• Cocción suave:</strong> Plancha, vapor, horno o caldillos caseros sin aceite quemado.</li>
-                            <li><strong>• Regla de 1 novedad:</strong> No estrenes 3 alimentos nuevos a la vez para identificar qué te cae bien.</li>
-                            <li><strong>• Masticar despacio:</strong> Reduce drásticamente gases y cólicos al volver a comida regular.</li>
+                        <ul class="space-y-2 text-xs text-slate-700 leading-relaxed">
+                            <li><strong>🔥 Gastritis:</strong> cítricos ácidos (piña, naranja, mandarina, toronja, limón).</li>
+                            <li><strong>🌿 Colitis:</strong> brócoli, coliflor, cebolla, lechuga, leguminosas, manzana/pera crudas con cáscara.</li>
+                            <li><strong>🌸 SOP:</strong> plátano o mango (solo porción medida con nuez/proteína), mayonesa, crema, exceso de sal.</li>
+                            <li><strong>🌿🔥🌸 Las 3:</strong> carnes rojas (res, cerdo), embutidos, salsas picantes, tortilla de harina, pan dulce y bollería.</li>
                         </ul>
                     </div>
 
-                    <div class="bg-white rounded-3xl p-5 shadow-sm border border-rose-200/80 space-y-3">
+                    <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-orange-200/80 space-y-2.5">
                         <div class="flex items-center gap-2">
-                            <span
-                                class="w-9 h-9 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center text-lg">🚫</span>
-                            <h3 class="text-base font-bold text-slate-900">Evitar Todavía Unas Semanas</h3>
+                            <span class="w-8 h-8 rounded-xl bg-orange-100 text-orange-800 flex items-center justify-center text-base">🚫</span>
+                            <h3 class="text-sm sm:text-base font-bold text-slate-900">Evitar</h3>
                         </div>
-                        <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700">
-                            <li><strong>• Irritantes fuertes:</strong> Chile, salsas picantes, pimienta en exceso, café cargado,
-                                alcohol.</li>
-                            <li><strong>• Productores de gas:</strong> Frijoles enteros, brócoli, coliflor, repollo, refrescos con
-                                gas.</li>
-                            <li><strong>• Grasas pesadas:</strong> Frituras, capeados, chicharrón, crema espesa, embutidos y pan
-                                dulce industrial.</li>
+                        <ul class="space-y-2 text-xs text-slate-700 leading-relaxed">
+                            <li><strong>🌸 SOP:</strong> azúcar, miel, miel de maple, mermelada, cajeta, gelatina con azúcar, yogur de sabor y frutas en almíbar.</li>
+                            <li><strong>🌿🔥 Colitis y Gastritis:</strong> café y bebidas con cafeína en cualquier presentación.</li>
+                            <li><strong>🌿🔥🌸 Las 3:</strong> leche, yogur y quesos enteros (<em>preferir descremados o deslactosados</em>), alcohol, refrescos y jugos industrializados.</li>
                         </ul>
                     </div>
-                </div>
 
-                <div
-                    class="bg-sage-100/80 border border-sage-200 rounded-3xl p-4 text-xs sm:text-sm text-sage-900 flex items-start gap-3">
-                    <span class="text-xl">🩺</span>
-                    <div>
-                        <p class="font-bold">Recordatorio de bienestar</p>
-                        <p class="mt-0.5 text-sage-800">
-                            Esta aplicación es una guía de apoyo durante tu recuperación. Si algún alimento te genera
-                            molestia, anótalo en el Diario y retíralo unos días.
+                    <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-rose-200/90 space-y-2.5">
+                        <div class="flex items-center gap-2">
+                            <span class="w-8 h-8 rounded-xl bg-rose-100 text-rose-800 flex items-center justify-center text-base">⛔</span>
+                            <h3 class="text-sm sm:text-base font-bold text-slate-900">Eliminar</h3>
+                        </div>
+                        <p class="text-xs text-slate-700 leading-relaxed">
+                            <strong>🌿🔥🌸 En las 3 condiciones:</strong> eliminar por completo alimentos <strong>fritos, capeados y empanizados</strong>. Prioriza vapor, plancha sin aceite quemado, hervido y Varoma en tu Thermomix TM6.
                         </p>
                     </div>
                 </div>
+
+                <!-- 3. Cómo adaptamos el menú de tu nutrióloga -->
+                <div class="bg-white rounded-3xl p-5 shadow-sm border border-sage-200/80 space-y-2.5 text-xs text-slate-700">
+                    <h3 class="text-sm sm:text-base font-bold text-slate-900">🥗 Cómo adaptamos el menú de tu nutrióloga a tu estómago hoy</h3>
+                    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 leading-relaxed">
+                        <li>• <strong>Sin chile ni pico de gallo:</strong> cambiamos chiles poblanos por tiritas tiernas de calabacita y chayote.</li>
+                        <li>• <strong>Sin piña ni limón:</strong> usamos manzana cocida, arándanos o melón suave para no irritar la gastritis.</li>
+                        <li>• <strong>Menos carne roja:</strong> sustituimos res frecuente por pechuga de pollo, pavo magro, claras y pescado blanco.</li>
+                        <li>• <strong>Sin crudos difíciles ni azúcar:</strong> verduras cocidas al vapor (betabel, ejotes, setas) y granola casera de avena sin miel.</li>
+                    </ul>
+                </div>
+
+                <!-- 4. Señales de alarma -->
+                <div class="bg-rose-50/70 border border-rose-200 rounded-3xl p-4 text-xs text-rose-950 flex items-start gap-3">
+                    <span class="text-xl">🏥</span>
+                    <div>
+                        <p class="font-bold">Señales de alarma para consultar al médico</p>
+                        <p class="mt-0.5 text-rose-900 leading-relaxed">
+                            Busca atención médica si notas: <strong>heces negras o sangre en las heces, vómito con sangre</strong>, fiebre, dolor abdominal o ardor que no cede con el tratamiento, más de 6 evacuaciones al día, mareo intenso u orina muy oscura. <em>(Nota: si comiste betabel, un tono rojizo pasajero es normal).</em>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 5. Guía de transición plegable para más adelante -->
+                <details class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-sage-200/80 text-xs text-slate-700">
+                    <summary class="font-bold text-slate-900 cursor-pointer select-none">🌱 Para más adelante: Guía de transición gradual (cuando tu médico lo indique)</summary>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-3">
+                        <div class="bg-sage-50/70 rounded-2xl p-3 border border-sage-200/70">
+                            <p class="font-bold text-emerald-900">1. Regla de 1 novedad</p>
+                            <p class="mt-1">Prueba 1 alimento nuevo por comida y anota en el Diario cómo te cae antes de sumar otro.</p>
+                        </div>
+                        <div class="bg-sage-50/70 rounded-2xl p-3 border border-sage-200/70">
+                            <p class="font-bold text-emerald-900">2. Cocción gentil</p>
+                            <p class="mt-1">Pela frutas y jitomate (sin semillas) al iniciar; prefiere verduras bien cocidas sobre ensaladas crudas.</p>
+                        </div>
+                        <div class="bg-sage-50/70 rounded-2xl p-3 border border-sage-200/70">
+                            <p class="font-bold text-emerald-900">3. Masticar despacio</p>
+                            <p class="mt-1">Dedicar 15–20 minutos a cada comida reduce gases, reflujo y cólicos.</p>
+                        </div>
+                    </div>
+                </details>
             </div>
         </section>
 
@@ -1073,6 +1144,41 @@
                 <button onclick="Diario.saveMealRecord()"
                     class="w-full py-2.5 px-4 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-1.5">
                     <span>🍽️</span> Guardar Registro de Comida
+                </button>
+            </div>
+
+            <!-- BLOQUE 2B: MOVIMIENTO DE HOY (ACTIVIDAD FÍSICA) -->
+            <div class="bg-white rounded-3xl p-5 shadow-sm border border-emerald-200/80 space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <span class="text-lg">🏋️</span>
+                        <h3 class="text-sm sm:text-base font-bold text-slate-900">Movimiento de hoy</h3>
+                    </div>
+                    <span class="text-xs font-semibold text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-xl">Resistencia y Fuerza</span>
+                </div>
+                <p id="activity-weekly-stats" class="text-xs text-slate-600 bg-emerald-50/50 border border-emerald-200/60 rounded-xl px-3 py-2"></p>
+                <div id="activity-pain-warning" class="hidden bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 text-xs text-amber-900">
+                    🩹 Registraste dolor o malestar alto recientemente: hoy prioriza descanso o solo una caminata muy suave.
+                </div>
+                <div class="space-y-1.5">
+                    <span class="text-xs font-semibold text-slate-700 block">Tipo de actividad:</span>
+                    <div id="activity-type-chips" class="flex flex-wrap gap-1.5"></div>
+                </div>
+                <div class="space-y-1.5">
+                    <span class="text-xs font-semibold text-slate-700 block">Duración:</span>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <div id="activity-min-chips" class="flex flex-wrap gap-1.5"></div>
+                        <input type="number" id="activity-min-custom" min="1" max="240" placeholder="Otro (min)"
+                            class="w-24 min-h-[40px] px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs">
+                    </div>
+                </div>
+                <div class="space-y-1.5">
+                    <span class="text-xs font-semibold text-slate-700 block">Esfuerzo:</span>
+                    <div id="activity-effort-chips" class="flex flex-wrap gap-1.5"></div>
+                </div>
+                <button type="button" onclick="Diario.saveActivityRecord()"
+                    class="w-full py-2.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-1.5">
+                    <span>🏋️</span> Guardar Movimiento
                 </button>
             </div>
 
@@ -1381,6 +1487,21 @@
                 </div>
             </div>
 
+            <!-- Mi Tratamiento (Medicamentos, Probióticos y Tomas) -->
+            <div id="tratamiento-salud-card" class="bg-white rounded-3xl p-5 shadow-sm border border-violet-200/80 space-y-4">
+                <div class="flex items-center gap-3">
+                    <span
+                        class="w-10 h-10 rounded-2xl bg-violet-100 text-violet-800 flex items-center justify-center text-xl shrink-0">
+                        💊
+                    </span>
+                    <div>
+                        <h3 class="text-sm sm:text-base font-bold text-slate-900">Mi Tratamiento</h3>
+                        <p class="text-xs text-slate-500">Horarios, días restantes y registro de tomas. Sigue siempre la indicación de tu médico.</p>
+                    </div>
+                </div>
+                <div id="tratamiento-form-container"></div>
+            </div>
+
             <!-- Mi Perfil de Salud (Requerimientos Personalizados) -->
             <div id="perfil-salud-card" class="bg-white rounded-3xl p-5 shadow-sm border border-sage-200/80 space-y-4">
                 <div class="flex items-center gap-3">
@@ -1502,6 +1623,7 @@
     <script src="./js/requerimientos.js"></script>
     <script src="./js/perfil.js"></script>
     <script src="./js/alimentos.js"></script>
+    <script src="./js/condiciones.js"></script>
     <script src="./js/recetas.js"></script>
     <script src="./js/nutricion-recetas.js"></script>
     <script src="./js/plan-comidas.js"></script>
@@ -1509,6 +1631,7 @@
     <script src="./js/diario.js"></script>
     <script src="./js/hidratacion.js"></script>
     <script src="./js/horarios.js"></script>
+    <script src="./js/medicamentos.js"></script>
     <script src="./js/recomendaciones.js"></script>
     <script src="./js/temas.js"></script>
     <script src="./js/app.js"></script>

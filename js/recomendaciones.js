@@ -43,7 +43,7 @@ const Recomendaciones = {
         (symptomsArr || []).forEach(s => {
             const low = String(s).toLowerCase();
             if (low.includes('urgencia')) tokens.add('diarrea');
-            if (low.includes('reflujo') || low.includes('acidez')) tokens.add('reflujo');
+            if (low.includes('reflujo') || low.includes('acidez') || low.includes('ardor')) tokens.add('reflujo');
             if (low.includes('gases') || low.includes('inflamación') || low.includes('inflamacion')) tokens.add('gases');
             if (low.includes('náuseas') || low.includes('nauseas')) tokens.add('nauseas');
         });
@@ -91,8 +91,58 @@ const Recomendaciones = {
         ).length;
 
         const reflujo7d = entries7d.filter(e =>
-            Array.isArray(e.symptoms) && e.symptoms.some(s => String(s).toLowerCase().includes('reflujo') || String(s).toLowerCase().includes('acidez'))
+            Array.isArray(e.symptoms) && e.symptoms.some(s => {
+                const l = String(s).toLowerCase();
+                return l.includes('reflujo') || l.includes('acidez') || l.includes('ardor');
+            })
         ).length;
+
+        const ardorReciente = entriesToday.some(e =>
+            Array.isArray(e.symptoms) && e.symptoms.some(s => {
+                const l = String(s).toLowerCase();
+                return l.includes('acidez') || l.includes('ardor') || l.includes('dolor intenso');
+            })
+        );
+
+        // Tratamiento médico (Fase 5)
+        const tomasHoy = window.Medicamentos ? Medicamentos.tomasEsperadasHoy() : [];
+        const tomaAtrasada = tomasHoy.find(t => t.atrasada) || null;
+        const medItems = window.Medicamentos ? Medicamentos.getItems() : [];
+        const kicabMed = medItems.find(m => m.id === 'kicab');
+        const kicabPendienteManana = Boolean(
+            kicabMed && window.Medicamentos && ['activo', 'ultimo_dia'].includes(Medicamentos.estado(kicabMed))
+            && tomasHoy.some(t => t.med.id === 'kicab' && !t.tomada)
+        );
+        const clonixMed = medItems.find(m => m.id === 'clonixinato');
+        const clonixEstado = clonixMed && window.Medicamentos ? Medicamentos.estado(clonixMed) : null;
+        const probMed = medItems.find(m => m.id === 'probiotico');
+        const probActivo = Boolean(probMed && window.Medicamentos && Medicamentos.estado(probMed) === 'activo');
+        const tieneTratamientoActivo = Boolean(window.Medicamentos && Medicamentos.hasActiveTreatment());
+
+        // Actividad física últimos 7 días y composición corporal
+        const actividad7d = (window.Diario && typeof Diario.getWeeklyActivityStats === 'function')
+            ? Diario.getWeeklyActivityStats()
+            : { totalMin: 0, fuerzaDias: 0, registros: 0 };
+        const ultimaComposicion = (window.Perfil && typeof Perfil.getLatestComposition === 'function')
+            ? Perfil.getLatestComposition()
+            : null;
+
+        // Análisis del menú del día (betabel, sustituciones SOP, proteína faltante)
+        let hayBetabelHoy = false;
+        let sustitucionesSopHoy = 0;
+        let deficitProteinaHoy = 0;
+        if (window.PlanComidas && typeof PlanComidas.getDayNutritionContext === 'function') {
+            const dayCtx = PlanComidas.getDayNutritionContext();
+            dayCtx.meals.forEach(m => {
+                (m.adjustedItems || []).forEach(ai => {
+                    if (ai.item && ai.item.foodId === 'betabel') hayBetabelHoy = true;
+                    if (ai.item && ai.item.sustituido && /sop/i.test(ai.item.motivo || '')) sustitucionesSopHoy++;
+                });
+            });
+            deficitProteinaHoy = dayCtx.remainingProt || 0;
+        }
+
+        const comidasHoyCount = entriesToday.filter(e => e.type === 'meal').length;
 
         const notasEmocionales7d = entries7d.filter(e =>
             e.type === 'note' && /estr[eé]s|ansied|trist|agobi|llor|preocup|nervi|cansad/i.test(e.content || '')
@@ -146,7 +196,20 @@ const Recomendaciones = {
             hidratacionHoy,
             hidratacionAyer,
             hydroGoal,
-            nextMealConflict
+            nextMealConflict,
+            ardorReciente,
+            tomaAtrasada,
+            kicabPendienteManana,
+            clonixEstado,
+            intentoClonixVencido: Boolean(window.Medicamentos && Medicamentos.intentoClonixinatoVencido),
+            probActivo,
+            tieneTratamientoActivo,
+            actividad7d,
+            ultimaComposicion,
+            hayBetabelHoy,
+            sustitucionesSopHoy,
+            deficitProteinaHoy,
+            comidasHoyCount
         };
     },
 
@@ -155,6 +218,50 @@ const Recomendaciones = {
      * Prioridad: 1 = Alerta clínica suave, 2 = Acción útil hoy, 3 = Hábito/bienestar
      */
     REGLAS: [
+        // --- ALERTAS Y TRATAMIENTO (Prioridad 1) ---
+        {
+            id: 'alerta_aine_gastritis',
+            categoria: 'alerta',
+            prioridad: 1,
+            cuando: ctx => (ctx.clonixEstado === 'activo' || ctx.clonixEstado === 'ultimo_dia') && (Boolean(ctx.calculo && ctx.calculo.valido && ctx.calculo.banderas.gastritis) || ctx.ardorReciente),
+            titulo: 'Cuida tu estómago con el analgésico',
+            texto: 'Clonixinato de lisina contiene un AINE: tómalo con alimento, solo por los 3 días indicados. Si notas ardor fuerte, vómito o heces negras, busca atención médica.'
+        },
+        {
+            id: 'alerta_clonixinato_fin',
+            categoria: 'alerta',
+            prioridad: 1,
+            cuando: ctx => ctx.clonixEstado === 'ultimo_dia' || (ctx.clonixEstado === 'concluido' && ctx.intentoClonixVencido),
+            titulo: ctx => ctx.clonixEstado === 'ultimo_dia' ? 'Hoy es tu último día de analgésico' : 'Tu receta de analgésico era por 3 días',
+            texto: 'No prolongues el clonixinato/butilhioscina sin autorización médica. Si el dolor continúa, avisa a tu médico.'
+        },
+        {
+            id: 'med_tomas_pendientes',
+            categoria: 'medicamento',
+            prioridad: 1,
+            cuando: ctx => Boolean(ctx.tomaAtrasada),
+            titulo: ctx => `Te falta ${ctx.tomaAtrasada.med.nombre.split('(')[0].trim()} (${ctx.tomaAtrasada.hora})`,
+            texto: ctx => ctx.tomaAtrasada.med.instrucciones || 'Recuerda marcar tu toma cuando la realices.',
+            accion: ctx => ({ label: '✓ Marcar tomada', onclick: `Medicamentos.toggleToma('${ctx.tomaAtrasada.med.id}', '${ctx.tomaAtrasada.hora}')` })
+        },
+        {
+            id: 'med_kicab_ayunas',
+            categoria: 'medicamento',
+            prioridad: 2,
+            cuando: ctx => ctx.kicabPendienteManana && ctx.horaActual < 11,
+            titulo: 'Ki-Cab en ayunas antes de tu desayuno',
+            texto: 'Toma 1 tableta entera con un vaso de agua según la indicación de tu médico.',
+            accion: () => ({ label: '✓ Ya lo tomé', onclick: `Medicamentos.toggleToma('kicab', (Medicamentos.getItems().find(m => m.id === 'kicab')?.horarios?.[0]) || '08:45')` })
+        },
+        {
+            id: 'dieta_estricta_revision',
+            categoria: 'alerta',
+            prioridad: 2,
+            cuando: ctx => Boolean(ctx.calculo && ctx.calculo.valido && ctx.calculo.banderas.dietaEstrictaVencida),
+            titulo: '¿Tu médico ya te dio de alta de la dieta estricta?',
+            texto: 'Ya pasó la fecha sugerida para revisar la dieta estricta por gastritis. Confirma con tu médico si ya puedes ampliarla.',
+            accion: () => ({ label: 'Desactivar dieta estricta', onclick: `Perfil.toggleDietaEstricta(false)` })
+        },
         // --- ALERTAS (Prioridad 1) ---
         {
             id: 'alerta_perdida_peso',
@@ -300,9 +407,90 @@ const Recomendaciones = {
             id: 'nutri_transicion_gradual',
             categoria: 'nutricion',
             prioridad: 2,
-            cuando: ctx => !ctx.tieneUrgenciaHoy && (!ctx.perfil || ctx.perfil.fase !== 'brote') && Boolean(window.PlanComidas && PlanComidas.planStage === 'transicion'),
+            cuando: ctx => !ctx.tieneUrgenciaHoy && !ctx.tieneTratamientoActivo && (!ctx.perfil || ctx.perfil.fase !== 'brote') && Boolean(window.PlanComidas && PlanComidas.planStage === 'transicion'),
             titulo: 'Transición gradual: 1 novedad a la vez',
-            texto: '¡Felicidades por completar tus 2 semanas y tu tratamiento! Reintroduce los alimentos nuevos poco a poco y anota en el Diario cómo te cae cada uno.'
+            texto: 'Reintroduce alimentos nuevos poco a poco (1 novedad por comida) y anota en el Diario cómo te cae cada uno.'
+        },
+        {
+            id: 'gastritis_estricta',
+            categoria: 'nutricion',
+            prioridad: 2,
+            cuando: ctx => Boolean(ctx.calculo && ctx.calculo.valido && ctx.calculo.banderas.dietaEstricta),
+            titulo: 'Dieta estricta: comidas pequeñas cada 3 h',
+            texto: 'Evita picante, cítricos (piña, limón), café, alcohol y fritos mientras tu mucosa gástrica desinflama.'
+        },
+        {
+            id: 'gastritis_no_ayuno',
+            categoria: 'habitos',
+            prioridad: 2,
+            cuando: ctx => Boolean(ctx.calculo && ctx.calculo.valido && ctx.calculo.banderas.gastritis) && ctx.horaActual >= 13 && ctx.comidasHoyCount === 0,
+            titulo: 'No pases más de 4 horas sin comer',
+            texto: 'El estómago vacío aumenta el ardor en gastritis. Aprovecha tus 5 comidas y colaciones suaves.'
+        },
+        {
+            id: 'sop_combinar',
+            categoria: 'nutricion',
+            prioridad: 2,
+            cuando: ctx => Boolean(ctx.calculo && ctx.calculo.valido && ctx.calculo.banderas.sop),
+            titulo: 'Combina fruta o pan con proteína o grasa buena',
+            texto: 'En SOP, acompañar tu fruta con nuez, almendra, cottage o aguacate mantiene estable tu glucosa y energía.'
+        },
+        {
+            id: 'recomp_proteina',
+            categoria: 'nutricion',
+            prioridad: 2,
+            cuando: ctx => Boolean(ctx.calculo && ctx.calculo.valido && ctx.calculo.banderas.recomposicion) && ctx.deficitProteinaHoy >= 8,
+            titulo: ctx => `Te faltan ~${ctx.deficitProteinaHoy} g de proteína hoy`,
+            texto: 'Para ganar músculo sin pasarte de calorías, prueba sumar +2 claras cocidas o +3 cdas de queso cottage.',
+            accion: () => ({ label: '+2 claras cocidas', onclick: `PlanComidas.toggleDayBooster('boost_claras'); Recomendaciones.render();` })
+        },
+        {
+            id: 'recomp_fuerza',
+            categoria: 'actividad',
+            prioridad: 2,
+            cuando: ctx => Boolean(ctx.calculo && ctx.calculo.valido && (ctx.calculo.banderas.recomposicion || ctx.calculo.banderas.sop)) && ctx.actividad7d.fuerzaDias < 2 && ctx.dolorIntenso7d === 0,
+            titulo: 'Fuerza 2 días esta semana (no seguidos)',
+            texto: 'Enfócate en tronco y piernas: sentadilla a silla, puente de glúteo y remo con liga (20–30 min). Si hay dolor agudo, prioriza descanso.'
+        },
+        {
+            id: 'presion_baja_hidratacion',
+            categoria: 'hidratacion',
+            prioridad: 2,
+            cuando: ctx => Boolean(ctx.ultimaComposicion && ctx.ultimaComposicion.presion && ctx.ultimaComposicion.presion.sistolica < 100),
+            titulo: ctx => `Presión algo baja (${ctx.ultimaComposicion.presion.sistolica}/${ctx.ultimaComposicion.presion.diastolica} mmHg)`,
+            texto: 'Hidrátate a sorbos constantes a lo largo del día y levántate despacio para evitar mareos.'
+        },
+        {
+            id: 'sop_sin_azucar',
+            categoria: 'nutricion',
+            prioridad: 3,
+            cuando: ctx => Boolean(ctx.calculo && ctx.calculo.valido && ctx.calculo.banderas.sop) && ctx.sustitucionesSopHoy > 0,
+            titulo: ctx => `Hoy adaptamos ${ctx.sustitucionesSopHoy} ingrediente(s) sin azúcar ni miel 🌸`,
+            texto: 'El motor de condiciones ajustó automáticamente tus recetas para cuidar el índice glucémico.'
+        },
+        {
+            id: 'probiotico_constancia',
+            categoria: 'habitos',
+            prioridad: 3,
+            cuando: ctx => ctx.probActivo,
+            titulo: 'Tu probiótico diario: constancia primero',
+            texto: 'Tómalo diario siguiendo la etiqueta (en general con el desayuno o 30 min antes). La constancia importa más que la hora.'
+        },
+        {
+            id: 'betabel_aviso',
+            categoria: 'habitos',
+            prioridad: 3,
+            cuando: ctx => ctx.hayBetabelHoy,
+            titulo: 'Hoy comes betabel: aviso de color normal',
+            texto: 'El betabel puede teñir de rojo la orina o las heces (beeturia); es completamente normal y no indica sangrado.'
+        },
+        {
+            id: 'gastritis_cena',
+            categoria: 'habitos',
+            prioridad: 3,
+            cuando: ctx => Boolean(ctx.calculo && ctx.calculo.valido && ctx.calculo.banderas.gastritis),
+            titulo: 'Cena 2 a 3 horas antes de acostarte',
+            texto: 'Evita recostarte enseguida tras cenar para reducir acidez nocturna y favorecer el descanso.'
         },
         {
             id: 'nutri_remision_fibra',
@@ -410,7 +598,8 @@ const Recomendaciones = {
         });
 
         matched.sort((a, b) => a.prioridad - b.prioridad);
-        return matched.slice(0, this.MAX_CARDS);
+        const hasMed = matched.some(r => r.categoria === 'medicamento');
+        return matched.slice(0, hasMed ? 5 : this.MAX_CARDS);
     },
 
     render() {
@@ -486,6 +675,7 @@ const Recomendaciones = {
         const recs = this.getActiveRecommendations();
         const catStyles = {
             alerta: { bg: 'bg-rose-50/90 border-rose-200', badge: 'bg-rose-100 text-rose-800', icon: '🩺', label: 'Atención' },
+            medicamento: { bg: 'bg-violet-50/80 border-violet-200', badge: 'bg-violet-100 text-violet-800', icon: '💊', label: 'Tratamiento' },
             nutricion: { bg: 'bg-emerald-50/70 border-emerald-200', badge: 'bg-emerald-100 text-emerald-800', icon: '🥗', label: 'Nutrición' },
             hidratacion: { bg: 'bg-sky-50/80 border-sky-200', badge: 'bg-sky-100 text-sky-800', icon: '💧', label: 'Hidratación' },
             descanso: { bg: 'bg-indigo-50/70 border-indigo-200', badge: 'bg-indigo-100 text-indigo-800', icon: '🌙', label: 'Descanso' },
@@ -577,17 +767,17 @@ const Recomendaciones = {
                 <!-- Tarjetas de metas principales -->
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                     <div class="bg-amber-50/70 border border-amber-200/70 rounded-2xl p-3">
-                        <span class="text-[11px] font-semibold text-amber-800 block">🔥 Energía estimada</span>
+                        <span class="text-[11px] font-semibold text-amber-800 block">🔥 Energía ${calculo.energia && calculo.energia.fuente === 'clinica' ? '(nutrióloga)' : 'estimada'}</span>
                         <span class="text-sm sm:text-base font-extrabold text-slate-900 block mt-0.5">${energiaStr}</span>
-                        ${calculo.energia ? `<span class="text-[11px] text-slate-500">Ref. ESPEN: ${calculo.energia.espen[0]}–${calculo.energia.espen[1]}</span>` : ''}
+                        ${calculo.energia ? `<span class="text-[11px] text-slate-500">${calculo.energia.fuente === 'clinica' ? `Ref. calculada: ${calculo.energia.referencia.get} kcal` : `Ref. ESPEN: ${calculo.energia.espen[0]}–${calculo.energia.espen[1]}`}</span>` : ''}
                     </div>
                     <div class="bg-teal-50/70 border border-teal-200/70 rounded-2xl p-3">
                         <span class="text-[11px] font-semibold text-teal-800 block">💪 Proteína diaria</span>
                         <span class="text-sm sm:text-base font-extrabold text-slate-900 block mt-0.5">${protStr}</span>
-                        ${calculo.proteina ? `<span class="text-[11px] text-slate-500">${calculo.proteina.gPorKg[0]}–${calculo.proteina.gPorKg[1]} g/kg</span>` : ''}
+                        ${calculo.proteina ? `<span class="text-[11px] text-slate-500">${calculo.banderas.recomposicion ? 'Recomposición · ' : ''}${calculo.proteina.gPorKg[0]}–${calculo.proteina.gPorKg[1]} g/kg</span>` : ''}
                     </div>
                     <div class="bg-sky-50/70 border border-sky-200/70 rounded-2xl p-3">
-                        <span class="text-[11px] font-semibold text-sky-800 block">💧 Hidratación</span>
+                        <span class="text-[11px] font-semibold text-sky-800 block">💧 Hidratación ${calculo.agua && calculo.agua.fuente === 'clinica' ? '(indicada)' : ''}</span>
                         <span class="text-sm sm:text-base font-extrabold text-slate-900 block mt-0.5">${aguaStr}</span>
                         ${calculo.agua ? `<span class="text-[11px] text-slate-500">+suero si hay diarrea</span>` : ''}
                     </div>
@@ -597,6 +787,12 @@ const Recomendaciones = {
                         <span class="text-[11px] text-slate-600 leading-tight block">${calculo.categoriaImc.etiqueta}</span>
                     </div>
                 </div>
+
+                ${calculo.banderas.alergias && calculo.banderas.alergias.length > 0 ? `
+                    <p class="text-xs text-rose-950 bg-rose-50 border border-rose-300 rounded-2xl px-3.5 py-2 font-semibold">
+                        ⚠️ <strong>Alergia registrada:</strong> ${calculo.banderas.alergias.join(', ')}
+                    </p>
+                ` : ''}
 
                 <!-- Fibra orientativa -->
                 <p class="text-xs text-slate-700 bg-sage-50/60 border border-sage-200/60 rounded-2xl px-3.5 py-2.5 leading-relaxed">

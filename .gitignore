@@ -1,0 +1,3 @@
+# Documentos clínicos privados de Carito (NO subir a GitHub: el repositorio y GitHub Pages son públicos)
+docs/consulta-*/
+*.consulta.json

@@ -177,6 +177,78 @@ const Horarios = {
     },
 
     /**
+     * Genera un archivo .ics con los recordatorios de medicamentos activos (acotados a los días restantes)
+     */
+    downloadMedicationsIcs() {
+        if (!window.Medicamentos) {
+            App.showToast('Módulo de tratamiento no disponible', '⚠️');
+            return;
+        }
+        const items = Medicamentos.getItems().filter(m => {
+            const st = Medicamentos.estado(m);
+            return st === 'activo' || st === 'ultimo_dia' || st === 'por_iniciar';
+        });
+        if (items.length === 0) {
+            App.showToast('No hay medicamentos activos para exportar', '⚠️');
+            return;
+        }
+
+        const now = new Date();
+        const pad = (n) => String(n).padStart(2, '0');
+        const year = now.getFullYear();
+        const month = pad(now.getMonth() + 1);
+        const day = pad(now.getDate());
+        const dtStamp = `${year}${month}${day}T${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}Z`;
+
+        const ics = [
+            'BEGIN:VCALENDAR',
+            'VERSION:2.0',
+            'PRODID:-//Plan de Carito//Mi Tratamiento//ES',
+            'CALSCALE:GREGORIAN',
+            'METHOD:PUBLISH',
+            'X-WR-CALNAME:Tratamiento de Carito',
+            'X-WR-TIMEZONE:America/Mexico_City'
+        ];
+
+        items.forEach(med => {
+            const rest = Medicamentos.diasRestantes(med, now);
+            const count = rest === null ? 30 : Math.max(1, rest + 1);
+            (med.horarios || []).forEach(hora => {
+                const [hStr, mStr] = String(hora).split(':');
+                const hh = pad(parseInt(hStr, 10) || 9);
+                const mm = pad(parseInt(mStr, 10) || 0);
+                const endD = new Date(year, now.getMonth(), now.getDate(), parseInt(hh, 10), parseInt(mm, 10) + 10);
+                const dtStart = `${year}${month}${day}T${hh}${mm}00`;
+                const dtEnd = `${year}${month}${day}T${pad(endD.getHours())}${pad(endD.getMinutes())}00`;
+                const uid = `carito_med_${med.id}_${hh}${mm}@plancarito.app`;
+                const desc = `${med.dosis || ''} · ${med.instrucciones || 'Sigue la indicación de tu médico.'}`.replace(/\n/g, '\\n');
+
+                ics.push(
+                    'BEGIN:VEVENT',
+                    `UID:${uid}`,
+                    `DTSTAMP:${dtStamp}`,
+                    `DTSTART:${dtStart}`,
+                    `DTEND:${dtEnd}`,
+                    `RRULE:FREQ=DAILY;COUNT=${count}`,
+                    `SUMMARY:💊 ${med.nombre} (${med.para || 'Tratamiento'})`,
+                    `DESCRIPTION:${desc}`,
+                    'STATUS:CONFIRMED',
+                    'BEGIN:VALARM',
+                    'TRIGGER:-PT5M',
+                    'ACTION:DISPLAY',
+                    `DESCRIPTION:En 5 min: ${med.nombre}`,
+                    'END:VALARM',
+                    'END:VEVENT'
+                );
+            });
+        });
+
+        ics.push('END:VCALENDAR');
+        this._triggerDownload(ics.join('\r\n'), 'recordatorios_tratamiento_carito.ics');
+        App.showToast('Recordatorios de tratamiento descargados (.ics)', '💊');
+    },
+
+    /**
      * Genera un archivo .ics con METHOD:CANCEL para cancelar eventos sincronizados con UIDs estándar
      */
     downloadCancelIcs() {
@@ -203,6 +275,22 @@ const Horarios = {
                 'END:VEVENT'
             );
         });
+
+        if (window.Medicamentos) {
+            Medicamentos.getItems().forEach(med => {
+                (med.horarios || []).forEach(hora => {
+                    const hhmm = String(hora).replace(':', '');
+                    ics.push(
+                        'BEGIN:VEVENT',
+                        `UID:carito_med_${med.id}_${hhmm}@plancarito.app`,
+                        `DTSTAMP:${dtStamp}`,
+                        'STATUS:CANCELLED',
+                        `SUMMARY:💊 ${med.nombre}`,
+                        'END:VEVENT'
+                    );
+                });
+            });
+        }
 
         ics.push('END:VCALENDAR');
 

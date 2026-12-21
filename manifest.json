@@ -1,7 +1,7 @@
 {
-  "name": "Plan de Carito — Dieta Blanda y Bienestar",
+  "name": "Plan de Carito — Bienestar digestivo",
   "short_name": "Plan Carito",
-  "description": "Acompañamiento diario de dieta blanda de 5 comidas, diario de síntomas, hidratación y horarios.",
+  "description": "Acompañamiento diario para colitis, gastritis y SOP: 5 comidas, tratamiento, diario de síntomas, composición corporal e hidratación.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

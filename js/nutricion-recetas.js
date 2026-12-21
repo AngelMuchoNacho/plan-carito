@@ -1043,6 +1043,217 @@ const NUTRICION_RECETAS = {
             mejorEn: ['recuperacion', 'remision'],
             evitarSi: []
         }
+    },
+
+    // =========================================================================
+    // RECETAS PLAN ACTUAL DE LA NUTRIÓLOGA (23)
+    // =========================================================================
+    d25: {
+        kcal: 195, proteinaG: 15, carbohidratosG: 19, grasaG: 6, fibraG: 2.9, fibraTipo: 'mixta',
+        impacto: {
+            positivo: 'Excelente relación proteína/calorías con claras y cottage; ideal para recomposición y SOP.',
+            precaucion: 'Cuece muy bien los ejotes y evita el cottage si hoy presentas diarrea activa.',
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: ['diarrea']
+        }
+    },
+    d26: {
+        kcal: 240, proteinaG: 16, carbohidratosG: 15, grasaG: 13, fibraG: 1.5, fibraTipo: 'mixta',
+        impacto: {
+            positivo: 'Quesadilla ligera con proteína de claras y panela, sin irritantes ni picante para cuidar gastritis.',
+            precaucion: 'Elige panela deslactosado y cambia por opción sin lácteos si hoy tienes diarrea.',
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: ['diarrea']
+        }
+    },
+    d27: {
+        kcal: 255, proteinaG: 18, carbohidratosG: 18, grasaG: 13, fibraG: 2.5, fibraTipo: 'mixta',
+        impacto: {
+            positivo: 'Omelette suave con proteína magra de claras, panela y setas ricas en fibra ligera.',
+            precaucion: 'Cocina muy bien las setas para evitar gases y omite lácteos si hay diarrea.',
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: ['diarrea', 'gases']
+        }
+    },
+    d28: {
+        kcal: 265, proteinaG: 12, carbohidratosG: 28, grasaG: 12, fibraG: 8.6, fibraTipo: 'mixta',
+        impacto: {
+            positivo: 'Combina pan integral, aguacate y betabel cocido: grasas buenas y folato ideales para SOP.',
+            precaucion: 'El betabel puede teñir de rojo orina o heces sin ser sangre; evita requesón si hay diarrea.',
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: ['diarrea']
+        }
+    },
+    d29: {
+        kcal: 180, proteinaG: 13, carbohidratosG: 17, grasaG: 6, fibraG: 2.3, fibraTipo: 'mixta',
+        impacto: {
+            positivo: 'Desayuno salado con proteína magra de pollo y salsa suave de jitomate cocido sin irritantes.',
+            precaucion: 'Pausar durante gastritis aguda o dieta estricta si notas acidez con el jitomate.',
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: ['reflujo']
+        }
+    },
+    c1_21: {
+        kcal: 150, proteinaG: 3, carbohidratosG: 23, grasaG: 6, fibraG: 4.2, fibraTipo: 'soluble',
+        impacto: {
+            positivo: 'Pectina calmante de manzana cocida junto con grasas saludables de almendra para controlar glucosa.',
+            precaucion: 'En dieta estricta usa almendras fileteadas o picadas y mastica muy bien.',
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: []
+        }
+    },
+    c1_22: {
+        kcal: 195, proteinaG: 8, carbohidratosG: 15, grasaG: 13, fibraG: 2.9, fibraTipo: 'mixta',
+        impacto: {
+            positivo: 'Antioxidantes de arándanos, proteína ligera del cottage y omega-3 de la nuez (ideal SOP).',
+            precaucion: 'Evita el cottage si hoy tienes diarrea y trocea fina la nuez si tu estómago está sensible.',
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: ['diarrea']
+        }
+    },
+    c1_23: {
+        kcal: 140, proteinaG: 3, carbohidratosG: 13, grasaG: 10, fibraG: 1.5, fibraTipo: 'mixta',
+        impacto: {
+            positivo: 'Porción medida de uvas acompañada de nuez para estabilizar la glucosa y sumar omega-3.',
+            precaucion: 'Respeta la porción de uvas por SOP y mastica despacio la nuez.',
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: ['diarrea']
+        }
+    },
+    c1_24: {
+        kcal: 185, proteinaG: 5, carbohidratosG: 32, grasaG: 5, fibraG: 5.1, fibraTipo: 'soluble',
+        impacto: {
+            positivo: 'Granola casera sin azúcar añadida: avena soluble y almendra ideales para SOP y colitis.',
+            precaucion: 'Tuesta suave en sartén seco sin miel ni azúcar para evitar picos glucémicos.',
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: []
+        }
+    },
+    m26: {
+        kcal: 335, proteinaG: 19, carbohidratosG: 43, grasaG: 11, fibraG: 9.7, fibraTipo: 'mixta',
+        impacto: {
+            positivo: 'Comida completa con pechuga magra, verduras tiernas y aguacate; excelente perfil para SOP.',
+            precaucion: 'Cuece muy bien los ejotes y zanahorias para facilitar la digestión.',
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: []
+        }
+    },
+    m27: {
+        kcal: 345, proteinaG: 20, carbohidratosG: 40, grasaG: 13, fibraG: 8.6, fibraTipo: 'mixta',
+        impacto: {
+            positivo: 'Picadillo ligero de pavo en lugar de res: aporta proteína magra sin irritar gastritis ni colitis.',
+            precaucion: 'Pela la calabacita y retira semillas para una digestión todavía más gentil.',
+            mejorEn: ['brote', 'recuperacion', 'remision'],
+            evitarSi: []
+        }
+    },
+    m28: {
+        kcal: 265, proteinaG: 18, carbohidratosG: 33, grasaG: 8, fibraG: 4.8, fibraTipo: 'mixta',
+        impacto: {
+            positivo: 'Versión sin chile de rajas con pollo: muy suave para gastritis aguda y rica en proteína.',
+            precaucion: 'Cocina tapado a fuego bajo sin dorar el aceite para mantenerla ligera.',
+            mejorEn: ['brote', 'recuperacion', 'remision'],
+            evitarSi: []
+        }
+    },
+    m29: {
+        kcal: 400, proteinaG: 21, carbohidratosG: 58, grasaG: 12, fibraG: 12.4, fibraTipo: 'mixta',
+        impacto: {
+            positivo: 'Aporta hierro, proteína y antioxidantes del betabel con grasas saludables del aguacate.',
+            precaucion: 'Usar máximo 1 vez/semana y pausar en dieta estricta por res y jitomate; betabel tiñe orina.',
+            mejorEn: ['remision'],
+            evitarSi: ['reflujo', 'diarrea']
+        }
+    },
+    m30: {
+        kcal: 275, proteinaG: 21, carbohidratosG: 33, grasaG: 7, fibraG: 2.1, fibraTipo: 'soluble',
+        impacto: {
+            positivo: 'Pescado blanco de digestión rapidísima con betabel suave y aceite de oliva en crudo.',
+            precaucion: 'El betabel puede dar color rojizo a la orina o heces; es normal y no indica sangrado.',
+            mejorEn: ['brote', 'recuperacion', 'remision'],
+            evitarSi: []
+        }
+    },
+    c2_21: {
+        kcal: 205, proteinaG: 5, carbohidratosG: 16, grasaG: 15, fibraG: 2.9, fibraTipo: 'mixta',
+        impacto: {
+            positivo: 'Hidratación suave del melón acompañada de nueces ricas en omega-3 y saciedad.',
+            precaucion: 'Consume el melón a temperatura ambiente y modera porción si notas gases.',
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: ['diarrea']
+        }
+    },
+    c2_22: {
+        kcal: 200, proteinaG: 4, carbohidratosG: 16, grasaG: 15, fibraG: 3.0, fibraTipo: 'soluble',
+        impacto: {
+            positivo: '½ plátano maduro con nuez: potasio y grasa saludable que evitan picos de glucosa en SOP.',
+            precaucion: 'Respeta la porción de ½ plátano y mastica bien las nueces.',
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: ['diarrea']
+        }
+    },
+    c2_23: {
+        kcal: 175, proteinaG: 3, carbohidratosG: 23, grasaG: 10, fibraG: 3.7, fibraTipo: 'soluble',
+        impacto: {
+            positivo: 'Merienda tibia y reconfortante con pectina de manzana cocida y grasas buenas de nuez.',
+            precaucion: 'Pica finamente la nuez si estás en días sensibles de gastritis o colitis.',
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: []
+        }
+    },
+    c2_24: {
+        kcal: 130, proteinaG: 14, carbohidratosG: 5, grasaG: 6, fibraG: 2.0, fibraTipo: 'soluble',
+        impacto: {
+            positivo: 'Colación alta en proteína y muy baja en carga glucémica: ideal para recomposición y SOP.',
+            precaucion: 'Elige pechuga de pavo natural baja en sodio y omite cottage si hoy hay diarrea.',
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: ['diarrea']
+        }
+    },
+    n22: {
+        kcal: 200, proteinaG: 8, carbohidratosG: 24, grasaG: 9, fibraG: 5.9, fibraTipo: 'mixta',
+        impacto: {
+            positivo: 'Cena muy ligera con chayote hidratante, proteína suave del cottage y aguacate.',
+            precaucion: 'Si tienes diarrea activa, cambia por una cena sin lácteos.',
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: ['diarrea']
+        }
+    },
+    n23: {
+        kcal: 130, proteinaG: 10, carbohidratosG: 15, grasaG: 4, fibraG: 3.2, fibraTipo: 'mixta',
+        impacto: {
+            positivo: 'Cena ligera y crujiente con pollo magro, setas cocidas sin grasa y toque de aguacate.',
+            precaucion: 'Cuece muy bien las setas para evitar pesadez o gases nocturnos.',
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: ['gases']
+        }
+    },
+    n24: {
+        kcal: 255, proteinaG: 10, carbohidratosG: 20, grasaG: 16, fibraG: 5.7, fibraTipo: 'mixta',
+        impacto: {
+            positivo: 'Tostada horneada con calcio y proteína del panela más fibra suave del chayote.',
+            precaucion: 'Usa panela deslactosado y omite si presentas diarrea.',
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: ['diarrea']
+        }
+    },
+    n25: {
+        kcal: 165, proteinaG: 14, carbohidratosG: 18, grasaG: 5, fibraG: 3.5, fibraTipo: 'mixta',
+        impacto: {
+            positivo: 'Medio sándwich ligero de pavo natural y aguacate, sin cebolla ni lechuga cruda.',
+            precaucion: 'Tuesta suavemente el pan integral y cena 2–3 horas antes de acostarte.',
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: []
+        }
+    },
+    n26: {
+        kcal: 190, proteinaG: 11, carbohidratosG: 14, grasaG: 10, fibraG: 0.5, fibraTipo: 'soluble',
+        impacto: {
+            positivo: 'Versión ligera del espagueti con pavo magro y aceite de oliva en lugar de mantequilla.',
+            precaucion: 'Respeta la porción moderada de pasta por SOP y usa panela deslactosado.',
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: ['diarrea']
+        }
     }
 };
 

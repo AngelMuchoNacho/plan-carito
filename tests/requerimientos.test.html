@@ -21,7 +21,9 @@
     <div id="summary" class="summary">Ejecutando pruebas...</div>
     <div id="results"></div>
 
+    <script src="../js/storage.js"></script>
     <script src="../js/requerimientos.js"></script>
+    <script src="../js/perfil.js"></script>
     <script>
         const resultsEl = document.getElementById('results');
         const summaryEl = document.getElementById('summary');
@@ -138,6 +140,57 @@
             expect(r.tendenciaPeso.pct30Dias <= -5.5, `Cambio esperado ~ -5.6%, obtenido ${r.tendenciaPeso.pct30Dias}`);
             expect(r.energia.rango[0] > r.energia.get, 'Debe sumar extra calórico por pérdida de peso');
             return { pct30Dias: r.tendenciaPeso.pct30Dias, perdidaPeso: r.banderas.perdidaPeso, energiaRango: r.energia.rango };
+        });
+
+        // Caso G: Carito (preset consulta 20–21/12/2026)
+        assertCase('Caso G — Carito (preset: 24 a, 159 cm, 53.4 kg, recomposición, gastritis+SOP, 1300 kcal / 1590 ml)', () => {
+            const hoyConsulta = new Date('2026-12-21T12:00:00');
+            const r = Requerimientos.calcular(Perfil.PRESET_CONSULTA_2026_12, [], hoyConsulta);
+            expect(r.valido === true, 'Debe ser válido');
+            expect(r.imc === 21.1, `IMC esperado 21.1, obtenido ${r.imc}`);
+            expect(r.energia.rango[0] === 1300 && r.energia.rango[1] === 1300, `Energía esperada [1300,1300], obtenida ${r.energia.rango}`);
+            expect(r.energia.fuente === 'clinica', `Fuente esperada clinica, obtenida ${r.energia.fuente}`);
+            expect(r.proteina.gramos[0] === 75 && r.proteina.gramos[1] === 85, `Proteína esperada [75,85], obtenida ${r.proteina.gramos}`);
+            expect(r.agua.ml === 1590 && r.agua.vasos === 7, `Agua esperada 1590ml/7v, obtenida ${r.agua.ml}ml/${r.agua.vasos}v`);
+            expect(r.banderas.gastritis && r.banderas.sop && r.banderas.recomposicion && r.banderas.dietaEstricta, 'Banderas clínicas deben estar activas');
+            expect(r.banderas.alergias.includes('Metoclopramida'), 'Debe incluir alergia a Metoclopramida');
+            const vitD = r.micronutrientes.find(m => m.id === 'vitaminaD');
+            expect(vitD && vitD.destacado === true, 'Vitamina D debe estar destacada en SOP');
+            return { imc: r.imc, energia: r.energia.rango, proteina: r.proteina.gramos, agua: r.agua, sueno: r.sueno };
+        });
+
+        // Caso H: Recomposición sin meta clínica
+        assertCase('Caso H — Recomposición sin meta clínica (energía = GET, proteína 1.4–1.6 g/kg)', () => {
+            const r = Requerimientos.calcular({
+                sexo: 'mujer', edad: 24, alturaCm: 159, pesoKg: 53.4,
+                actividad: 'ligero', fase: 'recuperacion', objetivo: 'recomposicion'
+            }, [], hoy);
+            expect(r.energia.fuente === 'calculada', 'Debe usar energía calculada');
+            expect(r.energia.rango[0] === r.energia.get, `Energía debe ser GET (${r.energia.get}), obtenida ${r.energia.rango[0]}`);
+            expect(r.proteina.gPorKg[0] === 1.4 && r.proteina.gPorKg[1] === 1.6, 'Proteína debe ser 1.4–1.6 g/kg');
+            return { get: r.energia.get, prot: r.proteina.gramos };
+        });
+
+        // Caso I: Meta clínica inválida (900 kcal / 5000 ml) → se ignora y usa cálculo
+        assertCase('Caso I — Meta clínica fuera de rango (900 kcal / 5000 ml) se ignora', () => {
+            const r = Requerimientos.calcular({
+                sexo: 'mujer', edad: 24, alturaCm: 159, pesoKg: 53.4,
+                actividad: 'ligero', fase: 'recuperacion', objetivo: 'mantener',
+                metasClinicas: { activa: true, kcal: 900, aguaMl: 5000 }
+            }, [], hoy);
+            expect(r.energia.fuente === 'calculada', '900 kcal debe ignorarse');
+            expect(r.agua.fuente === 'calculada', '5000 ml debe ignorarse');
+            return { fuenteEnergia: r.energia.fuente, kcal: r.energia.rango[0], aguaMl: r.agua.ml };
+        });
+
+        // Caso J: Migración silenciosa de perfil v1 → v2
+        assertCase('Caso J — Migración v1 → v2 sin pérdida de datos', () => {
+            const v1 = { version: 1, nombre: 'Carito', sexo: 'mujer', edad: 24, alturaCm: 159, pesoKg: 54, actividad: 'sedentario', fase: 'recuperacion', objetivo: 'mantener' };
+            const v2 = Perfil.migrateProfile(v1);
+            expect(v2.version === 2, 'Versión debe subir a 2');
+            expect(Array.isArray(v2.alergias) && v2.dietaEstricta && v2.metasClinicas, 'Debe inicializar campos nuevos');
+            expect(v2.pesoKg === 54 && v2.alturaCm === 159, 'Debe conservar datos de v1');
+            return { version: v2.version, pesoKg: v2.pesoKg, tieneMetasObj: Boolean(v2.metasClinicas) };
         });
 
         summaryEl.className = 'summary ' + (failed === 0 ? 'ok' : 'err');

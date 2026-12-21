@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pruebas — Condiciones Clínicas (Plan de Carito)</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 820px; margin: 24px auto; padding: 0 16px; color: #1e293b; background: #f8fafc; }
+        .case { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 16px; margin-bottom: 10px; }
+        .pass { border-left: 5px solid #10b981; }
+        .fail { border-left: 5px solid #ef4444; background: #fef2f2; }
+        .summary { font-weight: 700; padding: 12px 16px; border-radius: 12px; margin-bottom: 16px; }
+        .ok { background: #d1fae5; color: #065f46; }
+        .err { background: #fee2e2; color: #991b1b; }
+        pre { font-size: 0.8rem; background: #f1f5f9; padding: 8px; border-radius: 8px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <h1>Pruebas Unitarias — <code>js/condiciones.js</code></h1>
+    <div id="summary" class="summary">Ejecutando pruebas...</div>
+    <div id="results"></div>
+
+    <script src="../js/alimentos.js"></script>
+    <script src="../js/condiciones.js"></script>
+    <script src="../js/recetas.js"></script>
+    <script>
+        const resultsEl = document.getElementById('results');
+        const summaryEl = document.getElementById('summary');
+        let passed = 0, failed = 0;
+
+        function assertCase(name, fn) {
+            try {
+                const info = fn();
+                passed++;
+                resultsEl.innerHTML += `<div class="case pass"><strong>✅ ${name}</strong><pre>${JSON.stringify(info, null, 2)}</pre></div>`;
+            } catch (err) {
+                failed++;
+                resultsEl.innerHTML += `<div class="case fail"><strong>❌ ${name}</strong><pre>${err.message}</pre></div>`;
+            }
+        }
+        function expect(cond, msg) { if (!cond) throw new Error(msg); }
+
+        const perfilCarito = { condiciones: ['gastritis', 'sop'], fase: 'recuperacion', dietaEstricta: { activa: true } };
+        const ctx = Condiciones.condicionesActivas(perfilCarito, { diarrheaMode: false });
+
+        assertCase('1. m23 (salmón con limón) → adaptada con sustitución de limón por gastritis', () => {
+            const ev = Condiciones.evaluarReceta('m23', ctx);
+            expect(ev.estado === 'adaptada', `Esperado adaptada, obtenido ${ev.estado}`);
+            expect(ev.sustituciones.some(s => s.foodId === 'limon' && s.nuevoFoodId === null), 'Debe omitir limón');
+            return ev;
+        });
+
+        assertCase('2. d19 (hot cakes con maple) → adaptada por SOP (sin maple)', () => {
+            const ev = Condiciones.evaluarReceta('d19', ctx);
+            expect(ev.estado === 'adaptada', `Esperado adaptada, obtenido ${ev.estado}`);
+            expect(ev.sustituciones.some(s => s.foodId === 'miel_maple'), 'Debe sustituir miel_maple');
+            return ev;
+        });
+
+        assertCase('3. m18 (res + jitomate) con dieta estricta → excluidaEnEstricta = true', () => {
+            const ev = Condiciones.evaluarReceta('m18', ctx);
+            expect(ev.excluidaEnEstricta === true, 'm18 debe excluirse en dieta estricta');
+            expect(Condiciones.esPermitidaEnModo('m18', ctx) === false, 'esPermitidaEnModo debe ser false');
+            return { estado: ev.estado, excluidaEnEstricta: ev.excluidaEnEstricta };
+        });
+
+        assertCase('4. m1 (caldo de pollo y arroz) → apta', () => {
+            const ev = Condiciones.evaluarReceta('m1', ctx);
+            expect(ev.estado === 'apta', `Esperado apta, obtenido ${ev.estado}`);
+            expect(Condiciones.esPermitidaEnModo('m1', ctx) === true, 'm1 debe estar permitida');
+            return ev;
+        });
+
+        assertCase('5. Sustituciones en transformarItems (miel→0, gelatina→sin azúcar, pan_blanco→integral excepto diarrea)', () => {
+            const items = [
+                { foodId: 'miel', qty: 1, unit: 'cdita' },
+                { foodId: 'gelatina', qty: 1, unit: 'porcion' },
+                { foodId: 'pan_blanco', qty: 1, unit: 'rebanada' }
+            ];
+            const outNormal = Condiciones.transformarItems(items, ctx);
+            expect(outNormal[0].qty === 0 && outNormal[0].omitido === true, 'Miel debe quedar en qty 0');
+            expect(outNormal[1].foodId === 'gelatina_sin_azucar', 'Gelatina debe pasar a gelatina_sin_azucar');
+            expect(outNormal[2].foodId === 'pan_integral', 'Pan blanco debe pasar a pan_integral en recuperación');
+
+            const ctxDiarrea = Condiciones.condicionesActivas(perfilCarito, { diarrheaMode: true });
+            const outDiarrea = Condiciones.transformarItems(items, ctxDiarrea);
+            expect(outDiarrea[2].foodId === 'pan_blanco', 'En diarrea NO debe cambiar pan_blanco a pan_integral');
+            return { normalPan: outNormal[2].foodId, diarreaPan: outDiarrea[2].foodId };
+        });
+
+        summaryEl.className = 'summary ' + (failed === 0 ? 'ok' : 'err');
+        summaryEl.textContent = failed === 0
+            ? `✅ Todas las pruebas de condiciones pasaron (${passed}/${passed})`
+            : `❌ Fallaron ${failed} de ${passed + failed} pruebas`;
+    </script>
+</body>
+</html>

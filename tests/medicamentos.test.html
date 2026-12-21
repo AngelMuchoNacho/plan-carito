@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pruebas — Mi Tratamiento (Plan de Carito)</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 820px; margin: 24px auto; padding: 0 16px; color: #1e293b; background: #f8fafc; }
+        .case { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 16px; margin-bottom: 10px; }
+        .pass { border-left: 5px solid #10b981; }
+        .fail { border-left: 5px solid #ef4444; background: #fef2f2; }
+        .summary { font-weight: 700; padding: 12px 16px; border-radius: 12px; margin-bottom: 16px; }
+        .ok { background: #d1fae5; color: #065f46; }
+        .err { background: #fee2e2; color: #991b1b; }
+        pre { font-size: 0.8rem; background: #f1f5f9; padding: 8px; border-radius: 8px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <h1>Pruebas Unitarias — <code>js/medicamentos.js</code></h1>
+    <div id="summary" class="summary">Ejecutando pruebas...</div>
+    <div id="results"></div>
+
+    <script src="../js/storage.js"></script>
+    <script src="../js/medicamentos.js"></script>
+    <script>
+        const resultsEl = document.getElementById('results');
+        const summaryEl = document.getElementById('summary');
+        let passed = 0, failed = 0;
+
+        function assertCase(name, fn) {
+            try {
+                const info = fn();
+                passed++;
+                resultsEl.innerHTML += `<div class="case pass"><strong>✅ ${name}</strong><pre>${JSON.stringify(info, null, 2)}</pre></div>`;
+            } catch (err) {
+                failed++;
+                resultsEl.innerHTML += `<div class="case fail"><strong>❌ ${name}</strong><pre>${err.message}</pre></div>`;
+            }
+        }
+        function expect(cond, msg) { if (!cond) throw new Error(msg); }
+
+        const items = Medicamentos.TRATAMIENTO_2026_12.items;
+        const kicab = items.find(m => m.id === 'kicab');
+        const trime = items.find(m => m.id === 'trimebutina');
+        const clonix = items.find(m => m.id === 'clonixinato');
+        const prob = items.find(m => m.id === 'probiotico');
+
+        assertCase('1. Cálculo exacto de ultimoDia con cruce de año (dic 2026 → ene 2027)', () => {
+            expect(Medicamentos.ultimoDia(kicab) === '2027-01-18', `Ki-Cab esperado 2027-01-18, obtenido ${Medicamentos.ultimoDia(kicab)}`);
+            expect(Medicamentos.ultimoDia(trime) === '2027-01-02', `Trimebutina esperado 2027-01-02, obtenido ${Medicamentos.ultimoDia(trime)}`);
+            expect(Medicamentos.ultimoDia(clonix) === '2026-12-22', `Clonixinato esperado 2026-12-22, obtenido ${Medicamentos.ultimoDia(clonix)}`);
+            expect(Medicamentos.ultimoDia(prob) === null, 'Probiótico continuo debe devolver null');
+            return { kicab: Medicamentos.ultimoDia(kicab), trime: Medicamentos.ultimoDia(trime), clonix: Medicamentos.ultimoDia(clonix) };
+        });
+
+        assertCase('2. Estados y días en fechas clave (21 dic, 22 dic, 23 dic, 3 ene)', () => {
+            expect(Medicamentos.diaActual(kicab, '2026-12-21') === 2, 'Ki-Cab debe estar en día 2 el 21/12');
+            expect(Medicamentos.estado(clonix, '2026-12-21') === 'activo', 'Clonixinato activo el 21/12');
+            expect(Medicamentos.estado(clonix, '2026-12-22') === 'ultimo_dia', 'Clonixinato ultimo_dia el 22/12');
+            expect(Medicamentos.estado(clonix, '2026-12-23') === 'concluido', 'Clonixinato concluido el 23/12');
+            expect(Medicamentos.estado(trime, '2027-01-03') === 'concluido', 'Trimebutina concluida el 03/01');
+            expect(Medicamentos.estado(prob, '2026-12-21') === 'inactivo', 'Probiótico inactivo por defecto');
+            return { clonix22: Medicamentos.estado(clonix, '2026-12-22'), clonix23: Medicamentos.estado(clonix, '2026-12-23') };
+        });
+
+        assertCase('3. Cálculo de adherencia 7 días', () => {
+            const tomasMock = {
+                '2026-12-20': { kicab: { '08:45': '2026-12-20T08:46:00Z' } },
+                '2026-12-21': {}
+            };
+            const adh = Medicamentos.adherencia('kicab', 7, '2026-12-21', tomasMock, items);
+            expect(adh === 50, `Adherencia esperada 50%, obtenida ${adh}%`);
+            return { adherencia2dias: adh };
+        });
+
+        assertCase('4. Detección de alergia a Metoclopramida y marcas comerciales (Plasil, Primperan)', () => {
+            const alergias = [{ sustancia: 'Metoclopramida' }];
+            expect(Medicamentos.verificarAlergia('metoclopramida 10 mg', alergias) === 'Metoclopramida', 'Debe detectar minúsculas');
+            expect(Medicamentos.verificarAlergia('METOCLOPRAMIDA', alergias) === 'Metoclopramida', 'Debe detectar mayúsculas');
+            expect(Medicamentos.verificarAlergia('Plasil gotas', alergias) === 'Metoclopramida', 'Debe detectar alias Plasil');
+            expect(Medicamentos.verificarAlergia('Primperán 10mg', alergias) === 'Metoclopramida', 'Debe detectar alias Primperan con acento');
+            expect(Medicamentos.verificarAlergia('Trimebutina 200 mg', alergias) === null, 'No debe dar falso positivo con Trimebutina');
+            return { plasil: 'detectado', primperan: 'detectado', trimebutina: 'ok' };
+        });
+
+        summaryEl.className = 'summary ' + (failed === 0 ? 'ok' : 'err');
+        summaryEl.textContent = failed === 0
+            ? `✅ Todas las pruebas de medicamentos pasaron (${passed}/${passed})`
+            : `❌ Fallaron ${failed} de ${passed + failed} pruebas`;
+    </script>
+</body>
+</html>

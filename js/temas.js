@@ -133,7 +133,14 @@ const Temas = {
             : 0;
         const meta = window.Hidratacion && Hidratacion.goal ? Hidratacion.goal : 8;
         const modoDiarrea = Boolean(window.PlanComidas && PlanComidas.diarrheaMode);
-        const enTransicion = Boolean(window.PlanComidas && PlanComidas.planStage === 'transicion' && !modoDiarrea);
+        const stage = window.PlanComidas ? PlanComidas.planStage : 'blanda';
+        const dietaEstricta = Boolean(perfil && perfil.dietaEstricta && perfil.dietaEstricta.activa);
+        const tomasHoy = (window.Medicamentos && typeof Medicamentos.tomasEsperadasHoy === 'function')
+            ? Medicamentos.tomasEsperadasHoy()
+            : [];
+        const stageChipLabel = stage === 'nutriologa'
+            ? '🩺 Plan actual'
+            : (stage === 'transicion' && !modoDiarrea ? '🌱 Transición a regular' : '🥣 5 comidas suaves');
         const info = this.LISTA.find(t => t.id === this.currentTheme) || this.LISTA[0];
 
         hero.innerHTML = `
@@ -143,7 +150,9 @@ const Temas = {
                 <p class="app-hero-date">${fecha}</p>
                 <div class="app-hero-chips">
                     <span class="app-hero-chip app-hero-chip-agua">💧 ${vasos}/${meta} vasos</span>
-                    <span class="app-hero-chip app-hero-chip-comidas">${enTransicion ? '🌱 Transición a regular' : '🥣 5 comidas suaves'}</span>
+                    <span class="app-hero-chip app-hero-chip-comidas">${stageChipLabel}</span>
+                    ${tomasHoy.length > 0 ? `<span class="app-hero-chip">💊 ${tomasHoy.filter(t => t.tomada).length}/${tomasHoy.length} tomas</span>` : ''}
+                    ${dietaEstricta ? '<span class="app-hero-chip app-hero-chip-alerta">🩺 Dieta estricta</span>' : ''}
                     ${modoDiarrea ? '<span class="app-hero-chip app-hero-chip-alerta">🩹 Día sensible</span>' : ''}
                 </div>
             </div>

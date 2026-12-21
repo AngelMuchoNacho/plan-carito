@@ -254,12 +254,36 @@ const Alimentos = {
             pasoDefault: { cda: 1 }
         },
         moras_azules: {
-            nombre: 'moras azules frescas',
+            nombre: 'moras azules / arándanos frescos',
             porCantidad: 100,
             kcal: 57, proteinaG: 0.7, carbohidratosG: 14.5, grasaG: 0.3, fibraG: 2.4,
             unidades: { g: 1, taza: 145 },
             rolDefault: 'volumen',
             pasoDefault: { g: 25, taza: 0.25 }
+        },
+        betabel: {
+            nombre: 'betabel cocido pelado',
+            porCantidad: 100,
+            kcal: 44, proteinaG: 1.7, carbohidratosG: 10.0, grasaG: 0.2, fibraG: 2.0,
+            unidades: { g: 1, taza: 170, pza: 120 },
+            rolDefault: 'volumen',
+            pasoDefault: { g: 30, taza: 0.25 }
+        },
+        setas: {
+            nombre: 'setas frescas (bien cocidas)',
+            porCantidad: 100,
+            kcal: 33, proteinaG: 3.3, carbohidratosG: 6.1, grasaG: 0.4, fibraG: 2.3,
+            unidades: { g: 1, taza: 85 },
+            rolDefault: 'volumen',
+            pasoDefault: { g: 25, taza: 0.25 }
+        },
+        uvas: {
+            nombre: 'uvas sin semilla',
+            porCantidad: 100,
+            kcal: 69, proteinaG: 0.7, carbohidratosG: 18.1, grasaG: 0.2, fibraG: 0.9,
+            unidades: { g: 1, pza: 5 },
+            rolDefault: 'volumen',
+            pasoDefault: { pza: 3, g: 15 }
         },
 
         // =====================================================================
@@ -405,6 +429,34 @@ const Alimentos = {
             rolDefault: 'energia',
             pasoDefault: { ml: 60, g: 60, taza: 0.25 }
         },
+        queso_cottage: {
+            nombre: 'queso cottage bajo en grasa (deslactosado si lo encuentras)',
+            porCantidad: 100,
+            kcal: 84, proteinaG: 11.0, carbohidratosG: 4.8, grasaG: 2.3, fibraG: 0,
+            unidades: { g: 1, cda: 15, taza: 225 },
+            rolDefault: 'proteina',
+            pasoDefault: { g: 15, cda: 1, taza: 0.25 }
+        },
+
+        // =====================================================================
+        // SEMILLAS Y GRASAS BUENAS
+        // =====================================================================
+        nuez: {
+            nombre: 'nuez de Castilla (mitades)',
+            porCantidad: 100,
+            kcal: 654, proteinaG: 15.2, carbohidratosG: 13.7, grasaG: 65.2, fibraG: 6.7,
+            unidades: { g: 1, mitad: 2.5, cda: 7 },
+            rolDefault: 'energia',
+            pasoDefault: { mitad: 2, g: 5 }
+        },
+        almendra: {
+            nombre: 'almendras naturales',
+            porCantidad: 100,
+            kcal: 579, proteinaG: 21.2, carbohidratosG: 21.6, grasaG: 49.9, fibraG: 12.5,
+            unidades: { g: 1, pza: 1.2, cda: 9 },
+            rolDefault: 'energia',
+            pasoDefault: { pza: 2, g: 5 }
+        },
 
         // =====================================================================
         // LÍQUIDOS, ADEREZOS Y EXTRAS
@@ -464,6 +516,14 @@ const Alimentos = {
             unidades: { porcion: 125, taza: 250, g: 1 },
             rolDefault: 'energia',
             pasoDefault: { porcion: 0.5, taza: 0.25, g: 60 }
+        },
+        gelatina_sin_azucar: {
+            nombre: 'gelatina de agua sin azúcar',
+            porCantidad: 125, // ½ taza (1 porción)
+            kcal: 10, proteinaG: 1.2, carbohidratosG: 1.0, grasaG: 0, fibraG: 0,
+            unidades: { porcion: 125, taza: 250, g: 1 },
+            rolDefault: 'fijo',
+            pasoDefault: { porcion: 0.5 }
         },
         aceite_oliva: {
             nombre: 'aceite de oliva',
@@ -699,7 +759,63 @@ const Alimentos = {
             hasDairy: false,
             mejorEn: ['recuperacion', 'remision'],
             evitarSi: [],
-            evitarDiabetes: true
+            evitarDiabetes: true,
+            evitarSop: true
+        },
+        {
+            id: 'boost_claras',
+            label: '+2 claras cocidas',
+            desc: 'Proteína magra casi pura (+7 g) con solo 34 kcal, ideal para recomposición.',
+            icon: '🥚',
+            kcal: 34, proteinaG: 7.2, carbohidratosG: 0.4, grasaG: 0.2, fibraG: 0,
+            stage: 'blanda',
+            hasDairy: false,
+            mejorEn: ['brote', 'recuperacion', 'remision'],
+            evitarSi: []
+        },
+        {
+            id: 'boost_cottage',
+            label: '+3 cdas queso cottage bajo en grasa',
+            desc: 'Proteína ligera (+5 g) y calcio con muy pocas calorías.',
+            icon: '🥣',
+            kcal: 38, proteinaG: 4.7, carbohidratosG: 2.2, grasaG: 1.0, fibraG: 0,
+            stage: 'blanda',
+            hasDairy: true,
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: ['diarrea']
+        },
+        {
+            id: 'boost_pollo',
+            label: '+30 g pechuga de pollo',
+            desc: 'Refuerzo magro de proteína (+8 g) de excelente digestibilidad.',
+            icon: '🍗',
+            kcal: 44, proteinaG: 8.1, carbohidratosG: 0, grasaG: 1.1, fibraG: 0,
+            stage: 'blanda',
+            hasDairy: false,
+            mejorEn: ['brote', 'recuperacion', 'remision'],
+            evitarSi: []
+        },
+        {
+            id: 'boost_nuez',
+            label: '+6 mitades de nuez',
+            desc: 'Omega-3 y grasas saludables ideales para SOP (picada fina en dieta estricta).',
+            icon: '🌰',
+            kcal: 98, proteinaG: 2.3, carbohidratosG: 2.1, grasaG: 9.8, fibraG: 1.0,
+            stage: 'transicion',
+            hasDairy: false,
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: ['diarrea']
+        },
+        {
+            id: 'boost_almendra',
+            label: '+10 almendras',
+            desc: 'Grasas buenas, fibra y saciedad para acompañar fruta en SOP.',
+            icon: '🥜',
+            kcal: 70, proteinaG: 2.5, carbohidratosG: 2.6, grasaG: 6.0, fibraG: 1.5,
+            stage: 'transicion',
+            hasDairy: false,
+            mejorEn: ['recuperacion', 'remision'],
+            evitarSi: ['diarrea']
         }
     ],
 
@@ -831,6 +947,7 @@ const Alimentos = {
             g: ['g', 'g'],
             ml: ['ml', 'ml'],
             pza: ['', ''],
+            mitad: ['mitad de', 'mitades de'],
             rebanada: ['rebanada de', 'rebanadas de'],
             lamina: ['lámina de', 'láminas de'],
             taza: ['taza de', 'tazas de'],
@@ -889,6 +1006,7 @@ const Alimentos = {
             g: 'g',
             ml: 'ml',
             pza: '',
+            mitad: abs > 1.05 ? 'mitades' : 'mitad',
             rebanada: abs > 1.05 ? 'rebanadas' : 'rebanada',
             lamina: abs > 1.05 ? 'láminas' : 'lámina',
             taza: abs > 1.05 ? 'tazas' : 'taza',
@@ -913,7 +1031,7 @@ const Alimentos = {
         return this.BOOSTERS.find(b => b.id === id) || null;
     },
 
-    getCompatibleBoosters({ fase = 'recuperacion', diarrheaMode = false, stage = 'blanda', diabetes = false, activeIds = [] } = {}) {
+    getCompatibleBoosters({ fase = 'recuperacion', diarrheaMode = false, stage = 'blanda', diabetes = false, sop = false, gastritis = false, activeIds = [] } = {}) {
         const activeSet = new Set(activeIds || []);
         const faseNorm = diarrheaMode ? 'brote' : fase;
         return this.BOOSTERS.filter(b => {
@@ -921,6 +1039,8 @@ const Alimentos = {
             if (diarrheaMode && (b.hasDairy || b.stage === 'transicion')) return false;
             if (stage === 'blanda' && b.stage === 'transicion') return false;
             if (diabetes && b.evitarDiabetes) return false;
+            if (sop && b.evitarSop) return false;
+            if (gastritis && b.evitarGastritis) return false;
             if (Array.isArray(b.mejorEn) && !b.mejorEn.includes(faseNorm)) return false;
             if (diarrheaMode && Array.isArray(b.evitarSi) && b.evitarSi.includes('diarrea')) return false;
             return true;
@@ -945,26 +1065,37 @@ const Alimentos = {
         const fase = (perfil && perfil.fase) || 'recuperacion';
         const esBroteODiarrea = diarrheaMode || fase === 'brote';
         const esDiabetes = Boolean(calculo && calculo.valido && calculo.banderas && calculo.banderas.diabetes);
+        const esSop = Boolean(calculo && calculo.valido && calculo.banderas && calculo.banderas.sop);
+        const esGastritis = Boolean(calculo && calculo.valido && calculo.banderas && calculo.banderas.gastritis);
+        const esRecomposicion = Boolean(calculo && calculo.valido && calculo.banderas && calculo.banderas.recomposicion);
+        const esMetaClinica = Boolean(calculo && calculo.valido && calculo.energia && calculo.energia.fuente === 'clinica');
+        const condCtx = opciones.condiciones || (typeof window !== 'undefined' && window.Condiciones && perfil
+            ? window.Condiciones.condicionesActivas(perfil, { diarrheaMode })
+            : null);
 
         // Construir estado mutable por comida
         const mealStates = (activeMeals || []).map(entry => {
             const slotKey = entry.slot.key;
             const detail = entry.detail || null;
-            const items = detail && Array.isArray(detail.items) ? detail.items : [];
+            const rawItems = detail && Array.isArray(detail.items) ? detail.items : [];
+            const items = (typeof window !== 'undefined' && window.Condiciones && condCtx && rawItems.length > 0)
+                ? window.Condiciones.transformarItems(rawItems, condCtx)
+                : rawItems;
             const slotOverrides = overridesBySlot[slotKey] || {};
             const scaleMode = detail && detail.scaleMode ? detail.scaleMode : 'ingredient';
 
             const workingItems = items.map((item, idx) => {
                 const baseQty = Number(item.qty) || 0;
-                const hasOverride = Object.prototype.hasOwnProperty.call(slotOverrides, idx) && slotOverrides[idx] !== null && slotOverrides[idx] !== undefined;
-                const effectiveQty = hasOverride ? Number(slotOverrides[idx]) : baseQty;
+                const esOmitido = Boolean(item.omitido || (item.sustituido && baseQty === 0));
+                const hasOverride = !esOmitido && Object.prototype.hasOwnProperty.call(slotOverrides, idx) && slotOverrides[idx] !== null && slotOverrides[idx] !== undefined;
+                const effectiveQty = esOmitido ? 0 : (hasOverride ? Number(slotOverrides[idx]) : baseQty);
                 const food = this.CATALOGO[item.foodId];
-                const role = item.role || (food ? food.rolDefault : 'fijo') || 'fijo';
+                const role = esOmitido ? 'fijo' : (item.role || (food ? food.rolDefault : 'fijo') || 'fijo');
                 const step = item.step || (food && food.pasoDefault && food.pasoDefault[item.unit]) || 1;
-                const minQty = item.min !== undefined ? Number(item.min) : baseQty;
-                let maxQty = item.max !== undefined ? Number(item.max) : baseQty;
+                const minQty = esOmitido ? 0 : (item.min !== undefined ? Number(item.min) : baseQty);
+                let maxQty = esOmitido ? 0 : (item.max !== undefined ? Number(item.max) : baseQty);
 
-                if (esBroteODiarrea) {
+                if (!esOmitido && esBroteODiarrea) {
                     const conservativeCap = this.roundStep(baseQty * 1.4, step);
                     maxQty = Math.min(maxQty, Math.max(baseQty, conservativeCap));
                 }
@@ -1154,7 +1285,8 @@ const Alimentos = {
                         ms.workingItems.forEach(wi => {
                             if (wi.role === 'energia' && !wi.isManual && !wi.batch && wi.effectiveQty + wi.step <= wi.maxQty + 0.001) {
                                 const delta = this.calcularItem(wi.item, wi.step);
-                                if (currentKcal + delta.kcal <= kcalTarget + 110) {
+                                const margenTecho = esMetaClinica ? 60 : 110;
+                                if (currentKcal + delta.kcal <= kcalTarget + margenTecho) {
                                     candidates.push({ type: 'item', ms, wi, ratio });
                                 }
                             }
@@ -1171,12 +1303,13 @@ const Alimentos = {
                 }
             }
 
-            // PASADA 3: Si supera la meta máxima (ej. bajar_suave en remisión), recortar suavemente energía hacia minQty
+            // PASADA 3: Si supera la meta máxima (ej. bajar_suave en remisión o meta clínica), recortar suavemente energía hacia minQty
             if (energiaMax) {
+                const margenRecorte = esMetaClinica ? 80 : 100;
                 for (let iter = 0; iter < 30; iter++) {
                     const totals = computeMealsTotals();
                     const currentKcal = totals.kcal + boosterTotals.kcal;
-                    if (currentKcal <= energiaMax + 100) break;
+                    if (currentKcal <= energiaMax + margenRecorte) break;
 
                     const candidates = [];
                     mealStates.forEach(ms => {
@@ -1273,11 +1406,18 @@ const Alimentos = {
             diarrheaMode,
             stage,
             diabetes: esDiabetes,
+            sop: esSop,
+            gastritis: esGastritis,
             activeIds: activeBoosterIds
         });
 
         // Ordenar boosters sugeridos según si falta más proteína o más energía
         const suggestedBoosters = [...compatibleBoosters].sort((a, b) => {
+            if (esRecomposicion && remainingProt > 6) {
+                const ratioA = (a.proteinaG || 0) / Math.max(20, a.kcal || 1);
+                const ratioB = (b.proteinaG || 0) / Math.max(20, b.kcal || 1);
+                return ratioB - ratioA || (b.proteinaG || 0) - (a.proteinaG || 0);
+            }
             if (remainingProt > 10 && remainingKcal < 250) {
                 return b.proteinaG - a.proteinaG || b.kcal - a.kcal;
             }

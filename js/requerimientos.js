@@ -226,20 +226,24 @@ const Requerimientos = {
     },
 
     /**
-     * Genera la tabla de micronutrientes clave en colitis según sexo, edad y medicamentos
+     * Genera la tabla de micronutrientes clave en colitis/gastritis/SOP según sexo, edad, medicamentos y condiciones
      */
-    calcularMicronutrientes(sexo, edad, medicamentos = []) {
+    calcularMicronutrientes(sexo, edad, medicamentos = [], condiciones = []) {
         const esMujer = sexo !== 'hombre';
         const meds = Array.isArray(medicamentos) ? medicamentos : [];
+        const conds = Array.isArray(condiciones) ? condiciones : [];
         const usaFolatoAntagonista = meds.includes('sulfasalazina') || meds.includes('metotrexato');
         const usaCorticoides = meds.includes('corticoides');
+        const tieneSop = conds.includes('sop');
+        const tieneGastritis = conds.includes('gastritis');
 
-        return [
+        const lista = [
             {
                 id: 'hierro',
                 nombre: 'Hierro',
                 referencia: esMujer ? (edad <= 50 ? '18 mg/día' : '8 mg/día') : '8 mg/día',
-                motivo: 'En colitis puede haber pérdidas sutiles que favorecen la anemia.',
+                motivo: 'En colitis puede haber pérdidas sutiles que favorecen la anemia.'
+                    + (tieneGastritis ? ' Si llegas a usar supresores de ácido por varios meses, pide a tu médico revisarlo.' : ''),
                 fuentesBlandas: 'Pechuga de pollo, pavo, huevo, atún en agua.',
                 destacado: false
             },
@@ -250,7 +254,7 @@ const Requerimientos = {
                 motivo: usaCorticoides
                     ? 'Los corticoides reducen la absorción de calcio; conviene vigilarlo con tu médico.'
                     : 'Al reducir lácteos durante un brote puede bajar el aporte diario.',
-                fuentesBlandas: 'Queso panela deslactosado, yogur deslactosado, tortilla de maíz nixtamalizado.',
+                fuentesBlandas: 'Queso panela o cottage deslactosado, yogur deslactosado, tortilla de maíz nixtamalizado.',
                 destacado: usaCorticoides
             },
             {
@@ -259,16 +263,19 @@ const Requerimientos = {
                 referencia: edad >= 71 ? '800 UI/día' : '600 UI/día',
                 motivo: usaCorticoides
                     ? 'Trabaja junto al calcio para proteger tus huesos mientras usas corticoides.'
-                    : 'Su deficiencia es frecuente en problemas intestinales inflamatorios.',
-                fuentesBlandas: 'Huevo entero, atún, exposición solar suave 10–15 min (pregunta a tu médico por niveles en sangre).',
-                destacado: usaCorticoides
+                    : (tieneSop
+                        ? 'Frecuentemente baja en SOP y en problemas digestivos; pide revisarla en tus análisis.'
+                        : 'Su deficiencia es frecuente en problemas intestinales inflamatorios.'),
+                fuentesBlandas: 'Huevo entero, salmón, atún, exposición solar suave 10–15 min (pregunta a tu médico por niveles en sangre).',
+                destacado: usaCorticoides || tieneSop
             },
             {
                 id: 'vitaminaB12',
                 nombre: 'Vitamina B12',
                 referencia: '2.4 µg/día',
-                motivo: 'Su absorción ocurre en el intestino delgado y puede verse afectada.',
-                fuentesBlandas: 'Huevo, pechuga de pollo, pavo, atún, queso panela.',
+                motivo: 'Su absorción ocurre en el intestino delgado y puede verse afectada.'
+                    + (tieneGastritis ? ' Si llegas a usar supresores de ácido por varios meses, pide revisarla.' : ''),
+                fuentesBlandas: 'Huevo, pechuga de pollo, pavo, atún, queso panela o cottage.',
                 destacado: false
             },
             {
@@ -278,7 +285,7 @@ const Requerimientos = {
                 motivo: usaFolatoAntagonista
                     ? 'Medicamentos como sulfasalazina o metotrexato pueden reducir tus reservas de folato; revísalo con tu médico.'
                     : 'Apoya la regeneración de las células de tu mucosa intestinal.',
-                fuentesBlandas: 'Calabacita bien cocida, arroz enriquecido, huevo, plátano maduro.',
+                fuentesBlandas: 'Calabacita bien cocida, betabel cocido, arroz enriquecido, huevo, plátano maduro.',
                 destacado: usaFolatoAntagonista
             },
             {
@@ -294,16 +301,30 @@ const Requerimientos = {
                 nombre: 'Magnesio',
                 referencia: esMujer ? (edad <= 30 ? '310 mg/día' : '320 mg/día') : (edad <= 30 ? '400 mg/día' : '420 mg/día'),
                 motivo: 'También puede disminuir con evacuaciones frecuentes y ayuda a la relajación muscular.',
-                fuentesBlandas: 'Avena cocida, plátano maduro, papa/camote cocido, arroz.',
+                fuentesBlandas: 'Avena cocida, nuez, almendra, plátano maduro, papa/camote cocido, arroz.',
                 destacado: false
             }
         ];
+
+        if (tieneSop) {
+            lista.push({
+                id: 'omega3',
+                nombre: 'Omega-3 y grasas saludables',
+                referencia: 'Incluir a diario',
+                motivo: 'Apoyan el perfil antiinflamatorio y metabólico en SOP y colitis (prioriza fuentes alimentarias).',
+                fuentesBlandas: 'Nuez de Castilla, almendra, salmón, aguacate, aceite de oliva.',
+                destacado: true
+            });
+        }
+
+        return lista;
     },
 
     /**
-     * Horas de sueño recomendadas según edad (AASM / NSF)
+     * Horas de sueño recomendadas según edad (AASM / NSF) o indicación nutricional
      */
-    horasSueno(edad) {
+    horasSueno(edad, perfil = null) {
+        if (perfil && perfil.metasClinicas && perfil.metasClinicas.activa) return '7 a 8 horas';
         if (typeof edad === 'number' && edad >= 65) return '7 a 8 horas';
         return '7 a 9 horas';
     },
@@ -324,9 +345,14 @@ const Requerimientos = {
         const pesoKg = Number(perfil.pesoKg);
         const actividad = this.FACTORES_ACTIVIDAD[perfil.actividad] ? perfil.actividad : 'sedentario';
         const fase = ['brote', 'recuperacion', 'remision'].includes(perfil.fase) ? perfil.fase : 'recuperacion';
-        const objetivo = ['mantener', 'recuperar_peso', 'bajar_suave'].includes(perfil.objetivo) ? perfil.objetivo : 'mantener';
+        const objetivo = ['mantener', 'recuperar_peso', 'bajar_suave', 'recomposicion'].includes(perfil.objetivo) ? perfil.objetivo : 'mantener';
         const condiciones = Array.isArray(perfil.condiciones) ? perfil.condiciones : [];
         const medicamentos = Array.isArray(perfil.medicamentos) ? perfil.medicamentos : [];
+        const metasClinicas = (perfil.metasClinicas && typeof perfil.metasClinicas === 'object') ? perfil.metasClinicas : null;
+        const dietaEstrictaObj = (perfil.dietaEstricta && typeof perfil.dietaEstricta === 'object') ? perfil.dietaEstricta : null;
+        const alergias = Array.isArray(perfil.alergias)
+            ? perfil.alergias.map(a => typeof a === 'string' ? a.trim() : (a && a.sustancia ? String(a.sustancia).trim() : '')).filter(Boolean)
+            : [];
 
         const motivosExclusion = [];
 
@@ -367,6 +393,14 @@ const Requerimientos = {
         const esRenal = condiciones.includes('renal');
         const esCardiaca = condiciones.includes('cardiaca');
         const esDiabetes = condiciones.includes('diabetes');
+        const esGastritis = condiciones.includes('gastritis');
+        const esSop = condiciones.includes('sop');
+        const esRecomposicion = objetivo === 'recomposicion';
+
+        const refHoy = hoy instanceof Date ? hoy : new Date(hoy);
+        const hoyKey = `${refHoy.getFullYear()}-${String(refHoy.getMonth() + 1).padStart(2, '0')}-${String(refHoy.getDate()).padStart(2, '0')}`;
+        const dietaEstrictaActiva = Boolean(dietaEstrictaObj && dietaEstrictaObj.activa);
+        const dietaEstrictaVencida = Boolean(dietaEstrictaActiva && dietaEstrictaObj.revisarEl && hoyKey > dietaEstrictaObj.revisarEl);
 
         const restricciones = {
             ocultarEnergia: esEmbarazoOLactancia,
@@ -377,7 +411,7 @@ const Requerimientos = {
             avisoCardiaca: esCardiaca
         };
 
-        // 1. Energía (Mifflin-St Jeor + contraste ESPEN)
+        // 1. Energía (Mifflin-St Jeor + contraste ESPEN + soporte a meta clínica prescrita)
         const tmbRaw = sexo === 'hombre'
             ? (10 * pesoKg + 6.25 * alturaCm - 5 * edad + 5)
             : (10 * pesoKg + 6.25 * alturaCm - 5 * edad - 161);
@@ -386,16 +420,19 @@ const Requerimientos = {
         const getExacto = tmb * factorAct;
         const getRedondeado = this.redondear50(getExacto);
 
-        let rangoEnergia = [getRedondeado, getRedondeado];
+        let rangoCalculado = [getRedondeado, getRedondeado];
         let notaEnergia = 'Estimación para mantener tu peso y apoyar tu recuperación.';
 
         if (objetivo === 'recuperar_peso' || tendenciaPeso.perdidaPeso) {
-            rangoEnergia = [this.redondear50(getExacto + 300), this.redondear50(getExacto + 500)];
+            rangoCalculado = [this.redondear50(getExacto + 300), this.redondear50(getExacto + 500)];
             notaEnergia = 'Incluye un extra suave (+300 a +500 kcal) para ayudarte a recuperar peso poco a poco.';
+        } else if (objetivo === 'recomposicion') {
+            rangoCalculado = [getRedondeado, getRedondeado];
+            notaEnergia = 'Recomposición corporal: misma energía de equilibrio con más proteína y ejercicio de fuerza.';
         } else if (objetivo === 'bajar_suave') {
             if (fase === 'remision') {
                 const deficit = Math.max(this.redondear50(tmb), this.redondear50(getExacto * 0.85));
-                rangoEnergia = [deficit, deficit];
+                rangoCalculado = [deficit, deficit];
                 notaEnergia = 'Déficit suave (≈15 %) respetando siempre tu gasto basal, solo en fase de remisión.';
             } else {
                 notaEnergia = 'Mientras tu colon se recupera no conviene restringir calorías; mantenemos tu energía de equilibrio.';
@@ -405,16 +442,41 @@ const Requerimientos = {
         const espenMin = this.redondear50(30 * pesoRef);
         const espenMax = this.redondear50(35 * pesoRef);
 
+        const kcalClinicaRaw = metasClinicas && metasClinicas.activa ? Number(metasClinicas.kcal) : NaN;
+        const tieneKcalClinica = !isNaN(kcalClinicaRaw) && kcalClinicaRaw >= 1000 && kcalClinicaRaw <= 4000;
+        const kcalClinica = tieneKcalClinica ? Math.round(kcalClinicaRaw) : null;
+
+        let rangoEnergia = rangoCalculado;
+        let fuenteEnergia = 'calculada';
+        let debajoDeTmb = false;
+        if (tieneKcalClinica) {
+            rangoEnergia = [kcalClinica, kcalClinica];
+            fuenteEnergia = 'clinica';
+            debajoDeTmb = kcalClinica < tmb;
+            const fechaRef = metasClinicas.fecha ? ` (${metasClinicas.fecha})` : '';
+            notaEnergia = debajoDeTmb
+                ? `Meta indicada por tu especialista${fechaRef}. Está cerca de tu gasto basal; si notas mareo, mucha hambre o cansancio, coméntalo con tu nutrióloga.`
+                : `Meta indicada por tu nutrióloga${fechaRef}.`;
+        }
+
         const energia = restricciones.ocultarEnergia ? null : {
             tmb,
             getExacto: Math.round(getExacto),
             get: getRedondeado,
             rango: rangoEnergia,
             espen: [espenMin, espenMax],
+            fuente: fuenteEnergia,
+            debajoDeTmb,
+            referencia: {
+                tmb,
+                get: getRedondeado,
+                rangoCalculado,
+                espen: [espenMin, espenMax]
+            },
             nota: notaEnergia
         };
 
-        // 2. Proteína (ESPEN IBD + PROT-AGE ≥65)
+        // 2. Proteína (ESPEN IBD + PROT-AGE ≥65 + ISSN recomposición + meta clínica opcional)
         let gPorKg = [1.0, 1.0];
         if (fase === 'brote') {
             gPorKg = [1.2, 1.5];
@@ -423,9 +485,27 @@ const Requerimientos = {
         } else if (edad >= 65) {
             gPorKg = [1.0, 1.2];
         }
+        if (esRecomposicion) {
+            gPorKg = fase === 'brote'
+                ? [Math.max(gPorKg[0], 1.4), Math.max(gPorKg[1], 1.6)]
+                : [1.4, 1.6];
+        }
 
-        const protMin = Math.round(gPorKg[0] * pesoRef);
-        const protMax = Math.round(gPorKg[1] * pesoRef);
+        const protClinicaRaw = metasClinicas && metasClinicas.activa && metasClinicas.proteinaG !== '' && metasClinicas.proteinaG !== null
+            ? Number(metasClinicas.proteinaG)
+            : NaN;
+        const tieneProtClinica = !isNaN(protClinicaRaw) && protClinicaRaw >= 30 && protClinicaRaw <= 200;
+
+        let protMin = tieneProtClinica ? Math.round(protClinicaRaw) : Math.round(gPorKg[0] * pesoRef);
+        let protMax = tieneProtClinica ? Math.round(protClinicaRaw) : Math.round(gPorKg[1] * pesoRef);
+
+        if (!tieneProtClinica && tieneKcalClinica) {
+            const topeProteina = Math.floor((0.32 * kcalClinica) / 4);
+            if (protMax > topeProteina) {
+                protMax = Math.max(protMin, topeProteina);
+            }
+        }
+
         const porTiempo = {};
         Object.keys(this.DISTRIBUCION_PROTEINA).forEach(slot => {
             const pct = this.DISTRIBUCION_PROTEINA[slot];
@@ -436,22 +516,30 @@ const Requerimientos = {
             gPorKg,
             gramos: [protMin, protMax],
             porTiempo,
+            minimoPorComida: esRecomposicion ? 20 : null,
+            fuente: tieneProtClinica ? 'clinica' : (esRecomposicion ? 'recomposicion' : 'calculada'),
             equivalentes: this.EQUIVALENTES_PROTEINA
         };
 
-        // 3. Hidratación (peso × 30 ml, piso 80 % EFSA, +500 ml si activo)
+        // 3. Hidratación (meta clínica o peso × 30 ml, piso 80 % EFSA, +500 ml si activo)
         let mlBase = Math.round(pesoRef * 30);
         mlBase = Math.max(1500, Math.min(3000, mlBase));
         const pisoEfsa = sexo === 'hombre' ? 2000 : 1600;
-        let mlTotal = Math.max(mlBase, pisoEfsa);
+        let mlCalculado = Math.max(mlBase, pisoEfsa);
         if (actividad === 'activo') {
-            mlTotal += 500;
+            mlCalculado += 500;
         }
+
+        const aguaClinicaRaw = metasClinicas && metasClinicas.activa ? Number(metasClinicas.aguaMl) : NaN;
+        const tieneAguaClinica = !isNaN(aguaClinicaRaw) && aguaClinicaRaw >= 1000 && aguaClinicaRaw <= 4000;
+        const mlTotal = tieneAguaClinica ? Math.round(aguaClinicaRaw) : mlCalculado;
         const vasos = Math.ceil(mlTotal / 250);
 
         const agua = restricciones.ocultarAgua ? null : {
             ml: mlTotal,
+            mlCalculado,
             vasos,
+            fuente: tieneAguaClinica ? 'clinica' : 'calculada',
             notaDiarrea: 'Si tienes evacuaciones líquidas, agrega +1 vaso de suero oral por cada una.',
             avisoEmbarazo: esEmbarazoOLactancia
                 ? 'En embarazo o lactancia tus necesidades de líquidos aumentan; confirma tu meta con tu médico.'
@@ -470,7 +558,7 @@ const Requerimientos = {
             };
 
         // 5. Micronutrientes
-        const micronutrientes = this.calcularMicronutrientes(sexo, edad, medicamentos);
+        const micronutrientes = this.calcularMicronutrientes(sexo, edad, medicamentos, condiciones);
 
         return {
             valido: true,
@@ -490,7 +578,7 @@ const Requerimientos = {
             proteina,
             agua,
             fibra,
-            sueno: this.horasSueno(edad),
+            sueno: this.horasSueno(edad, perfil),
             micronutrientes,
             banderas: {
                 perdidaPeso: tendenciaPeso.perdidaPeso,
@@ -498,6 +586,13 @@ const Requerimientos = {
                 adultoMayor: edad >= 65,
                 diabetes: esDiabetes,
                 hipertension: condiciones.includes('hipertension'),
+                gastritis: esGastritis,
+                sop: esSop,
+                recomposicion: esRecomposicion,
+                dietaEstricta: dietaEstrictaActiva,
+                dietaEstrictaVencida,
+                metaClinica: Boolean(energia && energia.fuente === 'clinica'),
+                alergias,
                 embarazoOLactancia: esEmbarazoOLactancia,
                 renal: esRenal,
                 cardiaca: esCardiaca,

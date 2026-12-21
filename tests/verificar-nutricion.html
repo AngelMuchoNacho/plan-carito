@@ -15,12 +15,14 @@
 </head>
 <body>
     <h1>Verificación de <code>js/nutricion-recetas.js</code> y Catálogo</h1>
-    <div id="summary" class="summary">Validando las 110 recetas...</div>
+    <div id="summary" class="summary">Validando las 133 recetas...</div>
     <ul id="log"></ul>
 
     <script src="../js/storage.js"></script>
     <script src="../js/requerimientos.js"></script>
+    <script src="../js/perfil.js"></script>
     <script src="../js/alimentos.js"></script>
+    <script src="../js/condiciones.js"></script>
     <script src="../js/recetas.js"></script>
     <script src="../js/nutricion-recetas.js"></script>
     <script src="../js/plan-comidas.js"></script>
@@ -35,11 +37,11 @@
         const shoppingIds = new Set();
         PlanComidas.SHOPPING_LIST.forEach(g => g.items.forEach(item => shoppingIds.add(item.id)));
 
-        if (expectedIds.length !== 110) errors.push(`MEAL_OPTIONS tiene ${expectedIds.length} recetas (se esperaban 110).`);
-        if (actualIds.length !== 110) errors.push(`NUTRICION_RECETAS tiene ${actualIds.length} entradas (se esperaban 110).`);
-        if (Object.keys(RECETAS_DETALLE).length !== 110) errors.push(`RECETAS_DETALLE tiene ${Object.keys(RECETAS_DETALLE).length} entradas (se esperaban 110).`);
-        if (Object.keys(PlanComidas.MEAL_INGREDIENTS).length !== 110) errors.push(`MEAL_INGREDIENTS tiene ${Object.keys(PlanComidas.MEAL_INGREDIENTS).length} entradas (se esperaban 110).`);
-        if (shoppingIds.size !== 60) errors.push(`SHOPPING_LIST tiene ${shoppingIds.size} ingredientes (se esperaban 60).`);
+        if (expectedIds.length !== 133) errors.push(`MEAL_OPTIONS tiene ${expectedIds.length} recetas (se esperaban 133).`);
+        if (actualIds.length !== 133) errors.push(`NUTRICION_RECETAS tiene ${actualIds.length} entradas (se esperaban 133).`);
+        if (Object.keys(RECETAS_DETALLE).length !== 133) errors.push(`RECETAS_DETALLE tiene ${Object.keys(RECETAS_DETALLE).length} entradas (se esperaban 133).`);
+        if (Object.keys(PlanComidas.MEAL_INGREDIENTS).length !== 133) errors.push(`MEAL_INGREDIENTS tiene ${Object.keys(PlanComidas.MEAL_INGREDIENTS).length} entradas (se esperaban 133).`);
+        if (shoppingIds.size !== 67) errors.push(`SHOPPING_LIST tiene ${shoppingIds.size} ingredientes (se esperaban 67).`);
 
         let tm6Count = 0;
         expectedIds.forEach(id => {
@@ -111,18 +113,18 @@
         // Verificar fallbacks de modo diarrea y planes por defecto (14 días cada uno)
         Object.entries(PlanComidas.MEAL_OPTIONS).forEach(([slotKey, opts]) => {
             opts.forEach(opt => {
-                if (opt.hasDairy || opt.stage === 'transicion') {
+                if (opt.hasDairy || opt.stage === 'transicion' || opt.stage === 'nutriologa') {
                     const fb = opts.find(o => o.id === opt.fallbackId);
                     if (!fb) {
                         errors.push(`${opt.id} (${slotKey}): fallbackId '${opt.fallbackId}' no existe en el mismo slot.`);
-                    } else if (fb.hasDairy || fb.stage === 'transicion') {
+                    } else if (fb.hasDairy || fb.stage === 'transicion' || fb.stage === 'nutriologa') {
                         errors.push(`${opt.id} (${slotKey}): fallbackId '${opt.fallbackId}' no es dieta blanda sin lácteos.`);
                     }
                 }
             });
         });
 
-        ['DEFAULT_TWO_WEEK_PLAN', 'DEFAULT_TRANSITION_PLAN'].forEach(planName => {
+        ['DEFAULT_TWO_WEEK_PLAN', 'DEFAULT_TRANSITION_PLAN', 'DEFAULT_NUTRIOLOGA_PLAN'].forEach(planName => {
             const plan = PlanComidas[planName];
             if (!Array.isArray(plan) || plan.length !== 14) {
                 errors.push(`${planName} debe tener 14 días.`);
@@ -142,8 +144,8 @@
             if (!expectedIds.includes(id)) errors.push(`Sobran entradas: '${id}' no existe en MEAL_OPTIONS.`);
         });
 
-        if (tm6Count < 64) {
-            errors.push(`Se esperaban al menos 64 recetas con guía Thermomix TM6 (encontradas: ${tm6Count}).`);
+        if (tm6Count < 105) {
+            errors.push(`Se esperaban al menos 105 recetas con guía Thermomix TM6 (encontradas: ${tm6Count}).`);
         }
 
         // Verificar preservación de índices base en SHOPPING_LIST (localStorage ${gIdx}-${iIdx})
@@ -178,19 +180,23 @@
             });
         }
 
-        // Verificar separación de Lista del Súper entre Dieta Blanda y Transición + Alacena compartida
+        // Verificar separación de Lista del Súper entre Dieta Blanda, Transición y Nutrióloga + Alacena compartida
         const blandaShopIds = PlanComidas.getShoppingStageItemIds('blanda');
         const transShopIds = PlanComidas.getShoppingStageItemIds('transicion');
+        const nutriShopIds = PlanComidas.getShoppingStageItemIds('nutriologa');
         const sharedStageIds = PlanComidas.getSharedStageIngredientIds();
         if (blandaShopIds.size !== 36) {
             errors.push(`getShoppingStageItemIds('blanda') devolvió ${blandaShopIds.size} ítems (se esperaban 36).`);
         }
         PlanComidas.SHOPPING_LIST.forEach(g => g.items.forEach(item => {
-            if (blandaShopIds.has(item.id) && item.stage === 'transicion') {
-                errors.push(`Lista Dieta Blanda incluye artículo de transición: '${item.id}'.`);
+            if (blandaShopIds.has(item.id) && (item.stage === 'transicion' || item.stage === 'nutriologa')) {
+                errors.push(`Lista Dieta Blanda incluye artículo no blando: '${item.id}'.`);
             }
             if (item.stage === 'transicion' && !transShopIds.has(item.id)) {
                 errors.push(`Lista Transición no incluye artículo de transición: '${item.id}'.`);
+            }
+            if (item.stage === 'nutriologa' && !nutriShopIds.has(item.id)) {
+                errors.push(`Lista Nutrióloga no incluye artículo nuevo: '${item.id}'.`);
             }
         }));
         ['suero', 'gelatina', 'maicena', 'mayonesa', 'carne_pavo', 'te_hierbabuena', 'te_tila', 'perejil'].forEach(exId => {
@@ -242,13 +248,51 @@
             }
         });
 
+        // Simular perfil Carito (1,300 kcal · recomposición · dieta estricta) en los 14 días de DEFAULT_NUTRIOLOGA_PLAN
+        const perfilCarito = Perfil.PRESET_CONSULTA_2026_12;
+        const calcCarito = Requerimientos.calcular(perfilCarito, [], new Date('2026-12-21T12:00:00'));
+        const condCarito = Condiciones.condicionesActivas(perfilCarito, { diarrheaMode: false });
+        let diasEnRangoKcal = 0;
+        let diasConProt75 = 0;
+        PlanComidas.DEFAULT_NUTRIOLOGA_PLAN.forEach((day, dIdx) => {
+            const meals = PlanComidas.MEAL_SLOTS.map(slot => {
+                let m = PlanComidas.MEAL_OPTIONS[slot.key].find(o => o.id === day[slot.key]);
+                if (!Condiciones.esPermitidaEnModo(m.id, condCarito)) {
+                    m = (m.strictFallbackId && PlanComidas.MEAL_OPTIONS[slot.key].find(o => o.id === m.strictFallbackId))
+                        || PlanComidas.MEAL_OPTIONS[slot.key].find(o => Condiciones.esPermitidaEnModo(o.id, condCarito));
+                }
+                if (!m || !Condiciones.esPermitidaEnModo(m.id, condCarito)) {
+                    errors.push(`DEFAULT_NUTRIOLOGA_PLAN[${dIdx}].${slot.key}: sin reemplazo válido en dieta estricta.`);
+                }
+                return { slot, meal: m, detail: RECETAS_DETALLE[m.id], baseNutrition: NUTRICION_RECETAS[m.id] };
+            });
+            let adj = Alimentos.ajustarDia(meals, calcCarito, perfilCarito, { enabled: true, diarrheaMode: false, stage: 'nutriologa', activeBoosters: [], condiciones: condCarito });
+            // Si falta proteína y caben boosters sugeridos sin pasarse de 1360 kcal, probar con hasta 2 boosters sugeridos
+            const pickedBoosters = [];
+            for (const b of adj.suggestedBoosters) {
+                if (adj.finalTotals.proteinaG >= 75) break;
+                if (adj.finalTotals.kcal + b.kcal <= 1360) {
+                    pickedBoosters.push(b.id);
+                    adj = Alimentos.ajustarDia(meals, calcCarito, perfilCarito, { enabled: true, diarrheaMode: false, stage: 'nutriologa', activeBoosters: pickedBoosters, condiciones: condCarito });
+                }
+            }
+            if (adj.finalTotals.kcal >= 1180 && adj.finalTotals.kcal <= 1380) diasEnRangoKcal++;
+            if (adj.finalTotals.proteinaG >= 75) diasConProt75++;
+        });
+        if (diasEnRangoKcal < 12) {
+            errors.push(`Simulación Carito 1,300 kcal: solo ${diasEnRangoKcal}/14 días quedaron cerca de 1,300 kcal.`);
+        }
+        if (diasConProt75 < 10) {
+            errors.push(`Simulación Carito proteína ≥ 75 g: solo ${diasConProt75}/14 días alcanzaron 75 g.`);
+        }
+
         summaryEl.className = 'summary ' + (errors.length === 0 ? 'ok' : 'err');
         summaryEl.textContent = errors.length === 0
-            ? `✅ Verificación exitosa: 110/110 recetas válidas (${tm6Count} con guía Thermomix TM6), 60/60 ingredientes y motor de ajuste OK.`
+            ? `✅ Verificación exitosa: 133/133 recetas válidas (${tm6Count} con guía Thermomix TM6), 67/67 ingredientes y motor 1,300 kcal OK.`
             : `❌ Se encontraron ${errors.length} problema(s):`;
 
         if (errors.length === 0) {
-            logEl.innerHTML = `<li>110/110 IDs presentes en MEAL_OPTIONS, RECETAS_DETALLE (con <code>items</code>), NUTRICION_RECETAS y MEAL_INGREDIENTS.</li><li>60 ingredientes en SHOPPING_LIST mapeados en <code>Alimentos.CATALOGO</code> sin referencias rotas e índices base preservados.</li><li>Listas del Súper separadas: Dieta Blanda (${blandaShopIds.size}), Transición (${transShopIds.size}) y ${sharedStageIds.size} compartidos en Alacena.</li><li>Plan activo (${activePlanIngIds.size} ing.) y Kit Hot Cakes (${hotcakeIngIds.size} ing.) validados.</li><li>${tm6Count} recetas con guía Thermomix TM6 válida (meta ≥ 64).</li><li>Coherencia de macronutrientes (4P+4C+9G ±16 %) verificada en las 110 recetas derivadas.</li><li>Simulación de ajuste: día base ${adjSim.baseTotals.kcal} kcal → ${adjSim.finalTotals.kcal} kcal (objetivo ${calcSim.energia.rango[0]} kcal) sin escalar ítems fijos y respetando fase brote/diarrea.</li>`;
+            logEl.innerHTML = `<li>133/133 IDs presentes en MEAL_OPTIONS, RECETAS_DETALLE (con <code>items</code>), NUTRICION_RECETAS y MEAL_INGREDIENTS.</li><li>67 ingredientes en SHOPPING_LIST mapeados en <code>Alimentos.CATALOGO</code> con índices base preservados.</li><li>Listas del Súper separadas: Dieta Blanda (${blandaShopIds.size}), Transición (${transShopIds.size}), Plan Actual (${nutriShopIds.size}) y ${sharedStageIds.size} compartidos.</li><li>${tm6Count} recetas con guía Thermomix TM6 válida (meta ≥ 105).</li><li>Coherencia Atwater (4P+4C+9G ±16 %) verificada en las 133 recetas derivadas.</li><li>Simulación Carito (1,300 kcal · dieta estricta): ${diasEnRangoKcal}/14 días en rango energético y ${diasConProt75}/14 días con ≥ 75 g de proteína.</li>`;
         } else {
             logEl.innerHTML = errors.map(e => `<li>${e}</li>`).join('');
         }

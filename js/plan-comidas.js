@@ -257,6 +257,62 @@ const PlanComidas = {
                 stage: 'transicion',
                 reintroduces: ['Harina de avena', 'Miel de maple pura'],
                 fallbackId: 'd10'
+            },
+            {
+                id: 'd25',
+                title: 'Claras revueltas con ejotes tiernos y queso cottage',
+                desc: '2 claras suaves con ½ taza de ejotes cocidos en 1 cdita de aceite de oliva, acompañadas de 3 cdas de queso cottage bajo en grasa y 1 tortilla de maíz.',
+                tip: 'Alta en proteína y muy baja en grasa; ideal para recomposición y sin irritantes de gastritis.',
+                utensils: ['Thermomix TM6 (o vaporera)', 'Sartén antiadherente', 'Tostador o comal'],
+                hasDairy: true,
+                stage: 'nutriologa',
+                origen: 'nutriologa',
+                fallbackId: 'd6'
+            },
+            {
+                id: 'd26',
+                title: 'Quesadilla de panela con claras al comal',
+                desc: '1 tortilla de maíz tibia con 40 g de queso panela deslactosado y 2 claras suaves cuajadas en 1 cdita de aceite de oliva.',
+                tip: 'Desayuno rápido de la nutrióloga, ligero y muy gentil con el estómago.',
+                utensils: ['Tostador o comal', 'Sartén antiadherente'],
+                hasDairy: true,
+                stage: 'nutriologa',
+                origen: 'nutriologa',
+                fallbackId: 'd8'
+            },
+            {
+                id: 'd27',
+                title: 'Omelette de claras con setas y queso panela',
+                desc: '2 claras batidas con ½ taza de setas frescas bien cocidas y 40 g de queso panela deslactosado, con 1 tortilla de maíz tibia (sin pico de gallo).',
+                tip: 'Cocinar bien las setas las vuelve tiernas y fáciles de digerir.',
+                utensils: ['Thermomix TM6 (o vaporera)', 'Sartén antiadherente', 'Tostador o comal'],
+                hasDairy: true,
+                stage: 'nutriologa',
+                origen: 'nutriologa',
+                fallbackId: 'd6'
+            },
+            {
+                id: 'd28',
+                title: 'Pan integral tostado con requesón, aguacate y ensalada tibia de chayote y betabel',
+                desc: '1 rebanada de pan integral tostado con 3 cdas de requesón y ⅓ de aguacate, acompañada de ensalada tibia de chayote y betabel cocidos.',
+                tip: 'Sin germen crudo; recuerda que el betabel puede teñir de rojo orina o heces sin ser sangre.',
+                utensils: ['Thermomix TM6 (o vaporera)', 'Tostador o comal', 'Pelador'],
+                hasDairy: true,
+                stage: 'nutriologa',
+                origen: 'nutriologa',
+                fallbackId: 'd6'
+            },
+            {
+                id: 'd29',
+                title: 'Pollo deshebrado en salsita tersa de jitomate cocido con tortilla',
+                desc: '40 g de pechuga deshebrada en ½ taza de salsita colada de jitomate cocido pelado sin semillas (sin chile ni cebolla) con 1 tortilla de maíz.',
+                tip: 'Versión suave y sin res del desayuno de la nutrióloga (pausada en dieta estricta).',
+                utensils: ['Thermomix TM6 (o licuadora)', 'Sartén antiadherente'],
+                hasDairy: false,
+                stage: 'nutriologa',
+                origen: 'nutriologa',
+                strictFallbackId: 'd26',
+                fallbackId: 'd8'
             }
         ],
         colacion1: [
@@ -445,6 +501,50 @@ const PlanComidas = {
                 hasDairy: true,
                 stage: 'transicion',
                 reintroduces: ['Topping cremoso de requesón'],
+                fallbackId: 'c1_1'
+            },
+            {
+                id: 'c1_21',
+                title: 'Manzana tibia en gajos con 10 almendras',
+                desc: '1 manzana pelada cocida o asada con canela, acompañada de 10 almendras naturales (fileteadas o picadas en dieta estricta).',
+                tip: 'Combinar fruta cocida con grasa saludable de almendra ayuda a estabilizar la glucosa en SOP.',
+                utensils: ['Thermomix TM6 (o olla pequeña)', 'Pelador'],
+                hasDairy: false,
+                stage: 'nutriologa',
+                origen: 'nutriologa',
+                fallbackId: 'c1_1'
+            },
+            {
+                id: 'c1_22',
+                title: 'Arándanos frescos con queso cottage y nuez',
+                desc: '½ taza de moras azules / arándanos frescos con 3 cdas de queso cottage bajo en grasa y 7 mitades de nuez troceadas.',
+                tip: 'Colación antioxidante con proteína y omega-3 inspirada en tu plan de 1,300 kcal.',
+                utensils: ['Bowl y cuchara'],
+                hasDairy: true,
+                stage: 'nutriologa',
+                origen: 'nutriologa',
+                fallbackId: 'c1_1'
+            },
+            {
+                id: 'c1_23',
+                title: 'Uvas medidas con nuez',
+                desc: '12 uvas sin semilla lavadas acompañadas de 6 mitades de nuez de Castilla.',
+                tip: 'Porción medida de fruta con grasa buena para mantener energía pareja (SOP).',
+                utensils: ['Bowl y cuchara'],
+                hasDairy: false,
+                stage: 'nutriologa',
+                origen: 'nutriologa',
+                fallbackId: 'c1_6'
+            },
+            {
+                id: 'c1_24',
+                title: 'Granola casera sin azúcar con manzana cocida',
+                desc: '3 cdas de avena tostada en sartén seco con canela y 5 almendras picadas sobre ½ manzana pelada cocida tibia.',
+                tip: 'Alternativa casera sin miel ni azúcar añadida para cuidar SOP y gastritis.',
+                utensils: ['Thermomix TM6 (o olla pequeña)', 'Sartén antiadherente', 'Pelador'],
+                hasDairy: false,
+                stage: 'nutriologa',
+                origen: 'nutriologa',
                 fallbackId: 'c1_1'
             }
         ],
@@ -679,6 +779,62 @@ const PlanComidas = {
                 stage: 'transicion',
                 reintroduces: ['Ejotes cocidos'],
                 fallbackId: 'm2'
+            },
+            {
+                id: 'm26',
+                title: 'Pollo asado con zanahorias, ejotes, tortilla y aguacate',
+                desc: '50 g de pechuga asada o al vapor con zanahoria y ½ taza de ejotes cocidos, 2 tortillas de maíz y ⅓ de aguacate Hass.',
+                tip: 'Plato equilibrado del menú de tu nutrióloga; suave y completo.',
+                utensils: ['Thermomix TM6 (o vaporera)', 'Sartén antiadherente'],
+                hasDairy: false,
+                stage: 'nutriologa',
+                origen: 'nutriologa',
+                fallbackId: 'm1'
+            },
+            {
+                id: 'm27',
+                title: 'Picadillo suave de pavo con zanahoria y calabacita',
+                desc: '60 g de carne molida magra de pavo guisada en agua con ½ taza de zanahoria y ½ taza de calabacita en cubitos, 2 tortillas y ⅓ de aguacate.',
+                tip: 'Adaptación ligera sin carne roja ni irritantes del picadillo de la nutrióloga.',
+                utensils: ['Thermomix TM6 (o sartén antiadherente)', 'Pelador'],
+                hasDairy: false,
+                stage: 'nutriologa',
+                origen: 'nutriologa',
+                fallbackId: 'm6'
+            },
+            {
+                id: 'm28',
+                title: '“Rajas” suaves de calabacita y chayote con pollo (sin chile)',
+                desc: '50 g de pechuga de pollo en tiras salteada suave con tiritas tiernas de calabacita y chayote en 1 cdita de aceite de oliva y 2 tortillas.',
+                tip: 'Versión 100% libre de chile para disfrutar la textura sin irritar gastritis ni colitis.',
+                utensils: ['Thermomix TM6 (o sartén antiadherente)', 'Pelador'],
+                hasDairy: false,
+                stage: 'nutriologa',
+                origen: 'nutriologa',
+                fallbackId: 'm1'
+            },
+            {
+                id: 'm29',
+                title: 'Bistec magro en salsa tersa de jitomate cocido con chayote y betabel',
+                desc: '50 g de res magra en salsa colada de jitomate cocido (sin chile ni cebolla) con chayote y betabel cocidos, 2 tortillas y ⅓ de aguacate.',
+                tip: 'Reservar para máximo 1 vez/semana y fuera de dieta estricta.',
+                utensils: ['Thermomix TM6 (o licuadora)', 'Sartén antiadherente', 'Pelador'],
+                hasDairy: false,
+                stage: 'nutriologa',
+                origen: 'nutriologa',
+                strictFallbackId: 'm30',
+                fallbackId: 'm1'
+            },
+            {
+                id: 'm30',
+                title: 'Pescado blanco al vapor con arroz y betabel tibio',
+                desc: '80 g de filete de pescado blanco al vapor con ½ taza de arroz blanco cocido, ½ taza de betabel cocido y 1 cdita de aceite de oliva.',
+                tip: 'Comida ultraligera de un solo ciclo en TM6; recuerda el aviso normal de color del betabel.',
+                utensils: ['Thermomix TM6 (o vaporera + olla)', 'Pelador'],
+                hasDairy: false,
+                stage: 'nutriologa',
+                origen: 'nutriologa',
+                fallbackId: 'm2'
             }
         ],
         colacion2: [
@@ -868,6 +1024,50 @@ const PlanComidas = {
                 stage: 'transicion',
                 reintroduces: ['Aguacate', 'Tostadas horneadas'],
                 fallbackId: 'c2_1'
+            },
+            {
+                id: 'c2_21',
+                title: 'Melón en cubos con nuez',
+                desc: '1 taza de melón maduro a temperatura ambiente acompañado de 9 mitades de nuez de Castilla.',
+                tip: 'Merienda fresca del menú de la nutrióloga con grasas buenas para SOP.',
+                utensils: ['Bowl y cuchara', 'Tabla de picar y cuchillo'],
+                hasDairy: false,
+                stage: 'nutriologa',
+                origen: 'nutriologa',
+                fallbackId: 'c2_2'
+            },
+            {
+                id: 'c2_22',
+                title: '½ plátano con nuez',
+                desc: '½ plátano maduro en rodajas acompañado de 9 mitades de nuez troceadas.',
+                tip: 'Porción controlada de plátano combinada con nuez para evitar picos glucémicos.',
+                utensils: ['Bowl y cuchara'],
+                hasDairy: false,
+                stage: 'nutriologa',
+                origen: 'nutriologa',
+                fallbackId: 'c2_2'
+            },
+            {
+                id: 'c2_23',
+                title: 'Manzana asada con canela y nuez',
+                desc: '1 manzana pelada asada o cocida con canela, coronada con 6 mitades de nuez picadas.',
+                tip: 'Textura tibia que calma gastritis y aporta fibra soluble protectora.',
+                utensils: ['Thermomix TM6 (o refractario)', 'Pelador'],
+                hasDairy: false,
+                stage: 'nutriologa',
+                origen: 'nutriologa',
+                fallbackId: 'c2_2'
+            },
+            {
+                id: 'c2_24',
+                title: 'Rollitos de pechuga de pavo con queso cottage y aguacate',
+                desc: '2 rebanadas de pechuga de pavo natural baja en sodio rellenas con 2 cdas de queso cottage y 2 cdas de aguacate.',
+                tip: 'Colación salada rica en proteína ideal para alcanzar tu meta diaria de recomposición.',
+                utensils: ['Plato y cuchara'],
+                hasDairy: true,
+                stage: 'nutriologa',
+                origen: 'nutriologa',
+                fallbackId: 'c2_5'
             }
         ],
         cena: [
@@ -1065,6 +1265,61 @@ const PlanComidas = {
                 stage: 'transicion',
                 reintroduces: ['Aceite de oliva en crema'],
                 fallbackId: 'n12'
+            },
+            {
+                id: 'n22',
+                title: 'Chayotes tibios con queso cottage y aguacate',
+                desc: '½ taza de chayote pelado cocido con 3 cdas de queso cottage bajo en grasa, ⅓ de aguacate y 1 tortilla de maíz tibia.',
+                tip: 'Cena ligera del plan de la nutrióloga, hidratante y muy fácil de digerir.',
+                utensils: ['Thermomix TM6 (o vaporera)', 'Pelador', 'Tostador o comal'],
+                hasDairy: true,
+                stage: 'nutriologa',
+                origen: 'nutriologa',
+                fallbackId: 'n5'
+            },
+            {
+                id: 'n23',
+                title: 'Tostada horneada de pollo deshebrado con setas y aguacate',
+                desc: '1 tostada horneada untada con 1 cda de aguacate, 25 g de pechuga deshebrada tibia y ½ taza de setas bien cocidas sin grasa.',
+                tip: 'Cena salada ligera y saciante sin frituras.',
+                utensils: ['Thermomix TM6 (o sartén antiadherente)'],
+                hasDairy: false,
+                stage: 'nutriologa',
+                origen: 'nutriologa',
+                fallbackId: 'n2'
+            },
+            {
+                id: 'n24',
+                title: 'Tostada de panela con chayote cocido y aguacate',
+                desc: '1 tostada horneada con ⅓ de aguacate, 40 g de queso panela deslactosado y ½ taza de chayote cocido tibio.',
+                tip: 'Cena rápida con calcio, proteína y grasa saludable.',
+                utensils: ['Thermomix TM6 (o vaporera)', 'Pelador'],
+                hasDairy: true,
+                stage: 'nutriologa',
+                origen: 'nutriologa',
+                fallbackId: 'n5'
+            },
+            {
+                id: 'n25',
+                title: 'Medio sándwich integral de pechuga de pavo con aguacate',
+                desc: '1 rebanada de pan integral tostado con 2 rebanadas de pavo natural bajo en sodio, 1 cda de aguacate y calabacita cocida en tiras.',
+                tip: 'Sin cebolla ni lechuga cruda para dormir tranquila y sin gases.',
+                utensils: ['Thermomix TM6 (o vaporera)', 'Tostador o comal'],
+                hasDairy: false,
+                stage: 'nutriologa',
+                origen: 'nutriologa',
+                fallbackId: 'n2'
+            },
+            {
+                id: 'n26',
+                title: 'Espagueti ligero con pavo molido y queso panela',
+                desc: '⅓ taza de espagueti cocido mezclado con 20 g de pavo molido magro, 20 g de queso panela y 1 cdita de aceite de oliva.',
+                tip: 'Adaptación ligera sin res ni mantequilla del espagueti de la nutrióloga.',
+                utensils: ['Thermomix TM6 (o olla mediana)', 'Sartén antiadherente'],
+                hasDairy: true,
+                stage: 'nutriologa',
+                origen: 'nutriologa',
+                fallbackId: 'n7'
             }
         ]
     },
@@ -1110,7 +1365,10 @@ const PlanComidas = {
                 { id: 'melon', shortName: 'Melón', name: 'Melón chino maduro', qty1: '1 pieza', price1: 38, qty2: '2 piezas', price2: 76, freshNote: '🛒 Reponer en Semana 4', stage: 'transicion' },
                 { id: 'fresas', shortName: 'Fresas', name: 'Fresas frescas (para lavar y desinfectar)', qty1: '250 g', price1: 42, qty2: '500 g', price2: 84, freshNote: '🛒 Comprar frescas por semana', stage: 'transicion' },
                 { id: 'cilantro', shortName: 'Cilantro fresco', name: 'Cilantro fresco (aroma suave)', qty1: '1 manojo', price1: 10, qty2: '2 manojos', price2: 20, freshNote: '🛒 Reponer fresco en Semana 4', stage: 'transicion' },
-                { id: 'moras_azules', shortName: 'Moras azules', name: 'Moras azules / blueberries frescas (para hot cakes y toppings)', qty1: '1 cajita 170 g', price1: 48, qty2: '2 cajitas', price2: 96, freshNote: '🛒 Comprar frescas por semana', stage: 'transicion' }
+                { id: 'moras_azules', shortName: 'Moras azules / arándanos', name: 'Moras azules / arándanos frescos (para hot cakes, bowls y colaciones)', qty1: '1 cajita 170 g', price1: 48, qty2: '2 cajitas', price2: 96, freshNote: '🛒 Comprar frescas por semana', stage: 'transicion' },
+                { id: 'betabel', shortName: 'Betabel', name: 'Betabel fresco (para cocer suave)', qty1: '2 piezas', price1: 18, qty2: '4 piezas', price2: 36, freshNote: '🛒 Comprar frescas por semana', stage: 'nutriologa' },
+                { id: 'setas', shortName: 'Setas frescas', name: 'Setas frescas (para cocer muy bien)', qty1: '200 g', price1: 32, qty2: '400 g', price2: 64, freshNote: '🛒 Comprar frescas por semana', stage: 'nutriologa' },
+                { id: 'uvas', shortName: 'Uvas sin semilla', name: 'Uvas sin semilla (porción medida)', qty1: '500 g', price1: 45, qty2: '1 kg', price2: 90, freshNote: '🛒 Comprar frescas por semana', stage: 'nutriologa' }
             ]
         },
         {
@@ -1139,7 +1397,8 @@ const PlanComidas = {
                 { id: 'requeson', shortName: 'Requesón / cottage', name: 'Requesón o queso cottage deslactosado', qty1: '250 g', price1: 52, qty2: '500 g', price2: 104, freshNote: '🛒 Mejor comprar 1 por semana' },
                 { id: 'yogur', shortName: 'Yogur deslactosado', name: 'Yogur natural deslactosado sin azúcar', qty1: '900 g', price1: 58, qty2: '1.8 kg (2 botes)', price2: 116 },
                 { id: 'queso_oaxaca', shortName: 'Queso Oaxaca ligero', name: 'Queso Oaxaca reducido en grasa', qty1: '250 g', price1: 62, qty2: '500 g', price2: 124, freshNote: '🛒 Mejor comprar 1 por semana', stage: 'transicion' },
-                { id: 'bebida_avena', shortName: 'Bebida de avena', name: 'Bebida de avena sin azúcar (o leche deslactosada light)', qty1: '1.5 litros', price1: 54, qty2: '3 litros', price2: 108, freshNote: '❄️ Refrigerar solo el cartón abierto', stage: 'transicion' }
+                { id: 'bebida_avena', shortName: 'Bebida de avena', name: 'Bebida de avena sin azúcar (o leche deslactosada light)', qty1: '1.5 litros', price1: 54, qty2: '3 litros', price2: 108, freshNote: '❄️ Refrigerar solo el cartón abierto', stage: 'transicion' },
+                { id: 'queso_cottage', shortName: 'Queso cottage', name: 'Queso cottage bajo en grasa (deslactosado si lo encuentras)', qty1: '1 bote 400 g', price1: 62, qty2: '2 botes', price2: 124, freshNote: '🛒 Mejor comprar 1 por semana', stage: 'nutriologa' }
             ]
         },
         {
@@ -1158,7 +1417,16 @@ const PlanComidas = {
                 { id: 'miel', shortName: 'Miel natural', name: 'Miel de abeja natural (toque suave)', qty1: '1 frasco 250 g', price1: 55, qty2: '1 frasco (rinde semanas)', price2: 55, stage: 'transicion' },
                 { id: 'limon', shortName: 'Limón', name: 'Limones (uso muy suave en transición)', qty1: '4 piezas', price1: 12, qty2: '8 piezas', price2: 24, stage: 'transicion' },
                 { id: 'polvo_hornear', shortName: 'Polvo p/ hornear y vainilla', name: 'Polvo para hornear y esencia de vainilla (hot cakes esponjosos)', qty1: '1 lata + esencia', price1: 42, qty2: 'Rinde meses', price2: 42, stage: 'transicion' },
-                { id: 'miel_maple', shortName: 'Miel de maple pura', name: 'Miel de maple pura natural (topping para hot cakes y crepas)', qty1: '1 botella 250 ml', price1: 95, qty2: 'Rinde semanas', price2: 95, stage: 'transicion' }
+                { id: 'miel_maple', shortName: 'Miel de maple pura', name: 'Miel de maple pura natural (topping para hot cakes y crepas)', qty1: '1 botella 250 ml', price1: 95, qty2: 'Rinde semanas', price2: 95, stage: 'transicion' },
+                { id: 'gelatina_sin_azucar', shortName: 'Gelatina sin azúcar', name: 'Gelatina de agua sin azúcar (apta SOP)', qty1: '2 sobres', price1: 34, qty2: '4 sobres', price2: 68, stage: 'nutriologa' }
+            ]
+        },
+        {
+            category: 'Semillas y Grasas Buenas',
+            icon: '🌰',
+            items: [
+                { id: 'nuez', shortName: 'Nuez de Castilla', name: 'Nuez de Castilla en mitades (omega-3 y SOP)', qty1: '100 g', price1: 45, qty2: '200 g', price2: 90, freshNote: '🫙 Guardar en frasco hermético; rinde 2 semanas', stage: 'nutriologa' },
+                { id: 'almendra', shortName: 'Almendras naturales', name: 'Almendras naturales sin sal (grasas buenas y SOP)', qty1: '100 g', price1: 38, qty2: '200 g', price2: 76, freshNote: '🫙 Guardar en frasco hermético; rinde 2 semanas', stage: 'nutriologa' }
             ]
         }
     ],
@@ -1190,6 +1458,11 @@ const PlanComidas = {
         d22: ['avena', 'huevo', 'bebida_avena', 'polvo_hornear', 'manzana', 'requeson', 'canela'],
         d23: ['avena', 'bebida_avena', 'moras_azules', 'crema_cacahuate', 'canela'],
         d24: ['avena', 'huevo', 'bebida_avena', 'platano', 'yogur', 'miel_maple'],
+        d25: ['ejotes', 'huevo', 'queso_cottage', 'tortilla', 'aceite_oliva'],
+        d26: ['tortilla', 'panela', 'huevo', 'aceite_oliva'],
+        d27: ['huevo', 'setas', 'panela', 'tortilla', 'aceite_oliva'],
+        d28: ['pan_integral', 'requeson', 'aguacate', 'chayote', 'betabel'],
+        d29: ['pollo', 'jitomate', 'tortilla', 'aceite_oliva'],
         // Colación matutina
         c1_1: ['manzana'],
         c1_2: ['gelatina', 'galletas_maria'],
@@ -1211,6 +1484,10 @@ const PlanComidas = {
         c1_18: ['avena', 'huevo', 'bebida_avena', 'moras_azules', 'yogur'],
         c1_19: ['moras_azules', 'avena', 'bebida_avena', 'miel'],
         c1_20: ['manzana', 'requeson', 'canela', 'miel'],
+        c1_21: ['manzana', 'almendra', 'canela'],
+        c1_22: ['moras_azules', 'queso_cottage', 'nuez'],
+        c1_23: ['uvas', 'nuez'],
+        c1_24: ['avena', 'almendra', 'manzana', 'canela'],
         // Comidas
         m1: ['pollo', 'arroz', 'zanahoria', 'calabacita'],
         m2: ['pescado', 'papa', 'zanahoria'],
@@ -1237,6 +1514,11 @@ const PlanComidas = {
         m23: ['salmon', 'arroz', 'aguacate', 'calabacita', 'limon'],
         m24: ['arroz', 'pollo', 'champinones', 'espinaca', 'aceite_oliva'],
         m25: ['pescado', 'zanahoria', 'papa', 'ejotes', 'aceite_oliva'],
+        m26: ['pollo', 'zanahoria', 'ejotes', 'tortilla', 'aguacate'],
+        m27: ['carne_pavo', 'zanahoria', 'calabacita', 'tortilla', 'aguacate'],
+        m28: ['pollo', 'calabacita', 'chayote', 'aceite_oliva', 'tortilla'],
+        m29: ['res_magra', 'jitomate', 'chayote', 'betabel', 'tortilla', 'aguacate'],
+        m30: ['pescado', 'arroz', 'betabel', 'aceite_oliva'],
         // Colación vespertina
         c2_1: ['galletas_saladas', 'te_manzanilla'],
         c2_2: ['manzana'],
@@ -1258,6 +1540,10 @@ const PlanComidas = {
         c2_18: ['avena', 'huevo', 'bebida_avena', 'pera', 'canela', 'miel_maple'],
         c2_19: ['arroz', 'bebida_avena', 'manzana', 'canela', 'miel_maple'],
         c2_20: ['aguacate', 'requeson', 'tostadas_horneadas', 'limon'],
+        c2_21: ['melon', 'nuez'],
+        c2_22: ['platano', 'nuez'],
+        c2_23: ['manzana', 'canela', 'nuez'],
+        c2_24: ['jamon_pavo', 'queso_cottage', 'aguacate'],
         // Cenas
         n1: ['pan_blanco', 'panela', 'jamon_pavo'],
         n2: ['arroz', 'pollo', 'zanahoria'],
@@ -1279,7 +1565,12 @@ const PlanComidas = {
         n18: ['jitomate', 'pollo', 'pan_integral', 'aceite_oliva'],
         n19: ['tortilla', 'nopales', 'panela', 'aguacate', 'cilantro'],
         n20: ['champinones', 'papa', 'pollo', 'aceite_oliva', 'pan_integral'],
-        n21: ['camote', 'zanahoria', 'huevo', 'aceite_oliva']
+        n21: ['camote', 'zanahoria', 'huevo', 'aceite_oliva'],
+        n22: ['chayote', 'queso_cottage', 'aguacate', 'tortilla'],
+        n23: ['pollo', 'tostadas_horneadas', 'setas', 'aguacate'],
+        n24: ['tostadas_horneadas', 'panela', 'aguacate', 'chayote'],
+        n25: ['pan_integral', 'jamon_pavo', 'aguacate', 'calabacita'],
+        n26: ['pasta', 'carne_pavo', 'panela', 'aceite_oliva']
     },
 
     UTENSILS_DATA: [
@@ -1449,27 +1740,78 @@ const PlanComidas = {
         { desayuno: 'd20', colacion1: 'c1_14', comida: 'm23', colacion2: 'c2_13', cena: 'n19' }
     ],
 
+    // Plan actual de 14 días basado en la consulta nutricional (1,300 kcal · gastritis + colitis + SOP)
+    DEFAULT_NUTRIOLOGA_PLAN: [
+        // Semana A (Días 1–7)
+        { desayuno: 'd25', colacion1: 'c1_21', comida: 'm26', colacion2: 'c2_24', cena: 'n22' },
+        { desayuno: 'd26', colacion1: 'c1_22', comida: 'm30', colacion2: 'c2_21', cena: 'n23' },
+        { desayuno: 'd27', colacion1: 'c1_23', comida: 'm27', colacion2: 'c2_22', cena: 'n24' },
+        { desayuno: 'd28', colacion1: 'c1_24', comida: 'm28', colacion2: 'c2_23', cena: 'n25' },
+        { desayuno: 'd6',  colacion1: 'c1_21', comida: 'm29', colacion2: 'c2_14', cena: 'n26' },
+        { desayuno: 'd13', colacion1: 'c1_8',  comida: 'm16', colacion2: 'c2_24', cena: 'n12' },
+        { desayuno: 'd9',  colacion1: 'c1_22', comida: 'm24', colacion2: 'c2_13', cena: 'n5'  },
+        // Semana B (Días 8–14)
+        { desayuno: 'd25', colacion1: 'c1_23', comida: 'm1',  colacion2: 'c2_21', cena: 'n22' },
+        { desayuno: 'd27', colacion1: 'c1_6',  comida: 'm26', colacion2: 'c2_16', cena: 'n16' },
+        { desayuno: 'd26', colacion1: 'c1_24', comida: 'm2',  colacion2: 'c2_23', cena: 'n23' },
+        { desayuno: 'd14', colacion1: 'c1_21', comida: 'm28', colacion2: 'c2_22', cena: 'n24' },
+        { desayuno: 'd28', colacion1: 'c1_22', comida: 'm6',  colacion2: 'c2_24', cena: 'n2'  },
+        { desayuno: 'd8',  colacion1: 'c1_17', comida: 'm30', colacion2: 'c2_14', cena: 'n26' },
+        { desayuno: 'd1',  colacion1: 'c1_23', comida: 'm27', colacion2: 'c2_21', cena: 'n21' }
+    ],
+
+    // Registro central de etapas del plan
+    STAGES: {
+        nutriologa: {
+            key: 'nutriologa',
+            icon: '🩺',
+            label: 'Mi plan actual',
+            weekLabels: ['🩺 Semana A (Días 1–7)', '🩺 Semana B (Días 8–14)'],
+            planStorageKey: 'dieta_nutriologa_plan_v1',
+            shoppingCheckedKey: 'dieta_blanda_shopping_nutriologa_v1'
+        },
+        transicion: {
+            key: 'transicion',
+            icon: '🌱',
+            label: 'Transición a Regular',
+            weekLabels: ['🌱 Semana 3 · Transición Suave', '🥗 Semana 4 · Hacia Regular'],
+            planStorageKey: 'dieta_blanda_transition_plan_v1',
+            shoppingCheckedKey: 'dieta_blanda_shopping_transicion_v1'
+        },
+        blanda: {
+            key: 'blanda',
+            icon: '🥣',
+            label: 'Dieta Blanda Base',
+            weekLabels: ['📅 Semana 1 (Días 1–7)', '📅 Semana 2 (Días 8–14)'],
+            planStorageKey: 'dieta_blanda_plan_v3',
+            shoppingCheckedKey: 'dieta_blanda_shopping_v3'
+        }
+    },
+
     // Estado interno
     currentSubTab: 'semanal',
-    planStage: 'transicion', // 'transicion' (Semanas 3-4) | 'blanda' (Semanas 1-2)
+    planStage: 'transicion', // 'nutriologa' | 'transicion' | 'blanda'
     selectedWeek: 0, // 0 = Primera semana de la etapa, 1 = Segunda semana de la etapa
     selectedDayIndex: 0,
     selectedCatalogFilter: 'all',
-    selectedCatalogStage: 'all', // 'all' | 'transicion' | 'blanda' | 'hotcakes'
+    selectedCatalogStage: 'all', // 'all' | 'nutriologa' | 'transicion' | 'blanda' | 'hotcakes'
     catalogOnlyPantry: false,
     catalogOnlyThermomix: false,
+    catalogOnlySafe: false,
     diarrheaMode: false,
     pantryMode: false,
     pantryFilter: 'all', // 'all' | 'plan' | 'shared' | 'transicion' | 'blanda' | 'hotcakes'
     pantrySearch: '',
-    shoppingStage: 'transicion', // 'transicion' | 'blanda'
+    shoppingStage: 'transicion', // 'nutriologa' | 'transicion' | 'blanda'
     shoppingWeeks: 1, // 1 = Súper 1 semana, 2 = Súper 2 semanas
     shoppingStageFilter: 'all', // 'all' | 'missing_pantry' | 'new_only' | 'reused' | 'plan' | 'hotcakes'
     shoppingSearch: '',
     weeklyPlan: [],
     transitionPlan: [],
+    nutriologaPlan: [],
     checkedShoppingItems: {},
     checkedShoppingItemsTransition: {},
+    checkedShoppingItemsNutriologa: {},
     pantryItems: {},
     autoAdjustPortions: true,
     dayBoosters: {},
@@ -1480,6 +1822,7 @@ const PlanComidas = {
         this.selectedDayIndex = this.getTodayDayIndex();
         this.loadState();
         this.updatePlanStageUI();
+        this.updateStrictDietUI();
         this.renderWeekSelector();
         this.renderDaySelector();
         this.renderDailyMeals();
@@ -1497,16 +1840,36 @@ const PlanComidas = {
     },
 
     getActivePlan() {
-        return this.planStage === 'transicion' ? this.transitionPlan : this.weeklyPlan;
+        if (this.planStage === 'nutriologa') return this.nutriologaPlan;
+        if (this.planStage === 'transicion') return this.transitionPlan;
+        return this.weeklyPlan;
+    },
+
+    getConditionsContext() {
+        const perfil = window.Perfil ? Perfil.get() : null;
+        if (window.Condiciones && typeof Condiciones.condicionesActivas === 'function') {
+            return Condiciones.condicionesActivas(perfil, { diarrheaMode: this.diarrheaMode });
+        }
+        return { lista: ['colitis'], colitis: true, gastritis: false, sop: false, estricta: false, diarrea: this.diarrheaMode, brote: this.diarrheaMode };
     },
 
     isMealAllowedInCurrentMode(opt) {
         if (!opt) return false;
+        const condCtx = this.getConditionsContext();
         if (this.diarrheaMode) {
-            return !opt.hasDairy && opt.stage !== 'transicion';
+            if (opt.hasDairy || opt.stage === 'transicion' || opt.stage === 'nutriologa') return false;
+            if (window.Condiciones && !Condiciones.esPermitidaEnModo(opt.id, condCtx)) return false;
+            return true;
         }
         if (this.planStage === 'blanda') {
-            return opt.stage !== 'transicion';
+            return opt.stage !== 'transicion' && opt.stage !== 'nutriologa';
+        }
+        if (this.planStage === 'nutriologa') {
+            return window.Condiciones ? Condiciones.esPermitidaEnModo(opt.id, condCtx) : true;
+        }
+        // transicion
+        if (condCtx.estricta && window.Condiciones && !Condiciones.esPermitidaEnModo(opt.id, condCtx)) {
+            return false;
         }
         return true;
     },
@@ -1526,13 +1889,21 @@ const PlanComidas = {
             this.transitionPlan = JSON.parse(JSON.stringify(this.DEFAULT_TRANSITION_PLAN));
         }
 
+        const savedNutriPlan = Storage.get('dieta_nutriologa_plan_v1', null);
+        if (savedNutriPlan && Array.isArray(savedNutriPlan) && savedNutriPlan.length === 14) {
+            this.nutriologaPlan = savedNutriPlan;
+        } else {
+            this.nutriologaPlan = JSON.parse(JSON.stringify(this.DEFAULT_NUTRIOLOGA_PLAN));
+        }
+
         const savedStage = Storage.get('dieta_blanda_plan_stage_v1', 'transicion');
-        this.planStage = savedStage === 'blanda' ? 'blanda' : 'transicion';
+        this.planStage = ['blanda', 'transicion', 'nutriologa'].includes(savedStage) ? savedStage : 'transicion';
 
         this.checkedShoppingItems = Storage.get('dieta_blanda_shopping_v3', {});
         this.checkedShoppingItemsTransition = Storage.get('dieta_blanda_shopping_transicion_v1', {});
+        this.checkedShoppingItemsNutriologa = Storage.get('dieta_blanda_shopping_nutriologa_v1', {});
         const savedShoppingStage = Storage.get('dieta_blanda_shopping_stage_v1', null);
-        this.shoppingStage = (savedShoppingStage === 'blanda' || savedShoppingStage === 'transicion')
+        this.shoppingStage = ['blanda', 'transicion', 'nutriologa'].includes(savedShoppingStage)
             ? savedShoppingStage
             : this.planStage;
         this.pantryItems = Storage.get('dieta_blanda_pantry_v1', {});
@@ -1547,9 +1918,11 @@ const PlanComidas = {
     saveState() {
         Storage.set('dieta_blanda_plan_v3', this.weeklyPlan);
         Storage.set('dieta_blanda_transition_plan_v1', this.transitionPlan);
+        Storage.set('dieta_nutriologa_plan_v1', this.nutriologaPlan);
         Storage.set('dieta_blanda_plan_stage_v1', this.planStage);
         Storage.set('dieta_blanda_shopping_v3', this.checkedShoppingItems);
         Storage.set('dieta_blanda_shopping_transicion_v1', this.checkedShoppingItemsTransition);
+        Storage.set('dieta_blanda_shopping_nutriologa_v1', this.checkedShoppingItemsNutriologa);
         Storage.set('dieta_blanda_shopping_stage_v1', this.shoppingStage);
         Storage.set('dieta_blanda_pantry_v1', this.pantryItems);
         Storage.set('dieta_blanda_pantry_mode_v1', this.pantryMode);
@@ -1561,14 +1934,14 @@ const PlanComidas = {
     },
 
     SUBTAB_META: {
-        semanal: { icon: '📅', label: 'Rotación Semanal', desc: 'Transición y dieta blanda' },
-        metas: { icon: '✨', label: 'Mis Metas y Salud', desc: 'Requerimientos y consejos' },
-        opciones: { icon: '🍽️', label: 'Catálogo', desc: '110 recetas (blanda + transición)' },
+        semanal: { icon: '📅', label: 'Rotación Semanal', desc: 'Plan actual, transición y blanda' },
+        metas: { icon: '✨', label: 'Mis Metas y Salud', desc: 'Requerimientos, InBody y consejos' },
+        opciones: { icon: '🍽️', label: 'Catálogo', desc: '133 recetas (nutrióloga + blanda + transición)' },
         alacena: { icon: '🗄️', label: 'Mi Alacena', desc: 'Lo que tienes en casa' },
         compras: { icon: '🛒', label: 'Lista del Súper', desc: 'Presupuesto y faltantes' },
         registro: { icon: '🧾', label: 'Registro de Compras', desc: 'Gastos reales y caducidad' },
         utensilios: { icon: '🍳', label: 'Utensilios', desc: 'Thermomix TM6 y cocina suave' },
-        guia: { icon: '📋', label: 'Consejos', desc: 'Reglas de transición y cuidado' }
+        guia: { icon: '📋', label: 'Consejos', desc: 'Guía colitis, gastritis y SOP' }
     },
 
     togglePlanMenu(forceState) {
@@ -1631,7 +2004,10 @@ const PlanComidas = {
 
         this.closePlanMenu();
 
-        if (subTabName === 'metas' && window.Recomendaciones) Recomendaciones.render();
+        if (subTabName === 'metas') {
+            if (window.Recomendaciones) Recomendaciones.render();
+            if (window.Perfil) Perfil.renderCompositionCard();
+        }
         if (subTabName === 'opciones') this.renderOptionsCatalog();
         if (subTabName === 'alacena') this.renderPantry();
         if (subTabName === 'compras') this.renderShoppingList();
@@ -1677,8 +2053,38 @@ const PlanComidas = {
         }
     },
 
+    toggleStrictDiet() {
+        if (window.Perfil && typeof Perfil.toggleDietaEstricta === 'function') {
+            Perfil.toggleDietaEstricta();
+        }
+    },
+
+    updateStrictDietUI() {
+        const btn = document.getElementById('strict-diet-toggle');
+        const knob = document.getElementById('strict-diet-knob');
+        const banner = document.getElementById('strict-diet-banner');
+        const bannerText = document.getElementById('strict-diet-banner-text');
+        const perfil = window.Perfil ? Perfil.get() : null;
+        const activa = Boolean(perfil && perfil.dietaEstricta && perfil.dietaEstricta.activa);
+        const revisarEl = (perfil && perfil.dietaEstricta && perfil.dietaEstricta.revisarEl) || '';
+
+        if (btn && knob) {
+            btn.setAttribute('aria-checked', String(activa));
+            btn.classList.toggle('bg-rose-500', activa);
+            btn.classList.toggle('bg-rose-200', !activa);
+            knob.classList.toggle('translate-x-5', activa);
+            knob.classList.toggle('translate-x-0', !activa);
+        }
+        if (banner) {
+            banner.classList.toggle('hidden', !activa);
+        }
+        if (bannerText && activa) {
+            bannerText.innerHTML = `<strong>Dieta estricta activa</strong> (indicación médica por gastritis). Pausamos limón, jitomate, res, lentejas y otros irritantes; comidas pequeñas cada 3 h.${revisarEl ? ` Revisa con tu médico cuándo terminarla (sugerido: <strong>${revisarEl}</strong>).` : ''}`;
+        }
+    },
+
     setPlanStage(stage) {
-        this.planStage = stage === 'blanda' ? 'blanda' : 'transicion';
+        this.planStage = ['blanda', 'transicion', 'nutriologa'].includes(stage) ? stage : 'nutriologa';
         this.shoppingStage = this.planStage;
         this.shoppingStageFilter = this.normalizeShoppingStageFilter(this.shoppingStageFilter, this.shoppingStage);
         this.saveState();
@@ -1691,40 +2097,54 @@ const PlanComidas = {
         if (window.Recomendaciones) Recomendaciones.render();
         if (window.Temas) Temas.renderHero();
 
-        App.showToast(
-            this.planStage === 'transicion'
-                ? 'Etapa activa: Transición a dieta regular (Semanas 3–4)'
-                : 'Etapa activa: Dieta blanda suave (Semanas 1–2)',
-            this.planStage === 'transicion' ? '🌱' : '🥣'
-        );
+        const msgs = {
+            nutriologa: ['Etapa activa: Mi plan actual (gastritis · colitis · SOP)', '🩺'],
+            transicion: ['Etapa activa: Transición a dieta regular (Semanas 3–4)', '🌱'],
+            blanda: ['Etapa activa: Dieta blanda suave (Semanas 1–2)', '🥣']
+        };
+        const [msg, icon] = msgs[this.planStage];
+        App.showToast(msg, icon);
     },
 
     updatePlanStageUI() {
+        const btnNutri = document.getElementById('stage-btn-nutriologa');
         const btnTrans = document.getElementById('stage-btn-transicion');
         const btnBlanda = document.getElementById('stage-btn-blanda');
         const banner = document.getElementById('transition-stage-banner');
         const titleEl = document.getElementById('plan-stage-title');
         const subtitleEl = document.getElementById('plan-stage-subtitle');
+        const headerSub = document.getElementById('header-stage-subtitle');
 
         const activeCls = 'flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition bg-teal-700 text-white shadow-sm text-center';
         const inactiveCls = 'flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition text-slate-700 hover:bg-white/70 text-center';
 
-        if (btnTrans && btnBlanda) {
-            btnTrans.className = this.planStage === 'transicion' ? activeCls : inactiveCls;
-            btnBlanda.className = this.planStage === 'blanda' ? activeCls : inactiveCls;
-        }
+        if (btnNutri) btnNutri.className = this.planStage === 'nutriologa' ? activeCls : inactiveCls;
+        if (btnTrans) btnTrans.className = this.planStage === 'transicion' ? activeCls : inactiveCls;
+        if (btnBlanda) btnBlanda.className = this.planStage === 'blanda' ? activeCls : inactiveCls;
+
         if (banner) {
             banner.classList.toggle('hidden', this.planStage !== 'transicion');
         }
         if (titleEl) {
-            titleEl.textContent = this.planStage === 'transicion'
-                ? 'Menú de Transición a Dieta Regular (14 Días)'
-                : 'Menú de Dieta Blanda (14 Días)';
+            titleEl.textContent = this.planStage === 'nutriologa'
+                ? 'Mi Plan Actual (Gastritis · Colitis · SOP · 14 Días)'
+                : (this.planStage === 'transicion'
+                    ? 'Menú de Transición a Dieta Regular (14 Días)'
+                    : 'Menú de Dieta Blanda (14 Días)');
         }
         if (subtitleEl) {
-            subtitleEl.textContent = this.planStage === 'transicion'
-                ? '46 recetas nuevas de reintroducción gradual combinadas con tu base suave (110 en total).'
-                : '64 recetas suaves sin monotonía. Puedes rotar cualquier plato o ajustarlos a tu alacena.';
+            subtitleEl.textContent = this.planStage === 'nutriologa'
+                ? 'Indicado por tu nutrióloga (1,300 kcal) · 23 recetas nuevas adaptadas + tu catálogo completo (133 en total).'
+                : (this.planStage === 'transicion'
+                    ? '46 recetas de reintroducción gradual combinadas con tu base suave (133 en total).'
+                    : '64 recetas suaves sin monotonía. Puedes rotar cualquier plato o ajustarlos a tu alacena.');
+        }
+        if (headerSub) {
+            headerSub.textContent = this.planStage === 'nutriologa'
+                ? 'Plan actual • 1,300 kcal • Gastritis · Colitis · SOP'
+                : (this.planStage === 'transicion'
+                    ? 'Transición a dieta regular • 5 comidas • Cuidado digestivo'
+                    : 'Dieta blanda suave • 5 comidas • Cuidado digestivo');
         }
     },
 
@@ -1743,12 +2163,9 @@ const PlanComidas = {
         const activeCls = 'flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition bg-sage-600 text-white shadow-sm';
         const inactiveCls = 'flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold transition text-sage-800 hover:bg-sage-100';
 
-        w1Btn.textContent = this.planStage === 'transicion'
-            ? '🌱 Semana 3 · Transición Suave'
-            : '📅 Semana 1 (Días 1–7)';
-        w2Btn.textContent = this.planStage === 'transicion'
-            ? '🥗 Semana 4 · Hacia Regular'
-            : '📅 Semana 2 (Días 8–14)';
+        const meta = this.STAGES[this.planStage] || this.STAGES.blanda;
+        w1Btn.textContent = meta.weekLabels[0];
+        w2Btn.textContent = meta.weekLabels[1];
 
         w1Btn.className = this.selectedWeek === 0 ? activeCls : inactiveCls;
         w2Btn.className = this.selectedWeek === 1 ? activeCls : inactiveCls;
@@ -1936,26 +2353,65 @@ const PlanComidas = {
         if (window.App) App.showToast('Porciones restauradas', '↺');
     },
 
+    getBestAllowedOption(slotKey, excludeId = null) {
+        const condCtx = this.getConditionsContext();
+        const opts = (this.MEAL_OPTIONS[slotKey] || []).filter(o => o.id !== excludeId && this.isMealAllowedInCurrentMode(o));
+        if (opts.length === 0) return this.MEAL_OPTIONS[slotKey][0];
+        const rank = (o) => {
+            let score = o.origen === 'nutriologa' ? 0 : 10;
+            if (window.Condiciones) {
+                const ev = Condiciones.evaluarReceta(o.id, condCtx);
+                const stateOrder = { apta: 0, adaptada: 1, precaucion: 2, no_recomendada: 3 };
+                score += (stateOrder[ev.estado] ?? 2);
+            }
+            return score;
+        };
+        return [...opts].sort((a, b) => rank(a) - rank(b))[0];
+    },
+
     getBaseTodayMeals() {
         const planIdx = this.getActivePlanIndex();
         const activePlan = this.getActivePlan();
-        const dayPlan = activePlan[planIdx] || (this.planStage === 'transicion' ? this.DEFAULT_TRANSITION_PLAN[0] : this.DEFAULT_TWO_WEEK_PLAN[0]);
+        const defaultPlan = this.planStage === 'nutriologa'
+            ? this.DEFAULT_NUTRIOLOGA_PLAN
+            : (this.planStage === 'transicion' ? this.DEFAULT_TRANSITION_PLAN : this.DEFAULT_TWO_WEEK_PLAN);
+        const dayPlan = activePlan[planIdx] || defaultPlan[0];
+        const condCtx = this.getConditionsContext();
+
         return this.MEAL_SLOTS.map(slot => {
             let meal = this.MEAL_OPTIONS[slot.key].find(m => m.id === dayPlan[slot.key]) || this.MEAL_OPTIONS[slot.key][0];
             let swappedByDiarrhea = false;
-            if (this.diarrheaMode && (meal.hasDairy || meal.stage === 'transicion') && meal.fallbackId) {
+            let swappedByCondicion = false;
+
+            if (this.diarrheaMode && (meal.hasDairy || meal.stage === 'transicion' || meal.stage === 'nutriologa') && meal.fallbackId) {
                 const fallback = this.MEAL_OPTIONS[slot.key].find(m => m.id === meal.fallbackId);
                 if (fallback) {
                     meal = fallback;
                     swappedByDiarrhea = true;
                 }
+            } else if (condCtx.estricta && window.Condiciones && !Condiciones.esPermitidaEnModo(meal.id, condCtx)) {
+                const strictFb = meal.strictFallbackId
+                    ? this.MEAL_OPTIONS[slot.key].find(m => m.id === meal.strictFallbackId)
+                    : null;
+                if (strictFb && Condiciones.esPermitidaEnModo(strictFb.id, condCtx)) {
+                    meal = strictFb;
+                    swappedByCondicion = true;
+                } else {
+                    const best = this.getBestAllowedOption(slot.key, meal.id);
+                    if (best) {
+                        meal = best;
+                        swappedByCondicion = true;
+                    }
+                }
             }
+
             const detail = (window.RECETAS_DETALLE && window.RECETAS_DETALLE[meal.id]) || null;
             return {
                 slot,
                 meal,
                 detail,
                 swappedByDiarrhea,
+                swappedByCondicion,
                 baseNutrition: this.getMealNutrition(meal.id)
             };
         });
@@ -1965,6 +2421,7 @@ const PlanComidas = {
         const baseMeals = this.getBaseTodayMeals();
         const perfil = window.Perfil ? Perfil.get() : null;
         const calculo = window.Perfil ? Perfil.getCalculo() : null;
+        const condCtx = this.getConditionsContext();
         const dayKey = this.getDayStorageKey();
         const activeBoosters = Array.isArray(this.dayBoosters[dayKey]) ? this.dayBoosters[dayKey] : [];
         const overridesBySlot = {};
@@ -1981,10 +2438,12 @@ const PlanComidas = {
                 diarrheaMode: this.diarrheaMode,
                 stage: this.planStage,
                 activeBoosters,
-                overridesBySlot
+                overridesBySlot,
+                condiciones: condCtx
             });
             ctx.meals.forEach((m, idx) => {
                 m.swappedByDiarrhea = baseMeals[idx].swappedByDiarrhea;
+                m.swappedByCondicion = baseMeals[idx].swappedByCondicion;
             });
             return ctx;
         }
@@ -2261,12 +2720,26 @@ const PlanComidas = {
         const dayCtx = this.getDayNutritionContext();
         const hasPantryItems = this.getPantryCount() > 0;
         const perfil = window.Perfil ? Perfil.get() : null;
+        const calculo = window.Perfil ? Perfil.getCalculo() : null;
+        const condCtx = this.getConditionsContext();
+
+        const waterChip = document.getElementById('selected-day-water-chip');
+        if (waterChip && calculo && calculo.valido && calculo.agua) {
+            const litros = (calculo.agua.ml / 1000).toFixed(2).replace(/0$/, '');
+            waterChip.textContent = `💧 ${litros} L (${calculo.agua.vasos} vasos)`;
+        }
+        if (window.Medicamentos && typeof Medicamentos.renderTodayCard === 'function') {
+            Medicamentos.renderTodayCard();
+        }
+        const trimebutinaActiva = Boolean(window.Medicamentos && typeof Medicamentos.isMedActive === 'function' && Medicamentos.isMedActive('trimebutina'));
 
         container.innerHTML = dayCtx.meals.map((mealEntry, index) => {
-            const { slot, meal, detail, nutrition: nut, swappedByDiarrhea, changesSummary, hasManualOverride } = mealEntry;
+            const { slot, meal, detail, nutrition: nut, swappedByDiarrhea, swappedByCondicion, changesSummary, hasManualOverride } = mealEntry;
             const swappedNotice = swappedByDiarrhea
                 ? `<span class="inline-flex items-center gap-1 text-xs font-medium bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full">🩹 Adaptado a dieta blanda sin lácteos</span>`
-                : '';
+                : (swappedByCondicion
+                    ? `<span class="inline-flex items-center gap-1 text-xs font-medium bg-rose-100 text-rose-800 px-2.5 py-0.5 rounded-full">🔄 Cambiado por dieta estricta</span>`
+                    : '');
 
             const baseOpts = this.MEAL_OPTIONS[slot.key].filter(o => this.isMealAllowedInCurrentMode(o));
             let totalOpts = baseOpts.length;
@@ -2277,8 +2750,27 @@ const PlanComidas = {
 
             const safeTitle = meal.title.replace(/'/g, "\\'");
 
-            const transitionBadge = meal.stage === 'transicion'
-                ? '<span class="inline-flex items-center gap-1 text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200/80 px-2.5 py-0.5 rounded-full">🌱 Transición</span>'
+            const transitionBadge = meal.stage === 'nutriologa'
+                ? '<span class="inline-flex items-center gap-1 text-xs font-semibold bg-teal-100 text-teal-900 border border-teal-200/80 px-2.5 py-0.5 rounded-full">🩺 Nutrióloga</span>'
+                : (meal.stage === 'transicion'
+                    ? '<span class="inline-flex items-center gap-1 text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200/80 px-2.5 py-0.5 rounded-full">🌱 Transición</span>'
+                    : '');
+
+            const condChips = (window.Condiciones && (condCtx.gastritis || condCtx.sop || condCtx.estricta))
+                ? Condiciones.resumenEtiquetas(meal.id, condCtx).map(ch => {
+                    const cls = ch.tipo === 'ok'
+                        ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                        : (ch.tipo === 'adaptada'
+                            ? 'bg-sky-50 text-sky-800 border-sky-200'
+                            : (ch.tipo === 'moderar'
+                                ? 'bg-amber-50 text-amber-800 border-amber-200'
+                                : 'bg-rose-50 text-rose-800 border-rose-200'));
+                    return `<span class="inline-flex items-center gap-1 text-xs font-medium border px-2 py-0.5 rounded-full ${cls}">${ch.texto}</span>`;
+                }).join('')
+                : '';
+
+            const medSlotChip = (trimebutinaActiva && ['desayuno', 'comida', 'cena'].includes(slot.key))
+                ? '<span class="inline-flex items-center gap-1 text-xs font-semibold bg-violet-50 text-violet-800 border border-violet-200 px-2.5 py-0.5 rounded-full">💊 Trimebutina 20 min antes</span>'
                 : '';
 
             const tm6Badge = detail && detail.thermomix
@@ -2340,6 +2832,8 @@ const PlanComidas = {
                                     ${transitionBadge}
                                     ${tm6Badge}
                                     ${meal.hasDairy ? '<span class="text-xs font-medium bg-blue-50 text-blue-700 px-2 py-0.5 rounded-full">🥛 Con Lácteo ligero</span>' : ''}
+                                    ${condChips}
+                                    ${medSlotChip}
                                     ${swappedNotice}
                                     ${pantryBadgeHtml}
                                 </div>
@@ -2386,7 +2880,12 @@ const PlanComidas = {
     },
 
     setCatalogStageFilter(stage) {
-        this.selectedCatalogStage = ['transicion', 'blanda', 'hotcakes'].includes(stage) ? stage : 'all';
+        this.selectedCatalogStage = ['nutriologa', 'transicion', 'blanda', 'hotcakes'].includes(stage) ? stage : 'all';
+        this.renderOptionsCatalog();
+    },
+
+    toggleCatalogSafeFilter() {
+        this.catalogOnlySafe = !this.catalogOnlySafe;
         this.renderOptionsCatalog();
     },
 
@@ -2411,17 +2910,20 @@ const PlanComidas = {
 
         const allOpts = Object.values(this.MEAL_OPTIONS).flat();
         const totalAll = allOpts.length;
+        const totalNutriologa = allOpts.filter(o => o.stage === 'nutriologa').length;
         const totalTransicion = allOpts.filter(o => o.stage === 'transicion').length;
-        const totalBlanda = totalAll - totalTransicion;
+        const totalBlanda = totalAll - totalTransicion - totalNutriologa;
         const totalHotcakes = allOpts.filter(o => Boolean(o.isHotcake)).length;
+        const condCtx = this.getConditionsContext();
         const hasThermomixGuide = (optId) => Boolean(window.RECETAS_DETALLE && window.RECETAS_DETALLE[optId] && window.RECETAS_DETALLE[optId].thermomix);
 
         if (stageContainer) {
             const stageFilters = [
                 { key: 'all', label: `Todas (${totalAll})` },
-                { key: 'transicion', label: `🌱 Transición a Regular (${totalTransicion})` },
+                { key: 'nutriologa', label: `🩺 De mi nutrióloga (${totalNutriologa})` },
+                { key: 'transicion', label: `🌱 Transición (${totalTransicion})` },
                 { key: 'blanda', label: `🥣 Dieta Blanda (${totalBlanda})` },
-                { key: 'hotcakes', label: `🥞 Hot cakes y crepas (${totalHotcakes})` }
+                { key: 'hotcakes', label: `🥞 Hot cakes (${totalHotcakes})` }
             ];
             stageContainer.innerHTML = stageFilters.map(sf => {
                 const active = this.selectedCatalogStage === sf.key;
@@ -2438,17 +2940,22 @@ const PlanComidas = {
         }
 
         const matchesStage = (opt) => {
+            if (this.selectedCatalogStage === 'nutriologa') return opt.stage === 'nutriologa';
             if (this.selectedCatalogStage === 'transicion') return opt.stage === 'transicion';
-            if (this.selectedCatalogStage === 'blanda') return opt.stage !== 'transicion';
+            if (this.selectedCatalogStage === 'blanda') return opt.stage !== 'transicion' && opt.stage !== 'nutriologa';
             if (this.selectedCatalogStage === 'hotcakes') return Boolean(opt.isHotcake);
             return true;
         };
-        const matchesStageAndTm6 = (opt) => matchesStage(opt) && (!this.catalogOnlyThermomix || hasThermomixGuide(opt.id));
+        const matchesStageAndTm6 = (opt) =>
+            matchesStage(opt)
+            && (!this.catalogOnlyThermomix || hasThermomixGuide(opt.id))
+            && (!this.catalogOnlySafe || !window.Condiciones || Condiciones.esPermitidaEnModo(opt.id, condCtx));
 
         const hasPantryItems = this.getPantryCount() > 0;
         const stats = this.getPantrySummaryStats();
         const stageTotal = allOpts.filter(matchesStageAndTm6).length;
         const tm6Count = allOpts.filter(o => matchesStage(o) && hasThermomixGuide(o.id)).length;
+        const safeCount = allOpts.filter(o => matchesStage(o) && (!window.Condiciones || Condiciones.esPermitidaEnModo(o.id, condCtx))).length;
         const filters = [
             { key: 'all', label: `Todos los tiempos (${stageTotal})` },
             ...this.MEAL_SLOTS.map(s => ({
@@ -2456,6 +2963,16 @@ const PlanComidas = {
                 label: `${s.icon} ${s.label} (${this.MEAL_OPTIONS[s.key].filter(matchesStageAndTm6).length})`
             }))
         ];
+
+        const safeFilterChip = `
+            <button type="button" onclick="PlanComidas.toggleCatalogSafeFilter()"
+                class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 ${this.catalogOnlySafe
+                ? 'bg-rose-600 text-white shadow-sm'
+                : 'bg-rose-50 text-rose-800 hover:bg-rose-100 border border-rose-200/80'
+            }">
+                <span>🩺</span> Aptas para mí (${safeCount})
+            </button>
+        `;
 
         const tm6FilterChip = `
             <button type="button" onclick="PlanComidas.toggleCatalogThermomixFilter()"
@@ -2488,7 +3005,7 @@ const PlanComidas = {
                     ${f.label}
                 </button>
             `;
-        }).join('') + tm6FilterChip + pantryFilterChip;
+        }).join('') + safeFilterChip + tm6FilterChip + pantryFilterChip;
 
         const catalog = document.getElementById('options-catalog-container');
         if (!catalog) return;
@@ -2701,11 +3218,14 @@ const PlanComidas = {
     /** Devuelve un Set con los IDs de ingredientes usados en los 14 días del plan de una etapa. */
     getPlanIngredientIdsForStage(stage) {
         const ids = new Set();
-        const targetStage = stage === 'blanda' ? 'blanda' : 'transicion';
-        const stored = targetStage === 'transicion' ? this.transitionPlan : this.weeklyPlan;
-        const plan = (Array.isArray(stored) && stored.length > 0)
-            ? stored
+        const targetStage = ['blanda', 'transicion', 'nutriologa'].includes(stage) ? stage : 'transicion';
+        const stored = targetStage === 'nutriologa'
+            ? this.nutriologaPlan
+            : (targetStage === 'transicion' ? this.transitionPlan : this.weeklyPlan);
+        const fallback = targetStage === 'nutriologa'
+            ? this.DEFAULT_NUTRIOLOGA_PLAN
             : (targetStage === 'transicion' ? this.DEFAULT_TRANSITION_PLAN : this.DEFAULT_TWO_WEEK_PLAN);
+        const plan = (Array.isArray(stored) && stored.length > 0) ? stored : fallback;
         if (!Array.isArray(plan)) return ids;
         plan.forEach(day => {
             this.MEAL_SLOTS.forEach(slot => {
@@ -2721,17 +3241,33 @@ const PlanComidas = {
         return this.getPlanIngredientIdsForStage(this.planStage);
     },
 
-    /** Devuelve los IDs de ingredientes necesarios únicamente para la etapa indicada ('blanda' o 'transicion'). */
+    /** Devuelve los IDs de ingredientes necesarios únicamente para la etapa indicada ('blanda', 'transicion' o 'nutriologa'). */
     getShoppingStageItemIds(stage = this.shoppingStage) {
-        const targetStage = stage === 'blanda' ? 'blanda' : 'transicion';
+        const targetStage = ['blanda', 'transicion', 'nutriologa'].includes(stage) ? stage : 'transicion';
         const ids = new Set();
 
         if (targetStage === 'blanda') {
             this.SHOPPING_LIST.forEach(group => {
                 group.items.forEach(item => {
-                    if (item.stage !== 'transicion') ids.add(item.id);
+                    if (item.stage !== 'transicion' && item.stage !== 'nutriologa') ids.add(item.id);
                 });
             });
+            return ids;
+        }
+
+        if (targetStage === 'nutriologa') {
+            this.SHOPPING_LIST.forEach(group => {
+                group.items.forEach(item => {
+                    if (item.stage === 'nutriologa') ids.add(item.id);
+                });
+            });
+            Object.values(this.MEAL_OPTIONS).forEach(opts => {
+                opts.forEach(opt => {
+                    if (opt.stage !== 'nutriologa') return;
+                    (this.MEAL_INGREDIENTS[opt.id] || []).forEach(id => ids.add(id));
+                });
+            });
+            this.getPlanIngredientIdsForStage('nutriologa').forEach(id => ids.add(id));
             return ids;
         }
 
@@ -2757,7 +3293,7 @@ const PlanComidas = {
         const shared = new Set();
         this.SHOPPING_LIST.forEach(group => {
             group.items.forEach(item => {
-                if (item.stage !== 'transicion' && transIds.has(item.id)) {
+                if (item.stage !== 'transicion' && item.stage !== 'nutriologa' && transIds.has(item.id)) {
                     shared.add(item.id);
                 }
             });
@@ -2767,14 +3303,19 @@ const PlanComidas = {
 
     /** Devuelve el mapa de artículos comprados (checked) para la etapa de compras indicada. */
     getActiveShoppingCheckedMap(stage = this.shoppingStage) {
-        return stage === 'blanda' ? this.checkedShoppingItems : this.checkedShoppingItemsTransition;
+        if (stage === 'nutriologa') return this.checkedShoppingItemsNutriologa;
+        if (stage === 'blanda') return this.checkedShoppingItems;
+        return this.checkedShoppingItemsTransition;
     },
 
     normalizeShoppingStageFilter(filter, stage = this.shoppingStage) {
-        const valid = stage === 'blanda'
-            ? ['all', 'missing_pantry', 'plan', 'reused']
-            : ['all', 'missing_pantry', 'new_only', 'reused', 'plan', 'hotcakes'];
-        return valid.includes(filter) ? filter : 'all';
+        if (stage === 'blanda') {
+            return ['all', 'missing_pantry', 'plan', 'reused'].includes(filter) ? filter : 'all';
+        }
+        if (stage === 'nutriologa') {
+            return ['all', 'missing_pantry', 'new_only', 'plan'].includes(filter) ? filter : 'all';
+        }
+        return ['all', 'missing_pantry', 'new_only', 'reused', 'plan', 'hotcakes'].includes(filter) ? filter : 'all';
     },
 
     /** Devuelve un Set con los IDs de ingredientes usados en recetas de hot cakes y crepas de avena. */
@@ -2807,8 +3348,8 @@ const PlanComidas = {
         if (filter === 'plan' && !activePlanIds.has(item.id)) return false;
         if (filter === 'missing_pantry' && this.pantryItems[item.id]) return false;
         if ((filter === 'shared' || filter === 'reused') && sharedIds && !sharedIds.has(item.id)) return false;
-        if ((filter === 'transicion' || filter === 'new_only') && item.stage !== 'transicion') return false;
-        if (filter === 'blanda' && item.stage === 'transicion') return false;
+        if ((filter === 'transicion' || filter === 'new_only') && item.stage !== (this.shoppingStage === 'nutriologa' ? 'nutriologa' : 'transicion')) return false;
+        if (filter === 'blanda' && (item.stage === 'transicion' || item.stage === 'nutriologa')) return false;
         if (filter === 'hotcakes' && !hotcakeIds.has(item.id)) return false;
         if (query) {
             const haystack = `${item.name} ${item.shortName} ${groupCategory}`.toLowerCase();
@@ -3374,19 +3915,20 @@ const PlanComidas = {
     },
 
     setShoppingStage(stage) {
-        this.shoppingStage = stage === 'blanda' ? 'blanda' : 'transicion';
+        this.shoppingStage = ['blanda', 'transicion', 'nutriologa'].includes(stage) ? stage : 'nutriologa';
         this.shoppingStageFilter = this.normalizeShoppingStageFilter(this.shoppingStageFilter, this.shoppingStage);
         this.saveState();
         this.renderShoppingList();
-        App.showToast(
-            this.shoppingStage === 'transicion'
-                ? 'Lista del Súper: Transición a Regular'
-                : 'Lista del Súper: Dieta Blanda',
-            this.shoppingStage === 'transicion' ? '🌱' : '🥣'
-        );
+        const labels = {
+            nutriologa: ['Lista del Súper: Plan Actual (Nutrióloga)', '🩺'],
+            transicion: ['Lista del Súper: Transición a Regular', '🌱'],
+            blanda: ['Lista del Súper: Dieta Blanda', '🥣']
+        };
+        App.showToast(labels[this.shoppingStage][0], labels[this.shoppingStage][1]);
     },
 
     updateShoppingWeeksUI() {
+        const stNutriBtn = document.getElementById('shopping-stage-btn-nutriologa');
         const stTransBtn = document.getElementById('shopping-stage-btn-transicion');
         const stBlandaBtn = document.getElementById('shopping-stage-btn-blanda');
         const btn1 = document.getElementById('shopping-weeks-btn-1');
@@ -3397,10 +3939,9 @@ const PlanComidas = {
 
         const stageActiveCls = 'flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition bg-teal-700 text-white shadow-sm text-center';
         const stageInactiveCls = 'flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition text-slate-700 hover:bg-white/70 text-center';
-        if (stTransBtn && stBlandaBtn) {
-            stTransBtn.className = this.shoppingStage === 'transicion' ? stageActiveCls : stageInactiveCls;
-            stBlandaBtn.className = this.shoppingStage === 'blanda' ? stageActiveCls : stageInactiveCls;
-        }
+        if (stNutriBtn) stNutriBtn.className = this.shoppingStage === 'nutriologa' ? stageActiveCls : stageInactiveCls;
+        if (stTransBtn) stTransBtn.className = this.shoppingStage === 'transicion' ? stageActiveCls : stageInactiveCls;
+        if (stBlandaBtn) stBlandaBtn.className = this.shoppingStage === 'blanda' ? stageActiveCls : stageInactiveCls;
 
         const activeCls = 'flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition bg-sage-600 text-white shadow-sm';
         const inactiveCls = 'flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition text-sage-800 hover:bg-sage-100';
@@ -3479,7 +4020,15 @@ const PlanComidas = {
         const reusedCount = stageItems.filter(i => sharedIds.has(i.id)).length;
 
         let buttons;
-        if (this.shoppingStage === 'blanda') {
+        if (this.shoppingStage === 'nutriologa') {
+            const newCount = stageItems.filter(i => i.stage === 'nutriologa').length;
+            buttons = [
+                { key: 'all', label: `🩺 Todo Plan Actual (${stageItems.length})` },
+                { key: 'missing_pantry', label: `🗄️ Falta en Alacena (${missingPantryCount})` },
+                { key: 'new_only', label: `✨ Nuevos nutrióloga (${newCount})` },
+                { key: 'plan', label: `📅 Mi menú actual (${planCount})` }
+            ];
+        } else if (this.shoppingStage === 'blanda') {
             buttons = [
                 { key: 'all', label: `🥣 Toda Dieta Blanda (${stageItems.length})` },
                 { key: 'missing_pantry', label: `🗄️ Falta en Alacena (${missingPantryCount})` },
@@ -3858,19 +4407,38 @@ const PlanComidas = {
         const hasManualOverride = Boolean(dayEntry && dayEntry.hasManualOverride);
 
         let ingredientsHtml = `<p class="text-xs sm:text-sm text-slate-600">${meal.desc}</p>`;
+        const condCtx = this.getConditionsContext();
+        const condEval = (window.Condiciones && typeof Condiciones.evaluarReceta === 'function')
+            ? Condiciones.evaluarReceta(meal.id, condCtx)
+            : null;
         if (detail && Array.isArray(detail.items) && detail.items.length > 0 && window.Alimentos) {
-            const rows = detail.items.map((item, i) => {
+            const transformedItems = (window.Condiciones && condCtx)
+                ? Condiciones.transformarItems(detail.items, condCtx)
+                : detail.items;
+            const rows = transformedItems.map((item, i) => {
                 const adj = dayEntry && dayEntry.adjustedItems && dayEntry.adjustedItems[i] ? dayEntry.adjustedItems[i] : null;
-                const effQty = adj ? adj.effectiveQty : item.qty;
+                const effectiveItem = adj && adj.item ? adj.item : item;
+                if (effectiveItem.omitido) {
+                    return `
+                        <div class="flex items-center justify-between gap-2 py-1.5 opacity-75">
+                            <span class="text-xs sm:text-sm text-slate-500 line-through">${effectiveItem.labelOriginal || effectiveItem.foodIdOriginal}</span>
+                            <span class="text-[11px] font-semibold bg-sky-50 text-sky-800 border border-sky-200 px-2 py-0.5 rounded-full">🔄 ${effectiveItem.motivo}</span>
+                        </div>
+                    `;
+                }
+                const effQty = adj ? adj.effectiveQty : effectiveItem.qty;
                 const changed = Boolean(adj && adj.changed);
-                const role = adj ? adj.role : (item.role || (Alimentos.CATALOGO[item.foodId] && Alimentos.CATALOGO[item.foodId].rolDefault) || 'fijo');
-                const macros = adj ? adj.macros : Alimentos.calcularItem(item, effQty);
-                const text = Alimentos.formatearItem(item, effQty);
-                const baseText = changed ? Alimentos.formatearCantidad(item.qty, item.unit) : '';
+                const role = adj ? adj.role : (effectiveItem.role || (Alimentos.CATALOGO[effectiveItem.foodId] && Alimentos.CATALOGO[effectiveItem.foodId].rolDefault) || 'fijo');
+                const macros = adj ? adj.macros : Alimentos.calcularItem(effectiveItem, effQty);
+                const text = Alimentos.formatearItem(effectiveItem, effQty);
+                const baseText = changed ? Alimentos.formatearCantidad(effectiveItem.qty, effectiveItem.unit) : '';
                 const itemKcal = Math.round(macros.kcal || 0);
                 const itemProt = Math.round((macros.proteinaG || 0) * 10) / 10;
                 const macroHint = itemKcal > 0
                     ? `<span class="text-[11px] text-slate-500 font-medium">${itemKcal} kcal${itemProt >= 0.5 ? ` · ${itemProt} g prot` : ''}</span>`
+                    : '';
+                const subChip = effectiveItem.sustituido
+                    ? `<span class="inline-block ml-1 text-[11px] font-semibold bg-sky-100 text-sky-800 px-1.5 py-0.2 rounded-md">🔄 ${effectiveItem.motivo}</span>`
                     : '';
                 const stepControls = (fromDay && role !== 'fijo') ? `
                     <div class="inline-flex items-center gap-1 shrink-0">
@@ -3890,6 +4458,7 @@ const PlanComidas = {
                                 class="mt-0.5 w-4 h-4 rounded border-sage-300 text-sage-600 focus:ring-sage-500 accent-sage-600 shrink-0">
                             <span class="leading-snug">
                                 ${text}
+                                ${subChip}
                                 ${changed ? `<span class="inline-block ml-1 text-[11px] font-semibold bg-emerald-100 text-emerald-800 px-1.5 py-0.2 rounded-md">base: ${baseText}</span>` : ''}
                                 ${macroHint ? `<span class="block mt-0.5">${macroHint}</span>` : ''}
                             </span>
@@ -3907,6 +4476,17 @@ const PlanComidas = {
                     <span>${ing}</span>
                 </label>
             `).join('');
+        }
+
+        const condModalBox = (condEval && (condEval.sustituciones.length > 0 || condEval.notas.length > 0)) ? `
+            <div class="bg-sky-50/80 border border-sky-200/80 rounded-2xl p-3.5 space-y-1.5 text-xs text-sky-950">
+                <p class="font-bold">🩺 Adaptaciones para tu perfil</p>
+                ${condEval.sustituciones.map(s => `<p>• <strong>Sustitución (${s.condicion}):</strong> ${s.label}</p>`).join('')}
+                ${condEval.notas.map(n => `<p>• ${n}</p>`).join('')}
+            </div>
+        ` : '';
+        if (condModalBox) {
+            ingredientsHtml = condModalBox + '<div class="mt-2">' + ingredientsHtml + '</div>';
         }
 
         const ingredientsHeaderNote = hasAdjusted ? `

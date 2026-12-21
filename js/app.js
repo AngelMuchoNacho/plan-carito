@@ -18,6 +18,7 @@ const App = {
         if (window.Diario) Diario.init();
         if (window.Hidratacion) Hidratacion.init();
         if (window.Horarios) Horarios.init();
+        if (window.Medicamentos) Medicamentos.init();
         if (window.Recomendaciones) Recomendaciones.init();
         if (window.Temas) Temas.init();
 
@@ -169,10 +170,13 @@ const App = {
             Hidratacion.checkAndLoadToday();
             Hidratacion.render();
         }
-        // Si cambia a horarios/ajustes, refrescar formulario de perfil
-        if (tabName === 'horarios' && window.Perfil) {
-            Perfil.loadDraft();
-            Perfil.renderForm();
+        // Si cambia a horarios/ajustes, refrescar formulario de perfil y tratamiento
+        if (tabName === 'horarios') {
+            if (window.Medicamentos) Medicamentos.renderForm();
+            if (window.Perfil) {
+                Perfil.loadDraft();
+                Perfil.renderForm();
+            }
         }
 
         // Refrescar el saludo hero con datos actualizados

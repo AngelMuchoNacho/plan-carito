@@ -3132,6 +3132,629 @@ const RECETAS_DETALLE = {
                 'Retira el huevo con cuidado (pélalo en agua templada). Añade ½ cdita de aceite de oliva a las verduras y tritura 35 seg / Vel 5→10; sirve con el huevo.'
             ]
         }
+    },
+
+    // =========================================================================
+    // RECETAS PLAN ACTUAL DE LA NUTRIÓLOGA (d25–d29, c1_21–c1_24, m26–m30, c2_21–c2_24, n22–n26)
+    // =========================================================================
+    d25: {
+        prepTime: '12 min',
+        difficulty: 'Muy fácil',
+        ingredients: [
+            '½ taza de ejotes tiernos cocidos y picados',
+            '2 claras de huevo',
+            '3 cucharadas de queso cottage bajo en grasa',
+            '1 tortilla de maíz tibia',
+            '1 cucharadita de aceite de oliva y pizca mínima de sal'
+        ],
+        items: [
+            { foodId: 'ejotes', qty: 0.5, unit: 'taza', label: 'ejotes tiernos cocidos', role: 'volumen', step: 0.25, min: 0.25, max: 1 },
+            { foodId: 'clara_huevo', qty: 2, unit: 'pza', label: 'claras de huevo', labelSing: 'clara de huevo', shortLabel: 'claras', role: 'proteina', step: 1, min: 2, max: 5 },
+            { foodId: 'queso_cottage', qty: 3, unit: 'cda', label: 'queso cottage bajo en grasa', shortLabel: 'cottage', role: 'proteina', step: 1, min: 2, max: 6 },
+            { foodId: 'tortilla', qty: 1, unit: 'pza', label: 'tortillas de maíz', labelSing: 'tortilla de maíz', shortLabel: 'tortilla', role: 'energia', step: 1, min: 1, max: 2 },
+            { foodId: 'aceite_oliva', qty: 1, unit: 'cdita', label: 'aceite de oliva', role: 'energia', step: 0.5, min: 0.5, max: 1.5 },
+            { foodId: 'sal', qty: 1, unit: 'pizca', label: 'sal mínima', role: 'fijo' }
+        ],
+        steps: [
+            'Cuece los ejotes picados al vapor o en agua 8–10 minutos hasta que estén muy tiernos y escúrrelos bien.',
+            'Saltea suavemente los ejotes con 1 cdita de aceite de oliva a fuego bajo, agrega las claras ligeramente batidas con pizca de sal y revuelve hasta cuajar sin dorar.',
+            'Sirve acompañado del queso cottage frío o a temperatura ambiente y la tortilla de maíz tibia.'
+        ],
+        thermomix: {
+            time: '12 min en TM6 (+ sartén)',
+            summary: 'Ejotes al vapor en Varoma al punto perfecto mientras calientas tu tortilla.',
+            steps: [
+                'Coloca 400 ml de agua en el vaso y los ejotes picados en el Varoma; programa 10 min / Varoma / Vel 1.',
+                'Cuaja las claras con los ejotes 2 min en sartén antiadherente a fuego bajo y sirve con cottage.'
+            ]
+        }
+    },
+    d26: {
+        prepTime: '10 min',
+        difficulty: 'Muy fácil',
+        ingredients: [
+            '1 tortilla de maíz',
+            '40 g de queso panela deslactosado',
+            '2 claras de huevo',
+            '1 cucharadita de aceite de oliva y pizca mínima de sal'
+        ],
+        items: [
+            { foodId: 'tortilla', qty: 1, unit: 'pza', label: 'tortillas de maíz', labelSing: 'tortilla de maíz', shortLabel: 'tortilla', role: 'energia', step: 1, min: 1, max: 2 },
+            { foodId: 'panela', qty: 40, unit: 'g', label: 'queso panela deslactosado', shortLabel: 'panela', role: 'proteina', step: 20, min: 40, max: 80 },
+            { foodId: 'clara_huevo', qty: 2, unit: 'pza', label: 'claras de huevo', labelSing: 'clara de huevo', shortLabel: 'claras', role: 'proteina', step: 1, min: 2, max: 5 },
+            { foodId: 'aceite_oliva', qty: 1, unit: 'cdita', label: 'aceite de oliva', role: 'energia', step: 0.5, min: 0.5, max: 1.5 },
+            { foodId: 'sal', qty: 1, unit: 'pizca', label: 'sal mínima', role: 'fijo' }
+        ],
+        steps: [
+            'Cuaja las claras en sartén antiadherente con 1 cdita de aceite de oliva a fuego bajo y una pizca mínima de sal.',
+            'Calienta la tortilla de maíz en comal seco, coloca láminas de queso panela hasta entibiar y agrega las claras suaves.',
+            'Dobla en quesadilla y sirve tibia.'
+        ],
+        thermomix: {
+            time: '6 min en TM6 (+ comal)',
+            summary: 'Claras batidas ligeras en 5 segundos para una textura súper esponjosa.',
+            steps: [
+                'Bate las claras con pizca de sal 5 seg / Vel 4 en el vaso limpio.',
+                'Cuaja en sartén antiadherente a fuego bajo y arma la quesadilla con panela en el comal.'
+            ]
+        }
+    },
+    d27: {
+        prepTime: '14 min',
+        difficulty: 'Muy fácil',
+        ingredients: [
+            '2 claras de huevo',
+            '½ taza de setas frescas picadas',
+            '40 g de queso panela deslactosado',
+            '1 tortilla de maíz tibia',
+            '1 cucharadita de aceite de oliva y pizca mínima de sal'
+        ],
+        items: [
+            { foodId: 'clara_huevo', qty: 2, unit: 'pza', label: 'claras de huevo', labelSing: 'clara de huevo', shortLabel: 'claras', role: 'proteina', step: 1, min: 2, max: 5 },
+            { foodId: 'setas', qty: 0.5, unit: 'taza', label: 'setas frescas bien cocidas', shortLabel: 'setas', role: 'volumen', step: 0.25, min: 0.25, max: 1 },
+            { foodId: 'panela', qty: 40, unit: 'g', label: 'queso panela deslactosado', shortLabel: 'panela', role: 'proteina', step: 20, min: 40, max: 80 },
+            { foodId: 'tortilla', qty: 1, unit: 'pza', label: 'tortillas de maíz', labelSing: 'tortilla de maíz', shortLabel: 'tortilla', role: 'energia', step: 1, min: 1, max: 2 },
+            { foodId: 'aceite_oliva', qty: 1, unit: 'cdita', label: 'aceite de oliva', role: 'energia', step: 0.5, min: 0.5, max: 1.5 },
+            { foodId: 'sal', qty: 1, unit: 'pizca', label: 'sal mínima', role: 'fijo' }
+        ],
+        steps: [
+            'Limpia las setas con un paño húmedo, pícalas en tiras finas y cocínalas 5 minutos en sartén tapado con 1 cdita de aceite de oliva hasta que queden muy tiernas.',
+            'Vierte las claras batidas con pizca de sal sobre las setas a fuego bajo, añade cubitos de queso panela y dobla en omelette suave.',
+            'Acompaña con 1 tortilla de maíz tibia (sin pico de gallo ni chile).'
+        ],
+        thermomix: {
+            time: '12 min en TM6 (+ sartén)',
+            summary: 'Setas tiernas cocidas al vapor en Varoma para digestión más suave.',
+            steps: [
+                'Cuece las setas picadas en Varoma 8 min / Varoma / Vel 1 con 300 ml de agua en el vaso.',
+                'Escurre y arma el omelette de claras y panela en sartén antiadherente a fuego bajo.'
+            ]
+        }
+    },
+    d28: {
+        prepTime: '15 min',
+        difficulty: 'Muy fácil',
+        ingredients: [
+            '1 rebanada de pan integral suave tostado',
+            '3 cucharadas de requesón deslactosado',
+            '⅓ de aguacate Hass maduro',
+            '½ taza de chayote pelado cocido en cubos',
+            '½ taza de betabel pelado cocido en cubos'
+        ],
+        items: [
+            { foodId: 'pan_integral', qty: 1, unit: 'rebanada', label: 'pan integral suave tostado', shortLabel: 'pan integral', role: 'energia', step: 1, min: 1, max: 2 },
+            { foodId: 'requeson', qty: 3, unit: 'cda', label: 'requesón deslactosado', shortLabel: 'requesón', role: 'proteina', step: 1, min: 2, max: 6 },
+            { foodId: 'aguacate', qty: 0.333, unit: 'pza', label: 'aguacate Hass maduro', shortLabel: 'aguacate', role: 'energia', step: 0.1667, min: 0.25, max: 0.5 },
+            { foodId: 'chayote', qty: 0.5, unit: 'taza', label: 'chayote pelado cocido', role: 'volumen', step: 0.25, min: 0.25, max: 1 },
+            { foodId: 'betabel', qty: 0.5, unit: 'taza', label: 'betabel pelado cocido', role: 'volumen', step: 0.25, min: 0.25, max: 1 }
+        ],
+        steps: [
+            'Cuece el betabel y el chayote pelados en cubitos hasta que estén muy suaves; escúrrelos y deja entibiar.',
+            'Tuesta el pan integral, unta el requesón y coloca encima rebanadas de aguacate maduro.',
+            'Sirve acompañado de la ensalada tibia de chayote y betabel (sin germen crudo).'
+        ],
+        thermomix: {
+            time: '18 min en TM6',
+            summary: 'Betabel y chayote al vapor en Varoma sin perder nutrientes ni ensuciar ollas.',
+            steps: [
+                'Coloca 500 ml de agua en el vaso y el betabel + chayote en cubitos en el Varoma; programa 18 min / Varoma / Vel 1.',
+                'Tuesta el pan y sirve con requesón, aguacate y la ensalada tibia.'
+            ]
+        }
+    },
+    d29: {
+        prepTime: '15 min',
+        difficulty: 'Muy fácil',
+        ingredients: [
+            '40 g de pechuga de pollo cocida y deshebrada',
+            '½ taza de jitomate cocido, pelado, sin semillas y colado',
+            '1 tortilla de maíz tibia',
+            '1 cucharadita de aceite de oliva y pizca mínima de sal'
+        ],
+        items: [
+            { foodId: 'pollo', qty: 40, unit: 'g', label: 'pechuga de pollo deshebrada', shortLabel: 'pollo', role: 'proteina', step: 20, min: 40, max: 100 },
+            { foodId: 'jitomate', qty: 0.5, unit: 'taza', label: 'jitomate cocido pelado sin semillas', shortLabel: 'jitomate', role: 'volumen', step: 0.25, min: 0.25, max: 1 },
+            { foodId: 'tortilla', qty: 1, unit: 'pza', label: 'tortillas de maíz', labelSing: 'tortilla de maíz', shortLabel: 'tortilla', role: 'energia', step: 1, min: 1, max: 2 },
+            { foodId: 'aceite_oliva', qty: 1, unit: 'cdita', label: 'aceite de oliva', role: 'energia', step: 0.5, min: 0.5, max: 1.5 },
+            { foodId: 'sal', qty: 1, unit: 'pizca', label: 'sal mínima', role: 'fijo' }
+        ],
+        steps: [
+            'Hierve el jitomate 5 minutos, retira la piel y semillas y licúalo con 2 cdas de agua hasta obtener una salsita tersa (sin chile, cebolla ni ajo).',
+            'Calienta 1 cdita de aceite de oliva en sartén suave, vierte la salsita colada, integra el pollo deshebrado y cuece 3 minutos a fuego bajo.',
+            'Sirve con 1 tortilla de maíz tibia.'
+        ],
+        thermomix: {
+            time: '12 min en TM6',
+            summary: 'Salsita tersa de jitomate cocido y pollo deshebrado en el mismo vaso.',
+            steps: [
+                'Tritura el jitomate pelado sin semillas con 2 cdas de agua 20 seg / Vel 7 y cocina 6 min / 100 °C / Vel 1 con el aceite.',
+                'Agrega el pollo deshebrado y mezcla 2 min / 90 °C / ↺ Giro inverso / Vel cuchara.'
+            ]
+        }
+    },
+    c1_21: {
+        prepTime: '10 min',
+        difficulty: 'Muy fácil',
+        ingredients: [
+            '1 manzana pelada en gajos cocida o asada con canela',
+            '10 almendras naturales (fileteadas o molidas en dieta estricta)'
+        ],
+        items: [
+            { foodId: 'manzana', qty: 1, unit: 'pza', label: 'manzana pelada cocida', shortLabel: 'manzana', role: 'volumen', step: 0.5, min: 0.5, max: 1.5 },
+            { foodId: 'almendra', qty: 10, unit: 'pza', label: 'almendras naturales', shortLabel: 'almendras', role: 'energia', step: 2, min: 6, max: 14 },
+            { foodId: 'canela', qty: 1, unit: 'pizca', label: 'canela molida', role: 'fijo' }
+        ],
+        steps: [
+            'Pela la manzana, córtala en gajos y cuécela 6–8 minutos en un poco de agua con canela hasta ablandar.',
+            'Sirve tibia acompañada de 10 almendras bien masticadas (en dieta estricta, pícalas finamente o úsalas fileteadas).'
+        ],
+        thermomix: {
+            time: '8 min en TM6',
+            summary: 'Gajos tiernos de manzana al vapor con canela y almendras picadas al instante.',
+            steps: [
+                'Pica las almendras 3 seg / Vel 5 si prefieres textura suave y reserva.',
+                'Cuece los gajos de manzana con 4 cdas de agua y canela 7 min / 100 °C / ↺ Giro inverso / Vel cuchara.'
+            ]
+        }
+    },
+    c1_22: {
+        prepTime: '5 min',
+        difficulty: 'Muy fácil',
+        ingredients: [
+            '½ taza de moras azules / arándanos frescos lavados',
+            '3 cucharadas de queso cottage bajo en grasa',
+            '7 mitades de nuez de Castilla'
+        ],
+        items: [
+            { foodId: 'moras_azules', qty: 0.5, unit: 'taza', label: 'moras azules / arándanos frescos', shortLabel: 'arándanos', role: 'volumen', step: 0.25, min: 0.25, max: 1 },
+            { foodId: 'queso_cottage', qty: 3, unit: 'cda', label: 'queso cottage bajo en grasa', shortLabel: 'cottage', role: 'proteina', step: 1, min: 2, max: 6 },
+            { foodId: 'nuez', qty: 7, unit: 'mitad', label: 'nuez de Castilla', shortLabel: 'nueces', role: 'energia', step: 2, min: 4, max: 10 }
+        ],
+        steps: [
+            'Lava y escurre bien los arándanos/moras azules frescos.',
+            'Coloca el queso cottage en un tazón, añade los arándanos y corona con las 7 mitades de nuez troceadas finamente.'
+        ]
+    },
+    c1_23: {
+        prepTime: '4 min',
+        difficulty: 'Muy fácil',
+        ingredients: [
+            '12 uvas sin semilla lavadas',
+            '6 mitades de nuez de Castilla'
+        ],
+        items: [
+            { foodId: 'uvas', qty: 12, unit: 'pza', label: 'uvas sin semilla', shortLabel: 'uvas', role: 'volumen', step: 3, min: 9, max: 18 },
+            { foodId: 'nuez', qty: 6, unit: 'mitad', label: 'nuez de Castilla', shortLabel: 'nueces', role: 'energia', step: 2, min: 4, max: 10 }
+        ],
+        steps: [
+            'Lava y desinfecta 12 uvas sin semilla (si sientes el colon sensible, córtalas por mitad).',
+            'Acompáñalas siempre con las 6 mitades de nuez para moderar el índice glucémico (SOP).'
+        ]
+    },
+    c1_24: {
+        prepTime: '12 min',
+        difficulty: 'Muy fácil',
+        ingredients: [
+            '3 cucharadas de avena en hojuelas tostada sin azúcar',
+            '5 almendras naturales picadas',
+            '½ manzana pelada cocida con canela'
+        ],
+        items: [
+            { foodId: 'avena', qty: 3, unit: 'cda', label: 'avena tostada sin azúcar', shortLabel: 'avena tostada', role: 'energia', step: 1, min: 2, max: 5 },
+            { foodId: 'almendra', qty: 5, unit: 'pza', label: 'almendras picadas', shortLabel: 'almendras', role: 'energia', step: 2, min: 4, max: 10 },
+            { foodId: 'manzana', qty: 0.5, unit: 'pza', label: 'manzana pelada cocida', shortLabel: 'manzana', role: 'volumen', step: 0.5, min: 0.5, max: 1 },
+            { foodId: 'canela', qty: 1, unit: 'pizca', label: 'canela molida', role: 'fijo' }
+        ],
+        steps: [
+            'Tuesta ligeramente las 3 cdas de avena con canela y almendras picadas en sartén seco a fuego bajo 3–4 minutos hasta aromatizar (sin miel ni azúcar).',
+            'Sirve esta granola casera apta para SOP sobre la ½ manzana pelada cocida y tibia.'
+        ],
+        thermomix: {
+            time: '10 min en TM6',
+            summary: 'Manzana tibia cocida en el vaso y almendras picadas en segundos.',
+            steps: [
+                'Trocea las almendras 3 seg / Vel 5 y reserva junto con la avena ligeramente tostada en sartén.',
+                'Cuece la manzana pelada en cubos con 3 cdas de agua y canela 7 min / 100 °C / Vel 1; sirve con la granola casera.'
+            ]
+        }
+    },
+    m26: {
+        prepTime: '18 min',
+        difficulty: 'Muy fácil',
+        ingredients: [
+            '50 g de pechuga de pollo sin piel',
+            '2 zanahorias baby o medianas peladas cocidas',
+            '½ taza de ejotes tiernos cocidos',
+            '2 tortillas de maíz tibias',
+            '⅓ de aguacate Hass maduro y pizca de sal'
+        ],
+        items: [
+            { foodId: 'pollo', qty: 50, unit: 'g', label: 'pechuga de pollo asada', shortLabel: 'pollo', role: 'proteina', step: 20, min: 50, max: 130 },
+            { foodId: 'zanahoria', qty: 1, unit: 'pza', label: 'zanahorias peladas cocidas', labelSing: 'zanahoria pelada cocida', shortLabel: 'zanahoria', role: 'volumen', step: 0.5, min: 0.5, max: 1.5 },
+            { foodId: 'ejotes', qty: 0.5, unit: 'taza', label: 'ejotes tiernos cocidos', shortLabel: 'ejotes', role: 'volumen', step: 0.25, min: 0.25, max: 1 },
+            { foodId: 'tortilla', qty: 2, unit: 'pza', label: 'tortillas de maíz', labelSing: 'tortilla de maíz', shortLabel: 'tortillas', role: 'energia', step: 1, min: 1, max: 3 },
+            { foodId: 'aguacate', qty: 0.333, unit: 'pza', label: 'aguacate Hass maduro', shortLabel: 'aguacate', role: 'energia', step: 0.1667, min: 0.25, max: 0.5 },
+            { foodId: 'sal', qty: 1, unit: 'pizca', label: 'sal mínima', role: 'fijo' }
+        ],
+        steps: [
+            'Cuece al vapor las zanahorias peladas y los ejotes 10–12 minutos hasta que queden muy tiernos.',
+            'Asa la pechuga de pollo en sartén antiadherente tapado a fuego medio-bajo con pizca mínima de sal hasta que esté jugosa y bien cocida.',
+            'Sirve con las verduras tibias, rebanadas de aguacate y 2 tortillas de maíz tibias.'
+        ],
+        thermomix: {
+            time: '18 min en TM6',
+            summary: 'Pechuga jugosa y verduras al vapor en Varoma en un solo paso sin grasa.',
+            steps: [
+                'Pon 500 ml de agua en el vaso; coloca zanahoria y ejotes en el recipiente Varoma y la pechuga sazonada en la bandeja superior.',
+                'Cocina 18 min / Varoma / Vel 1 y sirve con aguacate y tortillas tibias.'
+            ]
+        }
+    },
+    m27: {
+        prepTime: '20 min',
+        difficulty: 'Muy fácil',
+        ingredients: [
+            '60 g de carne molida magra de pavo',
+            '½ taza de zanahoria pelada en cubitos',
+            '½ taza de calabacita pelada sin semillas en cubitos',
+            '2 tortillas de maíz tibias',
+            '⅓ de aguacate Hass maduro y pizca mínima de sal'
+        ],
+        items: [
+            { foodId: 'carne_pavo', qty: 60, unit: 'g', label: 'carne molida magra de pavo', shortLabel: 'pavo molido', role: 'proteina', step: 20, min: 60, max: 140 },
+            { foodId: 'zanahoria', qty: 0.5, unit: 'taza', label: 'zanahoria en cubitos', role: 'volumen', step: 0.25, min: 0.25, max: 1 },
+            { foodId: 'calabacita', qty: 0.5, unit: 'taza', label: 'calabacita pelada en cubitos', role: 'volumen', step: 0.25, min: 0.25, max: 1 },
+            { foodId: 'tortilla', qty: 2, unit: 'pza', label: 'tortillas de maíz', labelSing: 'tortilla de maíz', shortLabel: 'tortillas', role: 'energia', step: 1, min: 1, max: 3 },
+            { foodId: 'aguacate', qty: 0.333, unit: 'pza', label: 'aguacate Hass maduro', shortLabel: 'aguacate', role: 'energia', step: 0.1667, min: 0.25, max: 0.5 },
+            { foodId: 'sal', qty: 1, unit: 'pizca', label: 'sal mínima', role: 'fijo' }
+        ],
+        steps: [
+            'Cocina la carne molida de pavo en sartén antiadherente con 3 cdas de agua o caldo claro y pizca de sal, desmenuzando bien hasta que cambie de color.',
+            'Agrega la zanahoria y la calabacita en cubitos pequeños, tapa y cuece a fuego bajo 10–12 minutos hasta que las verduras estén muy suaves.',
+            'Sirve tibio con aguacate y 2 tortillas de maíz.'
+        ],
+        thermomix: {
+            time: '16 min en TM6',
+            summary: 'Picadillo suave de pavo con verduras en un solo vaso sin freír.',
+            steps: [
+                'Coloca el pavo molido, zanahoria, calabacita, 80 ml de agua y pizca de sal en el vaso.',
+                'Cocina 15 min / 100 °C / ↺ Giro inverso / Vel cuchara y sirve con aguacate y tortillas.'
+            ]
+        }
+    },
+    m28: {
+        prepTime: '16 min',
+        difficulty: 'Muy fácil',
+        ingredients: [
+            '50 g de pechuga de pollo en tiras',
+            '⅓ taza de calabacita pelada en tiritas',
+            '⅓ taza de chayote pelado en tiritas',
+            '1 cucharadita de aceite de oliva',
+            '2 tortillas de maíz tibias y pizca mínima de sal'
+        ],
+        items: [
+            { foodId: 'pollo', qty: 50, unit: 'g', label: 'pechuga de pollo en tiras', shortLabel: 'pollo', role: 'proteina', step: 20, min: 50, max: 130 },
+            { foodId: 'calabacita', qty: 0.5, unit: 'taza', label: 'calabacita pelada en tiras', role: 'volumen', step: 0.25, min: 0.25, max: 1 },
+            { foodId: 'chayote', qty: 0.5, unit: 'taza', label: 'chayote pelado en tiras', role: 'volumen', step: 0.25, min: 0.25, max: 1 },
+            { foodId: 'aceite_oliva', qty: 1, unit: 'cdita', label: 'aceite de oliva', role: 'energia', step: 0.5, min: 0.5, max: 1.5 },
+            { foodId: 'tortilla', qty: 2, unit: 'pza', label: 'tortillas de maíz', labelSing: 'tortilla de maíz', shortLabel: 'tortillas', role: 'energia', step: 1, min: 1, max: 3 },
+            { foodId: 'sal', qty: 1, unit: 'pizca', label: 'sal mínima', role: 'fijo' }
+        ],
+        steps: [
+            'Corta la calabacita pelada sin semillas y el chayote en tiritas finas (tipo rajas suaves sin chile).',
+            'Saltea suavemente en sartén tapado con 1 cdita de aceite de oliva y 2 cdas de agua durante 8 minutos.',
+            'Añade las tiras de pechuga de pollo con pizca de sal y cuece 6 minutos más hasta que el pollo esté jugoso; sirve con 2 tortillas tibias.'
+        ],
+        thermomix: {
+            time: '15 min en TM6',
+            summary: 'Tiritas de pollo y verduras al vapor tiernas sin irritantes.',
+            steps: [
+                'Coloca 400 ml de agua en el vaso y acomoda tiritas de pollo, calabacita y chayote en el Varoma.',
+                'Cocina 15 min / Varoma / Vel 1; rocía 1 cdita de aceite de oliva en crudo al servir con tortillas.'
+            ]
+        }
+    },
+    m29: {
+        prepTime: '22 min',
+        difficulty: 'Fácil',
+        ingredients: [
+            '50 g de bistec de res magra en tiras delgadas',
+            '½ taza de jitomate cocido, pelado, sin semillas y colado',
+            '1 taza de chayote pelado cocido',
+            '1 taza de betabel pelado cocido',
+            '2 tortillas de maíz y ⅓ de aguacate Hass'
+        ],
+        items: [
+            { foodId: 'res_magra', qty: 50, unit: 'g', label: 'bistec de res magra', shortLabel: 'res magra', role: 'proteina', step: 20, min: 50, max: 120 },
+            { foodId: 'jitomate', qty: 0.5, unit: 'taza', label: 'jitomate cocido colado', shortLabel: 'jitomate', role: 'volumen', step: 0.25, min: 0.25, max: 1 },
+            { foodId: 'chayote', qty: 1, unit: 'taza', label: 'chayote pelado cocido', role: 'volumen', step: 0.25, min: 0.5, max: 1.5 },
+            { foodId: 'betabel', qty: 1, unit: 'taza', label: 'betabel pelado cocido', role: 'volumen', step: 0.25, min: 0.5, max: 1.5 },
+            { foodId: 'tortilla', qty: 2, unit: 'pza', label: 'tortillas de maíz', labelSing: 'tortilla de maíz', shortLabel: 'tortillas', role: 'energia', step: 1, min: 1, max: 3 },
+            { foodId: 'aguacate', qty: 0.333, unit: 'pza', label: 'aguacate Hass maduro', shortLabel: 'aguacate', role: 'energia', step: 0.1667, min: 0.25, max: 0.5 }
+        ],
+        steps: [
+            'Hierve el jitomate, retira piel y semillas y licúalo con 3 cdas de agua (sin chile, ajo ni cebolla).',
+            'Cocina las tiras de res magra en sartén antiadherente a fuego medio-bajo y vierte la salsa tersa de jitomate para cocer 6 minutos tapado.',
+            'Acompaña con chayote y betabel cocidos al vapor, aguacate y 2 tortillas tibias (máximo 1 vez por semana; fuera de dieta estricta).'
+        ],
+        thermomix: {
+            time: '20 min en TM6',
+            summary: 'Salsa de tomate en el vaso y verduras en Varoma al mismo tiempo.',
+            steps: [
+                'Tritura el jitomate pelado con 150 ml de agua 20 seg / Vel 7; coloca chayote y betabel en Varoma y cocina 18 min / Varoma / Vel 1.',
+                'Mezcla la salsa caliente con el bistec sellado en sartén y sirve con tortillas y aguacate.'
+            ]
+        }
+    },
+    m30: {
+        prepTime: '18 min',
+        difficulty: 'Muy fácil',
+        ingredients: [
+            '80 g de filete de pescado blanco',
+            '½ taza de arroz blanco cocido',
+            '½ taza de betabel pelado cocido en cubos',
+            '1 cucharadita de aceite de oliva y pizca mínima de sal'
+        ],
+        items: [
+            { foodId: 'pescado', qty: 80, unit: 'g', label: 'filete de pescado blanco', shortLabel: 'pescado', role: 'proteina', step: 25, min: 80, max: 160 },
+            { foodId: 'arroz', qty: 0.5, unit: 'taza_cocido', label: 'arroz blanco cocido', shortLabel: 'arroz', role: 'energia', step: 0.25, min: 0.25, max: 1 },
+            { foodId: 'betabel', qty: 0.5, unit: 'taza', label: 'betabel pelado cocido', role: 'volumen', step: 0.25, min: 0.25, max: 1 },
+            { foodId: 'aceite_oliva', qty: 1, unit: 'cdita', label: 'aceite de oliva', role: 'energia', step: 0.5, min: 0.5, max: 1.5 },
+            { foodId: 'sal', qty: 1, unit: 'pizca', label: 'sal mínima', role: 'fijo' }
+        ],
+        steps: [
+            'Cuece el arroz blanco en agua sin grasa y el betabel pelado en cubitos hasta quedar tierno.',
+            'Cocina el filete de pescado al vapor 8–10 minutos con pizca mínima de sal hasta que se desmenuce fácil.',
+            'Sirve todo tibio y añade 1 cdita de aceite de oliva en crudo al final.'
+        ],
+        thermomix: {
+            time: '18 min en TM6',
+            summary: 'Arroz en cestillo, betabel en Varoma y pescado en bandeja superior en 1 solo ciclo.',
+            steps: [
+                'Pon 800 ml de agua en el vaso, arroz en el cestillo, betabel en el Varoma y pescado en la bandeja superior sobre papel húmedo.',
+                'Programa 18 min / Varoma / Vel 1; rocía aceite de oliva al servir.'
+            ]
+        }
+    },
+    c2_21: {
+        prepTime: '4 min',
+        difficulty: 'Muy fácil',
+        ingredients: [
+            '1 taza de melón chino maduro en cubos',
+            '9 mitades de nuez de Castilla'
+        ],
+        items: [
+            { foodId: 'melon', qty: 1, unit: 'taza', label: 'melón chino en cubos', shortLabel: 'melón', role: 'volumen', step: 0.25, min: 0.5, max: 1.25 },
+            { foodId: 'nuez', qty: 9, unit: 'mitad', label: 'nuez de Castilla', shortLabel: 'nueces', role: 'energia', step: 2, min: 5, max: 12 }
+        ],
+        steps: [
+            'Sirve 1 taza de melón maduro a temperatura ambiente (no helado) en cubos pequeños.',
+            'Acompaña con las 9 mitades de nuez bien masticadas (o picadas finamente en dieta estricta).'
+        ]
+    },
+    c2_22: {
+        prepTime: '3 min',
+        difficulty: 'Muy fácil',
+        ingredients: [
+            '½ plátano tabasco maduro en rodajas',
+            '9 mitades de nuez de Castilla'
+        ],
+        items: [
+            { foodId: 'platano', qty: 0.5, unit: 'pza', label: 'plátano tabasco maduro', shortLabel: 'plátano', role: 'energia', step: 0.25, min: 0.5, max: 0.75 },
+            { foodId: 'nuez', qty: 9, unit: 'mitad', label: 'nuez de Castilla', shortLabel: 'nueces', role: 'energia', step: 2, min: 5, max: 12 }
+        ],
+        steps: [
+            'Rebana ½ plátano maduro (porción cuidada para SOP) y sírvelo con las 9 mitades de nuez troceadas.',
+            'Combinar la fruta con la grasa saludable de la nuez mantiene estable tu energía toda la tarde.'
+        ]
+    },
+    c2_23: {
+        prepTime: '10 min',
+        difficulty: 'Muy fácil',
+        ingredients: [
+            '1 manzana pelada en gajos',
+            '1 pizca de canela molida',
+            '6 mitades de nuez de Castilla picadas'
+        ],
+        items: [
+            { foodId: 'manzana', qty: 1, unit: 'pza', label: 'manzana pelada asada', shortLabel: 'manzana', role: 'volumen', step: 0.5, min: 0.5, max: 1.5 },
+            { foodId: 'canela', qty: 1, unit: 'pizca', label: 'canela molida', role: 'fijo' },
+            { foodId: 'nuez', qty: 6, unit: 'mitad', label: 'nuez de Castilla', shortLabel: 'nueces', role: 'energia', step: 2, min: 4, max: 10 }
+        ],
+        steps: [
+            'Pela la manzana, córtala en gajos y ásala tapada en refractario (3 min en microondas o 8 min en olla con 3 cdas de agua y canela).',
+            'Espolvorea las 6 mitades de nuez picadas por encima y disfruta tibia.'
+        ],
+        thermomix: {
+            time: '8 min en TM6',
+            summary: 'Manzana tibia con canela en el vaso y nuez troceada sin esfuerzo.',
+            steps: [
+                'Pica la nuez 2 seg / Vel 4 y reserva.',
+                'Cuece los gajos de manzana con 3 cdas de agua y canela 7 min / 100 °C / ↺ Giro inverso / Vel cuchara.'
+            ]
+        }
+    },
+    c2_24: {
+        prepTime: '5 min',
+        difficulty: 'Muy fácil',
+        ingredients: [
+            '2 rebanadas de pechuga de pavo natural baja en sodio',
+            '2 cucharadas de queso cottage bajo en grasa',
+            '2 cucharadas de aguacate maduro'
+        ],
+        items: [
+            { foodId: 'jamon_pavo', qty: 2, unit: 'rebanada', label: 'pechuga de pavo natural baja en sodio', shortLabel: 'pavo', role: 'proteina', step: 1, min: 2, max: 4 },
+            { foodId: 'queso_cottage', qty: 2, unit: 'cda', label: 'queso cottage bajo en grasa', shortLabel: 'cottage', role: 'proteina', step: 1, min: 2, max: 5 },
+            { foodId: 'aguacate', qty: 2, unit: 'cda', label: 'aguacate maduro', shortLabel: 'aguacate', role: 'energia', step: 1, min: 1, max: 3 }
+        ],
+        steps: [
+            'Extiende las 2 rebanadas de pechuga de pavo natural baja en sodio.',
+            'Coloca 1 cda de queso cottage y 1 cda de aguacate en cada una, enrolla con cuidado y disfruta.'
+        ]
+    },
+    n22: {
+        prepTime: '12 min',
+        difficulty: 'Muy fácil',
+        ingredients: [
+            '½ taza de chayote pelado cocido en cubos',
+            '3 cucharadas de queso cottage bajo en grasa',
+            '⅓ de aguacate Hass maduro',
+            '1 tortilla de maíz tibia y pizca mínima de sal'
+        ],
+        items: [
+            { foodId: 'chayote', qty: 0.5, unit: 'taza', label: 'chayote pelado cocido', shortLabel: 'chayote', role: 'volumen', step: 0.25, min: 0.25, max: 1 },
+            { foodId: 'queso_cottage', qty: 3, unit: 'cda', label: 'queso cottage bajo en grasa', shortLabel: 'cottage', role: 'proteina', step: 1, min: 2, max: 6 },
+            { foodId: 'aguacate', qty: 0.333, unit: 'pza', label: 'aguacate Hass maduro', shortLabel: 'aguacate', role: 'energia', step: 0.1667, min: 0.25, max: 0.5 },
+            { foodId: 'tortilla', qty: 1, unit: 'pza', label: 'tortillas de maíz', labelSing: 'tortilla de maíz', shortLabel: 'tortilla', role: 'energia', step: 1, min: 1, max: 2 },
+            { foodId: 'sal', qty: 1, unit: 'pizca', label: 'sal mínima', role: 'fijo' }
+        ],
+        steps: [
+            'Cuece el chayote pelado en cubitos al vapor o en agua 8–10 minutos hasta que esté muy tierno.',
+            'Sirve los chayotes tibios con el queso cottage, rebanadas de aguacate y 1 tortilla de maíz tibia.'
+        ],
+        thermomix: {
+            time: '12 min en TM6',
+            summary: 'Chayotes al vapor en Varoma súper tiernos para una cena ligera.',
+            steps: [
+                'Coloca 400 ml de agua en el vaso y los cubitos de chayote en el Varoma; programa 12 min / Varoma / Vel 1.',
+                'Sirve tibios con queso cottage, aguacate y tortilla.'
+            ]
+        }
+    },
+    n23: {
+        prepTime: '14 min',
+        difficulty: 'Muy fácil',
+        ingredients: [
+            '25 g de pechuga de pollo cocida y deshebrada',
+            '1 tostada de maíz horneada (o tortilla tostada al comal)',
+            '½ taza de setas frescas bien cocidas',
+            '1 cucharada de aguacate maduro y pizca mínima de sal'
+        ],
+        items: [
+            { foodId: 'pollo', qty: 25, unit: 'g', label: 'pechuga de pollo deshebrada', shortLabel: 'pollo', role: 'proteina', step: 20, min: 25, max: 90 },
+            { foodId: 'tostadas_horneadas', qty: 1, unit: 'pza', label: 'tostadas horneadas', labelSing: 'tostada horneada', shortLabel: 'tostada', role: 'energia', step: 1, min: 1, max: 2 },
+            { foodId: 'setas', qty: 0.5, unit: 'taza', label: 'setas frescas bien cocidas', shortLabel: 'setas', role: 'volumen', step: 0.25, min: 0.25, max: 1 },
+            { foodId: 'aguacate', qty: 1, unit: 'cda', label: 'aguacate maduro', shortLabel: 'aguacate', role: 'energia', step: 1, min: 1, max: 3 },
+            { foodId: 'sal', qty: 1, unit: 'pizca', label: 'sal mínima', role: 'fijo' }
+        ],
+        steps: [
+            'Cocina las setas picadas 5 minutos en sartén antiadherente tapado con 2 cdas de agua (sin aceite) hasta ablandar.',
+            'Unta la tostada horneada con el aguacate machacado, agrega el pollo deshebrado tibio y corona con las setas suaves.'
+        ],
+        thermomix: {
+            time: '10 min en TM6',
+            summary: 'Deshebra el pollo en 4 segundos y cuece las setas al vapor sin grasa.',
+            steps: [
+                'Si el pollo está en pieza cocida, deshebra 4 seg / ↺ Giro inverso / Vel 4 y reserva.',
+                'Cuece las setas en Varoma 8 min / Varoma / Vel 1 con 300 ml de agua; arma tu tostada.'
+            ]
+        }
+    },
+    n24: {
+        prepTime: '12 min',
+        difficulty: 'Muy fácil',
+        ingredients: [
+            '1 tostada de maíz horneada',
+            '40 g de queso panela deslactosado',
+            '⅓ de aguacate Hass maduro',
+            '½ taza de chayote pelado cocido'
+        ],
+        items: [
+            { foodId: 'tostadas_horneadas', qty: 1, unit: 'pza', label: 'tostadas horneadas', labelSing: 'tostada horneada', shortLabel: 'tostada', role: 'energia', step: 1, min: 1, max: 2 },
+            { foodId: 'panela', qty: 40, unit: 'g', label: 'queso panela deslactosado', shortLabel: 'panela', role: 'proteina', step: 20, min: 40, max: 80 },
+            { foodId: 'aguacate', qty: 0.333, unit: 'pza', label: 'aguacate Hass maduro', shortLabel: 'aguacate', role: 'energia', step: 0.1667, min: 0.25, max: 0.5 },
+            { foodId: 'chayote', qty: 0.5, unit: 'taza', label: 'chayote pelado cocido', shortLabel: 'chayote', role: 'volumen', step: 0.25, min: 0.25, max: 1 }
+        ],
+        steps: [
+            'Cuece el chayote pelado en cubitos 8–10 minutos hasta que quede tierno.',
+            'Unta el aguacate sobre la tostada horneada, coloca láminas de queso panela y acompaña con el chayote tibio.'
+        ],
+        thermomix: {
+            time: '10 min en TM6',
+            summary: 'Chayote al vapor en Varoma mientras armas tu tostada.',
+            steps: [
+                'Pon 400 ml de agua en el vaso y el chayote pelado en el Varoma; programa 10 min / Varoma / Vel 1.',
+                'Sirve el chayote tibio junto con tu tostada de aguacate y panela.'
+            ]
+        }
+    },
+    n25: {
+        prepTime: '10 min',
+        difficulty: 'Muy fácil',
+        ingredients: [
+            '1 rebanada de pan integral suave tostado',
+            '2 rebanadas de pechuga de pavo natural baja en sodio',
+            '1 cucharada de aguacate maduro (o 1 cdita de mayonesa light)',
+            '½ taza de calabacita pelada cocida en tiras (sin cebolla ni lechuga cruda)'
+        ],
+        items: [
+            { foodId: 'pan_integral', qty: 1, unit: 'rebanada', label: 'pan integral suave tostado', shortLabel: 'pan integral', role: 'energia', step: 1, min: 1, max: 2 },
+            { foodId: 'jamon_pavo', qty: 2, unit: 'rebanada', label: 'pechuga de pavo natural baja en sodio', shortLabel: 'pavo', role: 'proteina', step: 1, min: 2, max: 4 },
+            { foodId: 'aguacate', qty: 1, unit: 'cda', label: 'aguacate maduro', shortLabel: 'aguacate', role: 'energia', step: 1, min: 1, max: 2 },
+            { foodId: 'calabacita', qty: 0.5, unit: 'taza', label: 'calabacita pelada cocida en tiras', shortLabel: 'calabacita', role: 'volumen', step: 0.25, min: 0.25, max: 1 }
+        ],
+        steps: [
+            'Tuesta ligeramente la rebanada de pan integral y pártela por la mitad para armar medio sándwich.',
+            'Unta el aguacate maduro, coloca las 2 rebanadas de pechuga de pavo y acompaña con tiras de calabacita cocida al vapor.'
+        ],
+        thermomix: {
+            time: '8 min en TM6',
+            summary: 'Tiras tiernas de calabacita al vapor en Varoma para acompañar tu sándwich.',
+            steps: [
+                'Cuece la calabacita pelada en tiras en el Varoma 8 min / Varoma / Vel 1 con 300 ml de agua en el vaso.',
+                'Arma el medio sándwich tostado con aguacate y pavo y sirve todo tibio.'
+            ]
+        }
+    },
+    n26: {
+        prepTime: '16 min',
+        difficulty: 'Muy fácil',
+        ingredients: [
+            '⅓ taza de pasta blanca cocida (espagueti)',
+            '20 g de carne molida magra de pavo (o pollo picado fino)',
+            '20 g de queso panela rallado o en cubitos pequeños',
+            '1 cucharadita de aceite de oliva y pizca mínima de sal'
+        ],
+        items: [
+            { foodId: 'pasta', qty: 0.333, unit: 'taza_cocido', label: 'pasta cocida (espagueti)', shortLabel: 'pasta', role: 'energia', step: 0.25, min: 0.333, max: 1 },
+            { foodId: 'carne_pavo', qty: 20, unit: 'g', label: 'pavo o pollo molido magro', shortLabel: 'pavo molido', role: 'proteina', step: 20, min: 20, max: 80 },
+            { foodId: 'panela', qty: 20, unit: 'g', label: 'queso panela deslactosado', shortLabel: 'panela', role: 'proteina', step: 20, min: 20, max: 60 },
+            { foodId: 'aceite_oliva', qty: 1, unit: 'cdita', label: 'aceite de oliva', role: 'energia', step: 0.5, min: 0.5, max: 1.5 },
+            { foodId: 'sal', qty: 1, unit: 'pizca', label: 'sal mínima', role: 'fijo' }
+        ],
+        steps: [
+            'Cuece el espagueti en agua con pizca mínima de sal hasta que quede suave y escúrrelo bien.',
+            'Cocina aparte el pavo molido en sartén antiadherente con 2 cdas de agua hasta cocer completamente.',
+            'Mezcla la pasta tibia con 1 cdita de aceite de oliva, el pavo molido y el queso panela desmenuzado.'
+        ],
+        thermomix: {
+            time: '15 min en TM6',
+            summary: 'Pasta suave en el vaso mientras el pavo molido se cuece al vapor en el cestillo.',
+            steps: [
+                'Hierve 700 ml de agua 6 min / 100 °C / Vel 1; añade la pasta y cuece 9 min / 100 °C / ↺ Giro inverso / Vel cuchara.',
+                'Escurre la pasta y mezcla en caliente con el pavo cocido, 1 cdita de aceite de oliva y queso panela.'
+            ]
+        }
     }
 };
 
