@@ -15,6 +15,7 @@ const App = {
         if (window.Perfil) Perfil.init();
         if (window.PlanComidas) PlanComidas.init();
         if (window.RegistroCompras) RegistroCompras.init();
+        if (window.PlaneadorSemanal) PlaneadorSemanal.init();
         if (window.Diario) Diario.init();
         if (window.Hidratacion) Hidratacion.init();
         if (window.Horarios) Horarios.init();

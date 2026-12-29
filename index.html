@@ -21,7 +21,7 @@
         (function () {
             var validos = ['jardin', 'actual'];
             var tema = null;
-            try { tema = new URLSearchParams(location.search).get('tema'); } catch (e) {}
+            try { tema = new URLSearchParams(location.search).get('tema'); } catch (e) { }
             if (validos.indexOf(tema) === -1) {
                 try { tema = JSON.parse(localStorage.getItem('tema_visual')); } catch (e) { tema = null; }
             }
@@ -35,7 +35,9 @@
     <!-- Google Fonts: Inter + Fraunces (Jardín Sereno) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
 
     <script>
         // Paleta sage dinámica: cada tema re-mapea --sage-* y la opacidad (/80, /70…) sigue funcionando
@@ -90,7 +92,8 @@
             class="hidden bg-emerald-700 text-white px-4 py-2.5 text-xs sm:text-sm font-medium flex items-center justify-between gap-3 shadow-md">
             <div class="flex items-center gap-2 min-w-0">
                 <span class="text-base" aria-hidden="true">📲</span>
-                <span class="truncate">Estás viendo el plan en Google Sites. Ábrelo directo para guardar como App.</span>
+                <span class="truncate">Estás viendo el plan en Google Sites. Ábrelo directo para guardar como
+                    App.</span>
             </div>
             <button type="button" onclick="App.openStandalone()"
                 class="shrink-0 bg-white text-emerald-900 px-3 py-2 min-h-[36px] rounded-xl font-bold text-xs hover:bg-emerald-50 transition shadow-sm">
@@ -122,7 +125,8 @@
                         title="Buscar actualizaciones y resincronizar app"
                         aria-label="Resincronizar y buscar actualizaciones"
                         class="flex items-center justify-center gap-1.5 min-h-[44px] min-w-[44px] sm:px-3 bg-sage-50 hover:bg-sage-100 border border-sage-200 text-sage-800 rounded-xl text-xs font-semibold transition active:scale-95 shadow-sm">
-                        <span id="resync-icon" aria-hidden="true" class="inline-block transition-transform duration-500">🔄</span>
+                        <span id="resync-icon" aria-hidden="true"
+                            class="inline-block transition-transform duration-500">🔄</span>
                         <span class="hidden sm:inline">Resincronizar</span>
                     </button>
 
@@ -224,10 +228,12 @@
                     <button type="button" onclick="PlanComidas.switchSubTab('semanal')" id="plan-subtab-semanal"
                         class="plan-subtab-btn w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-2xl text-left transition bg-sage-600 text-white shadow-sm">
                         <div class="flex items-center gap-3 min-w-0">
-                            <span class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center text-lg shrink-0">📅</span>
+                            <span
+                                class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center text-lg shrink-0">📅</span>
                             <div class="min-w-0">
                                 <span class="text-sm font-bold block leading-tight">Rotación Semanal</span>
-                                <span class="plan-subtab-desc text-xs text-sage-100 block truncate">Transición a dieta regular y etapa blanda</span>
+                                <span class="plan-subtab-desc text-xs text-sage-100 block truncate">Transición a dieta
+                                    regular y etapa blanda</span>
                             </div>
                         </div>
                         <span id="plan-subtab-check-semanal" class="text-sm font-bold shrink-0">✓</span>
@@ -236,10 +242,12 @@
                     <button type="button" onclick="PlanComidas.switchSubTab('metas')" id="plan-subtab-metas"
                         class="plan-subtab-btn w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-2xl text-left transition hover:bg-sage-50 text-slate-800">
                         <div class="flex items-center gap-3 min-w-0">
-                            <span class="w-9 h-9 rounded-xl bg-teal-100/80 flex items-center justify-center text-lg shrink-0">✨</span>
+                            <span
+                                class="w-9 h-9 rounded-xl bg-teal-100/80 flex items-center justify-center text-lg shrink-0">✨</span>
                             <div class="min-w-0">
                                 <span class="text-sm font-semibold block leading-tight">Mis Metas y Salud</span>
-                                <span class="plan-subtab-desc text-xs text-slate-500 block truncate">Energía, proteína, agua y recomendaciones</span>
+                                <span class="plan-subtab-desc text-xs text-slate-500 block truncate">Energía, proteína,
+                                    agua y recomendaciones</span>
                             </div>
                         </div>
                         <span id="plan-subtab-check-metas" class="hidden text-sm font-bold shrink-0">✓</span>
@@ -248,10 +256,12 @@
                     <button type="button" onclick="PlanComidas.switchSubTab('opciones')" id="plan-subtab-opciones"
                         class="plan-subtab-btn w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-2xl text-left transition hover:bg-sage-50 text-slate-800">
                         <div class="flex items-center gap-3 min-w-0">
-                            <span class="w-9 h-9 rounded-xl bg-sage-100/80 flex items-center justify-center text-lg shrink-0">🍽️</span>
+                            <span
+                                class="w-9 h-9 rounded-xl bg-sage-100/80 flex items-center justify-center text-lg shrink-0">🍽️</span>
                             <div class="min-w-0">
                                 <span class="text-sm font-semibold block leading-tight">Catálogo</span>
-                                <span class="plan-subtab-desc text-xs text-slate-500 block truncate">133 recetas (nutrióloga + blandas + transición)</span>
+                                <span class="plan-subtab-desc text-xs text-slate-500 block truncate">133 recetas
+                                    (nutrióloga + blandas + transición)</span>
                             </div>
                         </div>
                         <span id="plan-subtab-check-opciones" class="hidden text-sm font-bold shrink-0">✓</span>
@@ -260,14 +270,16 @@
                     <button type="button" onclick="PlanComidas.switchSubTab('alacena')" id="plan-subtab-alacena"
                         class="plan-subtab-btn w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-2xl text-left transition hover:bg-sage-50 text-slate-800">
                         <div class="flex items-center gap-3 min-w-0">
-                            <span class="w-9 h-9 rounded-xl bg-emerald-100/80 flex items-center justify-center text-lg shrink-0">🗄️</span>
+                            <span
+                                class="w-9 h-9 rounded-xl bg-emerald-100/80 flex items-center justify-center text-lg shrink-0">🗄️</span>
                             <div class="min-w-0">
                                 <div class="flex items-center gap-2">
                                     <span class="text-sm font-semibold leading-tight">Mi Alacena</span>
                                     <span id="plan-menu-alacena-badge"
                                         class="hidden text-xs font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">0</span>
                                 </div>
-                                <span class="plan-subtab-desc text-xs text-slate-500 block truncate">Registra lo que tienes y ajusta platillos</span>
+                                <span class="plan-subtab-desc text-xs text-slate-500 block truncate">Registra lo que
+                                    tienes y ajusta platillos</span>
                             </div>
                         </div>
                         <span id="plan-subtab-check-alacena" class="hidden text-sm font-bold shrink-0">✓</span>
@@ -276,10 +288,12 @@
                     <button type="button" onclick="PlanComidas.switchSubTab('compras')" id="plan-subtab-compras"
                         class="plan-subtab-btn w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-2xl text-left transition hover:bg-sage-50 text-slate-800">
                         <div class="flex items-center gap-3 min-w-0">
-                            <span class="w-9 h-9 rounded-xl bg-amber-100/80 flex items-center justify-center text-lg shrink-0">🛒</span>
+                            <span
+                                class="w-9 h-9 rounded-xl bg-amber-100/80 flex items-center justify-center text-lg shrink-0">🛒</span>
                             <div class="min-w-0">
                                 <span class="text-sm font-semibold block leading-tight">Lista del Súper</span>
-                                <span class="plan-subtab-desc text-xs text-slate-500 block truncate">Cantidades y presupuesto (1 o 2 semanas)</span>
+                                <span class="plan-subtab-desc text-xs text-slate-500 block truncate">Cantidades y
+                                    presupuesto (1 o 2 semanas)</span>
                             </div>
                         </div>
                         <span id="plan-subtab-check-compras" class="hidden text-sm font-bold shrink-0">✓</span>
@@ -288,14 +302,16 @@
                     <button type="button" onclick="PlanComidas.switchSubTab('registro')" id="plan-subtab-registro"
                         class="plan-subtab-btn w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-2xl text-left transition hover:bg-sage-50 text-slate-800">
                         <div class="flex items-center gap-3 min-w-0">
-                            <span class="w-9 h-9 rounded-xl bg-teal-100/80 flex items-center justify-center text-lg shrink-0">🧾</span>
+                            <span
+                                class="w-9 h-9 rounded-xl bg-teal-100/80 flex items-center justify-center text-lg shrink-0">🧾</span>
                             <div class="min-w-0">
                                 <div class="flex items-center gap-2">
                                     <span class="text-sm font-semibold leading-tight">Registro de Compras</span>
                                     <span id="plan-menu-registro-badge"
                                         class="hidden text-xs font-bold bg-teal-100 text-teal-800 px-2 py-0.5 rounded-full">0</span>
                                 </div>
-                                <span class="plan-subtab-desc text-xs text-slate-500 block truncate">Cantidades, gastos reales y caducidad</span>
+                                <span class="plan-subtab-desc text-xs text-slate-500 block truncate">Cantidades, gastos
+                                    reales y caducidad</span>
                             </div>
                         </div>
                         <span id="plan-subtab-check-registro" class="hidden text-sm font-bold shrink-0">✓</span>
@@ -304,10 +320,12 @@
                     <button type="button" onclick="PlanComidas.switchSubTab('utensilios')" id="plan-subtab-utensilios"
                         class="plan-subtab-btn w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-2xl text-left transition hover:bg-sage-50 text-slate-800">
                         <div class="flex items-center gap-3 min-w-0">
-                            <span class="w-9 h-9 rounded-xl bg-sky-100/80 flex items-center justify-center text-lg shrink-0">🍳</span>
+                            <span
+                                class="w-9 h-9 rounded-xl bg-sky-100/80 flex items-center justify-center text-lg shrink-0">🍳</span>
                             <div class="min-w-0">
                                 <span class="text-sm font-semibold block leading-tight">Utensilios</span>
-                                <span class="plan-subtab-desc text-xs text-slate-500 block truncate">Thermomix TM6 y herramientas de cocina suave</span>
+                                <span class="plan-subtab-desc text-xs text-slate-500 block truncate">Thermomix TM6 y
+                                    herramientas de cocina suave</span>
                             </div>
                         </div>
                         <span id="plan-subtab-check-utensilios" class="hidden text-sm font-bold shrink-0">✓</span>
@@ -316,10 +334,12 @@
                     <button type="button" onclick="PlanComidas.switchSubTab('guia')" id="plan-subtab-guia"
                         class="plan-subtab-btn w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-2xl text-left transition hover:bg-sage-50 text-slate-800">
                         <div class="flex items-center gap-3 min-w-0">
-                            <span class="w-9 h-9 rounded-xl bg-indigo-100/80 flex items-center justify-center text-lg shrink-0">📋</span>
+                            <span
+                                class="w-9 h-9 rounded-xl bg-indigo-100/80 flex items-center justify-center text-lg shrink-0">📋</span>
                             <div class="min-w-0">
                                 <span class="text-sm font-semibold block leading-tight">Consejos</span>
-                                <span class="plan-subtab-desc text-xs text-slate-500 block truncate">Reglas de oro y alimentos a pausar</span>
+                                <span class="plan-subtab-desc text-xs text-slate-500 block truncate">Reglas de oro y
+                                    alimentos a pausar</span>
                             </div>
                         </div>
                         <span id="plan-subtab-check-guia" class="hidden text-sm font-bold shrink-0">✓</span>
@@ -329,121 +349,158 @@
 
             <!-- SUBVISTA 1.1: ROTACIÓN SEMANAL (2 SEMANAS / 14 DÍAS) -->
             <div id="plan-view-semanal" class="space-y-4">
-                <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-sage-200/80 space-y-4">
-                    <!-- Selector de Etapa (Plan Actual vs Transición vs Dieta Blanda) -->
-                    <div class="bg-teal-50/80 p-1.5 rounded-2xl border border-teal-200/80 flex flex-col sm:flex-row gap-1.5 no-print">
-                        <button type="button" id="stage-btn-nutriologa" onclick="PlanComidas.setPlanStage('nutriologa')"
-                            class="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition text-slate-700 hover:bg-white/70 text-center">
-                            🩺 Mi Plan Actual
-                        </button>
-                        <button type="button" id="stage-btn-transicion" onclick="PlanComidas.setPlanStage('transicion')"
-                            class="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition bg-teal-700 text-white shadow-sm text-center">
-                            🌱 Transición (Sem. 3–4)
-                        </button>
-                        <button type="button" id="stage-btn-blanda" onclick="PlanComidas.setPlanStage('blanda')"
-                            class="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition text-slate-700 hover:bg-white/70 text-center">
-                            🥣 Dieta Blanda (Sem. 1–2)
-                        </button>
+                <!-- Banner de planeación (solo visible los domingos o hasta posponer/planear) -->
+                <div id="sunday-planner-banner" class="hidden no-print"></div>
+                <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-sage-200/80 space-y-3.5">
+                    <!-- Fila compacta superior -->
+                    <div class="flex items-start sm:items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <h2 id="plan-stage-title" class="text-base sm:text-lg font-bold text-slate-900 leading-snug">
+                                Menú de Transición a Dieta Regular (14 Días)
+                            </h2>
+                            <div id="plan-controls-status-chips" class="flex flex-wrap items-center gap-1.5 mt-1.5"></div>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0 no-print">
+                            <button type="button" onclick="PlaneadorSemanal.openWizard()"
+                                class="px-3 py-2 min-h-[40px] rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold shadow-sm transition flex items-center gap-1"
+                                title="Abrir planeador semanal anti-desperdicio">
+                                <span aria-hidden="true">✨</span>
+                                <span>Planear</span>
+                            </button>
+                            <button type="button" id="plan-controls-toggle-btn"
+                                onclick="PlanComidas.togglePlanControls()"
+                                aria-expanded="false" aria-controls="plan-controls-drawer"
+                                class="px-3 py-2 min-h-[40px] rounded-xl bg-sage-50 hover:bg-sage-100 text-sage-900 border border-sage-200 text-xs font-semibold transition flex items-center gap-1">
+                                <span id="plan-controls-toggle-icon" aria-hidden="true">⚙️</span>
+                                <span id="plan-controls-toggle-label">Opciones</span>
+                            </button>
+                        </div>
                     </div>
 
-                    <!-- Guía de etapa de transición -->
-                    <div id="transition-stage-banner"
-                        class="bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-200/80 rounded-2xl px-3.5 py-3 text-xs text-emerald-950 flex items-start gap-2.5 no-print">
-                        <span class="text-lg shrink-0" aria-hidden="true">🌱</span>
-                        <p class="leading-relaxed">
-                            <strong>Etapa de reintroducción gradual:</strong> suma alimentos nuevos poco a poco (1 novedad por comida) cuando tu médico lo indique y anota en el <strong>Diario</strong> cómo te sienta. Si estás con gastritis aguda, usa <strong>🩺 Mi Plan Actual</strong> con <strong>Dieta estricta</strong>.
+                    <!-- Panel colapsable de opciones avanzadas (etapa, alacena, dieta estricta, acciones) -->
+                    <div id="plan-controls-drawer" class="hidden space-y-3 pt-3 border-t border-sage-100 no-print">
+                        <p id="plan-stage-subtitle" class="text-xs text-slate-500">
+                            46 recetas de reintroducción gradual combinadas con tu base suave (133 en total).
                         </p>
-                    </div>
 
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <div>
-                            <h2 id="plan-stage-title" class="text-base sm:text-lg font-bold text-slate-900">Menú de Transición a Dieta Regular (14 Días)</h2>
-                            <p id="plan-stage-subtitle" class="text-xs text-slate-500">
-                                46 recetas nuevas de reintroducción gradual combinadas con tu base suave (110 en total).
+                        <!-- Selector de Etapa (Plan Actual vs Transición vs Dieta Blanda) -->
+                        <div
+                            class="bg-teal-50/80 p-1.5 rounded-2xl border border-teal-200/80 flex flex-col sm:flex-row gap-1.5">
+                            <button type="button" id="stage-btn-nutriologa" onclick="PlanComidas.setPlanStage('nutriologa')"
+                                class="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition text-slate-700 hover:bg-white/70 text-center">
+                                🩺 Mi Plan Actual
+                            </button>
+                            <button type="button" id="stage-btn-transicion" onclick="PlanComidas.setPlanStage('transicion')"
+                                class="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition bg-teal-700 text-white shadow-sm text-center">
+                                🌱 Transición (Sem. 3–4)
+                            </button>
+                            <button type="button" id="stage-btn-blanda" onclick="PlanComidas.setPlanStage('blanda')"
+                                class="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition text-slate-700 hover:bg-white/70 text-center">
+                                🥣 Dieta Blanda (Sem. 1–2)
+                            </button>
+                        </div>
+
+                        <!-- Guía de etapa de transición -->
+                        <div id="transition-stage-banner"
+                            class="bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-200/80 rounded-2xl px-3.5 py-3 text-xs text-emerald-950 flex items-start gap-2.5">
+                            <span class="text-lg shrink-0" aria-hidden="true">🌱</span>
+                            <p class="leading-relaxed">
+                                <strong>Etapa de reintroducción gradual:</strong> suma alimentos nuevos poco a poco (1
+                                novedad por comida) cuando tu médico lo indique y anota en el <strong>Diario</strong> cómo
+                                te sienta. Si estás con gastritis aguda, usa <strong>🩺 Mi Plan Actual</strong> con
+                                <strong>Dieta estricta</strong>.
                             </p>
                         </div>
-                        <div class="flex flex-wrap items-center gap-2 no-print">
+
+                        <!-- Acciones rápidas del día -->
+                        <div class="flex flex-wrap items-center gap-2">
                             <button type="button" onclick="PlanComidas.adjustCurrentDayToPantry()"
-                                class="px-3.5 py-2.5 min-h-[44px] rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5"
+                                class="px-3.5 py-2.5 min-h-[42px] rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5"
                                 title="Ajustar los 5 platillos del día a lo que tienes en Mi Alacena">
                                 <span aria-hidden="true">🗄️</span> Ajustar a alacena
                             </button>
                             <button type="button" onclick="PlanComidas.randomizeCurrentDay()"
-                                class="px-3.5 py-2.5 min-h-[44px] rounded-xl bg-sage-100 hover:bg-sage-200 text-sage-800 text-xs font-semibold transition flex items-center gap-1.5">
+                                class="px-3.5 py-2.5 min-h-[42px] rounded-xl bg-sage-100 hover:bg-sage-200 text-sage-800 text-xs font-semibold transition flex items-center gap-1.5">
                                 <span aria-hidden="true">🎲</span> Combinar
                             </button>
                             <button type="button" onclick="window.print()"
-                                class="px-3.5 py-2.5 min-h-[44px] rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition flex items-center gap-1.5">
+                                class="px-3.5 py-2.5 min-h-[42px] rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition flex items-center gap-1.5">
                                 <span aria-hidden="true">🖨️</span> Imprimir
                             </button>
                         </div>
-                    </div>
 
-                    <!-- Barra de Modo Alacena -->
-                    <div
-                        class="bg-emerald-50/70 border border-emerald-200/80 rounded-2xl px-3.5 py-3 flex flex-wrap items-center justify-between gap-2.5 no-print">
-                        <div class="flex items-center gap-2.5">
-                            <button id="pantry-mode-toggle" type="button" role="switch" aria-checked="false"
-                                aria-label="Priorizar platillos con ingredientes de mi alacena"
-                                onclick="PlanComidas.togglePantryMode()"
-                                class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-emerald-200 transition-colors duration-200 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
-                                title="Priorizar platillos con los ingredientes de tu Alacena">
-                                <span id="pantry-mode-knob"
-                                    class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out translate-x-0"></span>
-                            </button>
-                            <div class="text-xs">
-                                <span class="font-bold text-emerald-950">Priorizar mi alacena</span>
-                                <span class="text-emerald-800/80 hidden sm:inline"> · Rotar y combinar usarán lo que tienes en casa</span>
+                        <!-- Barra de Modo Alacena -->
+                        <div
+                            class="bg-emerald-50/70 border border-emerald-200/80 rounded-2xl px-3.5 py-3 flex flex-wrap items-center justify-between gap-2.5">
+                            <div class="flex items-center gap-2.5">
+                                <button id="pantry-mode-toggle" type="button" role="switch" aria-checked="false"
+                                    aria-label="Priorizar platillos con ingredientes de mi alacena"
+                                    onclick="PlanComidas.togglePantryMode()"
+                                    class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-emerald-200 transition-colors duration-200 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
+                                    title="Priorizar platillos con los ingredientes de tu Alacena">
+                                    <span id="pantry-mode-knob"
+                                        class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out translate-x-0"></span>
+                                </button>
+                                <div class="text-xs">
+                                    <span class="font-bold text-emerald-950">Priorizar mi alacena</span>
+                                    <span class="text-emerald-800/80 hidden sm:inline"> · Rotar y combinar usarán lo que
+                                        tienes en casa</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="PlanComidas.adjustWeekToPantry()"
+                                    class="px-3 py-2 min-h-[38px] rounded-xl bg-white hover:bg-emerald-100/70 text-emerald-800 border border-emerald-200 text-xs font-semibold transition">
+                                    ✨ Ajustar semana
+                                </button>
+                                <button type="button" onclick="PlanComidas.switchSubTab('alacena')"
+                                    class="px-3 py-2 min-h-[38px] rounded-xl bg-white hover:bg-sage-50 text-slate-700 border border-slate-200 text-xs font-semibold transition">
+                                    🗄️ Editar alacena
+                                </button>
                             </div>
                         </div>
-                        <div class="flex items-center gap-2">
-                            <button type="button" onclick="PlanComidas.adjustWeekToPantry()"
-                                class="px-3 py-2 min-h-[40px] rounded-xl bg-white hover:bg-emerald-100/70 text-emerald-800 border border-emerald-200 text-xs font-semibold transition">
-                                ✨ Ajustar semana
-                            </button>
-                            <button type="button" onclick="PlanComidas.switchSubTab('alacena')"
-                                class="px-3 py-2 min-h-[40px] rounded-xl bg-white hover:bg-sage-50 text-slate-700 border border-slate-200 text-xs font-semibold transition">
-                                🗄️ Editar alacena
-                            </button>
+
+                        <!-- Banner informativo cuando Modo Alacena está activo -->
+                        <div id="pantry-mode-banner"
+                            class="hidden bg-emerald-100/80 border border-emerald-300/80 text-emerald-950 rounded-2xl px-3.5 py-2.5 text-xs flex items-center justify-between gap-2">
+                            <span>
+                                🗄️ <strong>Modo Alacena activo:</strong> tienes <strong id="pantry-banner-count">0</strong>
+                                ingredientes registrados (<strong id="pantry-banner-ready">0</strong> recetas listas al
+                                100%).
+                            </span>
                         </div>
-                    </div>
 
-                    <!-- Banner informativo cuando Modo Alacena está activo -->
-                    <div id="pantry-mode-banner"
-                        class="hidden bg-emerald-100/80 border border-emerald-300/80 text-emerald-950 rounded-2xl px-3.5 py-2.5 text-xs flex items-center justify-between gap-2 no-print">
-                        <span>
-                            🗄️ <strong>Modo Alacena activo:</strong> tienes <strong id="pantry-banner-count">0</strong> ingredientes registrados (<strong id="pantry-banner-ready">0</strong> recetas listas al 100%).
-                        </span>
-                    </div>
-
-                    <!-- Barra de Dieta Estricta (Gastritis) -->
-                    <div class="bg-rose-50/70 border border-rose-200/80 rounded-2xl px-3.5 py-3 flex flex-wrap items-center justify-between gap-2.5 no-print">
-                        <div class="flex items-center gap-2.5">
-                            <button id="strict-diet-toggle" type="button" role="switch" aria-checked="false"
-                                aria-label="Activar o desactivar dieta estricta por gastritis"
-                                onclick="PlanComidas.toggleStrictDiet()"
-                                class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-rose-200 transition-colors duration-200 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-2">
-                                <span id="strict-diet-knob"
-                                    class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out translate-x-0"></span>
-                            </button>
-                            <div class="text-xs">
-                                <span class="font-bold text-rose-950">🩺 Dieta estricta (gastritis)</span>
-                                <span class="text-rose-800/85 hidden sm:inline"> · Pausa limón, jitomate, res, lentejas e irritantes</span>
+                        <!-- Barra de Dieta Estricta (Gastritis) -->
+                        <div
+                            class="bg-rose-50/70 border border-rose-200/80 rounded-2xl px-3.5 py-3 flex flex-wrap items-center justify-between gap-2.5">
+                            <div class="flex items-center gap-2.5">
+                                <button id="strict-diet-toggle" type="button" role="switch" aria-checked="false"
+                                    aria-label="Activar o desactivar dieta estricta por gastritis"
+                                    onclick="PlanComidas.toggleStrictDiet()"
+                                    class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-rose-200 transition-colors duration-200 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-2">
+                                    <span id="strict-diet-knob"
+                                        class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out translate-x-0"></span>
+                                </button>
+                                <div class="text-xs">
+                                    <span class="font-bold text-rose-950">🩺 Dieta estricta (gastritis)</span>
+                                    <span class="text-rose-800/85 hidden sm:inline"> · Pausa limón, jitomate, res, lentejas
+                                        e irritantes</span>
+                                </div>
                             </div>
+                            <button type="button" onclick="Perfil.goToProfile()"
+                                class="px-3 py-1.5 min-h-[38px] rounded-xl bg-white hover:bg-rose-100/60 text-rose-900 border border-rose-200 text-xs font-semibold transition">
+                                ⚙️ Configurar
+                            </button>
                         </div>
-                        <button type="button" onclick="Perfil.goToProfile()"
-                            class="px-3 py-1.5 min-h-[38px] rounded-xl bg-white hover:bg-rose-100/60 text-rose-900 border border-rose-200 text-xs font-semibold transition">
-                            ⚙️ Configurar
-                        </button>
-                    </div>
 
-                    <!-- Banner cuando Dieta Estricta está activa -->
-                    <div id="strict-diet-banner"
-                        class="hidden bg-rose-100/80 border border-rose-300 text-rose-950 rounded-2xl px-3.5 py-2.5 text-xs flex items-start gap-2 no-print">
-                        <span class="text-base shrink-0">🩺</span>
-                        <p id="strict-diet-banner-text" class="leading-relaxed">
-                            <strong>Dieta estricta activa</strong> (indicación médica por gastritis). Pausamos limón, jitomate, res, lentejas y otros irritantes; comidas pequeñas cada 3 h.
-                        </p>
+                        <!-- Banner cuando Dieta Estricta está activa -->
+                        <div id="strict-diet-banner"
+                            class="hidden bg-rose-100/80 border border-rose-300 text-rose-950 rounded-2xl px-3.5 py-2.5 text-xs flex items-start gap-2">
+                            <span class="text-base shrink-0">🩺</span>
+                            <p id="strict-diet-banner-text" class="leading-relaxed">
+                                <strong>Dieta estricta activa</strong> (indicación médica por gastritis). Pausamos limón,
+                                jitomate, res, lentejas y otros irritantes; comidas pequeñas cada 3 h.
+                            </p>
+                        </div>
                     </div>
 
                     <!-- Selector Semana 1 / Semana 2 -->
@@ -472,7 +529,8 @@
                     </div>
                     <div class="flex flex-wrap gap-2 text-xs">
                         <span class="bg-white/15 backdrop-blur-sm px-3 py-1.5 rounded-xl">⏱️ 5 tomas cada 3–4 hrs</span>
-                        <span id="selected-day-water-chip" class="bg-white/15 backdrop-blur-sm px-3 py-1.5 rounded-xl">💧 1.59–2 L agua simple</span>
+                        <span id="selected-day-water-chip"
+                            class="bg-white/15 backdrop-blur-sm px-3 py-1.5 rounded-xl">💧 1.59–2 L agua simple</span>
                     </div>
                 </div>
 
@@ -497,7 +555,8 @@
                 <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-sage-200/80">
                     <h2 class="text-base sm:text-lg font-bold text-slate-900">Catálogo de Platillos (133 Recetas)</h2>
                     <p class="text-xs sm:text-sm text-slate-500 mt-1">
-                        Incluye las 23 recetas adaptadas de tu nutrióloga (gastritis · colitis · SOP), las 64 opciones de dieta blanda y las 46 de transición gradual con guías para Thermomix TM6.
+                        Incluye las 23 recetas adaptadas de tu nutrióloga (gastritis · colitis · SOP), las 64 opciones
+                        de dieta blanda y las 46 de transición gradual con guías para Thermomix TM6.
                     </p>
                     <div id="catalog-stage-filters" class="flex flex-wrap gap-2 mt-3.5"></div>
                     <div id="meal-filter-buttons" class="flex flex-wrap gap-2 mt-2.5"></div>
@@ -512,7 +571,8 @@
                         <div>
                             <h2 class="text-base sm:text-lg font-bold text-slate-900">Mi Alacena Compartida</h2>
                             <p class="text-xs text-slate-500">
-                                Una sola alacena compartida para Dieta Blanda y Transición: lo que ya compraste en dieta blanda se reutiliza automáticamente en transición.
+                                Una sola alacena compartida para Dieta Blanda y Transición: lo que ya compraste en dieta
+                                blanda se reutiliza automáticamente en transición.
                             </p>
                         </div>
                         <div class="flex flex-wrap gap-2">
@@ -532,7 +592,8 @@
                         class="bg-emerald-50/70 border border-emerald-200/80 rounded-2xl p-3 text-xs text-emerald-950 flex items-start gap-2.5">
                         <span class="text-base shrink-0">♻️</span>
                         <p class="leading-relaxed">
-                            <strong>Alacena compartida:</strong> guarda lo que ya tienes en casa una sola vez para aprovechar tus básicos de Dieta Blanda también durante Transición.
+                            <strong>Alacena compartida:</strong> guarda lo que ya tienes en casa una sola vez para
+                            aprovechar tus básicos de Dieta Blanda también durante Transición.
                         </p>
                     </div>
 
@@ -608,7 +669,8 @@
                         <div>
                             <h2 class="text-base sm:text-lg font-bold text-slate-900">Despensa y Lista del Súper</h2>
                             <p class="text-xs text-slate-500">
-                                Listas separadas por etapa (Dieta Blanda vs Transición) para comprar solo lo necesario, conectadas a tu Alacena compartida.
+                                Listas separadas por etapa (Dieta Blanda vs Transición) para comprar solo lo necesario,
+                                conectadas a tu Alacena compartida.
                             </p>
                         </div>
                         <div class="flex flex-wrap gap-2">
@@ -622,7 +684,8 @@
                                 title="Guardar los artículos marcados en tu sección de Alacena">
                                 <span>🗄️</span> Pasar a Alacena
                             </button>
-                            <button onclick="PlanComidas.switchSubTab('registro'); RegistroCompras.importCheckedFromShoppingList()"
+                            <button
+                                onclick="PlanComidas.switchSubTab('registro'); RegistroCompras.importCheckedFromShoppingList()"
                                 class="px-3.5 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-xs font-semibold transition flex items-center gap-1.5"
                                 title="Registrar los artículos marcados en Registro de Compras con fecha de hoy">
                                 <span>🧾</span> Registrar gasto
@@ -638,24 +701,67 @@
                         </div>
                     </div>
 
+                    <!-- Acceso rápido al Planeador Semanal Anti-Desperdicio -->
+                    <div id="shopping-planner-cta" class="no-print"></div>
+
+                    <!-- Alcance de la Lista del Súper: Semana actual (exacta) vs Catálogo completo -->
+                    <div
+                        class="bg-sage-50 p-1.5 rounded-2xl border border-sage-200/80 flex flex-col sm:flex-row gap-1.5">
+                        <button type="button" id="shopping-scope-btn-week"
+                            onclick="PlanComidas.setShoppingScope('week')"
+                            class="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition bg-sage-600 text-white shadow-sm text-center">
+                            📅 Mi semana actual (Anti-desperdicio)
+                        </button>
+                        <button type="button" id="shopping-scope-btn-stage"
+                            onclick="PlanComidas.setShoppingScope('stage')"
+                            class="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition text-sage-800 hover:bg-sage-100 text-center">
+                            📦 Catálogo completo de la etapa
+                        </button>
+                    </div>
+
+                    <!-- Modo de agrupación y resumen (solo en alcance semana) -->
+                    <div id="shopping-week-controls" class="space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs font-semibold text-slate-600">Organizar lista por:</span>
+                            <div class="inline-flex bg-sage-50 p-1 rounded-xl border border-sage-200/70 gap-1">
+                                <button type="button" id="shopping-group-btn-freshness"
+                                    onclick="PlanComidas.setShoppingGroupBy('freshness')"
+                                    class="px-3 py-1.5 rounded-lg text-xs font-bold transition bg-teal-700 text-white shadow-sm">
+                                    🌿 Frescura / tandas
+                                </button>
+                                <button type="button" id="shopping-group-btn-category"
+                                    onclick="PlanComidas.setShoppingGroupBy('category')"
+                                    class="px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-700 hover:bg-white">
+                                    📂 Categoría
+                                </button>
+                            </div>
+                        </div>
+                        <div id="shopping-freshness-summary"></div>
+                    </div>
+
                     <!-- Selector de Etapa de Lista del Súper (Plan Actual vs Transición vs Dieta Blanda) -->
-                    <div class="bg-teal-50/80 p-1.5 rounded-2xl border border-teal-200/80 flex flex-col sm:flex-row gap-1.5">
-                        <button type="button" id="shopping-stage-btn-nutriologa" onclick="PlanComidas.setShoppingStage('nutriologa')"
+                    <div id="shopping-stage-selector-wrap"
+                        class="bg-teal-50/80 p-1.5 rounded-2xl border border-teal-200/80 flex flex-col sm:flex-row gap-1.5">
+                        <button type="button" id="shopping-stage-btn-nutriologa"
+                            onclick="PlanComidas.setShoppingStage('nutriologa')"
                             class="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition text-slate-700 hover:bg-white/70 text-center">
                             🩺 Lista Plan Actual
                         </button>
-                        <button type="button" id="shopping-stage-btn-transicion" onclick="PlanComidas.setShoppingStage('transicion')"
+                        <button type="button" id="shopping-stage-btn-transicion"
+                            onclick="PlanComidas.setShoppingStage('transicion')"
                             class="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition bg-teal-700 text-white shadow-sm text-center">
                             🌱 Lista Transición (Sem. 3–4)
                         </button>
-                        <button type="button" id="shopping-stage-btn-blanda" onclick="PlanComidas.setShoppingStage('blanda')"
+                        <button type="button" id="shopping-stage-btn-blanda"
+                            onclick="PlanComidas.setShoppingStage('blanda')"
                             class="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition text-slate-700 hover:bg-white/70 text-center">
                             🥣 Lista Dieta Blanda (Sem. 1–2)
                         </button>
                     </div>
 
-                    <!-- Selector Súper 1 Semana vs 2 Semanas -->
-                    <div class="bg-sage-50 p-1.5 rounded-2xl border border-sage-200/80 flex gap-1.5">
+                    <!-- Selector Súper 1 Semana vs 2 Semanas (visible solo en modo catálogo completo) -->
+                    <div id="shopping-weeks-selector-wrap"
+                        class="bg-sage-50 p-1.5 rounded-2xl border border-sage-200/80 flex gap-1.5">
                         <button id="shopping-weeks-btn-1" onclick="PlanComidas.setShoppingWeeks(1)"
                             class="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition bg-sage-600 text-white shadow-sm">
                             🛒 Súper de 1 Semana (7 días)
@@ -679,7 +785,8 @@
 
                     <!-- Resumen de Alacena compartida para la etapa activa -->
                     <div id="shopping-shared-pantry-banner"
-                        class="bg-teal-50/80 border border-teal-200/80 rounded-2xl p-3 text-xs text-teal-950 flex items-start gap-2.5"></div>
+                        class="bg-teal-50/80 border border-teal-200/80 rounded-2xl p-3 text-xs text-teal-950 flex items-start gap-2.5">
+                    </div>
 
                     <!-- Consejo de conservación para 2 semanas -->
                     <div id="shopping-2weeks-tip"
@@ -688,7 +795,8 @@
                         <p id="shopping-2weeks-tip-text" class="leading-relaxed">
                             <strong>Tip de quincena:</strong> Congela la mitad del pollo, res magra, salmón y pescado en
                             porciones para la segunda semana. Los productos delicados (aguacate, fresas, moras azules,
-                            espinaca, champiñones, plátano, calabacita y cilantro) llevan etiqueta para comprarlos frescos
+                            espinaca, champiñones, plátano, calabacita y cilantro) llevan etiqueta para comprarlos
+                            frescos
                             por tanda. La avena, bebida de avena sin abrir, miel de maple y polvo para hornear rinden
                             toda la quincena.
                         </p>
@@ -733,9 +841,11 @@
                 <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-sage-200/80 space-y-4">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div>
-                            <h2 class="text-base sm:text-lg font-bold text-slate-900">Registro de Compras y Caducidad</h2>
+                            <h2 class="text-base sm:text-lg font-bold text-slate-900">Registro de Compras y Caducidad
+                            </h2>
                             <p class="text-xs text-slate-500">
-                                Anota cuánto compraste de cada producto, su costo real, la fecha de compra y su caducidad si aplica.
+                                Anota cuánto compraste de cada producto, su costo real, la fecha de compra y su
+                                caducidad si aplica.
                             </p>
                         </div>
                         <div class="flex flex-wrap gap-2 no-print">
@@ -757,15 +867,18 @@
 
                     <!-- Selector de periodo -->
                     <div class="bg-sage-50 p-1 rounded-2xl border border-sage-200/70 flex gap-1 no-print">
-                        <button type="button" id="purchase-period-btn-month" onclick="RegistroCompras.setPeriodFilter('month')"
+                        <button type="button" id="purchase-period-btn-month"
+                            onclick="RegistroCompras.setPeriodFilter('month')"
                             class="flex-1 py-2 px-2.5 rounded-xl text-xs font-bold transition bg-sage-600 text-white shadow-sm">
                             🗓️ Este mes
                         </button>
-                        <button type="button" id="purchase-period-btn-14days" onclick="RegistroCompras.setPeriodFilter('14days')"
+                        <button type="button" id="purchase-period-btn-14days"
+                            onclick="RegistroCompras.setPeriodFilter('14days')"
                             class="flex-1 py-2 px-2.5 rounded-xl text-xs font-semibold transition text-sage-800 hover:bg-sage-100">
                             📆 Últimos 14 días
                         </button>
-                        <button type="button" id="purchase-period-btn-all" onclick="RegistroCompras.setPeriodFilter('all')"
+                        <button type="button" id="purchase-period-btn-all"
+                            onclick="RegistroCompras.setPeriodFilter('all')"
                             class="flex-1 py-2 px-2.5 rounded-xl text-xs font-semibold transition text-sage-800 hover:bg-sage-100">
                             📚 Todo
                         </button>
@@ -774,7 +887,8 @@
                     <!-- Indicadores -->
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div class="bg-teal-50 border border-teal-200/70 rounded-2xl p-3">
-                            <span id="purchase-stat-spent-label" class="text-xs text-teal-800 font-medium block">Gastado este mes</span>
+                            <span id="purchase-stat-spent-label" class="text-xs text-teal-800 font-medium block">Gastado
+                                este mes</span>
                             <span id="purchase-stat-spent" class="text-lg font-bold text-teal-950">$0 MXN</span>
                         </div>
                         <div class="bg-sage-50 border border-sage-200/70 rounded-2xl p-3">
@@ -783,7 +897,8 @@
                         </div>
                         <div class="bg-emerald-50 border border-emerald-200/70 rounded-2xl p-3">
                             <span class="text-xs text-emerald-800 font-medium block">Estado de caducidad</span>
-                            <span id="purchase-stat-expiry" class="text-base sm:text-lg font-bold text-emerald-900">Todo fresco ✅</span>
+                            <span id="purchase-stat-expiry" class="text-base sm:text-lg font-bold text-emerald-900">Todo
+                                fresco ✅</span>
                         </div>
                     </div>
                 </div>
@@ -792,11 +907,14 @@
                 <div id="purchase-expiry-alerts" class="hidden"></div>
 
                 <!-- Formulario de registro de compra -->
-                <div id="purchase-form-card" class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-sage-200/80 space-y-4 no-print">
+                <div id="purchase-form-card"
+                    class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-sage-200/80 space-y-4 no-print">
                     <div class="flex items-center justify-between gap-2">
                         <div class="flex items-center gap-2">
-                            <span class="w-8 h-8 rounded-xl bg-teal-100 text-teal-800 flex items-center justify-center text-base">🧾</span>
-                            <h3 id="purchase-form-title" class="text-sm sm:text-base font-bold text-slate-900">Registrar nueva compra</h3>
+                            <span
+                                class="w-8 h-8 rounded-xl bg-teal-100 text-teal-800 flex items-center justify-center text-base">🧾</span>
+                            <h3 id="purchase-form-title" class="text-sm sm:text-base font-bold text-slate-900">Registrar
+                                nueva compra</h3>
                         </div>
                         <button type="button" id="purchase-cancel-edit-btn" onclick="RegistroCompras.resetForm(true)"
                             class="hidden px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
@@ -822,7 +940,8 @@
                                 <label for="purchase-custom-name" class="text-xs font-semibold text-slate-700 block">
                                     Nombre del producto *
                                 </label>
-                                <input type="text" id="purchase-custom-name" placeholder="Ej. Agua embotellada, pan integral..."
+                                <input type="text" id="purchase-custom-name"
+                                    placeholder="Ej. Agua embotellada, pan integral..."
                                     class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-slate-800 placeholder-slate-500 focus:ring-2 focus:ring-teal-500 focus:outline-none">
                             </div>
 
@@ -839,7 +958,8 @@
                                     <label for="purchase-cost" class="text-xs font-semibold text-slate-700 block">
                                         Costo ($ MXN) *
                                     </label>
-                                    <input type="number" id="purchase-cost" required min="0" step="0.50" placeholder="0.00"
+                                    <input type="number" id="purchase-cost" required min="0" step="0.50"
+                                        placeholder="0.00"
                                         class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-slate-800 placeholder-slate-500 focus:ring-2 focus:ring-teal-500 focus:outline-none">
                                 </div>
                             </div>
@@ -865,15 +985,20 @@
                                     class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-slate-800 focus:ring-2 focus:ring-teal-500 focus:outline-none">
                                 <div class="flex flex-wrap gap-1.5 pt-1.5">
                                     <button type="button" onclick="RegistroCompras.setExpiryOffset(3)"
-                                        class="px-3 py-1.5 min-h-[36px] rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200/70 text-xs font-semibold transition">+3 días</button>
+                                        class="px-3 py-1.5 min-h-[36px] rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200/70 text-xs font-semibold transition">+3
+                                        días</button>
                                     <button type="button" onclick="RegistroCompras.setExpiryOffset(7)"
-                                        class="px-3 py-1.5 min-h-[36px] rounded-xl bg-sage-50 hover:bg-sage-100 text-sage-800 border border-sage-200/70 text-xs font-semibold transition">+7 días</button>
+                                        class="px-3 py-1.5 min-h-[36px] rounded-xl bg-sage-50 hover:bg-sage-100 text-sage-800 border border-sage-200/70 text-xs font-semibold transition">+7
+                                        días</button>
                                     <button type="button" onclick="RegistroCompras.setExpiryOffset(15)"
-                                        class="px-3 py-1.5 min-h-[36px] rounded-xl bg-sage-50 hover:bg-sage-100 text-sage-800 border border-sage-200/70 text-xs font-semibold transition">+15 días</button>
+                                        class="px-3 py-1.5 min-h-[36px] rounded-xl bg-sage-50 hover:bg-sage-100 text-sage-800 border border-sage-200/70 text-xs font-semibold transition">+15
+                                        días</button>
                                     <button type="button" onclick="RegistroCompras.setExpiryOffset(30)"
-                                        class="px-3 py-1.5 min-h-[36px] rounded-xl bg-sage-50 hover:bg-sage-100 text-sage-800 border border-sage-200/70 text-xs font-semibold transition">+1 mes</button>
+                                        class="px-3 py-1.5 min-h-[36px] rounded-xl bg-sage-50 hover:bg-sage-100 text-sage-800 border border-sage-200/70 text-xs font-semibold transition">+1
+                                        mes</button>
                                     <button type="button" onclick="RegistroCompras.setExpiryOffset(null)"
-                                        class="px-3 py-1.5 min-h-[36px] rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">Sin caducidad</button>
+                                        class="px-3 py-1.5 min-h-[36px] rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">Sin
+                                        caducidad</button>
                                 </div>
                                 <p id="purchase-expiry-hint" class="text-xs text-slate-500 pt-0.5">
                                     Opcional: útil para carnes, lácteos, frutas, verduras o pan.
@@ -887,7 +1012,8 @@
                                 <label for="purchase-note" class="text-xs font-semibold text-slate-700 block">
                                     Nota o tienda <span class="font-normal text-slate-500">(opcional)</span>
                                 </label>
-                                <input type="text" id="purchase-note" placeholder="Ej. Mercado, Walmart, congelado en porciones..."
+                                <input type="text" id="purchase-note"
+                                    placeholder="Ej. Mercado, Walmart, congelado en porciones..."
                                     class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-800 placeholder-slate-500 focus:ring-2 focus:ring-teal-500 focus:outline-none">
                             </div>
 
@@ -937,7 +1063,9 @@
                 <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-sage-200/80">
                     <h2 class="text-base sm:text-lg font-bold text-slate-900">Thermomix TM6 y Utensilios de Cocina</h2>
                     <p class="text-xs sm:text-sm text-slate-500 mt-1">
-                        Aprovecha tu <strong>Thermomix TM6 (v 6-0)</strong> para moler harina de avena, cocer al vapor en Varoma, hacer cremas y deshebrar pollo en un solo vaso, además de los básicos para cocinar suave.
+                        Aprovecha tu <strong>Thermomix TM6 (v 6-0)</strong> para moler harina de avena, cocer al vapor
+                        en Varoma, hacer cremas y deshebrar pollo en un solo vaso, además de los básicos para cocinar
+                        suave.
                     </p>
                 </div>
                 <div id="thermomix-quick-guide" class="space-y-3"></div>
@@ -947,21 +1075,29 @@
             <!-- SUBVISTA 1.5: REGLAS Y CONSEJOS (COLITIS + GASTRITIS + SOP) -->
             <div id="plan-view-guia" class="hidden space-y-4">
                 <!-- 1. Tu plan actual en 1 minuto -->
-                <div class="bg-gradient-to-br from-teal-50 to-emerald-50 rounded-3xl p-5 shadow-sm border border-teal-200/80 space-y-3">
+                <div
+                    class="bg-gradient-to-br from-teal-50 to-emerald-50 rounded-3xl p-5 shadow-sm border border-teal-200/80 space-y-3">
                     <div class="flex items-center gap-2.5">
-                        <span class="w-9 h-9 rounded-xl bg-teal-700 text-white flex items-center justify-center text-lg">🩺</span>
+                        <span
+                            class="w-9 h-9 rounded-xl bg-teal-700 text-white flex items-center justify-center text-lg">🩺</span>
                         <div>
                             <h3 class="text-base font-bold text-slate-900">Tu plan actual en 1 minuto</h3>
                             <p class="text-xs text-teal-900">Equilibrio para Colitis 🌿 · Gastritis 🔥 · SOP 🌸</p>
                         </div>
                     </div>
                     <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
-                        <div class="bg-white/90 rounded-2xl p-3 border border-teal-200/70"><strong>🍽️ 5 comidas fijas:</strong> cada ~3 h (sin ayunos &gt; 4 h).</div>
-                        <div class="bg-white/90 rounded-2xl p-3 border border-teal-200/70"><strong>🔥 1,300 kcal:</strong> respetando porciones del plan.</div>
-                        <div class="bg-white/90 rounded-2xl p-3 border border-teal-200/70"><strong>💧 7 vasos (1.59 L):</strong> de agua simple a sorbos entre comidas.</div>
-                        <div class="bg-white/90 rounded-2xl p-3 border border-teal-200/70"><strong>💪 Proteína siempre:</strong> en cada comida para cuidar músculo.</div>
-                        <div class="bg-white/90 rounded-2xl p-3 border border-teal-200/70"><strong>🏋️ Fuerza ≥ 2×/sem:</strong> + 30 min diarios cuando no haya dolor.</div>
-                        <div class="bg-white/90 rounded-2xl p-3 border border-teal-200/70"><strong>🌙 Dormir 7–8 h:</strong> cenando 2–3 h antes de acostarte.</div>
+                        <div class="bg-white/90 rounded-2xl p-3 border border-teal-200/70"><strong>🍽️ 5 comidas
+                                fijas:</strong> cada ~3 h (sin ayunos &gt; 4 h).</div>
+                        <div class="bg-white/90 rounded-2xl p-3 border border-teal-200/70"><strong>🔥 1,300
+                                kcal:</strong> respetando porciones del plan.</div>
+                        <div class="bg-white/90 rounded-2xl p-3 border border-teal-200/70"><strong>💧 7 vasos (1.59
+                                L):</strong> de agua simple a sorbos entre comidas.</div>
+                        <div class="bg-white/90 rounded-2xl p-3 border border-teal-200/70"><strong>💪 Proteína
+                                siempre:</strong> en cada comida para cuidar músculo.</div>
+                        <div class="bg-white/90 rounded-2xl p-3 border border-teal-200/70"><strong>🏋️ Fuerza ≥
+                                2×/sem:</strong> + 30 min diarios cuando no haya dolor.</div>
+                        <div class="bg-white/90 rounded-2xl p-3 border border-teal-200/70"><strong>🌙 Dormir 7–8
+                                h:</strong> cenando 2–3 h antes de acostarte.</div>
                     </div>
                 </div>
 
@@ -969,73 +1105,99 @@
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-amber-200/80 space-y-2.5">
                         <div class="flex items-center gap-2">
-                            <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-base">⚠️</span>
+                            <span
+                                class="w-8 h-8 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-base">⚠️</span>
                             <h3 class="text-sm sm:text-base font-bold text-slate-900">Disminuir</h3>
                         </div>
                         <ul class="space-y-2 text-xs text-slate-700 leading-relaxed">
-                            <li><strong>🔥 Gastritis:</strong> cítricos ácidos (piña, naranja, mandarina, toronja, limón).</li>
-                            <li><strong>🌿 Colitis:</strong> brócoli, coliflor, cebolla, lechuga, leguminosas, manzana/pera crudas con cáscara.</li>
-                            <li><strong>🌸 SOP:</strong> plátano o mango (solo porción medida con nuez/proteína), mayonesa, crema, exceso de sal.</li>
-                            <li><strong>🌿🔥🌸 Las 3:</strong> carnes rojas (res, cerdo), embutidos, salsas picantes, tortilla de harina, pan dulce y bollería.</li>
+                            <li><strong>🔥 Gastritis:</strong> cítricos ácidos (piña, naranja, mandarina, toronja,
+                                limón).</li>
+                            <li><strong>🌿 Colitis:</strong> brócoli, coliflor, cebolla, lechuga, leguminosas,
+                                manzana/pera crudas con cáscara.</li>
+                            <li><strong>🌸 SOP:</strong> plátano o mango (solo porción medida con nuez/proteína),
+                                mayonesa, crema, exceso de sal.</li>
+                            <li><strong>🌿🔥🌸 Las 3:</strong> carnes rojas (res, cerdo), embutidos, salsas picantes,
+                                tortilla de harina, pan dulce y bollería.</li>
                         </ul>
                     </div>
 
                     <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-orange-200/80 space-y-2.5">
                         <div class="flex items-center gap-2">
-                            <span class="w-8 h-8 rounded-xl bg-orange-100 text-orange-800 flex items-center justify-center text-base">🚫</span>
+                            <span
+                                class="w-8 h-8 rounded-xl bg-orange-100 text-orange-800 flex items-center justify-center text-base">🚫</span>
                             <h3 class="text-sm sm:text-base font-bold text-slate-900">Evitar</h3>
                         </div>
                         <ul class="space-y-2 text-xs text-slate-700 leading-relaxed">
-                            <li><strong>🌸 SOP:</strong> azúcar, miel, miel de maple, mermelada, cajeta, gelatina con azúcar, yogur de sabor y frutas en almíbar.</li>
-                            <li><strong>🌿🔥 Colitis y Gastritis:</strong> café y bebidas con cafeína en cualquier presentación.</li>
-                            <li><strong>🌿🔥🌸 Las 3:</strong> leche, yogur y quesos enteros (<em>preferir descremados o deslactosados</em>), alcohol, refrescos y jugos industrializados.</li>
+                            <li><strong>🌸 SOP:</strong> azúcar, miel, miel de maple, mermelada, cajeta, gelatina con
+                                azúcar, yogur de sabor y frutas en almíbar.</li>
+                            <li><strong>🌿🔥 Colitis y Gastritis:</strong> café y bebidas con cafeína en cualquier
+                                presentación.</li>
+                            <li><strong>🌿🔥🌸 Las 3:</strong> leche, yogur y quesos enteros (<em>preferir descremados o
+                                    deslactosados</em>), alcohol, refrescos y jugos industrializados.</li>
                         </ul>
                     </div>
 
                     <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-rose-200/90 space-y-2.5">
                         <div class="flex items-center gap-2">
-                            <span class="w-8 h-8 rounded-xl bg-rose-100 text-rose-800 flex items-center justify-center text-base">⛔</span>
+                            <span
+                                class="w-8 h-8 rounded-xl bg-rose-100 text-rose-800 flex items-center justify-center text-base">⛔</span>
                             <h3 class="text-sm sm:text-base font-bold text-slate-900">Eliminar</h3>
                         </div>
                         <p class="text-xs text-slate-700 leading-relaxed">
-                            <strong>🌿🔥🌸 En las 3 condiciones:</strong> eliminar por completo alimentos <strong>fritos, capeados y empanizados</strong>. Prioriza vapor, plancha sin aceite quemado, hervido y Varoma en tu Thermomix TM6.
+                            <strong>🌿🔥🌸 En las 3 condiciones:</strong> eliminar por completo alimentos
+                            <strong>fritos, capeados y empanizados</strong>. Prioriza vapor, plancha sin aceite quemado,
+                            hervido y Varoma en tu Thermomix TM6.
                         </p>
                     </div>
                 </div>
 
                 <!-- 3. Cómo adaptamos el menú de tu nutrióloga -->
-                <div class="bg-white rounded-3xl p-5 shadow-sm border border-sage-200/80 space-y-2.5 text-xs text-slate-700">
-                    <h3 class="text-sm sm:text-base font-bold text-slate-900">🥗 Cómo adaptamos el menú de tu nutrióloga a tu estómago hoy</h3>
+                <div
+                    class="bg-white rounded-3xl p-5 shadow-sm border border-sage-200/80 space-y-2.5 text-xs text-slate-700">
+                    <h3 class="text-sm sm:text-base font-bold text-slate-900">🥗 Cómo adaptamos el menú de tu nutrióloga
+                        a tu estómago hoy</h3>
                     <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 leading-relaxed">
-                        <li>• <strong>Sin chile ni pico de gallo:</strong> cambiamos chiles poblanos por tiritas tiernas de calabacita y chayote.</li>
-                        <li>• <strong>Sin piña ni limón:</strong> usamos manzana cocida, arándanos o melón suave para no irritar la gastritis.</li>
-                        <li>• <strong>Menos carne roja:</strong> sustituimos res frecuente por pechuga de pollo, pavo magro, claras y pescado blanco.</li>
-                        <li>• <strong>Sin crudos difíciles ni azúcar:</strong> verduras cocidas al vapor (betabel, ejotes, setas) y granola casera de avena sin miel.</li>
+                        <li>• <strong>Sin chile ni pico de gallo:</strong> cambiamos chiles poblanos por tiritas tiernas
+                            de calabacita y chayote.</li>
+                        <li>• <strong>Sin piña ni limón:</strong> usamos manzana cocida, arándanos o melón suave para no
+                            irritar la gastritis.</li>
+                        <li>• <strong>Menos carne roja:</strong> sustituimos res frecuente por pechuga de pollo, pavo
+                            magro, claras y pescado blanco.</li>
+                        <li>• <strong>Sin crudos difíciles ni azúcar:</strong> verduras cocidas al vapor (betabel,
+                            ejotes, setas) y granola casera de avena sin miel.</li>
                     </ul>
                 </div>
 
                 <!-- 4. Señales de alarma -->
-                <div class="bg-rose-50/70 border border-rose-200 rounded-3xl p-4 text-xs text-rose-950 flex items-start gap-3">
+                <div
+                    class="bg-rose-50/70 border border-rose-200 rounded-3xl p-4 text-xs text-rose-950 flex items-start gap-3">
                     <span class="text-xl">🏥</span>
                     <div>
                         <p class="font-bold">Señales de alarma para consultar al médico</p>
                         <p class="mt-0.5 text-rose-900 leading-relaxed">
-                            Busca atención médica si notas: <strong>heces negras o sangre en las heces, vómito con sangre</strong>, fiebre, dolor abdominal o ardor que no cede con el tratamiento, más de 6 evacuaciones al día, mareo intenso u orina muy oscura. <em>(Nota: si comiste betabel, un tono rojizo pasajero es normal).</em>
+                            Busca atención médica si notas: <strong>heces negras o sangre en las heces, vómito con
+                                sangre</strong>, fiebre, dolor abdominal o ardor que no cede con el tratamiento, más de
+                            6 evacuaciones al día, mareo intenso u orina muy oscura. <em>(Nota: si comiste betabel, un
+                                tono rojizo pasajero es normal).</em>
                         </p>
                     </div>
                 </div>
 
                 <!-- 5. Guía de transición plegable para más adelante -->
-                <details class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-sage-200/80 text-xs text-slate-700">
-                    <summary class="font-bold text-slate-900 cursor-pointer select-none">🌱 Para más adelante: Guía de transición gradual (cuando tu médico lo indique)</summary>
+                <details
+                    class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-sage-200/80 text-xs text-slate-700">
+                    <summary class="font-bold text-slate-900 cursor-pointer select-none">🌱 Para más adelante: Guía de
+                        transición gradual (cuando tu médico lo indique)</summary>
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-3">
                         <div class="bg-sage-50/70 rounded-2xl p-3 border border-sage-200/70">
                             <p class="font-bold text-emerald-900">1. Regla de 1 novedad</p>
-                            <p class="mt-1">Prueba 1 alimento nuevo por comida y anota en el Diario cómo te cae antes de sumar otro.</p>
+                            <p class="mt-1">Prueba 1 alimento nuevo por comida y anota en el Diario cómo te cae antes de
+                                sumar otro.</p>
                         </div>
                         <div class="bg-sage-50/70 rounded-2xl p-3 border border-sage-200/70">
                             <p class="font-bold text-emerald-900">2. Cocción gentil</p>
-                            <p class="mt-1">Pela frutas y jitomate (sin semillas) al iniciar; prefiere verduras bien cocidas sobre ensaladas crudas.</p>
+                            <p class="mt-1">Pela frutas y jitomate (sin semillas) al iniciar; prefiere verduras bien
+                                cocidas sobre ensaladas crudas.</p>
                         </div>
                         <div class="bg-sage-50/70 rounded-2xl p-3 border border-sage-200/70">
                             <p class="font-bold text-emerald-900">3. Masticar despacio</p>
@@ -1154,11 +1316,17 @@
                         <span class="text-lg">🏋️</span>
                         <h3 class="text-sm sm:text-base font-bold text-slate-900">Movimiento de hoy</h3>
                     </div>
-                    <span class="text-xs font-semibold text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-xl">Resistencia y Fuerza</span>
+                    <span
+                        class="text-xs font-semibold text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-xl">Resistencia
+                        y Fuerza</span>
                 </div>
-                <p id="activity-weekly-stats" class="text-xs text-slate-600 bg-emerald-50/50 border border-emerald-200/60 rounded-xl px-3 py-2"></p>
-                <div id="activity-pain-warning" class="hidden bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 text-xs text-amber-900">
-                    🩹 Registraste dolor o malestar alto recientemente: hoy prioriza descanso o solo una caminata muy suave.
+                <p id="activity-weekly-stats"
+                    class="text-xs text-slate-600 bg-emerald-50/50 border border-emerald-200/60 rounded-xl px-3 py-2">
+                </p>
+                <div id="activity-pain-warning"
+                    class="hidden bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 text-xs text-amber-900">
+                    🩹 Registraste dolor o malestar alto recientemente: hoy prioriza descanso o solo una caminata muy
+                    suave.
                 </div>
                 <div class="space-y-1.5">
                     <span class="text-xs font-semibold text-slate-700 block">Tipo de actividad:</span>
@@ -1309,10 +1477,12 @@
                         </div>
                     </div>
                     <div class="flex items-center justify-between bg-sky-50/60 rounded-2xl p-2">
-                        <button type="button" onclick="Hidratacion.remove('agua')" aria-label="Quitar un vaso de agua natural"
+                        <button type="button" onclick="Hidratacion.remove('agua')"
+                            aria-label="Quitar un vaso de agua natural"
                             class="w-11 h-11 rounded-xl bg-white hover:bg-sky-100 text-sky-900 font-bold text-lg shadow-sm flex items-center justify-center">−</button>
                         <span id="count-agua" class="text-2xl font-black text-slate-800">0</span>
-                        <button type="button" onclick="Hidratacion.add('agua')" aria-label="Agregar un vaso de agua natural"
+                        <button type="button" onclick="Hidratacion.add('agua')"
+                            aria-label="Agregar un vaso de agua natural"
                             class="w-11 h-11 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-lg shadow-sm flex items-center justify-center">+</button>
                     </div>
                 </div>
@@ -1329,10 +1499,12 @@
                         </div>
                     </div>
                     <div class="flex items-center justify-between bg-amber-50/60 rounded-2xl p-2">
-                        <button type="button" onclick="Hidratacion.remove('te')" aria-label="Quitar una taza de té de manzanilla"
+                        <button type="button" onclick="Hidratacion.remove('te')"
+                            aria-label="Quitar una taza de té de manzanilla"
                             class="w-11 h-11 rounded-xl bg-white hover:bg-amber-100 text-amber-900 font-bold text-lg shadow-sm flex items-center justify-center">−</button>
                         <span id="count-te" class="text-2xl font-black text-slate-800">0</span>
-                        <button type="button" onclick="Hidratacion.add('te')" aria-label="Agregar una taza de té de manzanilla"
+                        <button type="button" onclick="Hidratacion.add('te')"
+                            aria-label="Agregar una taza de té de manzanilla"
                             class="w-11 h-11 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-lg shadow-sm flex items-center justify-center">+</button>
                     </div>
                 </div>
@@ -1349,10 +1521,12 @@
                         </div>
                     </div>
                     <div class="flex items-center justify-between bg-emerald-50/60 rounded-2xl p-2">
-                        <button type="button" onclick="Hidratacion.remove('suero')" aria-label="Quitar un vaso de suero oral"
+                        <button type="button" onclick="Hidratacion.remove('suero')"
+                            aria-label="Quitar un vaso de suero oral"
                             class="w-11 h-11 rounded-xl bg-white hover:bg-emerald-100 text-emerald-900 font-bold text-lg shadow-sm flex items-center justify-center">−</button>
                         <span id="count-suero" class="text-2xl font-black text-slate-800">0</span>
-                        <button type="button" onclick="Hidratacion.add('suero')" aria-label="Agregar un vaso de suero oral"
+                        <button type="button" onclick="Hidratacion.add('suero')"
+                            aria-label="Agregar un vaso de suero oral"
                             class="w-11 h-11 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-lg shadow-sm flex items-center justify-center">+</button>
                     </div>
                 </div>
@@ -1412,7 +1586,8 @@
 
                 <div
                     class="bg-white/10 backdrop-blur-sm rounded-2xl p-3.5 border border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                    <label for="export-days-select" class="text-xs font-semibold text-white">Duración de los recordatorios:</label>
+                    <label for="export-days-select" class="text-xs font-semibold text-white">Duración de los
+                        recordatorios:</label>
                     <select id="export-days-select"
                         class="bg-white text-indigo-950 font-bold text-xs rounded-xl px-3 py-2 min-h-[40px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white cursor-pointer">
                         <option value="7">7 días (1 semana)</option>
@@ -1440,7 +1615,9 @@
                 <ol
                     class="list-decimal list-inside text-xs text-amber-900 font-medium space-y-1.5 bg-white/70 rounded-2xl p-3.5 border border-amber-200/60">
                     <li>Abre tu aplicación de <strong>Calendario</strong> en el celular y toca cualquier evento de
-                        <strong>"Desayuno (Plan de Carito)"</strong> (o <em>"Desayuno (Dieta Blanda)"</em> si los importaste antes).</li>
+                        <strong>"Desayuno (Plan de Carito)"</strong> (o <em>"Desayuno (Dieta Blanda)"</em> si los
+                        importaste antes).
+                    </li>
                     <li>Toca el botón <strong>Eliminar</strong> (icono de papelera).</li>
                     <li>Cuando pregunte, selecciona <strong>"Todos los eventos de la serie"</strong> (o <em>"Este y
                             todos los eventos futuros"</em>). ¡Se borrarán todos los desayunos de todos los meses de
@@ -1488,7 +1665,8 @@
             </div>
 
             <!-- Mi Tratamiento (Medicamentos, Probióticos y Tomas) -->
-            <div id="tratamiento-salud-card" class="bg-white rounded-3xl p-5 shadow-sm border border-violet-200/80 space-y-4">
+            <div id="tratamiento-salud-card"
+                class="bg-white rounded-3xl p-5 shadow-sm border border-violet-200/80 space-y-4">
                 <div class="flex items-center gap-3">
                     <span
                         class="w-10 h-10 rounded-2xl bg-violet-100 text-violet-800 flex items-center justify-center text-xl shrink-0">
@@ -1496,7 +1674,8 @@
                     </span>
                     <div>
                         <h3 class="text-sm sm:text-base font-bold text-slate-900">Mi Tratamiento</h3>
-                        <p class="text-xs text-slate-500">Horarios, días restantes y registro de tomas. Sigue siempre la indicación de tu médico.</p>
+                        <p class="text-xs text-slate-500">Horarios, días restantes y registro de tomas. Sigue siempre la
+                            indicación de tu médico.</p>
                     </div>
                 </div>
                 <div id="tratamiento-form-container"></div>
@@ -1511,14 +1690,16 @@
                     </span>
                     <div>
                         <h3 class="text-sm sm:text-base font-bold text-slate-900">Mi Perfil de Salud</h3>
-                        <p class="text-xs text-slate-500">Calcula tus metas estimadas de energía, proteína, agua y recomendaciones.</p>
+                        <p class="text-xs text-slate-500">Calcula tus metas estimadas de energía, proteína, agua y
+                            recomendaciones.</p>
                     </div>
                 </div>
                 <div id="perfil-form-container"></div>
             </div>
 
             <!-- Apariencia / Selector de Estilos Visuales -->
-            <div id="apariencia-card" class="bg-white rounded-3xl p-5 shadow-sm border border-sage-200/80 space-y-3.5 no-print">
+            <div id="apariencia-card"
+                class="bg-white rounded-3xl p-5 shadow-sm border border-sage-200/80 space-y-3.5 no-print">
                 <div class="flex items-center gap-3">
                     <span
                         class="w-10 h-10 rounded-2xl bg-sage-100 text-sage-800 flex items-center justify-center text-xl shrink-0">
@@ -1618,6 +1799,32 @@
         </div>
     </div>
 
+    <!-- Modal del Planeador Semanal Anti-Desperdicio -->
+    <div id="weekly-planner-modal" role="dialog" aria-modal="true" aria-labelledby="weekly-planner-step-label"
+        class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 no-print"
+        onclick="if (event.target === this) PlaneadorSemanal.closeWizard()">
+        <div
+            class="bg-white w-full sm:max-w-2xl max-h-[92vh] rounded-t-3xl sm:rounded-3xl shadow-2xl border border-sage-200 flex flex-col overflow-hidden">
+            <div
+                class="px-5 py-4 border-b border-sage-100 flex items-center justify-between gap-3 bg-gradient-to-r from-amber-50/80 to-emerald-50/80 shrink-0">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span class="text-xl" aria-hidden="true">🗓️</span>
+                    <span class="text-xs font-bold uppercase tracking-wide text-teal-900 truncate"
+                        id="weekly-planner-step-label">Paso 1 de 4 · Planeador Anti-Desperdicio</span>
+                </div>
+                <button type="button" onclick="PlaneadorSemanal.closeWizard()"
+                    class="w-11 h-11 rounded-full bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 flex items-center justify-center text-base font-bold transition shrink-0"
+                    aria-label="Cerrar planeador semanal">
+                    ✕
+                </button>
+            </div>
+            <div id="weekly-planner-modal-body" class="p-5 overflow-y-auto flex-1"></div>
+            <div id="weekly-planner-modal-footer"
+                class="px-5 py-3.5 border-t border-sage-100 bg-slate-50/80 flex items-center justify-between gap-2 shrink-0">
+            </div>
+        </div>
+    </div>
+
     <!-- Módulos de Javascript -->
     <script src="./js/storage.js"></script>
     <script src="./js/requerimientos.js"></script>
@@ -1627,6 +1834,7 @@
     <script src="./js/recetas.js"></script>
     <script src="./js/nutricion-recetas.js"></script>
     <script src="./js/plan-comidas.js"></script>
+    <script src="./js/planeador-semanal.js"></script>
     <script src="./js/registro-compras.js"></script>
     <script src="./js/diario.js"></script>
     <script src="./js/hidratacion.js"></script>

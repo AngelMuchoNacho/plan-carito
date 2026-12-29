@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pruebas — Planeador Semanal Anti-Desperdicio (Plan de Carito)</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 860px; margin: 24px auto; padding: 0 16px; color: #1e293b; background: #f8fafc; }
+        .case { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 16px; margin-bottom: 10px; }
+        .pass { border-left: 5px solid #10b981; }
+        .fail { border-left: 5px solid #ef4444; background: #fef2f2; }
+        .summary { font-weight: 700; padding: 12px 16px; border-radius: 12px; margin-bottom: 16px; }
+        .ok { background: #d1fae5; color: #065f46; }
+        .err { background: #fee2e2; color: #991b1b; }
+        pre { font-size: 0.78rem; background: #f1f5f9; padding: 8px; border-radius: 8px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <h1>Pruebas Unitarias — <code>js/planeador-semanal.js</code></h1>
+    <div id="summary" class="summary">Ejecutando pruebas...</div>
+    <div id="results"></div>
+
+    <script src="../js/alimentos.js"></script>
+    <script src="../js/condiciones.js"></script>
+    <script src="../js/recetas.js"></script>
+    <script src="../js/plan-comidas.js"></script>
+    <script src="../js/planeador-semanal.js"></script>
+    <script>
+        const resultsEl = document.getElementById('results');
+        const summaryEl = document.getElementById('summary');
+        let passed = 0, failed = 0;
+
+        function assertCase(name, fn) {
+            try {
+                const info = fn();
+                passed++;
+                resultsEl.innerHTML += `<div class="case pass"><strong>✅ ${name}</strong><pre>${JSON.stringify(info, null, 2)}</pre></div>`;
+            } catch (err) {
+                failed++;
+                resultsEl.innerHTML += `<div class="case fail"><strong>❌ ${name}</strong><pre>${err.message}</pre></div>`;
+            }
+        }
+        function expect(cond, msg) { if (!cond) throw new Error(msg); }
+
+        assertCase('1. shouldShowSundayPrompt detecta correctamente domingo, lunes, ya planeado y pospuesto', () => {
+            const sunday = new Date(2026, 11, 27, 10, 0, 0); // Domingo 27 dic 2026
+            const monday = new Date(2026, 11, 28, 10, 0, 0); // Lunes 28 dic 2026
+            const targetMon = PlaneadorSemanal.getTargetWeekMondayKey(sunday);
+            expect(targetMon === '2026-12-28', `Esperado 2026-12-28, obtenido ${targetMon}`);
+            expect(PlaneadorSemanal.shouldShowSundayPrompt(sunday, { lastPlannedWeekKey: null, dismissedSundayDate: null }) === true, 'Debe mostrar en domingo sin plan');
+            expect(PlaneadorSemanal.shouldShowSundayPrompt(monday, { lastPlannedWeekKey: null, dismissedSundayDate: null }) === false, 'No debe mostrar en lunes');
+            expect(PlaneadorSemanal.shouldShowSundayPrompt(sunday, { lastPlannedWeekKey: '2026-12-28', dismissedSundayDate: null }) === false, 'No debe mostrar si ya planeó esa semana');
+            expect(PlaneadorSemanal.shouldShowSundayPrompt(sunday, { lastPlannedWeekKey: null, dismissedSundayDate: '2026-12-27' }) === false, 'No debe mostrar si se pospuso hoy');
+            return { targetMon, domingoSinPlan: true, lunes: false };
+        });
+
+        assertCase('2. Todos los 67 IDs de SHOPPING_LIST tienen metadatos de vida útil', () => {
+            const ids = PlanComidas.SHOPPING_LIST.flatMap(g => g.items.map(i => i.id));
+            const missing = ids.filter(id => !PlaneadorSemanal.VIDA_UTIL[id]);
+            expect(missing.length === 0, `Faltan metadatos de vida útil para: ${missing.join(', ')}`);
+            return { totalIds: ids.length, missingCount: missing.length };
+        });
+
+        assertCase('3. generateWeeklyMenu respeta Dieta Estricta (sin limon, jitomate, res_magra, lentejas)', () => {
+            const perfil = { condiciones: ['gastritis', 'sop'], fase: 'recuperacion', dietaEstricta: { activa: true } };
+            const condCtx = Condiciones.condicionesActivas(perfil, { diarrheaMode: false });
+            const res = PlaneadorSemanal.generateWeeklyMenu({
+                stage: 'transicion',
+                diarrheaMode: false,
+                condCtx,
+                selectedProteins: ['pollo', 'huevo', 'pescado'],
+                selectedVeggies: ['calabacita', 'zanahoria', 'chayote'],
+                selectedFruits: ['manzana', 'platano'],
+                selectedStyles: ['caldos', 'tacos'],
+                controlMode: 'minimal',
+                pantryItems: { pollo: true, zanahoria: true },
+                expiringItemIds: ['calabacita'],
+                mealOptions: PlanComidas.MEAL_OPTIONS,
+                mealIngredients: PlanComidas.MEAL_INGREDIENTS,
+                recetasDetalle: RECETAS_DETALLE,
+                shoppingList: PlanComidas.SHOPPING_LIST,
+                alimentosCatalog: Alimentos.CATALOGO
+            });
+            expect(res.days.length === 7, 'Debe devolver 7 días');
+            const forbidden = ['limon', 'jitomate', 'res_magra', 'lentejas'];
+            const foundForbidden = res.summary.items.filter(it => forbidden.includes(it.id)).map(it => it.id);
+            expect(foundForbidden.length === 0, `Aparecieron ingredientes estrictos prohibidos: ${foundForbidden.join(', ')}`);
+            return {
+                totalItems: res.summary.stats.totalItems,
+                freshCount: res.summary.stats.freshCount,
+                singleUseWarnings: res.summary.stats.singleUseWarnings
+            };
+        });
+
+        assertCase('4. generateWeeklyMenu respeta Modo Diarrea (sin lácteos ni recetas de transición)', () => {
+            const perfil = { condiciones: ['colitis'], fase: 'brote', dietaEstricta: { activa: false } };
+            const condCtx = Condiciones.condicionesActivas(perfil, { diarrheaMode: true });
+            const res = PlaneadorSemanal.generateWeeklyMenu({
+                stage: 'transicion',
+                diarrheaMode: true,
+                condCtx,
+                selectedProteins: ['pollo', 'huevo', 'pescado'],
+                selectedVeggies: ['calabacita', 'zanahoria'],
+                selectedFruits: ['manzana', 'platano'],
+                selectedStyles: ['caldos', 'pures'],
+                controlMode: 'minimal',
+                mealOptions: PlanComidas.MEAL_OPTIONS,
+                mealIngredients: PlanComidas.MEAL_INGREDIENTS,
+                recetasDetalle: RECETAS_DETALLE,
+                shoppingList: PlanComidas.SHOPPING_LIST,
+                alimentosCatalog: Alimentos.CATALOGO
+            });
+            let dairyFound = [];
+            res.days.forEach((d, idx) => {
+                PlaneadorSemanal.SLOT_ORDER.forEach(sk => {
+                    const opt = PlanComidas.MEAL_OPTIONS[sk].find(o => o.id === d[sk]);
+                    if (opt && (opt.hasDairy || opt.stage === 'transicion' || opt.stage === 'nutriologa')) {
+                        dairyFound.push(`Día ${idx + 1} ${sk}: ${opt.id}`);
+                    }
+                });
+            });
+            expect(dairyFound.length === 0, `Recetas no aptas en diarrea: ${dairyFound.join(', ')}`);
+            return { dias: res.days.length, frescos: res.summary.stats.freshCount };
+        });
+
+        assertCase('5. buildSmartWeeklyShoppingList separa Tanda 1 / Tanda 2 / Congelables / Despensa y omite ingredientes por Condiciones', () => {
+            const perfil = { condiciones: ['gastritis', 'sop'], fase: 'recuperacion', dietaEstricta: { activa: false } };
+            const condCtx = Condiciones.condicionesActivas(perfil, { diarrheaMode: false });
+            const weekDays = [
+                { desayuno: 'd19', colacion1: 'c1_13', comida: 'm23', colacion2: 'c2_1', cena: 'n1' },
+                { desayuno: 'd1', colacion1: 'c1_1', comida: 'm1', colacion2: 'c2_1', cena: 'n1' },
+                { desayuno: 'd1', colacion1: 'c1_1', comida: 'm1', colacion2: 'c2_1', cena: 'n1' },
+                { desayuno: 'd1', colacion1: 'c1_1', comida: 'm1', colacion2: 'c2_1', cena: 'n1' },
+                { desayuno: 'd1', colacion1: 'c1_1', comida: 'm1', colacion2: 'c2_1', cena: 'n1' },
+                { desayuno: 'd1', colacion1: 'c1_1', comida: 'm1', colacion2: 'c2_1', cena: 'n1' },
+                { desayuno: 'd1', colacion1: 'c1_1', comida: 'm1', colacion2: 'c2_1', cena: 'n1' }
+            ];
+            const res = PlaneadorSemanal.buildSmartWeeklyShoppingList(weekDays, {
+                stage: 'transicion',
+                diarrheaMode: false,
+                condCtx,
+                mealOptions: PlanComidas.MEAL_OPTIONS,
+                mealIngredients: PlanComidas.MEAL_INGREDIENTS,
+                recetasDetalle: RECETAS_DETALLE,
+                shoppingList: PlanComidas.SHOPPING_LIST,
+                alimentosCatalog: Alimentos.CATALOGO
+            });
+            expect(!res.items.some(i => i.id === 'limon'), 'limon debe omitirse por gastritis');
+            expect(!res.items.some(i => i.id === 'miel_maple'), 'miel_maple debe omitirse por SOP');
+            expect(res.waves.tanda1.some(i => i.id === 'papaya'), 'papaya (día 0) debe estar en Tanda 1');
+            expect(res.waves.congelable.some(i => i.id === 'pollo'), 'pollo debe estar en Congelables');
+            expect(res.waves.despensa.some(i => i.id === 'arroz'), 'arroz debe estar en Despensa');
+            return {
+                tanda1: res.waves.tanda1.map(i => i.id),
+                congelable: res.waves.congelable.map(i => i.id),
+                despensaCount: res.waves.despensa.length
+            };
+        });
+
+        summaryEl.className = 'summary ' + (failed === 0 ? 'ok' : 'err');
+        summaryEl.textContent = failed === 0
+            ? `✅ Todas las pruebas del Planeador Semanal pasaron (${passed}/${passed})`
+            : `❌ Fallaron ${failed} de ${passed + failed} pruebas`;
+    </script>
+</body>
+</html>

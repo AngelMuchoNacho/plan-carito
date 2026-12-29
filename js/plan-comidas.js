@@ -1361,8 +1361,8 @@ const PlanComidas = {
                 { id: 'champinones', shortName: 'Champiñones', name: 'Champiñones frescos rebanados', qty1: '225 g', price1: 38, qty2: '450 g', price2: 76, freshNote: '🛒 Comprar frescos por semana', stage: 'transicion' },
                 { id: 'ejotes', shortName: 'Ejotes tiernos', name: 'Ejotes verdes tiernos', qty1: '300 g', price1: 22, qty2: '600 g', price2: 44, freshNote: '🛒 Reponer frescos en Semana 4', stage: 'transicion' },
                 { id: 'nopales', shortName: 'Nopales tiernos', name: 'Nopalitos limpios en tiras', qty1: '400 g', price1: 24, qty2: '800 g', price2: 48, freshNote: '🛒 Comprar frescos por semana', stage: 'transicion' },
-                { id: 'papaya', shortName: 'Papaya madura', name: 'Papaya maradol madura', qty1: '1 mediana', price1: 42, qty2: '2 medianas', price2: 84, freshNote: '🛒 Comprar fresca por semana', stage: 'transicion' },
-                { id: 'melon', shortName: 'Melón', name: 'Melón chino maduro', qty1: '1 pieza', price1: 38, qty2: '2 piezas', price2: 76, freshNote: '🛒 Reponer en Semana 4', stage: 'transicion' },
+                { id: 'papaya', shortName: 'Papaya madura', name: 'Papaya maradol madura', qty1: '½ papaya (o 1 chica)', price1: 24, qty2: '1 mediana', price2: 42, freshNote: '🔪 Compra fresca cada semana: abierta dura ~3 días', stage: 'transicion' },
+                { id: 'melon', shortName: 'Melón', name: 'Melón chino maduro', qty1: '½ pieza (o 1 chico)', price1: 22, qty2: '1 pieza', price2: 38, freshNote: '🔪 Compra ½ melón por semana: abierto dura ~3 días', stage: 'transicion' },
                 { id: 'fresas', shortName: 'Fresas', name: 'Fresas frescas (para lavar y desinfectar)', qty1: '250 g', price1: 42, qty2: '500 g', price2: 84, freshNote: '🛒 Comprar frescas por semana', stage: 'transicion' },
                 { id: 'cilantro', shortName: 'Cilantro fresco', name: 'Cilantro fresco (aroma suave)', qty1: '1 manojo', price1: 10, qty2: '2 manojos', price2: 20, freshNote: '🛒 Reponer fresco en Semana 4', stage: 'transicion' },
                 { id: 'moras_azules', shortName: 'Moras azules / arándanos', name: 'Moras azules / arándanos frescos (para hot cakes, bowls y colaciones)', qty1: '1 cajita 170 g', price1: 48, qty2: '2 cajitas', price2: 96, freshNote: '🛒 Comprar frescas por semana', stage: 'transicion' },
@@ -1710,10 +1710,10 @@ const PlanComidas = {
         { desayuno: 'd2', colacion1: 'c1_4', comida: 'm3', colacion2: 'c2_9', cena: 'n11' },
         { desayuno: 'd11', colacion1: 'c1_7', comida: 'm14', colacion2: 'c2_11', cena: 'n4' },
         { desayuno: 'd8', colacion1: 'c1_8', comida: 'm10', colacion2: 'c2_3', cena: 'n13' },
-        // Semana 2
+        // Semana 2 · requesón agrupado Lun y Mié (días 8 y 10)
         { desayuno: 'd7', colacion1: 'c1_9', comida: 'm4', colacion2: 'c2_8', cena: 'n8' },
         { desayuno: 'd9', colacion1: 'c1_5', comida: 'm11', colacion2: 'c2_1', cena: 'n9' },
-        { desayuno: 'd5', colacion1: 'c1_10', comida: 'm5', colacion2: 'c2_5', cena: 'n2' },
+        { desayuno: 'd7', colacion1: 'c1_10', comida: 'm5', colacion2: 'c2_5', cena: 'n2' },
         { desayuno: 'd10', colacion1: 'c1_6', comida: 'm6', colacion2: 'c2_10', cena: 'n12' },
         { desayuno: 'd12', colacion1: 'c1_11', comida: 'm7', colacion2: 'c2_9', cena: 'n3' },
         { desayuno: 'd8', colacion1: 'c1_4', comida: 'm15', colacion2: 'c2_7', cena: 'n1' },
@@ -1723,42 +1723,239 @@ const PlanComidas = {
     // Plan progresivo de 14 días para transición a dieta regular (Semanas 3 y 4)
     DEFAULT_TRANSITION_PLAN: [
         // Semana 3 (Transición suave: 1 a 3 novedades por día combinadas con dieta blanda)
-        { desayuno: 'd13', colacion1: 'c1_13', comida: 'm17', colacion2: 'c2_9', cena: 'n9' },
-        { desayuno: 'd19', colacion1: 'c1_14', comida: 'm16', colacion2: 'c2_16', cena: 'n5' },
-        { desayuno: 'd14', colacion1: 'c1_5', comida: 'm25', colacion2: 'c2_13', cena: 'n15' },
-        { desayuno: 'd17', colacion1: 'c1_17', comida: 'm19', colacion2: 'c2_18', cena: 'n14' },
-        { desayuno: 'd16', colacion1: 'c1_19', comida: 'm20', colacion2: 'c2_14', cena: 'n18' },
-        { desayuno: 'd22', colacion1: 'c1_15', comida: 'm12', colacion2: 'c2_17', cena: 'n16' },
-        { desayuno: 'd23', colacion1: 'c1_13', comida: 'm23', colacion2: 'c2_19', cena: 'n21' },
+        // Perecederos agrupados: papaya Lun–Mié, melón Mié–Vie, champiñones Mié/Vie, flor Vie–Sáb
+        { desayuno: 'd13', colacion1: 'c1_13', comida: 'm17', colacion2: 'c2_9', cena: 'n18' },
+        { desayuno: 'd17', colacion1: 'c1_17', comida: 'm16', colacion2: 'c2_16', cena: 'n5' },
+        { desayuno: 'd14', colacion1: 'c1_5', comida: 'm25', colacion2: 'c2_17', cena: 'n15' },
+        { desayuno: 'd19', colacion1: 'c1_14', comida: 'm19', colacion2: 'c2_18', cena: 'n14' },
+        { desayuno: 'd18', colacion1: 'c1_14', comida: 'm20', colacion2: 'c2_14', cena: 'n9' },
+        { desayuno: 'd22', colacion1: 'c1_15', comida: 'm12', colacion2: 'c2_13', cena: 'n16' },
+        { desayuno: 'd23', colacion1: 'c1_19', comida: 'm23', colacion2: 'c2_19', cena: 'n21' },
         // Semana 4 (Hacia dieta regular: res magra, nopales, fresas, lentejas bien cocidas)
-        { desayuno: 'd13', colacion1: 'c1_16', comida: 'm18', colacion2: 'c2_20', cena: 'n14' },
+        // Perecederos agrupados: melón Mar–Jue, papaya Mié–Vie, fresas Vie–Dom, flor Vie–Sáb
+        { desayuno: 'd13', colacion1: 'c1_20', comida: 'm18', colacion2: 'c2_20', cena: 'n14' },
         { desayuno: 'd21', colacion1: 'c1_14', comida: 'm21', colacion2: 'c2_13', cena: 'n18' },
         { desayuno: 'd16', colacion1: 'c1_15', comida: 'm24', colacion2: 'c2_17', cena: 'n19' },
-        { desayuno: 'd15', colacion1: 'c1_17', comida: 'm22', colacion2: 'c2_1', cena: 'n20' },
-        { desayuno: 'd17', colacion1: 'c1_18', comida: 'm20', colacion2: 'c2_15', cena: 'n15' },
-        { desayuno: 'd24', colacion1: 'c1_20', comida: 'm19', colacion2: 'c2_16', cena: 'n17' },
-        { desayuno: 'd20', colacion1: 'c1_14', comida: 'm23', colacion2: 'c2_13', cena: 'n19' }
+        { desayuno: 'd17', colacion1: 'c1_14', comida: 'm22', colacion2: 'c2_1', cena: 'n20' },
+        { desayuno: 'd15', colacion1: 'c1_13', comida: 'm20', colacion2: 'c2_15', cena: 'n9' },
+        { desayuno: 'd24', colacion1: 'c1_16', comida: 'm19', colacion2: 'c2_16', cena: 'n17' },
+        { desayuno: 'd20', colacion1: 'c1_17', comida: 'm23', colacion2: 'c2_13', cena: 'n16' }
     ],
 
     // Plan actual de 14 días basado en la consulta nutricional (1,300 kcal · gastritis + colitis + SOP)
     DEFAULT_NUTRIOLOGA_PLAN: [
-        // Semana A (Días 1–7)
+        // Semana A (Días 1–7) · melón Mar–Jue, moras Mar/Jue, setas Mar–Mié, requesón Jue–Vie, flor Dom 2x
         { desayuno: 'd25', colacion1: 'c1_21', comida: 'm26', colacion2: 'c2_24', cena: 'n22' },
         { desayuno: 'd26', colacion1: 'c1_22', comida: 'm30', colacion2: 'c2_21', cena: 'n23' },
-        { desayuno: 'd27', colacion1: 'c1_23', comida: 'm27', colacion2: 'c2_22', cena: 'n24' },
-        { desayuno: 'd28', colacion1: 'c1_24', comida: 'm28', colacion2: 'c2_23', cena: 'n25' },
+        { desayuno: 'd27', colacion1: 'c1_23', comida: 'm27', colacion2: 'c2_21', cena: 'n24' },
+        { desayuno: 'd28', colacion1: 'c1_22', comida: 'm28', colacion2: 'c2_21', cena: 'n25' },
         { desayuno: 'd6',  colacion1: 'c1_21', comida: 'm29', colacion2: 'c2_14', cena: 'n26' },
-        { desayuno: 'd13', colacion1: 'c1_8',  comida: 'm16', colacion2: 'c2_24', cena: 'n12' },
-        { desayuno: 'd9',  colacion1: 'c1_22', comida: 'm24', colacion2: 'c2_13', cena: 'n5'  },
-        // Semana B (Días 8–14)
-        { desayuno: 'd25', colacion1: 'c1_23', comida: 'm1',  colacion2: 'c2_21', cena: 'n22' },
-        { desayuno: 'd27', colacion1: 'c1_6',  comida: 'm26', colacion2: 'c2_16', cena: 'n16' },
-        { desayuno: 'd26', colacion1: 'c1_24', comida: 'm2',  colacion2: 'c2_23', cena: 'n23' },
-        { desayuno: 'd14', colacion1: 'c1_21', comida: 'm28', colacion2: 'c2_22', cena: 'n24' },
+        { desayuno: 'd13', colacion1: 'c1_8',  comida: 'm16', colacion2: 'c2_23', cena: 'n12' },
+        { desayuno: 'd9',  colacion1: 'c1_24', comida: 'm24', colacion2: 'c2_13', cena: 'n9'  },
+        // Semana B (Días 8–14) · melón Lun–Mié, champiñones/espinaca Dom–Lun, setas Mar–Mié, requesón Vie–Sáb, moras Vie/Dom
+        { desayuno: 'd14', colacion1: 'c1_23', comida: 'm1',  colacion2: 'c2_21', cena: 'n22' },
+        { desayuno: 'd27', colacion1: 'c1_6',  comida: 'm26', colacion2: 'c2_21', cena: 'n16' },
+        { desayuno: 'd26', colacion1: 'c1_24', comida: 'm2',  colacion2: 'c2_21', cena: 'n23' },
+        { desayuno: 'd25', colacion1: 'c1_21', comida: 'm28', colacion2: 'c2_22', cena: 'n24' },
         { desayuno: 'd28', colacion1: 'c1_22', comida: 'm6',  colacion2: 'c2_24', cena: 'n2'  },
         { desayuno: 'd8',  colacion1: 'c1_17', comida: 'm30', colacion2: 'c2_14', cena: 'n26' },
-        { desayuno: 'd1',  colacion1: 'c1_23', comida: 'm27', colacion2: 'c2_21', cena: 'n21' }
+        { desayuno: 'd1',  colacion1: 'c1_22', comida: 'm27', colacion2: 'c2_23', cena: 'n21' }
     ],
+
+    // Alimentos perecederos que vienen en pieza grande, manojo, charola o bote y conviene
+    // terminar en pocos días una vez abiertos para evitar desperdicio.
+    FRUTAS_GRANDES: {
+        melon: {
+            nombre: 'Melón',
+            emoji: '🍈',
+            articulo: 'el',
+            abiertoTxt: 'abierto',
+            unidad: 'taza',
+            unidadPlural: 'tazas',
+            tazasPorPieza: 5,
+            envase: 'una pieza (~5 tazas)',
+            vidaAbiertaDias: 3,
+            minUsos: 2,
+            maxRepartir: 2,
+            slots: ['colacion1', 'colacion2'],
+            compra: 'Para 2–3 tazas basta con ½ melón chino (en el súper lo venden partido y con plástico).',
+            conservacion: 'Pártelo en cubos, guárdalo en recipiente hermético en el refrigerador y sácalo 15 min antes de comerlo (no helado).'
+        },
+        papaya: {
+            nombre: 'Papaya',
+            emoji: '🧡',
+            articulo: 'la',
+            abiertoTxt: 'abierta',
+            unidad: 'taza',
+            unidadPlural: 'tazas',
+            tazasPorPieza: 6,
+            envase: 'una pieza (~6 tazas)',
+            vidaAbiertaDias: 3,
+            minUsos: 2,
+            maxRepartir: 2,
+            slots: ['colacion1', 'desayuno', 'colacion2'],
+            compra: 'Para 2–3 tazas pide ½ papaya o un trozo; la maradol mediana entera rinde ~6 tazas.',
+            conservacion: 'Retira semillas, córtala en cubos y guárdala tapada en refrigerador; se ablanda rápido después del 3er día.'
+        },
+        fresas: {
+            nombre: 'Fresas',
+            emoji: '🍓',
+            articulo: 'las',
+            abiertoTxt: 'abiertas',
+            unidad: 'porción',
+            unidadPlural: 'porciones',
+            envase: '1 charola (250 g)',
+            vidaAbiertaDias: 3,
+            minUsos: 2,
+            maxRepartir: 2,
+            slots: ['colacion1', 'colacion2', 'desayuno'],
+            compra: 'Una charola de 250 g rinde 2–3 porciones.',
+            conservacion: 'Lava y desinfecta solo las que vas a comer ese día; el resto guárdalas secas en refrigerador.'
+        },
+        flor_calabaza: {
+            nombre: 'Flor de calabaza',
+            emoji: '🌼',
+            articulo: 'la',
+            abiertoTxt: 'fresca',
+            unidad: 'porción',
+            unidadPlural: 'porciones',
+            envase: '1 manojo fresco',
+            vidaAbiertaDias: 3,
+            minUsos: 2,
+            maxRepartir: 1,
+            slots: ['desayuno', 'comida', 'cena', 'colacion2'],
+            compra: 'Un manojo rinde 2 porciones generosas y se marchita muy rápido.',
+            conservacion: 'Envuélvela en servilleta de papel apenas húmeda dentro de bolsa abierta en el refrigerador (dura 2–3 días).'
+        },
+        champinones: {
+            nombre: 'Champiñones',
+            emoji: '🍄',
+            articulo: 'los',
+            abiertoTxt: 'abiertos',
+            unidad: 'porción',
+            unidadPlural: 'porciones',
+            envase: '1 charola (225 g)',
+            vidaAbiertaDias: 4,
+            minUsos: 2,
+            maxRepartir: 1,
+            slots: ['desayuno', 'comida', 'cena'],
+            compra: 'Una charola de 225 g rinde 2–3 platillos.',
+            conservacion: 'Guárdalos en bolsa de papel o envueltos en servilleta (el plástico cerrado los humedece rápido).'
+        },
+        setas: {
+            nombre: 'Setas',
+            emoji: '🍄',
+            articulo: 'las',
+            abiertoTxt: 'abiertas',
+            unidad: 'porción',
+            unidadPlural: 'porciones',
+            envase: '1 charola (200 g)',
+            vidaAbiertaDias: 4,
+            minUsos: 2,
+            maxRepartir: 1,
+            slots: ['desayuno', 'cena'],
+            compra: 'Una charola de 200 g rinde 2–3 porciones.',
+            conservacion: 'Guárdalas secas en bolsa de papel en el refrigerador; úsalas en 3–4 días.'
+        },
+        requeson: {
+            nombre: 'Requesón',
+            emoji: '🧀',
+            articulo: 'el',
+            abiertoTxt: 'abierto',
+            unidad: 'porción',
+            unidadPlural: 'porciones',
+            envase: '1 bote (250 g)',
+            vidaAbiertaDias: 4,
+            minUsos: 2,
+            maxRepartir: 1,
+            slots: ['desayuno', 'colacion2', 'colacion1'],
+            compra: 'Un bote de 250 g rinde ~3 porciones.',
+            conservacion: 'Manténlo bien tapado en la parte más fría del refrigerador; una vez abierto dura 3–4 días.'
+        },
+        espinaca: {
+            nombre: 'Espinaca baby',
+            emoji: '🥬',
+            articulo: 'la',
+            abiertoTxt: 'abierta',
+            unidad: 'porción',
+            unidadPlural: 'porciones',
+            envase: '1 bolsa (150 g)',
+            vidaAbiertaDias: 4,
+            minUsos: 2,
+            maxRepartir: 1,
+            slots: ['desayuno', 'comida', 'cena'],
+            compra: 'Una bolsa de 150 g rinde 3–4 porciones cocidas.',
+            conservacion: 'Pon una servilleta seca dentro de la bolsa para absorber humedad y alargar su frescura.'
+        },
+        moras_azules: {
+            nombre: 'Moras azules',
+            emoji: '🫐',
+            articulo: 'las',
+            abiertoTxt: 'abiertas',
+            unidad: 'porción',
+            unidadPlural: 'porciones',
+            envase: '1 cajita (170 g)',
+            vidaAbiertaDias: 4,
+            minUsos: 2,
+            maxRepartir: 1,
+            slots: ['colacion1', 'desayuno'],
+            compra: 'Una cajita de 170 g rinde ~2–3 porciones.',
+            conservacion: 'Lávalas justo antes de comerlas; si sobran, se pueden congelar directo para licuados o hot cakes.'
+        }
+    },
+
+    // Porción (en tazas) de fruta grande por receta cuando no es 1 unidad completa
+    BIG_FRUIT_PORTIONS: {
+        c2_17: { melon: 0.5, papaya: 0.5 }
+    },
+
+    // Reacomodo de planes guardados para agrupar perecederos (solo cambia casillas que sigan igual al plan original)
+    BIG_FRUIT_PLAN_MIGRATION: {
+        key: 'dieta_frutas_grandes_migr_v1',
+        transitionPlan: [
+            [1, 'desayuno', 'd19', 'd17'], [1, 'colacion1', 'c1_14', 'c1_17'],
+            [2, 'colacion2', 'c2_13', 'c2_17'],
+            [3, 'desayuno', 'd17', 'd19'], [3, 'colacion1', 'c1_17', 'c1_14'],
+            [4, 'colacion1', 'c1_19', 'c1_14'],
+            [5, 'colacion2', 'c2_17', 'c2_13'],
+            [6, 'colacion1', 'c1_13', 'c1_19'],
+            [10, 'desayuno', 'd15', 'd17'], [10, 'colacion1', 'c1_17', 'c1_14'],
+            [11, 'desayuno', 'd17', 'd15'], [11, 'colacion1', 'c1_18', 'c1_13'],
+            [13, 'colacion1', 'c1_14', 'c1_17']
+        ],
+        nutriologaPlan: [
+            [2, 'colacion2', 'c2_22', 'c2_21'],
+            [3, 'colacion2', 'c2_23', 'c2_21'],
+            [4, 'colacion2', 'c2_14', 'c2_22'],
+            [5, 'colacion2', 'c2_24', 'c2_23'],
+            [8, 'colacion2', 'c2_16', 'c2_21'],
+            [9, 'colacion2', 'c2_23', 'c2_21'],
+            [13, 'colacion2', 'c2_21', 'c2_23']
+        ]
+    },
+
+    PERISHABLE_PLAN_MIGRATION: {
+        key: 'dieta_perecederos_migr_v2',
+        weeklyPlan: [
+            [9, 'desayuno', 'd5', 'd7']
+        ],
+        transitionPlan: [
+            [0, 'cena', 'n9', 'n18'],
+            [4, 'desayuno', 'd16', 'd18'], [4, 'cena', 'n18', 'n9'],
+            [7, 'colacion1', 'c1_16', 'c1_20'],
+            [11, 'cena', 'n15', 'n9'],
+            [12, 'colacion1', 'c1_20', 'c1_16'],
+            [13, 'cena', 'n19', 'n16']
+        ],
+        nutriologaPlan: [
+            [3, 'colacion1', 'c1_24', 'c1_22'],
+            [4, 'colacion2', 'c2_22', 'c2_14'],
+            [6, 'colacion1', 'c1_22', 'c1_24'], [6, 'cena', 'n5', 'n9'],
+            [7, 'desayuno', 'd25', 'd14'],
+            [10, 'desayuno', 'd14', 'd25'],
+            [13, 'colacion1', 'c1_23', 'c1_22']
+        ]
+    },
 
     // Registro central de etapas del plan
     STAGES: {
@@ -1800,9 +1997,12 @@ const PlanComidas = {
     catalogOnlySafe: false,
     diarrheaMode: false,
     pantryMode: false,
+    planControlsOpen: false,
     pantryFilter: 'all', // 'all' | 'plan' | 'shared' | 'transicion' | 'blanda' | 'hotcakes'
     pantrySearch: '',
     shoppingStage: 'transicion', // 'nutriologa' | 'transicion' | 'blanda'
+    shoppingScope: 'week', // 'week' | 'stage'
+    shoppingGroupBy: 'freshness', // 'freshness' | 'category'
     shoppingWeeks: 1, // 1 = Súper 1 semana, 2 = Súper 2 semanas
     shoppingStageFilter: 'all', // 'all' | 'missing_pantry' | 'new_only' | 'reused' | 'plan' | 'hotcakes'
     shoppingSearch: '',
@@ -1906,6 +2106,10 @@ const PlanComidas = {
         this.shoppingStage = ['blanda', 'transicion', 'nutriologa'].includes(savedShoppingStage)
             ? savedShoppingStage
             : this.planStage;
+        const savedShoppingScope = Storage.get('dieta_blanda_shopping_scope_v1', 'week');
+        this.shoppingScope = savedShoppingScope === 'stage' ? 'stage' : 'week';
+        const savedShoppingGroupBy = Storage.get('dieta_blanda_shopping_group_v1', 'freshness');
+        this.shoppingGroupBy = savedShoppingGroupBy === 'category' ? 'category' : 'freshness';
         this.pantryItems = Storage.get('dieta_blanda_pantry_v1', {});
         this.pantryMode = Storage.get('dieta_blanda_pantry_mode_v1', false);
         this.diarrheaMode = Storage.get('dieta_blanda_diarrhea_v1', false);
@@ -1913,6 +2117,31 @@ const PlanComidas = {
         this.autoAdjustPortions = Storage.get('dieta_blanda_auto_portions_v1', true);
         this.dayBoosters = Storage.get('dieta_blanda_day_boosters_v1', {}) || {};
         this.portionOverrides = Storage.get('dieta_blanda_portion_overrides_v1', {}) || {};
+        this.applyBigFruitPlanMigration();
+    },
+
+    applyBigFruitPlanMigration() {
+        const storageKeys = {
+            weeklyPlan: 'dieta_blanda_plan_v3',
+            transitionPlan: 'dieta_blanda_transition_plan_v1',
+            nutriologaPlan: 'dieta_nutriologa_plan_v1'
+        };
+        [this.BIG_FRUIT_PLAN_MIGRATION, this.PERISHABLE_PLAN_MIGRATION].forEach(m => {
+            if (!m || Storage.get(m.key, false)) return;
+            const touched = new Set();
+            Object.keys(storageKeys).forEach(planKey => {
+                const plan = this[planKey];
+                if (!Array.isArray(plan) || !Array.isArray(m[planKey])) return;
+                m[planKey].forEach(([idx, slot, oldId, newId]) => {
+                    if (plan[idx] && plan[idx][slot] === oldId) {
+                        plan[idx][slot] = newId;
+                        touched.add(planKey);
+                    }
+                });
+            });
+            Storage.set(m.key, true);
+            touched.forEach(planKey => Storage.set(storageKeys[planKey], this[planKey]));
+        });
     },
 
     saveState() {
@@ -1924,6 +2153,8 @@ const PlanComidas = {
         Storage.set('dieta_blanda_shopping_transicion_v1', this.checkedShoppingItemsTransition);
         Storage.set('dieta_blanda_shopping_nutriologa_v1', this.checkedShoppingItemsNutriologa);
         Storage.set('dieta_blanda_shopping_stage_v1', this.shoppingStage);
+        Storage.set('dieta_blanda_shopping_scope_v1', this.shoppingScope);
+        Storage.set('dieta_blanda_shopping_group_v1', this.shoppingGroupBy);
         Storage.set('dieta_blanda_pantry_v1', this.pantryItems);
         Storage.set('dieta_blanda_pantry_mode_v1', this.pantryMode);
         Storage.set('dieta_blanda_diarrhea_v1', this.diarrheaMode);
@@ -2010,7 +2241,11 @@ const PlanComidas = {
         }
         if (subTabName === 'opciones') this.renderOptionsCatalog();
         if (subTabName === 'alacena') this.renderPantry();
-        if (subTabName === 'compras') this.renderShoppingList();
+        if (subTabName === 'compras') {
+            this.renderShoppingList();
+            if (window.PlaneadorSemanal) PlaneadorSemanal.renderSundayBanner();
+        }
+        if (subTabName === 'semanal' && window.PlaneadorSemanal) PlaneadorSemanal.renderSundayBanner();
         if (subTabName === 'registro' && window.RegistroCompras) RegistroCompras.render();
         if (subTabName === 'utensilios') this.renderUtensils();
     },
@@ -2081,6 +2316,44 @@ const PlanComidas = {
         if (bannerText && activa) {
             bannerText.innerHTML = `<strong>Dieta estricta activa</strong> (indicación médica por gastritis). Pausamos limón, jitomate, res, lentejas y otros irritantes; comidas pequeñas cada 3 h.${revisarEl ? ` Revisa con tu médico cuándo terminarla (sugerido: <strong>${revisarEl}</strong>).` : ''}`;
         }
+        this.updatePlanControlsSummary();
+    },
+
+    togglePlanControls(forceState) {
+        const drawer = document.getElementById('plan-controls-drawer');
+        const btn = document.getElementById('plan-controls-toggle-btn');
+        const label = document.getElementById('plan-controls-toggle-label');
+        const shouldOpen = typeof forceState === 'boolean' ? forceState : !this.planControlsOpen;
+        this.planControlsOpen = shouldOpen;
+        if (drawer) drawer.classList.toggle('hidden', !shouldOpen);
+        if (btn) {
+            btn.setAttribute('aria-expanded', String(shouldOpen));
+            btn.className = shouldOpen
+                ? 'px-3 py-2 min-h-[40px] rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-xs font-bold shadow-sm transition flex items-center gap-1'
+                : 'px-3 py-2 min-h-[40px] rounded-xl bg-sage-50 hover:bg-sage-100 text-sage-900 border border-sage-200 text-xs font-semibold transition flex items-center gap-1';
+        }
+        if (label) label.textContent = shouldOpen ? 'Cerrar' : 'Opciones';
+    },
+
+    updatePlanControlsSummary() {
+        const container = document.getElementById('plan-controls-status-chips');
+        if (!container) return;
+        const stageChip = this.planStage === 'nutriologa'
+            ? { text: '🩺 Plan actual', cls: 'bg-teal-50 text-teal-800 border-teal-200/80' }
+            : (this.planStage === 'transicion'
+                ? { text: '🌱 Transición', cls: 'bg-teal-50 text-teal-800 border-teal-200/80' }
+                : { text: '🥣 Dieta blanda', cls: 'bg-sage-50 text-sage-800 border-sage-200/80' });
+        const chips = [stageChip];
+        if (this.pantryMode) {
+            chips.push({ text: '🗄️ Alacena', cls: 'bg-emerald-50 text-emerald-800 border-emerald-200/80' });
+        }
+        const perfil = window.Perfil ? Perfil.get() : null;
+        if (perfil && perfil.dietaEstricta && perfil.dietaEstricta.activa) {
+            chips.push({ text: '🩺 Estricta', cls: 'bg-rose-50 text-rose-800 border-rose-200/80' });
+        }
+        container.innerHTML = chips.map(c =>
+            `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full border ${c.cls}">${c.text}</span>`
+        ).join('');
     },
 
     setPlanStage(stage) {
@@ -2096,6 +2369,7 @@ const PlanComidas = {
         if (this.currentSubTab === 'compras') this.renderShoppingList();
         if (window.Recomendaciones) Recomendaciones.render();
         if (window.Temas) Temas.renderHero();
+        if (window.PlaneadorSemanal) PlaneadorSemanal.renderSundayBanner();
 
         const msgs = {
             nutriologa: ['Etapa activa: Mi plan actual (gastritis · colitis · SOP)', '🩺'],
@@ -2146,6 +2420,7 @@ const PlanComidas = {
                     ? 'Transición a dieta regular • 5 comidas • Cuidado digestivo'
                     : 'Dieta blanda suave • 5 comidas • Cuidado digestivo');
         }
+        this.updatePlanControlsSummary();
     },
 
     selectWeek(weekIdx) {
@@ -2153,6 +2428,8 @@ const PlanComidas = {
         this.renderWeekSelector();
         this.renderDailyMeals();
         if (this.currentSubTab === 'opciones') this.renderOptionsCatalog();
+        if (this.currentSubTab === 'compras') this.renderShoppingList();
+        if (window.PlaneadorSemanal) PlaneadorSemanal.renderSundayBanner();
     },
 
     renderWeekSelector() {
@@ -2232,8 +2509,15 @@ const PlanComidas = {
         const usePantry = this.pantryMode && this.getPantryCount() > 0;
         const weekDisplay = this.planStage === 'transicion' ? this.selectedWeek + 3 : this.selectedWeek + 1;
 
+        // Frutas grandes: no abrir una pieza nueva al azar si no se volverá a usar,
+        // y aprovechar la que quedó abierta de días anteriores.
+        const fruitCtx = this.getBigFruitContextForDay(planIdx);
+        const fruitOk = (opt) => this.getBigFruitsInMeal(opt.id).every(f => fruitCtx.open.has(f) || fruitCtx.future.has(f));
+
         this.MEAL_SLOTS.forEach(slot => {
-            const basePool = this.MEAL_OPTIONS[slot.key].filter(opt => this.isMealAllowedInCurrentMode(opt));
+            const allowedPool = this.MEAL_OPTIONS[slot.key].filter(opt => this.isMealAllowedInCurrentMode(opt));
+            const fruitSafePool = allowedPool.filter(fruitOk);
+            const basePool = fruitSafePool.length > 0 ? fruitSafePool : allowedPool;
             let pool = basePool;
 
             if (usePantry) {
@@ -2248,6 +2532,14 @@ const PlanComidas = {
 
             const randomOpt = pool[Math.floor(Math.random() * pool.length)];
             activePlan[planIdx][slot.key] = randomOpt.id;
+        });
+
+        fruitCtx.open.forEach(fid => {
+            const alreadyToday = this.MEAL_SLOTS.some(s => this.getBigFruitsInMeal(activePlan[planIdx][s.key]).includes(fid));
+            if (!alreadyToday) {
+                const cfg = this.FRUTAS_GRANDES[fid];
+                this.placeBigFruitOnDay(fid, planIdx, (cfg && cfg.slots) || ['colacion1', 'colacion2']);
+            }
         });
         this.saveState();
         this.renderDailyMeals();
@@ -2369,8 +2661,330 @@ const PlanComidas = {
         return [...opts].sort((a, b) => rank(a) - rank(b))[0];
     },
 
-    getBaseTodayMeals() {
+    // ── Frutas grandes (melón, papaya): evitar abrir una pieza y no volver a usarla ──
+
+    getBigFruitsInMeal(mealId) {
+        return (this.MEAL_INGREDIENTS[mealId] || []).filter(id => this.FRUTAS_GRANDES[id]);
+    },
+
+    getBigFruitPortion(mealId, fruitId) {
+        const map = this.BIG_FRUIT_PORTIONS[mealId];
+        return (map && typeof map[fruitId] === 'number') ? map[fruitId] : 1;
+    },
+
+    getPlanLength() {
+        const plan = this.getActivePlan();
+        return (Array.isArray(plan) && plan.length) ? plan.length : 14;
+    },
+
+    normalizePlanIdx(idx) {
+        const n = this.getPlanLength();
+        return ((idx % n) + n) % n;
+    },
+
+    getWeekShortLabel(weekIdx) {
+        if (this.planStage === 'nutriologa') return weekIdx === 0 ? 'Sem. A' : 'Sem. B';
+        if (this.planStage === 'transicion') return `Sem. ${weekIdx + 3}`;
+        return `Sem. ${weekIdx + 1}`;
+    },
+
+    bigFruitDayLabel(idx, todayIdx = this.getActivePlanIndex()) {
+        const k = this.normalizePlanIdx(idx);
+        if (k === this.normalizePlanIdx(todayIdx)) return 'hoy';
+        const week = Math.floor(k / 7);
+        const name = this.DAYS[k % 7];
+        return week === this.selectedWeek ? name : `${name} (${this.getWeekShortLabel(week)})`;
+    },
+
+    // Usos de frutas grandes en un día (con las sustituciones efectivas del modo actual)
+    getDayBigFruitUses(planIdx) {
+        const uses = {};
+        this.getBaseTodayMeals(this.normalizePlanIdx(planIdx)).forEach(({ slot, meal }) => {
+            this.getBigFruitsInMeal(meal.id).forEach(fid => {
+                if (!uses[fid]) uses[fid] = [];
+                uses[fid].push({ slotKey: slot.key, mealId: meal.id, tazas: this.getBigFruitPortion(meal.id, fid) });
+            });
+        });
+        return uses;
+    },
+
+    // Devuelve la "apertura" vigente de una fruta para un día: cuándo se abrió la pieza,
+    // qué días se usa dentro de su vida útil y cuántas tazas se aprovechan.
+    getBigFruitOpening(fruitId, planIdx, cache = {}) {
+        const cfg = this.FRUTAS_GRANDES[fruitId];
+        if (!cfg) return null;
+        const n = this.getPlanLength();
+        const vida = cfg.vidaAbiertaDias;
+        const usesAt = (i) => {
+            const k = this.normalizePlanIdx(i);
+            if (!cache[k]) cache[k] = this.getDayBigFruitUses(k);
+            return cache[k][fruitId] || null;
+        };
+
+        // Retroceder hasta un uso que con seguridad abre pieza (precedido de vida-1 días sin la fruta)
+        let scanFrom = planIdx;
+        let gap = 0;
+        for (let i = planIdx - 1; i > planIdx - n; i--) {
+            if (usesAt(i)) {
+                scanFrom = i;
+                gap = 0;
+            } else if (++gap >= vida - 1) {
+                break;
+            }
+        }
+
+        let opening = null;
+        for (let i = scanFrom; i <= planIdx + vida - 1; i++) {
+            if (opening && (i > opening.openIdx + vida - 1 || i >= opening.openIdx + n)) {
+                if (opening.openIdx <= planIdx && planIdx <= opening.openIdx + vida - 1) break;
+                opening = null;
+            }
+            const u = usesAt(i);
+            if (!u) continue;
+            if (!opening) {
+                if (i > planIdx) break;
+                opening = { fruitId, openIdx: i, days: [] };
+            }
+            opening.days.push({ idx: i, uses: u });
+        }
+        if (!opening || planIdx > opening.openIdx + vida - 1) return null;
+
+        opening.expiresIdx = opening.openIdx + vida - 1;
+        opening.tazas = opening.days.reduce((s, d) => s + d.uses.reduce((a, x) => a + x.tazas, 0), 0);
+        opening.totalUses = opening.days.reduce((s, d) => s + d.uses.length, 0);
+        opening.usedToday = opening.days.some(d => d.idx === planIdx);
+        opening.opensToday = opening.openIdx === planIdx;
+        opening.futureDays = opening.days.filter(d => d.idx > planIdx);
+        return opening;
+    },
+
+    // Perecederos abiertos en días previos que aún necesitan aprovecharse hoy, y los que se usarán en los próximos días
+    getBigFruitContextForDay(planIdx) {
+        const open = new Set();
+        const future = new Set();
+        const cache = {};
+        Object.keys(this.FRUTAS_GRANDES).forEach(fid => {
+            const cfg = this.FRUTAS_GRANDES[fid];
+            const vida = cfg.vidaAbiertaDias;
+            const prev = this.getBigFruitOpening(fid, planIdx - 1, cache);
+            if (prev && prev.openIdx <= planIdx - 1 && prev.expiresIdx >= planIdx && prev.totalUses < (cfg.minUsos || 2)) {
+                open.add(fid);
+            }
+            for (let k = 1; k < vida; k++) {
+                const key = this.normalizePlanIdx(planIdx + k);
+                if (!cache[key]) cache[key] = this.getDayBigFruitUses(key);
+                if (cache[key][fid]) future.add(fid);
+            }
+        });
+        return { open, future };
+    },
+
+    rankMealOption(o, condCtx) {
+        let score = o.origen === 'nutriologa' ? 0 : 10;
+        if (window.Condiciones) {
+            const ev = Condiciones.evaluarReceta(o.id, condCtx);
+            const stateOrder = { apta: 0, adaptada: 1, precaucion: 2, no_recomendada: 3 };
+            score += (stateOrder[ev.estado] ?? 2);
+        }
+        return score;
+    },
+
+    // Mejor receta permitida de un tiempo que use el perecedero (evitando abrir otro perecedero nuevo)
+    pickBigFruitOption(slotKey, fruitId) {
+        const condCtx = this.getConditionsContext();
+        const opts = (this.MEAL_OPTIONS[slotKey] || []).filter(o =>
+            this.isMealAllowedInCurrentMode(o) && this.getBigFruitsInMeal(o.id).includes(fruitId));
+        if (opts.length === 0) return null;
+        const score = (o) => (this.getBigFruitsInMeal(o.id).length - 1) * 100 + this.rankMealOption(o, condCtx);
+        return [...opts].sort((a, b) => score(a) - score(b))[0];
+    },
+
+    // Coloca el perecedero en un día, prefiriendo tiempos que no tengan ya otro perecedero
+    placeBigFruitOnDay(fruitId, planIdx, preferredSlots = []) {
+        const activePlan = this.getActivePlan();
+        const k = this.normalizePlanIdx(planIdx);
+        if (!activePlan[k]) return null;
+        const cfg = this.FRUTAS_GRANDES[fruitId];
+        const slots = [...new Set([...preferredSlots, ...((cfg && cfg.slots) || []), 'colacion1', 'colacion2', 'desayuno', 'comida', 'cena'])];
+        const hasOtherBigFruit = (slotKey) => this.getBigFruitsInMeal(activePlan[k][slotKey]).some(f => f !== fruitId);
+        const ordered = [...slots.filter(s => !hasOtherBigFruit(s)), ...slots.filter(s => hasOtherBigFruit(s))];
+        for (const slotKey of ordered) {
+            const opt = this.pickBigFruitOption(slotKey, fruitId);
+            if (opt) {
+                activePlan[k][slotKey] = opt.id;
+                return { idx: k, slotKey, opt };
+            }
+        }
+        return null;
+    },
+
+    getBigFruitAlerts(planIdx = this.getActivePlanIndex()) {
+        const cache = {};
+        const alerts = [];
+        Object.keys(this.FRUTAS_GRANDES).forEach(fid => {
+            const cfg = this.FRUTAS_GRANDES[fid];
+            const op = this.getBigFruitOpening(fid, planIdx, cache);
+            if (!op) return;
+            const minUsos = cfg.minUsos || 2;
+            let type;
+            if (op.usedToday && op.opensToday) {
+                type = op.totalUses < minUsos ? 'solo' : 'abre';
+            } else if (op.usedToday) {
+                type = 'sigue';
+            } else if (op.futureDays.length === 0 && op.totalUses < minUsos) {
+                type = 'pendiente';
+            } else {
+                return;
+            }
+            alerts.push({ fruitId: fid, type, opening: op });
+        });
+        return alerts;
+    },
+
+    renderBigFruitBanner(planIdx = this.getActivePlanIndex()) {
+        const alerts = this.getBigFruitAlerts(planIdx);
+        if (alerts.length === 0) return '';
+        const fmtQty = (t) => (Math.round(t * 2) / 2).toString().replace('.5', '½').replace(/^0½/, '½');
+        const fmtUnit = (cfg, n) => `${fmtQty(n)} ${n <= 1 ? (cfg.unidad || 'porción') : (cfg.unidadPlural || 'porciones')}`;
+
+        const actionable = alerts.filter(a => a.type === 'solo' || a.type === 'pendiente');
+        const informational = alerts.filter(a => a.type === 'abre' || a.type === 'sigue');
+
+        const btn = (onclick, label, primary) => `
+            <button type="button" onclick="${onclick}"
+                class="no-print px-3 py-2 rounded-xl text-xs font-bold transition ${primary
+                    ? 'bg-amber-500 hover:bg-amber-600 text-white shadow-sm'
+                    : 'bg-white hover:bg-amber-50 text-amber-900 border border-amber-300'}">${label}</button>`;
+
+        const actionableHtml = actionable.map(({ fruitId, type, opening: op }) => {
+            const cfg = this.FRUTAS_GRANDES[fruitId];
+            const nombre = cfg.nombre.toLowerCase();
+            const vencimiento = this.bigFruitDayLabel(op.expiresIdx, planIdx);
+            const maxRepartir = cfg.maxRepartir || 2;
+            const pending = [];
+            for (let i = op.openIdx + 1; i <= op.expiresIdx && pending.length < maxRepartir; i++) {
+                if (!op.days.some(d => d.idx === i)) pending.push(this.bigFruitDayLabel(i, planIdx));
+            }
+            const allSlots = [...new Set([...(cfg.slots || []), 'colacion1', 'colacion2', 'desayuno', 'comida', 'cena'])];
+            const canUse = allSlots.some(s => this.pickBigFruitOption(s, fruitId));
+
+            if (type === 'solo') {
+                return `
+                <div class="rounded-3xl border border-amber-300 bg-amber-50 p-4 space-y-2">
+                    <p class="text-sm font-bold text-amber-900">${cfg.emoji} Hoy abres ${nombre} y el plan no vuelve a usar ${cfg.articulo} restante</p>
+                    <p class="text-xs text-amber-900/90 leading-relaxed">Solo usarías ${fmtUnit(cfg, op.tazas)} de ${cfg.envase}, y ${cfg.abiertoTxt} dura ~${cfg.vidaAbiertaDias} días. Repártelo en los días siguientes o cámbialo para evitar desperdicio.</p>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        ${pending.length && canUse ? btn(`PlanComidas.spreadBigFruit('${fruitId}')`, `${cfg.emoji} Repartir en ${pending.join(' y ')}`, true) : ''}
+                        ${btn(`PlanComidas.swapOutBigFruitToday('${fruitId}')`, '🔄 Cambiar por otra opción', false)}
+                    </div>
+                </div>`;
+            }
+            // pendiente
+            return `
+                <div class="rounded-3xl border border-amber-300 bg-amber-50 p-4 space-y-2">
+                    <p class="text-sm font-bold text-amber-900">${cfg.emoji} Tienes ${nombre} ${cfg.abiertoTxt} desde el ${this.bigFruitDayLabel(op.openIdx, planIdx)}</p>
+                    <p class="text-xs text-amber-900/90 leading-relaxed">Llevas ${fmtUnit(cfg, op.tazas)} y se mantiene bien hasta ${vencimiento === 'hoy' ? 'hoy' : 'el ' + vencimiento}. ${cfg.conservacion}</p>
+                    ${canUse ? `<div class="flex flex-wrap gap-2 pt-1">${btn(`PlanComidas.useOpenFruitToday('${fruitId}')`, `${cfg.emoji} Aprovechar hoy`, true)}</div>` : ''}
+                </div>`;
+        }).join('');
+
+        let infoHtml = '';
+        if (informational.length > 0) {
+            const hasAbre = informational.some(a => a.type === 'abre');
+            const rows = informational.map(({ fruitId, type, opening: op }) => {
+                const cfg = this.FRUTAS_GRANDES[fruitId];
+                const nombre = cfg.nombre.toLowerCase();
+                const vencimiento = this.bigFruitDayLabel(op.expiresIdx, planIdx);
+                const otherDays = op.days.filter(d => d.idx !== planIdx).map(d => this.bigFruitDayLabel(d.idx, planIdx));
+                if (type === 'abre') {
+                    const cuando = otherDays.length > 0
+                        ? `se vuelve a usar ${otherDays.join(' y ')}`
+                        : `se aprovecha ${op.totalUses} veces hoy`;
+                    return `
+                        <div class="space-y-0.5">
+                            <p class="text-xs sm:text-sm font-semibold text-emerald-900">${cfg.emoji} <strong>Hoy abres ${nombre}</strong> · ${cuando} (~${fmtUnit(cfg, op.tazas)} en total)</p>
+                            <p class="text-xs text-emerald-900/80 leading-relaxed">🛒 ${cfg.compra} ${cfg.conservacion}</p>
+                        </div>`;
+                }
+                return `
+                    <p class="text-xs sm:text-sm font-medium text-sky-900">
+                        ${cfg.emoji} Aprovecha ${cfg.articulo} <strong>${nombre}</strong> del ${this.bigFruitDayLabel(op.openIdx, planIdx)} · aguanta hasta ${vencimiento === 'hoy' ? 'hoy' : 'el ' + vencimiento}.
+                    </p>`;
+            }).join('');
+
+            const boxCls = hasAbre
+                ? 'border-emerald-200 bg-emerald-50/80'
+                : 'border-sky-200 bg-sky-50/80';
+            infoHtml = `<div class="rounded-3xl border ${boxCls} p-3.5 space-y-2">${rows}</div>`;
+        }
+
+        return actionableHtml + infoHtml;
+    },
+
+    spreadBigFruit(fruitId) {
+        const cfg = this.FRUTAS_GRANDES[fruitId];
         const planIdx = this.getActivePlanIndex();
+        const op = this.getBigFruitOpening(fruitId, planIdx);
+        if (!cfg || !op) return;
+        const preferred = op.days[0].uses.map(u => u.slotKey);
+        const maxRepartir = cfg.maxRepartir || 2;
+        const placed = [];
+        for (let i = op.openIdx + 1; i <= op.expiresIdx && placed.length < maxRepartir; i++) {
+            if (op.days.some(d => d.idx === i)) continue;
+            const r = this.placeBigFruitOnDay(fruitId, i, preferred);
+            if (r) placed.push(r);
+        }
+        if (placed.length === 0) {
+            App.showToast(`No hay recetas con ${cfg.nombre.toLowerCase()} permitidas en este modo`, 'ℹ️');
+            return;
+        }
+        this.saveState();
+        this.renderDailyMeals();
+        App.showToast(`${cfg.nombre} repartido: ${placed.map(p => this.bigFruitDayLabel(p.idx)).join(' y ')}`, cfg.emoji);
+    },
+
+    useOpenFruitToday(fruitId) {
+        const cfg = this.FRUTAS_GRANDES[fruitId];
+        const planIdx = this.getActivePlanIndex();
+        const op = this.getBigFruitOpening(fruitId, planIdx);
+        const preferred = op ? op.days[0].uses.map(u => u.slotKey) : [];
+        const r = this.placeBigFruitOnDay(fruitId, planIdx, preferred);
+        if (!r) {
+            App.showToast(`No hay recetas con ${cfg.nombre.toLowerCase()} permitidas en este modo`, 'ℹ️');
+            return;
+        }
+        this.saveState();
+        this.renderDailyMeals();
+        App.showToast(`${cfg.nombre} aprovechado hoy: ${r.opt.title}`, cfg.emoji);
+    },
+
+    swapOutBigFruitToday(fruitId) {
+        const cfg = this.FRUTAS_GRANDES[fruitId];
+        const planIdx = this.getActivePlanIndex();
+        const activePlan = this.getActivePlan();
+        const condCtx = this.getConditionsContext();
+        let swapped = 0;
+        this.MEAL_SLOTS.forEach(slot => {
+            const currentId = activePlan[planIdx][slot.key];
+            if (!this.getBigFruitsInMeal(currentId).includes(fruitId)) return;
+            const opts = (this.MEAL_OPTIONS[slot.key] || []).filter(o =>
+                o.id !== currentId && this.isMealAllowedInCurrentMode(o) && this.getBigFruitsInMeal(o.id).length === 0);
+            if (opts.length === 0) return;
+            const bestScore = Math.min(...opts.map(o => this.rankMealOption(o, condCtx)));
+            const top = opts.filter(o => this.rankMealOption(o, condCtx) === bestScore);
+            activePlan[planIdx][slot.key] = top[Math.floor(Math.random() * top.length)].id;
+            swapped++;
+        });
+        if (swapped === 0) {
+            App.showToast('No encontré otra opción permitida para cambiarla', 'ℹ️');
+            return;
+        }
+        this.saveState();
+        this.renderDailyMeals();
+        App.showToast(`Cambiado: hoy sin ${cfg.nombre.toLowerCase()}`, '🔄');
+    },
+
+    getBaseTodayMeals(planIdx = this.getActivePlanIndex()) {
         const activePlan = this.getActivePlan();
         const defaultPlan = this.planStage === 'nutriologa'
             ? this.DEFAULT_NUTRIOLOGA_PLAN
@@ -2733,7 +3347,8 @@ const PlanComidas = {
         }
         const trimebutinaActiva = Boolean(window.Medicamentos && typeof Medicamentos.isMedActive === 'function' && Medicamentos.isMedActive('trimebutina'));
 
-        container.innerHTML = dayCtx.meals.map((mealEntry, index) => {
+        const bigFruitBanner = this.renderBigFruitBanner();
+        container.innerHTML = bigFruitBanner + dayCtx.meals.map((mealEntry, index) => {
             const { slot, meal, detail, nutrition: nut, swappedByDiarrhea, swappedByCondicion, changesSummary, hasManualOverride } = mealEntry;
             const swappedNotice = swappedByDiarrhea
                 ? `<span class="inline-flex items-center gap-1 text-xs font-medium bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full">🩹 Adaptado a dieta blanda sin lácteos</span>`
@@ -3510,6 +4125,7 @@ const PlanComidas = {
         if (banner) {
             banner.classList.toggle('hidden', !this.pantryMode);
         }
+        this.updatePlanControlsSummary();
     },
 
     togglePantryItem(itemId) {
@@ -3632,8 +4248,9 @@ const PlanComidas = {
     },
 
     syncCheckedShoppingToPantry() {
-        const checkedMap = this.getActiveShoppingCheckedMap();
-        const stageIds = this.getShoppingStageItemIds(this.shoppingStage);
+        const targetStage = this.shoppingScope === 'week' ? this.planStage : this.shoppingStage;
+        const checkedMap = this.getActiveShoppingCheckedMap(targetStage);
+        const stageIds = this.getShoppingStageItemIds(targetStage);
         let added = 0;
         let totalChecked = 0;
         this.SHOPPING_LIST.forEach((group, gIdx) => {
@@ -3927,6 +4544,69 @@ const PlanComidas = {
         App.showToast(labels[this.shoppingStage][0], labels[this.shoppingStage][1]);
     },
 
+    setShoppingScope(scope) {
+        this.shoppingScope = scope === 'stage' ? 'stage' : 'week';
+        this.saveState();
+        this.renderShoppingList();
+        App.showToast(
+            this.shoppingScope === 'week'
+                ? 'Lista ajustada a tu semana actual (anti-desperdicio)'
+                : 'Mostrando catálogo completo de la etapa',
+            this.shoppingScope === 'week' ? '📅' : '📦'
+        );
+    },
+
+    setShoppingGroupBy(mode) {
+        this.shoppingGroupBy = mode === 'category' ? 'category' : 'freshness';
+        this.saveState();
+        this.renderShoppingList();
+    },
+
+    updateShoppingScopeUI() {
+        const isWeek = this.shoppingScope === 'week';
+        const scopeWeekBtn = document.getElementById('shopping-scope-btn-week');
+        const scopeStageBtn = document.getElementById('shopping-scope-btn-stage');
+        const weekControls = document.getElementById('shopping-week-controls');
+        const stageSelectorWrap = document.getElementById('shopping-stage-selector-wrap');
+        const weeksSelectorWrap = document.getElementById('shopping-weeks-selector-wrap');
+        const stageFiltersWrap = document.getElementById('shopping-stage-filters');
+        const sharedBanner = document.getElementById('shopping-shared-pantry-banner');
+        const tip2w = document.getElementById('shopping-2weeks-tip');
+        const grpFreshBtn = document.getElementById('shopping-group-btn-freshness');
+        const grpCatBtn = document.getElementById('shopping-group-btn-category');
+
+        const activeCls = 'flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition bg-sage-600 text-white shadow-sm text-center';
+        const inactiveCls = 'flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition text-sage-800 hover:bg-sage-100 text-center';
+
+        if (scopeWeekBtn) scopeWeekBtn.className = isWeek ? activeCls : inactiveCls;
+        if (scopeStageBtn) scopeStageBtn.className = !isWeek ? activeCls : inactiveCls;
+        if (weekControls) weekControls.classList.toggle('hidden', !isWeek);
+        if (stageSelectorWrap) stageSelectorWrap.classList.toggle('hidden', isWeek);
+        if (weeksSelectorWrap) weeksSelectorWrap.classList.toggle('hidden', isWeek);
+        if (stageFiltersWrap) stageFiltersWrap.classList.toggle('hidden', isWeek);
+        if (sharedBanner) sharedBanner.classList.toggle('hidden', isWeek);
+        if (isWeek && tip2w) tip2w.classList.add('hidden');
+
+        if (grpFreshBtn && grpCatBtn) {
+            const gAct = 'px-3 py-1.5 rounded-lg text-xs font-bold transition bg-teal-700 text-white shadow-sm';
+            const gIna = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-700 hover:bg-white';
+            grpFreshBtn.className = this.shoppingGroupBy === 'freshness' ? gAct : gIna;
+            grpCatBtn.className = this.shoppingGroupBy === 'category' ? gAct : gIna;
+        }
+    },
+
+    getPlanForShoppingStage(stage = this.shoppingStage) {
+        if (stage === 'nutriologa') return this.nutriologaPlan;
+        if (stage === 'blanda') return this.weeklyPlan;
+        return this.transitionPlan;
+    },
+
+    getShoppingStageDisplayName(stage = this.shoppingStage) {
+        if (stage === 'nutriologa') return 'Plan Actual';
+        if (stage === 'blanda') return 'Dieta Blanda';
+        return 'Transición a Regular';
+    },
+
     updateShoppingWeeksUI() {
         const stNutriBtn = document.getElementById('shopping-stage-btn-nutriologa');
         const stTransBtn = document.getElementById('shopping-stage-btn-transicion');
@@ -3951,18 +4631,26 @@ const PlanComidas = {
             btn2.className = this.shoppingWeeks === 2 ? activeCls : inactiveCls;
         }
         if (tipBanner) {
-            tipBanner.classList.toggle('hidden', this.shoppingWeeks !== 2);
+            tipBanner.classList.toggle('hidden', this.shoppingScope === 'week' || this.shoppingWeeks !== 2);
         }
         if (tipText) {
-            tipText.innerHTML = this.shoppingStage === 'transicion'
-                ? '<strong>Tip de quincena (Transición):</strong> Congela la mitad del pollo, res magra, salmón y pescado en porciones para la segunda semana. Los productos delicados (aguacate, fresas, moras azules, espinaca, champiñones, plátano, calabacita y cilantro) llevan etiqueta para comprarlos frescos por tanda. La avena, bebida de avena sin abrir, miel de maple y polvo para hornear rinden toda la quincena.'
-                : '<strong>Tip de quincena (Dieta Blanda):</strong> Congela la mitad del pollo, pavo y pescado en porciones para la Semana 2. Frutas y verduras delicadas (plátano, calabacita, perejil) llevan etiqueta para reponerlas frescas a mitad de quincena. Los básicos duraderos (avena, arroz, pasta, canela, aceite) se reutilizan también cuando pases a Transición.';
+            if (this.shoppingStage === 'nutriologa') {
+                tipText.innerHTML = '<strong>Tip de quincena (Plan Actual):</strong> Congela la mitad del pollo, pavo y pescado en porciones. Frutas y verduras delicadas (setas, espinaca, uvas, moras, betabel) conviene comprarlas por tanda semanal.';
+            } else if (this.shoppingStage === 'transicion') {
+                tipText.innerHTML = '<strong>Tip de quincena (Transición):</strong> Congela la mitad del pollo, res magra, salmón y pescado en porciones para la segunda semana. Los productos delicados (aguacate, fresas, moras azules, espinaca, champiñones, plátano, calabacita y cilantro) llevan etiqueta para comprarlos frescos por tanda. La avena, bebida de avena sin abrir, miel de maple y polvo para hornear rinden toda la quincena.';
+            } else {
+                tipText.innerHTML = '<strong>Tip de quincena (Dieta Blanda):</strong> Congela la mitad del pollo, pavo y pescado en porciones para la Semana 2. Frutas y verduras delicadas (plátano, calabacita, perejil) llevan etiqueta para reponerlas frescas a mitad de quincena. Los básicos duraderos (avena, arroz, pasta, canela, aceite) se reutilizan también cuando pases a Transición.';
+            }
         }
         if (budgetLabel) {
-            const stageShort = this.shoppingStage === 'transicion' ? 'Transición' : 'Dieta Blanda';
-            const filterLabel = this.SHOPPING_FILTER_LABELS[this.shoppingStageFilter] || 'Lista completa';
-            const periodShort = this.shoppingWeeks === 2 ? '2 sem.' : '1 sem.';
-            budgetLabel.textContent = `${stageShort} · ${filterLabel} (${periodShort})`;
+            const stageShort = this.getShoppingStageDisplayName(this.shoppingStage);
+            if (this.shoppingScope === 'week') {
+                budgetLabel.textContent = `${stageShort} · Semana ${this.selectedWeek + 1} (exacta)`;
+            } else {
+                const filterLabel = this.SHOPPING_FILTER_LABELS[this.shoppingStageFilter] || 'Lista completa';
+                const periodShort = this.shoppingWeeks === 2 ? '2 sem.' : '1 sem.';
+                budgetLabel.textContent = `${stageShort} · ${filterLabel} (${periodShort})`;
+            }
         }
     },
 
@@ -3981,8 +4669,9 @@ const PlanComidas = {
             App.showToast('Primero marca qué tienes en Mi Alacena', '🗄️');
             return;
         }
-        const checkedMap = this.getActiveShoppingCheckedMap();
-        const stageIds = this.getShoppingStageItemIds(this.shoppingStage);
+        const targetStage = this.shoppingScope === 'week' ? this.planStage : this.shoppingStage;
+        const checkedMap = this.getActiveShoppingCheckedMap(targetStage);
+        const stageIds = this.getShoppingStageItemIds(targetStage);
         let marked = 0;
         this.SHOPPING_LIST.forEach((group, gIdx) => {
             group.items.forEach((item, iIdx) => {
@@ -4062,14 +4751,196 @@ const PlanComidas = {
         }).join('');
     },
 
+    renderWeeklySmartShoppingList() {
+        const container = document.getElementById('shopping-categories-container');
+        const summaryEl = document.getElementById('shopping-freshness-summary');
+        if (!container) return;
+
+        const targetStage = this.planStage;
+        const plan = this.getActivePlan();
+        const start = this.selectedWeek * 7;
+        const weekDays = Array.isArray(plan) ? plan.slice(start, start + 7) : [];
+        const checkedMap = this.getActiveShoppingCheckedMap(targetStage);
+
+        const result = PlaneadorSemanal.buildSmartWeeklyShoppingList(weekDays, {
+            stage: targetStage,
+            diarrheaMode: this.diarrheaMode,
+            condCtx: this.getConditionsContext(),
+            pantryItems: this.pantryItems,
+            mealOptions: this.MEAL_OPTIONS,
+            mealIngredients: this.MEAL_INGREDIENTS,
+            shoppingList: this.SHOPPING_LIST
+        });
+
+        const query = this.shoppingSearch || '';
+        const filterItem = (it) => !query || `${it.name} ${it.shortName} ${it.category} ${it.daysLabel}`.toLowerCase().includes(query);
+
+        let total = 0;
+        let completed = 0;
+        let totalCost = 0;
+        let remainingCost = 0;
+        let savedByPantry = 0;
+
+        result.items.filter(filterItem).forEach(it => {
+            total++;
+            totalCost += it.estimatedPrice;
+            if (it.inPantry) savedByPantry += it.estimatedPrice;
+            if (checkedMap[it.shoppingKey]) completed++;
+            else remainingCost += it.estimatedPrice;
+        });
+
+        if (summaryEl) {
+            const st = result.stats;
+            const stageLabel = this.getShoppingStageDisplayName(targetStage);
+            summaryEl.innerHTML = `
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+                    <div class="bg-amber-50/90 border border-amber-200/80 rounded-2xl p-2.5">
+                        <span class="text-amber-800 font-semibold block">⚡ Tanda 1 (Lun–Mié)</span>
+                        <span class="text-sm font-bold text-amber-950">${st.tanda1Count} fresco(s)</span>
+                    </div>
+                    <div class="bg-emerald-50/90 border border-emerald-200/80 rounded-2xl p-2.5">
+                        <span class="text-emerald-800 font-semibold block">🌿 Tanda 2 (Jue–Dom)</span>
+                        <span class="text-sm font-bold text-emerald-950">${st.tanda2Count} fresco(s)</span>
+                    </div>
+                    <div class="bg-sky-50/90 border border-sky-200/80 rounded-2xl p-2.5">
+                        <span class="text-sky-800 font-semibold block">❄️ Congelables</span>
+                        <span class="text-sm font-bold text-sky-950">${st.congelableCount} proteína(s)</span>
+                    </div>
+                    <div class="${st.singleUseWarnings > 0 ? 'bg-rose-50/90 border-rose-200/80' : 'bg-teal-50/90 border-teal-200/80'} border rounded-2xl p-2.5">
+                        <span class="${st.singleUseWarnings > 0 ? 'text-rose-800' : 'text-teal-800'} font-semibold block">Control frescura</span>
+                        <span class="text-sm font-bold ${st.singleUseWarnings > 0 ? 'text-rose-950' : 'text-teal-950'}">${st.singleUseWarnings > 0 ? `⚠️ ${st.singleUseWarnings} de 1 uso` : '✅ Sin sobrantes'}</span>
+                    </div>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-2">
+                    Mostrando solo los <strong>${st.totalItems}</strong> ingredientes reales de <strong>${stageLabel} · ${this.getWeekShortLabel(this.selectedWeek)}</strong>${savedByPantry > 0 ? ` · ya tienes ~$${savedByPantry.toLocaleString('es-MX')} MXN en Mi Alacena` : ''}.
+                </p>
+            `;
+        }
+
+        const renderRow = (it) => {
+            const isChecked = Boolean(checkedMap[it.shoppingKey]);
+            const badge = PlaneadorSemanal.getTierBadge(it.id);
+            const expiryInfo = (!it.isRefill && window.RegistroCompras && typeof RegistroCompras.getActiveInfoForItem === 'function')
+                ? RegistroCompras.getActiveInfoForItem(it.id)
+                : null;
+            const hasExpiryAlert = expiryInfo && expiryInfo.expiry && (expiryInfo.expiry.status === 'soon' || expiryInfo.expiry.status === 'expired');
+
+            return `
+                <label class="flex items-start justify-between gap-3 p-2.5 rounded-xl hover:bg-sage-50 cursor-pointer transition select-none">
+                    <div class="flex items-start gap-3 min-w-0">
+                        <input type="checkbox" ${isChecked ? 'checked' : ''}
+                            onchange="PlanComidas.toggleShoppingItem('${it.shoppingKey}')"
+                            class="w-5 h-5 mt-0.5 shrink-0 rounded-lg border-sage-300 text-sage-600 focus:ring-sage-500 cursor-pointer accent-sage-600">
+                        <div class="min-w-0">
+                            <span class="text-sm block ${isChecked ? 'line-through text-slate-500' : 'text-slate-800 font-medium'}">
+                                ${it.shortName}
+                                <span class="text-xs font-semibold text-teal-800 ml-1">${it.qtyLabel}</span>
+                            </span>
+                            <div class="flex flex-wrap items-center gap-1 mt-1">
+                                <span class="text-[11px] font-semibold px-1.5 py-0.5 rounded-md border ${badge.cls}">${badge.label}</span>
+                                <span class="text-[11px] bg-slate-100 text-slate-700 font-medium px-1.5 py-0.5 rounded-md">📅 ${it.daysLabel}</span>
+                                ${it.isRefill ? '<span class="text-[11px] bg-emerald-100 text-emerald-900 font-semibold px-1.5 py-0.5 rounded-md">🔁 Reponer fresco</span>' : ''}
+                                ${it.splitHalf && !it.isRefill ? '<span class="text-[11px] bg-sky-50 text-sky-800 px-1.5 py-0.5 rounded-md border border-sky-200/70">✂️ Compra en 2 tandas</span>' : ''}
+                                ${it.wasteRisk ? '<span class="text-[11px] bg-amber-100 text-amber-900 font-semibold px-1.5 py-0.5 rounded-md border border-amber-200">⚠️ 1 solo uso</span>' : ''}
+                                ${it.inPantry ? '<span class="text-[11px] bg-emerald-50 text-emerald-700 font-semibold px-1.5 py-0.5 rounded-md border border-emerald-200/80">🗄️ En alacena</span>' : ''}
+                                ${hasExpiryAlert ? `<span class="text-[11px] bg-rose-100 text-rose-800 font-semibold px-1.5 py-0.5 rounded-md">⏳ ${expiryInfo.expiry.label}</span>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                    <span class="text-xs font-semibold shrink-0 px-2.5 py-1 rounded-lg ${isChecked ? 'bg-slate-100 text-slate-500 line-through' : 'bg-sage-100/80 text-sage-800'}">
+                        ${it.isRefill ? 'Tanda 2' : `~$${it.estimatedPrice}`}
+                    </span>
+                </label>
+            `;
+        };
+
+        let groups = [];
+        if (this.shoppingGroupBy === 'freshness') {
+            groups = ['tanda1', 'tanda2', 'congelable', 'despensa'].map(wk => {
+                const wm = PlaneadorSemanal.WAVE_META[wk];
+                const list = (result.waves[wk] || []).filter(filterItem);
+                const subtotal = list.reduce((s, it) => s + (it.isRefill ? 0 : it.estimatedPrice), 0);
+                return {
+                    icon: wm.icon,
+                    title: wm.title,
+                    subtitle: wm.subtitle,
+                    subtotal,
+                    list
+                };
+            }).filter(g => g.list.length > 0);
+        } else {
+            const byCat = {};
+            result.items.filter(filterItem).forEach(it => {
+                if (!byCat[it.category]) {
+                    byCat[it.category] = { icon: it.categoryIcon, title: it.category, subtitle: '', subtotal: 0, list: [] };
+                }
+                byCat[it.category].list.push(it);
+                byCat[it.category].subtotal += it.estimatedPrice;
+            });
+            groups = Object.values(byCat);
+        }
+
+        if (groups.length === 0) {
+            container.innerHTML = `
+                <div class="md:col-span-2 bg-white rounded-3xl p-8 text-center border border-sage-200/80 space-y-2">
+                    <span class="text-2xl block">🔍</span>
+                    <p class="text-sm font-bold text-slate-800">No hay ingredientes que coincidan con tu búsqueda</p>
+                    <p class="text-xs text-slate-500">Prueba limpiando el buscador o cambia al catálogo completo.</p>
+                </div>
+            `;
+        } else {
+            container.innerHTML = groups.map(g => `
+                <div class="bg-white rounded-3xl p-5 shadow-sm border border-sage-200/80">
+                    <div class="flex items-start justify-between gap-2 mb-3">
+                        <div>
+                            <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                                <span>${g.icon}</span> ${g.title}
+                            </h3>
+                            ${g.subtitle ? `<p class="text-xs text-slate-500 mt-0.5">${g.subtitle}</p>` : ''}
+                        </div>
+                        <span class="text-xs font-semibold text-slate-500 shrink-0">${g.subtotal > 0 ? `~$${g.subtotal.toLocaleString('es-MX')} MXN` : `${g.list.length} ítems`}</span>
+                    </div>
+                    <div class="space-y-1">
+                        ${g.list.map(renderRow).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        const savedCost = totalCost - remainingCost;
+        const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
+
+        const bTotal = document.getElementById('budget-total');
+        const bRem = document.getElementById('budget-remaining');
+        const bSav = document.getElementById('budget-saved');
+        const pText = document.getElementById('shopping-progress-text');
+        const pPct = document.getElementById('shopping-progress-pct');
+        const pBar = document.getElementById('shopping-progress-bar');
+
+        if (bTotal) bTotal.textContent = `~$${totalCost.toLocaleString('es-MX')} MXN`;
+        if (bRem) bRem.textContent = `~$${remainingCost.toLocaleString('es-MX')} MXN`;
+        if (bSav) bSav.textContent = `~$${savedCost.toLocaleString('es-MX')} MXN`;
+        if (pText) pText.textContent = `${completed} de ${total} artículos listos`;
+        if (pPct) pPct.textContent = `${pct}%`;
+        if (pBar) pBar.style.width = `${pct}%`;
+    },
+
     renderShoppingList() {
+        this.updateShoppingScopeUI();
+        this.updateShoppingWeeksUI();
+        if (window.PlaneadorSemanal) PlaneadorSemanal.renderSundayBanner();
+
+        if (this.shoppingScope === 'week' && window.PlaneadorSemanal) {
+            this.renderWeeklySmartShoppingList();
+            return;
+        }
+
         const stageItemIds = this.getShoppingStageItemIds(this.shoppingStage);
         const stagePlanIds = this.getPlanIngredientIdsForStage(this.shoppingStage);
         const hotcakeIds = this.getHotcakeIngredientIds();
         const sharedIds = this.getSharedStageIngredientIds();
         const checkedMap = this.getActiveShoppingCheckedMap();
 
-        this.updateShoppingWeeksUI();
         this.updateShoppingStageUI(stageItemIds, stagePlanIds, hotcakeIds, sharedIds);
 
         const isTwoWeeks = this.shoppingWeeks === 2;
@@ -4246,28 +5117,77 @@ const PlanComidas = {
     },
 
     toggleShoppingItem(key) {
-        const checkedMap = this.getActiveShoppingCheckedMap();
+        const targetStage = this.shoppingScope === 'week' ? this.planStage : this.shoppingStage;
+        const checkedMap = this.getActiveShoppingCheckedMap(targetStage);
         checkedMap[key] = !checkedMap[key];
         this.saveState();
         this.renderShoppingList();
     },
 
     resetShoppingList() {
-        if (this.shoppingStage === 'blanda') {
+        const targetStage = this.shoppingScope === 'week' ? this.planStage : this.shoppingStage;
+        if (targetStage === 'blanda') {
             this.checkedShoppingItems = {};
+        } else if (targetStage === 'nutriologa') {
+            this.checkedShoppingItemsNutriologa = {};
         } else {
             this.checkedShoppingItemsTransition = {};
         }
         this.saveState();
         this.renderShoppingList();
-        const label = this.shoppingStage === 'transicion' ? 'Transición' : 'Dieta Blanda';
+        const label = this.getShoppingStageDisplayName(targetStage);
         App.showToast(`Lista de ${label} reiniciada`, '↺');
     },
 
     copyShoppingList() {
+        if (this.shoppingScope === 'week' && window.PlaneadorSemanal) {
+            const targetStage = this.planStage;
+            const plan = this.getActivePlan();
+            const start = this.selectedWeek * 7;
+            const weekDays = Array.isArray(plan) ? plan.slice(start, start + 7) : [];
+            const checkedMap = this.getActiveShoppingCheckedMap(targetStage);
+            const result = PlaneadorSemanal.buildSmartWeeklyShoppingList(weekDays, {
+                stage: targetStage,
+                diarrheaMode: this.diarrheaMode,
+                condCtx: this.getConditionsContext(),
+                pantryItems: this.pantryItems,
+                mealOptions: this.MEAL_OPTIONS,
+                mealIngredients: this.MEAL_INGREDIENTS,
+                shoppingList: this.SHOPPING_LIST
+            });
+
+            const blocks = [];
+            let missingTotal = 0;
+            ['tanda1', 'tanda2', 'congelable', 'despensa'].forEach(wk => {
+                const wm = PlaneadorSemanal.WAVE_META[wk];
+                const pending = (result.waves[wk] || []).filter(it => !checkedMap[it.shoppingKey] || it.isRefill);
+                if (pending.length === 0) return;
+                const lines = pending.map(it => {
+                    if (!it.isRefill) missingTotal += it.estimatedPrice;
+                    const priceTxt = it.isRefill ? '(reponer fresco)' : `~$${it.estimatedPrice} MXN`;
+                    const warnTxt = it.wasteRisk ? ' ⚠️ 1 solo uso' : '';
+                    return `- ${it.shortName}: ${it.qtyLabel} [${it.daysLabel}] — ${priceTxt}${warnTxt}`;
+                });
+                blocks.push(`${wm.icon} ${wm.title}:\n${lines.join('\n')}`);
+            });
+
+            if (blocks.length === 0) {
+                App.showToast('¡Ya tienes todos los artículos de esta semana marcados!', '🎉');
+                return;
+            }
+
+            const stageName = this.getShoppingStageDisplayName(targetStage);
+            const weekLabel = this.getWeekShortLabel(this.selectedWeek);
+            const textToCopy = `🛒 Lista del Súper Anti-Desperdicio (${stageName} · ${weekLabel})\nEstimado por comprar: ~$${missingTotal.toLocaleString('es-MX')} MXN\n\n${blocks.join('\n\n')}`;
+            Storage.copyToClipboard(textToCopy)
+                .then(() => App.showToast(`Lista por tandas (${weekLabel}) copiada`, '📋'))
+                .catch(() => App.showToast('No se pudo copiar automáticamente', '⚠️'));
+            return;
+        }
+
         const isTwoWeeks = this.shoppingWeeks === 2;
         const periodLabel = isTwoWeeks ? '2 Semanas (14 días)' : '1 Semana (7 días)';
-        const stageName = this.shoppingStage === 'transicion' ? 'Transición a Regular' : 'Dieta Blanda';
+        const stageName = this.getShoppingStageDisplayName(this.shoppingStage);
         const stageItemIds = this.getShoppingStageItemIds(this.shoppingStage);
         const stagePlanIds = this.getPlanIngredientIdsForStage(this.shoppingStage);
         const hotcakeIds = this.getHotcakeIngredientIds();
